@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: [ BaseSimpleMob, MobCombat ]
+  parent: [ InitialBodyAnimal, BaseSimpleMob, MobCombat, BaseMobDestructible ] # GraveShift
   id: BaseMobArgocyte
   suffix: AI
   description: A dangerous alien found on the wrong side of planets, known for their propensity for munching on ruins.
@@ -16,7 +16,7 @@
       task: SimpleHostileCompound #todo custom argocyte AI
   - type: Sprite
     sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Xeno
@@ -27,7 +27,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: FerrochromicAcid
-        Quantity: 75 #we don't want the map to become pools of blood
+        Quantity: 150 #we don't want the map to become pools of blood
     bloodlossDamage:
       types:
         Bloodloss:
@@ -45,7 +45,7 @@
       types:
         Slash: 5
   - type: Body
-    prototype: Animal
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Flammable
     fireSpread: true
@@ -84,8 +84,18 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 1
   - type: MovementSpeedModifier
@@ -118,8 +128,18 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 1
   - type: Fixtures
@@ -158,8 +178,18 @@
     thresholds:
       0: Alive
       30: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 1
   - type: Fixtures
@@ -198,8 +228,18 @@
     thresholds:
       0: Alive
       60: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MovementSpeedModifier
@@ -224,8 +264,18 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MovementSpeedModifier
@@ -251,8 +301,18 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MeleeWeapon
@@ -280,8 +340,18 @@
     thresholds:
       0: Alive
       100: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MeleeWeapon
@@ -312,8 +382,18 @@
     thresholds:
       0: Alive
       150: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MeleeWeapon
@@ -321,7 +401,6 @@
       types:
         Blunt: 5
         Slash: 10
-        Structural: 5
 
 - type: entity
   parent: BaseMobArgocyte
@@ -343,8 +422,18 @@
     thresholds:
       0: Alive
       150: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 2
   - type: MeleeWeapon
@@ -352,7 +441,6 @@
       types:
         Blunt: 15
         Slash: 5
-        Structural: 5
   - type: MovementSpeedModifier
     baseSprintSpeed : 6.5
     baseWalkSpeed: 5
@@ -376,8 +464,18 @@
     thresholds:
       0: Alive
       300: Dead
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 3
   - type: MeleeWeapon
@@ -385,7 +483,6 @@
       types:
         Blunt: 10
         Slash: 15
-        Structural: 10
   - type: MovementSpeedModifier
     baseSprintSpeed : 3.5
     baseWalkSpeed: 3
@@ -406,9 +503,18 @@
         Base: founder
       Dead:
         Base: founder_dead
-  - type: Butcherable
-    butcheringType: Spike
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 5
   - type: Fixtures
@@ -431,7 +537,6 @@
     damage:
       types:
         Blunt: 25
-        Structural: 25
   - type: MovementSpeedModifier
     baseSprintSpeed : 3
     baseWalkSpeed: 3
@@ -452,9 +557,18 @@
         Base: leviathing
       Dead:
         Base: leviathing_dead
-  - type: Butcherable
-    butcheringType: Spike
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-butchered-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    tooltipQualityHint: tool-refinable-component-hint-butchering
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatXeno
       amount: 10
   - type: Fixtures
@@ -477,4 +591,3 @@
     damage:
       types:
         Blunt: 75
-        Structural: 50

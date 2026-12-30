@@ -1,21 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Autodoc;
-using Robust.Client.Player;
 
 namespace Content.Client._Shitmed.Autodoc;
 
 public sealed class AutodocBoundUserInterface : BoundUserInterface
 {
     [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
 
     [ViewVariables]
     private AutodocWindow? _window;
 
     public AutodocBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
-        _window = new AutodocWindow(owner, _entMan, _player);
+        _window = new AutodocWindow(owner, _entMan);
 
         _window.OnCreateProgram += title => SendMessage(new AutodocCreateProgramMessage(title));
         _window.OnToggleProgramSafety += program => SendMessage(new AutodocToggleProgramSafetyMessage(program));
@@ -38,6 +36,6 @@ public sealed class AutodocBoundUserInterface : BoundUserInterface
     {
         base.Dispose(disposing);
         if (disposing)
-            _window?.Dispose();
+            _window?.Orphan();
     }
 }

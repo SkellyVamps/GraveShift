@@ -89,10 +89,10 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
         var xform = Transform(ent);
 
         _audio.PlayPvs(ent.Comp.TeleportSound, xform.Coordinates);
-        Spawn(ent.Comp.TeleportEffect, xform.Coordinates);
+        SpawnAttachedTo(ent.Comp.TeleportEffect, xform.Coordinates);
         _pulling.StopAllPulls(ent);
         Xform.SetMapCoordinates((ent.Owner, xform), Xform.GetMapCoordinates(target));
-        Spawn(ent.Comp.TeleportEffect, xform.Coordinates);
+        SpawnAttachedTo(ent.Comp.TeleportEffect, xform.Coordinates);
         _audio.PlayPvs(ent.Comp.TeleportSound, xform.Coordinates);
     }
 
@@ -390,7 +390,7 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                         noob,
                         PopupType.LargeCaution);
                     _audio.PlayPvs(starGaze.ObliterateSound, coords);
-                    Spawn(starGaze.AshProto, coords);
+                    SpawnAttachedTo(starGaze.AshProto, coords);
                     QueueDel(noob); // Goodbye
                     continue;
                 }

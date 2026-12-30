@@ -14,8 +14,18 @@
 # SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 # SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
 # SPDX-FileCopyrightText: 2025 ScarKy0 <106310278+ScarKy0@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
+id-card-access-group-command = Command
+id-card-access-group-cargo = Cargo
+id-card-access-group-engineering = Engineering
+id-card-access-group-medical = Medical
+id-card-access-group-research = Research
+id-card-access-group-security = Security
+id-card-access-group-armory = Armory
+id-card-access-group-service = Service
+id-card-access-group-silicon = Silicon
+id-card-access-group-all-access = All Access
+id-card-access-group-general = General
 
 id-card-access-level-command = Command
 id-card-access-level-captain = Captain

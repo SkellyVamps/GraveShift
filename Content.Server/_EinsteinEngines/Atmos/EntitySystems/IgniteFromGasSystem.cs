@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._EinsteinEngines.Atmos.Components;
 using Content.Server.Cloning.Components;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Bed.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -79,9 +79,9 @@ public sealed class IgniteFromGasSystem : EntitySystem
     }
 
     private void OnIgniteFromGasImmunityEquipped(Entity<IgniteFromGasImmunityComponent> ent, ref GotEquippedEvent args) =>
-        UpdateIgniteImmunity(args.Equipee);
+        UpdateIgniteImmunity(args.EquipTarget);
     private void OnIgniteFromGasImmunityUnequipped(Entity<IgniteFromGasImmunityComponent> ent, ref GotUnequippedEvent args) =>
-        UpdateIgniteImmunity(args.Equipee);
+        UpdateIgniteImmunity(args.EquipTarget);
 
     public void UpdateIgniteImmunity(Entity<IgniteFromGasComponent?, InventoryComponent?> ent)
     {
@@ -128,7 +128,7 @@ public sealed class IgniteFromGasSystem : EntitySystem
                 )
                 continue;
 
-            _flammable.AdjustFireStacks(uid, ignite.FireStacksPerUpdate, flammable, true, 10f);
+            _flammable.AdjustFireStacks((uid, flammable), ignite.FireStacksPerUpdate, true, 10f);
         }
     }
 }

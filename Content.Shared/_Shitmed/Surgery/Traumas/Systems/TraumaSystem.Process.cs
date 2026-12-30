@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -238,7 +240,7 @@ public partial class TraumaSystem
         if (TryComp<BoneComponent>(target, out var bone))
             return bone.HealSeverityFloor.GetValueOrDefault(bone.BoneSeverity);
 
-        if (TryComp<OrganComponent>(target, out var organ))
+        if (TryComp<SurgicalOrganComponent>(target, out var organ))
             return organ.HealSeverityFloor.GetValueOrDefault(organ.OrganSeverity);
 
         return null;
@@ -752,7 +754,7 @@ public partial class TraumaSystem
 
     private EntityUid? SelectRandomOrgan(Entity<WoundableComponent> woundable)
     {
-        var organs = _body.GetPartOrgans(woundable).ToList();
+        var organs = _body.GetPartOrgans(woundable).Where(o => !HasComp<InertOrganComponent>(o.Id)).ToList(); // GraveShift
         if (organs.Count == 0)
             return null;
 

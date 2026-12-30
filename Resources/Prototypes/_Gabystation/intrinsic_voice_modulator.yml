@@ -6,8 +6,10 @@
   description: Let's you change your voice and the way you speak.
   components:
   - type: Action
-    icon:
-      sprite: Interface/Actions/voice-mask.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/voice-mask.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OpenIntrinsicVoiceModulatorMenuEvent

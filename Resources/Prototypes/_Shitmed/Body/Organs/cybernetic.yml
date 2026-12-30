@@ -24,7 +24,7 @@
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Cybernetics/organs.rsi
     state: eyes
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -48,7 +48,7 @@
   components:
   - type: Sprite
     state: eyes-sechud
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: ShowJobIcons
     - type: ShowMindShieldIcons
@@ -64,7 +64,7 @@
   components:
   - type: Sprite
     state: eyes-medhud
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: ShowHealthBars
       damageContainers:
@@ -81,7 +81,7 @@
   components:
   - type: Sprite
     state: eyes-diagnostic
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: ShowHealthBars
       damageContainers:
@@ -105,7 +105,7 @@
   - type: Sprite
     state: heart-on
   - type: Heart
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 125
     integrity: 125
     integrityThresholds:
@@ -142,7 +142,7 @@
   components:
   - type: Sprite
     state: heart-u-on
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 160
     integrity: 160
     integrityThresholds:
@@ -173,7 +173,7 @@
   description: A high-efficiency synthetic liver that neutralizes all negative effects of alcohol while preserving the buzz.
   components:
   - type: Liver
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 145
     integrity: 145
     integrityThresholds:
@@ -208,7 +208,7 @@
     layers:
       - state: lung-l
       - state: lung-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 125
     integrity: 125
     integrityThresholds:
@@ -228,13 +228,10 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 0
+    - SolutionLung
+    - SolutionFoodEmpty
   - type: Tag
     tags:
     - Organ
@@ -250,7 +247,7 @@
     layers:
       - state: lung-u-l
       - state: lung-u-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 160
     integrity: 160
     integrityThresholds:

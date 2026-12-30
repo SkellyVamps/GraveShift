@@ -3,7 +3,6 @@
 - type: marking
   id: HumanHairShorterLongBedhead
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/shorter_long_bedhead.rsi
     state: hair_verybadlycut
@@ -11,7 +10,6 @@
 - type: marking
   id: RMCHumanHairAfro2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_afro2
@@ -19,7 +17,6 @@
 - type: marking
   id: RMCHumanHairAverageJoe
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_averagejoe
@@ -27,7 +24,6 @@
 - type: marking
   id: RMCHumanHairBalding
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_baldinghair
@@ -35,7 +31,6 @@
 - type: marking
   id: RMCHumanHairBedhead
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bedhead
@@ -43,7 +38,6 @@
 - type: marking
   id: RMCHumanHairBedhead3
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bedhead3
@@ -51,7 +45,6 @@
 - type: marking
   id: RMCHumanHairBeehive
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_beehive
@@ -59,7 +52,6 @@
 - type: marking
   id: RMCHumanHairBeehive2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_beehive2
@@ -67,7 +59,6 @@
 - type: marking
   id: RMCHumanHairBob
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bobcut
@@ -75,7 +66,6 @@
 - type: marking
   id: RMCHumanHairBobcurl
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bobcurl
@@ -83,7 +73,6 @@
 - type: marking
   id: RMCHumanHairBowlcut2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bowlcut2
@@ -91,7 +80,6 @@
 - type: marking
   id: RMCHumanHairBraid2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_hbraid
@@ -99,7 +87,6 @@
 - type: marking
   id: RMCHumanHairBun2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bun2
@@ -107,7 +94,6 @@
 - type: marking
   id: RMCHumanHairBunMan
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bun_manbun
@@ -115,7 +101,6 @@
 - type: marking
   id: RMCHumanHairBunTopknot
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_bun_topknot
@@ -123,7 +108,6 @@
 - type: marking
   id: RMCHumanHairChelsea
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelsea
@@ -131,7 +115,6 @@
 - type: marking
   id: RMCHumanHairChelseaBigHawkFringe
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelseafringe_bighawk
@@ -139,7 +122,6 @@
 - type: marking
   id: RMCHumanHairChelseaFringe
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelseafringe
@@ -147,7 +129,6 @@
 - type: marking
   id: RMCHumanHairChelseaPonytail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelsea_ponytail
@@ -155,7 +136,6 @@
 - type: marking
   id: RMCHumanHairChelseaPonytailFringe
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelseafringe_ponytail
@@ -163,7 +143,6 @@
 - type: marking
   id: RMCHumanHairChelseaSmallHawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelsea_smallhawk
@@ -171,7 +150,6 @@
 - type: marking
   id: RMCHumanHairChelseaSmallHawkFringe
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_punk_chelseafringe_smallhawk
@@ -179,7 +157,6 @@
 - type: marking
   id: RMCHumanHairCleancut
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_cleancut
@@ -187,7 +164,6 @@
 - type: marking
   id: RMCHumanHairCoffeehouse
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_coffeehouse
@@ -195,7 +171,6 @@
 - type: marking
   id: RMCHumanHairCombover
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_combover
@@ -203,7 +178,6 @@
 - type: marking
   id: RMCHumanHairCombover2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_combover2
@@ -211,7 +185,6 @@
 - type: marking
   id: RMCHumanHairCornRows
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fcornrows
@@ -219,7 +192,6 @@
 - type: marking
   id: RMCHumanHairCrew
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_crewcut
@@ -227,7 +199,6 @@
 - type: marking
   id: RMCHumanHairCroft
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_croft
@@ -235,7 +206,6 @@
 - type: marking
   id: RMCHumanHairCurls
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_curls
@@ -243,7 +213,6 @@
 - type: marking
   id: RMCHumanHairCurlyHair
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fcurly
@@ -251,7 +220,6 @@
 - type: marking
   id: RMCHumanHairCut
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_cuthair
@@ -259,7 +227,6 @@
 - type: marking
   id: RMCHumanHairDandypomp
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_dandypompadour
@@ -267,7 +234,6 @@
 - type: marking
   id: RMCHumanHairDevillock
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_devilock
@@ -275,7 +241,6 @@
 - type: marking
   id: RMCHumanHairDreadlocks
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_dreads
@@ -283,7 +248,6 @@
 - type: marking
   id: RMCHumanHairEdgar
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_edgar
@@ -291,7 +255,6 @@
 - type: marking
   id: RMCHumanHairEmo
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_emo
@@ -299,7 +262,6 @@
 - type: marking
   id: RMCHumanHairEmobun
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_emobun
@@ -307,7 +269,6 @@
 - type: marking
   id: RMCHumanHairFamilyman
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_thefamilyman
@@ -315,7 +276,6 @@
 - type: marking
   id: RMCHumanHairFather
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_father
@@ -323,7 +283,6 @@
 - type: marking
   id: RMCHumanHairFeather
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_feather
@@ -331,7 +290,6 @@
 - type: marking
   id: RMCHumanHairFlair
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_flair
@@ -339,7 +297,6 @@
 - type: marking
   id: RMCHumanHairFlair2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_flair2
@@ -347,7 +304,6 @@
 - type: marking
   id: RMCHumanHairFlatTopFade
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mflattopfade
@@ -355,7 +311,6 @@
 - type: marking
   id: RMCHumanHairFlowingHair
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_flow
@@ -363,7 +318,6 @@
 - type: marking
   id: RMCHumanHairFringetail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fringetail
@@ -371,7 +325,6 @@
 - type: marking
   id: RMCHumanHairGantlePonytail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_gantleponytail
@@ -379,7 +332,6 @@
 - type: marking
   id: RMCHumanHairGelled
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_gelled
@@ -387,7 +339,6 @@
 - type: marking
   id: RMCHumanHairGentle2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_gentle2
@@ -395,7 +346,6 @@
 - type: marking
   id: RMCHumanHairGentlebraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_braid3
@@ -403,7 +353,6 @@
 - type: marking
   id: RMCHumanHairHalfbang
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_halfbang
@@ -411,7 +360,6 @@
 - type: marking
   id: RMCHumanHairHalfbangAlt
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_halfbang_alt
@@ -419,7 +367,6 @@
 - type: marking
   id: RMCHumanHairHighAndTight
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mhighandtight
@@ -427,7 +374,6 @@
 - type: marking
   id: RMCHumanHairHighlight
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_hightight
@@ -435,7 +381,6 @@
 - type: marking
   id: RMCHumanHairHimecut
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_himecut
@@ -443,7 +388,6 @@
 - type: marking
   id: RMCHumanHairHitop
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_hitop
@@ -451,7 +395,6 @@
 - type: marking
   id: RMCHumanHairHolly
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_holly
@@ -459,7 +402,6 @@
 - type: marking
   id: RMCHumanHairHollyShaved
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_hollyshaved
@@ -467,7 +409,6 @@
 - type: marking
   id: RMCHumanHairIceman
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_miceman
@@ -475,7 +416,6 @@
 - type: marking
   id: RMCHumanHairJoestar
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_joestar
@@ -483,7 +423,6 @@
 - type: marking
   id: RMCHumanHairKagami
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_kagami
@@ -491,7 +430,6 @@
 - type: marking
   id: RMCHumanHairKusangi
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_kusanagi
@@ -499,7 +437,6 @@
 - type: marking
   id: RMCHumanHairLong
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_long_shoulder
@@ -507,7 +444,6 @@
 - type: marking
   id: RMCHumanHairLongAlt
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_longfringe
@@ -515,7 +451,6 @@
 - type: marking
   id: RMCHumanHairLongEmo
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_emolong
@@ -523,7 +458,6 @@
 - type: marking
   id: RMCHumanHairLongMessy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_longmessy
@@ -531,7 +465,6 @@
 - type: marking
   id: RMCHumanHairLongOvereye
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_longovereye
@@ -539,7 +472,6 @@
 - type: marking
   id: RMCHumanHairLonger
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_vlong
@@ -547,7 +479,6 @@
 - type: marking
   id: RMCHumanHairLongerAlt
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_vlongfringe
@@ -555,7 +486,6 @@
 - type: marking
   id: RMCHumanHairLongest
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_longest
@@ -563,7 +493,6 @@
 - type: marking
   id: RMCHumanHairLtRasczak
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mrasczak
@@ -571,7 +500,6 @@
 - type: marking
   id: RMCHumanHairMahdrills
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_drillruru
@@ -579,7 +507,6 @@
 - type: marking
   id: RMCHumanHairMarineBun2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fbun2
@@ -587,7 +514,6 @@
 - type: marking
   id: RMCHumanHairMarineFade
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mmarinefade
@@ -595,7 +521,6 @@
 - type: marking
   id: RMCHumanHairMarineFlatTop
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_uflat
@@ -603,7 +528,6 @@
 - type: marking
   id: RMCHumanHairMarineMohawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mmarinemohawk
@@ -611,7 +535,6 @@
 - type: marking
   id: RMCHumanHairMediumBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_shortbraid
@@ -619,7 +542,6 @@
 - type: marking
   id: RMCHumanHairMohawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mohawk
@@ -627,7 +549,6 @@
 - type: marking
   id: RMCHumanHairMohawkShaved
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mohawkshaved
@@ -635,7 +556,6 @@
 - type: marking
   id: RMCHumanHairMullet
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mmullet
@@ -643,7 +563,6 @@
 - type: marking
   id: RMCHumanHairNitori
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_nitori
@@ -651,7 +570,6 @@
 - type: marking
   id: RMCHumanHairOdango
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_odango
@@ -659,7 +577,6 @@
 - type: marking
   id: RMCHumanHairOmbre
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ombre
@@ -667,7 +584,6 @@
 - type: marking
   id: RMCHumanHairOxton
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_oxton
@@ -675,7 +591,6 @@
 - type: marking
   id: RMCHumanHairParted
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_parted
@@ -683,7 +598,6 @@
 - type: marking
   id: RMCHumanHairPixieCutLeft
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fpixieleft
@@ -691,7 +605,6 @@
 - type: marking
   id: RMCHumanHairPompadour
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_pompadour
@@ -699,7 +612,6 @@
 - type: marking
   id: RMCHumanHairPonytail1
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail
@@ -707,7 +619,6 @@
 - type: marking
   id: RMCHumanHairPonytail3
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail3
@@ -715,7 +626,6 @@
 - type: marking
   id: RMCHumanHairPonytail4
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail4
@@ -723,7 +633,6 @@
 - type: marking
   id: RMCHumanHairPonytail7
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail7
@@ -731,7 +640,6 @@
 - type: marking
   id: RMCHumanHairPonytail8
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail8
@@ -739,7 +647,6 @@
 - type: marking
   id: RMCHumanHairPonytail9
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail9
@@ -747,7 +654,6 @@
 - type: marking
   id: RMCHumanHairPonytailRough
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_ponytail_rough
@@ -755,7 +661,6 @@
 - type: marking
   id: RMCHumanHairPoofy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_poofy
@@ -763,7 +668,6 @@
 - type: marking
   id: RMCHumanHairPulatoLong
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_pulatolong
@@ -771,7 +675,6 @@
 - type: marking
   id: RMCHumanHairPvtClarison
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fbella
@@ -779,7 +682,6 @@
 - type: marking
   id: RMCHumanHairPvtJoker
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mjoker
@@ -787,7 +689,6 @@
 - type: marking
   id: RMCHumanHairPvtRedding
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fredding
@@ -795,7 +696,6 @@
 - type: marking
   id: RMCHumanHairPvtVasquez
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_fvasquez
@@ -803,7 +703,6 @@
 - type: marking
   id: RMCHumanHairQuiff
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_quiff
@@ -811,7 +710,6 @@
 - type: marking
   id: RMCHumanHairReverseMohawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_reversemohawk
@@ -819,7 +717,6 @@
 - type: marking
   id: RMCHumanHairRowBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_row_braid
@@ -827,7 +724,6 @@
 - type: marking
   id: RMCHumanHairRowbun
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_rowbun
@@ -835,7 +731,6 @@
 - type: marking
   id: RMCHumanHairScully2
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_scully2
@@ -843,7 +738,6 @@
 - type: marking
   id: RMCHumanHairScully2Alt
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_scully2alt
@@ -851,7 +745,6 @@
 - type: marking
   id: RMCHumanHairShavedKnot
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_shavedknot
@@ -859,7 +752,6 @@
 - type: marking
   id: RMCHumanHairShortOvereye
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_shortovereye
@@ -867,7 +759,6 @@
 - type: marking
   id: RMCHumanHairShortbangs
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_shortbangs
@@ -875,7 +766,6 @@
 - type: marking
   id: RMCHumanHairShorthair3
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_shorthair3
@@ -883,7 +773,6 @@
 - type: marking
   id: RMCHumanHairSidePonytail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_stail
@@ -891,7 +780,6 @@
 - type: marking
   id: RMCHumanHairSideUndercut
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_sideundercut
@@ -899,7 +787,6 @@
 - type: marking
   id: RMCHumanHairSideUndercutReverse
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_reversesidehangundercut
@@ -907,7 +794,6 @@
 - type: marking
   id: RMCHumanHairSpiky
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_spikey
@@ -915,7 +801,6 @@
 - type: marking
   id: RMCHumanHairTaper
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_taper
@@ -923,7 +808,6 @@
 - type: marking
   id: RMCHumanHairUndercutTop
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_undercuttop
@@ -931,7 +815,6 @@
 - type: marking
   id: RMCHumanHairUpdo
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_updo
@@ -939,7 +822,6 @@
 - type: marking
   id: RMCHumanHairVegeta
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_toriyama2
@@ -947,7 +829,6 @@
 - type: marking
   id: RMCHumanHairWardaddy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_hair.rsi
     state: hair_mwardaddy

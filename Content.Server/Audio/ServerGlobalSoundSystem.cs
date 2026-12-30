@@ -2,54 +2,50 @@
 
 using Content.Server.Station.Systems;
 using Content.Shared.Audio;
+using JetBrains.Annotations;
 using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
+using Robust.Shared.Audio.Systems; // Goobstation
 using Robust.Shared.Console;
 using Robust.Shared.Player;
 
 namespace Content.Server.Audio;
 
-public sealed partial class ServerGlobalSoundSystem : SharedGlobalSoundSystem
+/// <inheritdoc/>
+public sealed partial class ServerGlobalSoundSystem : GlobalSoundSystem
 {
-    [Dependency] private readonly IConsoleHost _conHost = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private IConsoleHost _conHost = default!;
+    [Dependency] private ServerStationSystem _stationSystem = default!; // Goobstation
+    [Dependency] private SharedAudioSystem _audio = default!; // Goobstation - the base's _audio is private
 
+    /// <inheritdoc/>
     public override void Shutdown()
     {
         base.Shutdown();
         _conHost.UnregisterCommand("playglobalsound");
     }
 
+    /// <summary>
+    /// Plays an admin sound for the selected players and optionally records it for replay.
+    /// </summary>
+    /// <param name="playerFilter">Players who should receive the sound.</param>
+    /// <param name="specifier">Resolved sound to play.</param>
+    /// <param name="audioParams">Optional parameters controlling playback.</param>
+    /// <param name="replay">Whether the network event should be recorded for replay.</param>
+    [PublicAPI]
     public void PlayAdminGlobal(Filter playerFilter, ResolvedSoundSpecifier specifier, AudioParams? audioParams = null, bool replay = true)
     {
         var msg = new AdminSoundEvent(specifier, audioParams);
         RaiseNetworkEvent(msg, playerFilter, recordReplay: replay);
     }
 
-    private Filter GetStationAndPvs(EntityUid source)
+    // Goobstation start - station event music with custom audio params.
+    // The base (shared) overloads take no AudioParams; these server overloads win overload resolution
+    // for callers holding a ServerGlobalSoundSystem.
+    private Filter GetStationAndPvsFilter(EntityUid source)
     {
         var stationFilter = _stationSystem.GetInOwningStation(source);
         stationFilter.AddPlayersByPvs(source, entityManager: EntityManager);
         return stationFilter;
-    }
-
-    public void PlayGlobalOnStation(EntityUid source, ResolvedSoundSpecifier specifier, AudioParams? audioParams = null)
-    {
-        var msg = new GameGlobalSoundEvent(specifier, audioParams);
-        var filter = GetStationAndPvs(source);
-        RaiseNetworkEvent(msg, filter);
-    }
-
-    public void StopStationEventMusic(EntityUid source, StationEventMusicType type)
-    {
-        // TODO REPLAYS
-        // these start & stop events are gonna be a PITA
-        // theres probably some nice way of handling them. Maybe it just needs dedicated replay data (in which case these events should NOT get recorded).
-
-        var msg = new StopStationEventMusic(type);
-        var filter = GetStationAndPvs(source);
-        RaiseNetworkEvent(msg, filter);
     }
 
     public void DispatchStationEventMusic(EntityUid source, SoundSpecifier sound, StationEventMusicType type, AudioParams? audioParams = null) // goob edit
@@ -62,7 +58,8 @@ public sealed partial class ServerGlobalSoundSystem : SharedGlobalSoundSystem
         var audio = audioParams ?? AudioParams.Default.WithVolume(-8); // goob edit
         var msg = new StationEventMusicEvent(specifier, type, audio);
 
-        var filter = GetStationAndPvs(source);
+        var filter = GetStationAndPvsFilter(source);
         RaiseNetworkEvent(msg, filter);
     }
+    // Goobstation end
 }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.NanoChat; // GraveShift
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.CartridgeLoader.Cartridges;
@@ -15,6 +16,7 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
     public readonly int MaxRecipients;
     public readonly bool NotificationsMuted;
     public readonly bool ListNumber;
+    public readonly NanoChatCallUiState Call; // GraveShift
 
     public NanoChatUiState(
         Dictionary<uint, NanoChatRecipient> recipients,
@@ -24,7 +26,8 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
         uint ownNumber,
         int maxRecipients,
         bool notificationsMuted,
-        bool listNumber)
+        bool listNumber,
+        NanoChatCallUiState call = default) // GraveShift
     {
         Recipients = recipients;
         Messages = messages;
@@ -34,5 +37,6 @@ public sealed class NanoChatUiState : BoundUserInterfaceState
         MaxRecipients = maxRecipients;
         NotificationsMuted = notificationsMuted;
         ListNumber = listNumber;
+        Call = call; // GraveShift
     }
 }

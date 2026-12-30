@@ -22,6 +22,7 @@ namespace Content.Goobstation.Server.Voodoo
         [Dependency] private SharedBodySystem _bodySystem = default!;
         [Dependency] private ThrowingSystem _throwing = default!;
         [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
 
         public override void Initialize()
         {
@@ -104,8 +105,8 @@ namespace Content.Goobstation.Server.Voodoo
 
                 var strength = _random.NextFloat(3f, 5f);
 
-                var origin = Transform(ent).MapPosition.Position;
-                var targetPos = Transform(target).MapPosition.Position;
+                var origin = _transform.GetMapCoordinates(ent).Position;
+                var targetPos = _transform.GetMapCoordinates(target).Position;
 
                 var direction = targetPos - origin;
                 if (direction == Vector2.Zero)

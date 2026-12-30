@@ -6,7 +6,9 @@
   parent: BaseItem
   id: ReverbScythe
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Melee/breverb.rsi
     state: icon

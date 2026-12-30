@@ -2,7 +2,6 @@
 - type: marking
   id: HumanHairBraidedExtension
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: braidedExtensions
@@ -10,7 +9,6 @@
 - type: marking
   id: HumanHairCometTail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: cometTail
@@ -18,7 +16,6 @@
 - type: marking
   id: HumanHairFantasyHair
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: fantasyHair
@@ -26,7 +23,6 @@
 - type: marking
   id: HumanHairFlatTwistsUpdo
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: flatTwistsUpdo
@@ -34,7 +30,6 @@
 - type: marking
   id: HumanHairFloorlengthBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: floorlengthBraid
@@ -42,7 +37,6 @@
 - type: marking
   id: HumanHairFloorlengthWavy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: floorlengthWavy
@@ -50,7 +44,6 @@
 - type: marking
   id: HumanHairFrontBraidsLong
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: frontBraidsLong
@@ -58,7 +51,6 @@
 - type: marking
   id: HumanHairFrontBraidsMedium
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: frontBraidsMedium
@@ -66,7 +58,6 @@
 - type: marking
   id: HumanHairFrontBraidsShort
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: frontBraidsShort
@@ -74,7 +65,6 @@
 - type: marking
   id: HumanHairHairnet
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: hairnet
@@ -82,7 +72,6 @@
 - type: marking
   id: HumanHairJinx
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: jinx
@@ -90,7 +79,6 @@
 - type: marking
   id: HumanHairPoofed
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
   - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
     state: poofed
@@ -98,7 +86,6 @@
 - type: marking
   id: HumanHairJellyfish
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: jellyfish
@@ -106,7 +93,6 @@
 - type: marking
   id: HumanHairKazuyaMishima
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: kazuyaMishima
@@ -114,7 +100,6 @@
 - type: marking
   id: HumanHairLongBraids
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longBraids
@@ -122,7 +107,6 @@
 - type: marking
   id: HumanHairLongCurvy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longCurvy
@@ -130,7 +114,6 @@
 - type: marking
   id: HumanHairLongPompadour
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longPompadour
@@ -138,7 +121,6 @@
 - type: marking
   id: HumanHairMediumCurls
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: mediumCurls
@@ -146,7 +128,6 @@
 - type: marking
   id: HumanHairMullet
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: mullet
@@ -154,7 +135,6 @@
 - type: marking
   id: HumanHairPelvicLengthBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: pelvicLengthBraid
@@ -162,7 +142,6 @@
 - type: marking
   id: HumanHairPlateau
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: plateau
@@ -170,7 +149,6 @@
 - type: marking
   id: HumanHairQueenBee
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: queenBee
@@ -178,7 +156,6 @@
 - type: marking
   id: HumanHairSaggedMohawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: saggedMohawk
@@ -186,7 +163,6 @@
 - type: marking
   id: HumanHairSharpMohawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: sharpMohawk
@@ -194,7 +170,6 @@
 - type: marking
   id: HumanHairShortAndPoofy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shortAndPoofy
@@ -202,7 +177,6 @@
 - type: marking
   id: HumanHairShortCurls
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shortCurls
@@ -210,7 +184,6 @@
 - type: marking
   id: HumanHairShoulderLengthBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shoulderLengthBraid
@@ -218,7 +191,6 @@
 - type: marking
   id: HumanHairSideSpike
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: sideSpike
@@ -226,7 +198,6 @@
 - type: marking
   id: HumanHairSpaceLoops
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: spaceLoops
@@ -234,7 +205,6 @@
 - type: marking
   id: HumanHairStar
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: star
@@ -242,7 +212,6 @@
 - type: marking
   id: HumanHairStarFro
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: starFro
@@ -250,7 +219,6 @@
 - type: marking
   id: HumanHairStyledCurls
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: styledCurls
@@ -258,7 +226,6 @@
 - type: marking
   id: HumanHairUnkemptScientist
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: unkemptScientist
@@ -266,7 +233,6 @@
 - type: marking
   id: HumanHairFrizzyBraid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: frizzyBraid
@@ -274,7 +240,6 @@
 - type: marking
   id: HumanHairWispy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: wispy
@@ -282,7 +247,6 @@
 - type: marking
   id: HumanHairSpikeHawk
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: spikehawk
@@ -290,7 +254,6 @@
 - type: marking
   id: HumanHairClassicBun
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: classic_bun
@@ -298,7 +261,6 @@
 - type: marking
   id: HumanHairLooseBun
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: loosebun
@@ -306,7 +268,6 @@
 - type: marking
   id: HumanHairLowPonytail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: lowponytail
@@ -314,7 +275,6 @@
 - type: marking
   id: HumanHairLongTwinTails
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longtwintails
@@ -322,7 +282,6 @@
 - type: marking
   id: HumanHairNiko
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: nikooneshot
@@ -330,7 +289,6 @@
 - type: marking
   id: HumanHairCotton
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: cotton
@@ -338,55 +296,48 @@
 - type: marking
   id: HumanHairImpish
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: impish
-      
+
 - type: marking
   id: HumanHairGloomyLonger
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: gloomyLonger
-      
+
 - type: marking
   id: HumanHairLila
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: lila
-      
+
 - type: marking
   id: HumanHairLongTails
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longTails
-      
+
 - type: marking
   id: HumanHairStrictLong
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: strictLong
-      
+
 - type: marking
   id: HumanHairMermaid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: mermaid
-      
+
 - type: marking
   id: HumanHairShy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shy
@@ -394,7 +345,6 @@
 - type: marking
   id: HumanHairTwinTail
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: twintail
@@ -402,7 +352,6 @@
 - type: marking
   id: HumanHairDeathKid
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: deathkid
@@ -410,7 +359,6 @@
 - type: marking
   id: HumanHairLongRoundedExtensions
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longroundextensions
@@ -418,7 +366,6 @@
 - type: marking
   id: HumanHairLongTuftTipped
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: longtufttipped
@@ -426,7 +373,6 @@
 - type: marking
   id: HumanHairOrb
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: orb
@@ -434,7 +380,6 @@
 - type: marking
   id: HumanHairPigtailsExtensions
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: pigtailextensions
@@ -442,7 +387,6 @@
 - type: marking
   id: HumanHairShortCurvy
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shortandcurvy
@@ -450,7 +394,6 @@
 - type: marking
   id: HumanHairShortRoundedExtensions
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shortroundedextensions
@@ -458,7 +401,6 @@
 - type: marking
   id: HumanHairShortTuftTipped
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: shorttufttipped
@@ -466,7 +408,6 @@
 - type: marking
   id: HumanHairTriangulum
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: triangulum
@@ -474,7 +415,6 @@
 - type: marking
   id: HumanHairWolfcutClean
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: wolfcutclean
@@ -482,7 +422,6 @@
 - type: marking
   id: HumanHairWolfcutMeow
   bodyPart: Hair
-  markingCategory: Hair
   sprites:
     - sprite: _Goobstation/Mobs/Customization/human_hair.rsi
       state: wolfcutmeow

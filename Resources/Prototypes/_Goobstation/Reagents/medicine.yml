@@ -41,7 +41,7 @@
           conditions:
           - !type:TemperatureCondition
             min: 263.15
-          amount: -50000
+          amount: -50000 # GraveShift - not 10 times as much like the other medicines: a pen would then freeze reptilians and animals
 
 # Normal, but little gimmicky meds
 
@@ -82,15 +82,14 @@
           inverted: true
         walkSpeedModifier: 0.8
         sprintSpeedModifier: 0.8
-      - !type:GenericStatusEffect
+      - !type:ModifyStatusEffect
         conditions:
         - !type:StaminaDamageThreshold
           min: 80
         - !type:ReagentCondition
           reagent: Probital
           min: 20
-        key: Stutter
-        component: StutteringAccent
+        effectProto: GraveShiftStatusEffectStutter
       - !type:ModifyStatusEffect # go to sleep once cycle elapses
         conditions:
         - !type:StaminaDamageThreshold
@@ -163,7 +162,8 @@
       - !type:ModifyBloodLevel
         amount: 3
       # Adding it part of a food as well makes you metabolize it twice as fast. Moved SatiateHunger to Medicine to have it properly be metabolized.
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1.5 # 50% less
 
 - type: reagent
@@ -728,12 +728,12 @@
         conditions:
         - !type:TemperatureCondition
           max: 293.15
-        amount: 10000
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
           min: 293.15
-        amount: -1000
+        amount: -10000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:HealthChange
         damage:
           types:
@@ -1094,9 +1094,8 @@
           types:
             Poison: -2
             Radiation: -2 # grants 100% protection from rads until higher rad values
-      - !type:GenericStatusEffect
-        key: RadiationProtection
-        component: RadiationProtection
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectRadiationProtection
         time: 2
         type: Add
 
@@ -1138,9 +1137,8 @@
           inverted: true
         walkSpeedModifier: 0.75
         sprintSpeedModifier: 0.75
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStutter
       - !type:Jitter
       - !type:ModifyParalysis
         conditions:
@@ -1239,7 +1237,7 @@
         conditions:
         - !type:TemperatureCondition
           min: 160.15
-        amount: -10000
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
   metabolisms:
     Medicine:
       effects:
@@ -1259,8 +1257,8 @@
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
-          min: 160.15 # entire syringe lands you at -20 degrees celcius, not incredibly dangerous
-        amount: -10000
+          min: 160.15 # GraveShift - an entire syringe now cools you by about 14 degrees
+        amount: -100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustSolutionThermalEnergy
         delta: -150
 
@@ -1295,7 +1293,7 @@
         conditions:
         - !type:TemperatureCondition
           max: 420
-        amount: 10000
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
   metabolisms:
     Medicine:
       effects:
@@ -1315,8 +1313,8 @@
       - !type:AdjustTemperature
         conditions:
         - !type:TemperatureCondition
-          max: 420 # ends at 70 degrees, but just in case
-        amount: 10000
+          max: 420 # GraveShift - an entire syringe now warms you by about 14 degrees
+        amount: 100000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:AdjustSolutionThermalEnergy
         delta: 150
 
@@ -1335,9 +1333,8 @@
       - !type:SuppressPain
         amount: 25
         time: 30
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 2
       - !type:HealthChange
         damage:
@@ -1372,9 +1369,8 @@
       - !type:SuppressPain
         amount: 400
         time: 30
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:HealthChange
         damage:
@@ -1460,8 +1456,8 @@
     Narcotic:
       metabolismRate: 0.25
       effects:
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
       - !type:ModifyStatusEffect
@@ -1472,9 +1468,8 @@
         effectProto: StatusEffectDrowsiness
         time: 10
         type: Remove
-      - !type:GenericStatusEffect
-        key: Adrenaline
-        component: IgnoreSlowOnDamage
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectAdrenaline
         time: 5
       - !type:TakeStaminaDamage
         amount: -10

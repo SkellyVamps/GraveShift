@@ -60,9 +60,9 @@ public sealed partial class ShadowlingEnthrallSystem : EntitySystem
             return;
 
         // Basic Enthrall -> Can't melt Mindshields
-        if (HasComp<MindShieldComponent>(target))
+        if ((CompOrNull<MindShieldStatusComponent>(target)?.IsMindshielded ?? false))
         {
-            _popup.PopupPredicted(Loc.GetString("shadowling-enthrall-mindshield"), uid, uid, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("shadowling-enthrall-mindshield"), uid, PopupType.SmallCaution);
             return;
         }
 

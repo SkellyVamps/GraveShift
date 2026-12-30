@@ -7,8 +7,14 @@ namespace Content.Shared.InteractionVerbs.Events;
 ///     Note that this is raised if and only if verb's own CanPerform check returns true.
 /// </summary>
 [ByRefEvent]
-public sealed class InteractionVerbAttemptEvent(InteractionVerbPrototype proto, InteractionArgs args) : CancellableEntityEventArgs
+public sealed class InteractionVerbAttemptEvent(InteractionVerbPrototype proto, InteractionArgs args) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public bool Handled { get; set; } = false;
 
     public InteractionVerbPrototype Proto => proto;

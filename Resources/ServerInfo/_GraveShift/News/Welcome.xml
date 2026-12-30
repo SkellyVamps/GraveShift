@@ -1,0 +1,16 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Welcome to the Shift
+
+  The station should have gone dark years ago. It didn't, because somebody always turned up for the night shift. Tonight that's you.
+
+  There is no relief on the way. There is a tired generator, a pot of old coffee and a crew that needs you. Keep the lights on for as long as you can.
+
+  New here? Open the guidebook with [bold][keybind="OpenGuidebook"][/bold]. If you need an admin, press [bold][keybind="OpenAHelp"][/bold].
+
+  <InfoLinkButton Link="Discord" Text="news-graveshift-welcome-discord"/>
+  <InfoLinkButton Link="Github" Text="news-graveshift-welcome-github"/>
+</Document>

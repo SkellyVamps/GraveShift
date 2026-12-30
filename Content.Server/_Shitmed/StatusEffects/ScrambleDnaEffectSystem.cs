@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Forensics;
+using Content.Shared.Forensics.Systems;
 using Content.Server.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared._Shitmed.StatusEffects;
@@ -31,11 +31,11 @@ public sealed class ScrambleDnaEffectSystem : EntitySystem
 
     public void Scramble(EntityUid uid)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (!_humanoidAppearance.TryGetSpecies(uid, out var species)) // GraveShift
             return;
 
-        var newProfile = HumanoidCharacterProfile.RandomWithSpecies(humanoid.Species);
-        _humanoidAppearance.LoadProfile(uid, newProfile, humanoid);
+        var newProfile = HumanoidCharacterProfile.RandomWithSpecies(species);
+        _humanoidAppearance.LoadProfile(uid, newProfile);
         _metaData.SetEntityName(uid, newProfile.Name);
 
         if (!TryComp<DnaComponent>(uid, out var dna))

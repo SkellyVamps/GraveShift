@@ -10,9 +10,6 @@ public sealed partial class ChatSystem
         var nameEv = new TransformSpeakerNameEvent(source, Name(source));
         RaiseLocalEvent(source, nameEv);
 
-        if (nameEv.SpeechVerb != null && _prototypeManager.Resolve(nameEv.SpeechVerb, out var proto))
-            return proto;
-
-        return GetSpeechVerb(source, message);
+        return GetSpeechVerb(source, message, nameEv); // GraveShift - knows the voice disguiser
     }
 }

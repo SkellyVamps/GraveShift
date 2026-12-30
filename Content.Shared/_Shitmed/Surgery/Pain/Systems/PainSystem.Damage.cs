@@ -523,7 +523,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PlayedPainSounds.Add(sound.Value.Entity, sound.Value.Component);
         return sound.Value;
@@ -536,7 +536,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         return _IHaveNoMouthAndIMustScream.PlayPvs(specifier, body, audioParams);
     }
@@ -558,7 +558,7 @@ public partial class PainSystem
             return null;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PlayedPainSounds.Add(sound.Value.Entity, sound.Value.Component);
         return sound.Value;
@@ -576,7 +576,7 @@ public partial class PainSystem
             return;
 
         if (screamString != null)
-            _popup.PopupPredicted(screamString, body, null, PopupType.MediumCaution);
+            _popup.PopupEntity(screamString, body, PopupType.MediumCaution);
 
         nerveSys.PainSoundsToPlay[body] = (specifier, audioParams, _timing.CurTime + delay);
     }
@@ -634,7 +634,7 @@ public partial class PainSystem
     {
         if (!_timing.IsFirstTimePredicted
             || TerminatingOrDeleted(nerveSysEnt)
-            || !TryComp<OrganComponent>(nerveSysEnt, out var nerveSysOrgan)
+            || !TryComp<SurgicalOrganComponent>(nerveSysEnt, out var nerveSysOrgan)
             || nerveSysOrgan.Body is not { } body
             || _mobState.IsDead(body)
             || HasComp<GodmodeComponent>(body))
@@ -656,9 +656,7 @@ public partial class PainSystem
         {
             if (_mobState.IsCritical(body))
             {
-                var sex = Sex.Unsexed;
-                if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-                    sex = humanoid.Sex;
+                var sex = _humanoid.GetSex(body); // GraveShift
 
                 CleanupSounds(nerveSys);
                 if (_trauma.HasBodyTrauma(body, TraumaSystem.OrganDamage) && _random.Prob(0.22f))
@@ -723,7 +721,7 @@ public partial class PainSystem
     private void UpdateNerveSystemPain(EntityUid uid, NerveSystemComponent? nerveSys = null)
     {
         if (!Resolve(uid, ref nerveSys, false)
-            || !TryComp<OrganComponent>(uid, out var organ)
+            || !TryComp<SurgicalOrganComponent>(uid, out var organ)
             || organ.Body == null)
             return;
 
@@ -750,7 +748,7 @@ public partial class PainSystem
 
     private void UpdatePainConsciousness(EntityUid uid, NerveSystemComponent nerveSys)
     {
-        if (!TryComp<OrganComponent>(uid, out var organ)
+        if (!TryComp<SurgicalOrganComponent>(uid, out var organ)
             || organ.Body == null
             || !HasComp<ConsciousnessComponent>(organ.Body))
             return;
@@ -798,9 +796,7 @@ public partial class PainSystem
         if (!_net.IsServer)
             return;
 
-        var sex = Sex.Unsexed;
-        if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-            sex = humanoid.Sex;
+        var sex = _humanoid.GetSex(body); // GraveShift
 
         switch (reaction)
         {
@@ -889,7 +885,7 @@ public partial class PainSystem
         if (nerveSys.LastThresholdType == nearestReflex && _timing.CurTime < nerveSys.UpdateTime)
             return;
 
-        if (!TryComp<OrganComponent>(uid, out var organ) || !organ.Body.HasValue)
+        if (!TryComp<SurgicalOrganComponent>(uid, out var organ) || !organ.Body.HasValue)
             return;
 
         var ev1 = new PainThresholdTriggered((uid, nerveSys), nearestReflex, painInput);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.Body.Systems;
@@ -14,10 +15,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Body.Commands
 {
     [AdminCommand(AdminFlags.Fun)]
-    sealed class AddHandCommand : IConsoleCommand
+    sealed partial class AddHandCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
+        [Dependency] private IEntityManager _entManager = default!;
+        [Dependency] private IPrototypeManager _protoManager = default!;
 
         private static readonly EntProtoId DefaultHandPrototype = "LeftHandHuman";
         private static int _handIdAccumulator;
@@ -49,7 +50,7 @@ namespace Content.Server.Body.Commands
                     }
 
                     entity = player.AttachedEntity.Value;
-                    hand = _entManager.SpawnEntity(DefaultHandPrototype, _entManager.GetComponent<TransformComponent>(entity).Coordinates);
+                    hand = _entManager.SpawnAttachedTo(DefaultHandPrototype, _entManager.GetComponent<TransformComponent>(entity).Coordinates);
                     break;
                 case 1:
                     {
@@ -62,7 +63,7 @@ namespace Content.Server.Body.Commands
                             }
 
                             entity = uid.Value;
-                            hand = _entManager.SpawnEntity(DefaultHandPrototype, _entManager.GetComponent<TransformComponent>(entity).Coordinates);
+                            hand = _entManager.SpawnAttachedTo(DefaultHandPrototype, _entManager.GetComponent<TransformComponent>(entity).Coordinates);
                         }
                         else
                         {
@@ -79,7 +80,7 @@ namespace Content.Server.Body.Commands
                             }
 
                             entity = player.AttachedEntity.Value;
-                            hand = _entManager.SpawnEntity(args[0], _entManager.GetComponent<TransformComponent>(entity).Coordinates);
+                            hand = _entManager.SpawnAttachedTo(args[0], _entManager.GetComponent<TransformComponent>(entity).Coordinates);
                         }
 
                         break;
@@ -106,7 +107,7 @@ namespace Content.Server.Body.Commands
                             return;
                         }
 
-                        hand = _entManager.SpawnEntity(args[1], _entManager.GetComponent<TransformComponent>(entity).Coordinates);
+                        hand = _entManager.SpawnAttachedTo(args[1], _entManager.GetComponent<TransformComponent>(entity).Coordinates);
 
                         break;
                     }
@@ -115,7 +116,9 @@ namespace Content.Server.Body.Commands
                     return;
             }
 
-            if (!_entManager.TryGetComponent(entity, out BodyComponent? body) || body.RootContainer.ContainedEntity == null)
+            var bodySystem = _entManager.System<ServerSurgicalBodySystem>(); // GraveShift: moved up
+
+            if (!_entManager.TryGetComponent(entity, out BodyComponent? body) || bodySystem.GetRootPartOrNull((entity, body)) == null) // GraveShift
             {
                 var location = _entManager.GetComponentOrNull<BodyPartComponent>(hand)?.Symmetry switch
                 {
@@ -137,18 +140,15 @@ namespace Content.Server.Body.Commands
                 return;
             }
 
-            var bodySystem = _entManager.System<BodySystem>();
-
             var attachAt = bodySystem.GetBodyChildrenOfType(entity, BodyPartType.Arm, body).FirstOrDefault();
             if (attachAt == default)
                 attachAt = bodySystem.GetBodyChildren(entity, body).First();
 
             // Shitmed Change Start
-            var slotId = $"{part.Symmetry.ToString().ToLower()} {part.GetHashCode().ToString()}";
-            part.SlotId = part.GetHashCode().ToString();
+            // GraveShift - the hand keeps its own slot name, otherwise the next body it is attached to doesn't notice it
+            var slotId = $"{bodySystem.GetSlotFromBodyPart(part)} {part.GetHashCode()}";
 
-
-            if (!bodySystem.TryCreatePartSlotAndAttach(attachAt.Id, slotId, hand, BodyPartType.Hand, BodyPartSymmetry.Right, attachAt.Component, part))
+            if (!bodySystem.TryCreatePartSlotAndAttach(attachAt.Id, slotId, hand, BodyPartType.Hand, part.Symmetry, attachAt.Component, part)) // GraveShift - its own side, was always right
             {
                 shell.WriteError($"Couldn't create a slot with id {slotId} on entity {_entManager.ToPrettyString(entity)}");
                 return;

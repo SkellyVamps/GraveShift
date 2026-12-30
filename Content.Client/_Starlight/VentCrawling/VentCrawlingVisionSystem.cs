@@ -20,7 +20,7 @@ public sealed class VentCrawlingSystem : EntitySystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        var player = _player.LocalPlayer?.ControlledEntity;
+        var player = _player.LocalEntity;
 
         var ventCrawlerQuery = GetEntityQuery<VentCrawlerComponent>();
 

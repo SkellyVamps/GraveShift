@@ -2,19 +2,19 @@ using Content.Server.Chat.Systems;
 using Content.Server.Jittering;
 using Content.Server.Popups;
 using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using Content.Server.Stunnable;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Mind.Components;
 using Content.Shared.Popups;
 using Content.Shared.Speech.Components;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Heretic.EntitySystems;
 
 public sealed class FeastOfOwlsSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly JitteringSystem _jitter = default!;
     [Dependency] private readonly StutteringSystem _stutter = default!;
     [Dependency] private readonly StunSystem _stun = default!;
@@ -28,8 +28,8 @@ public sealed class FeastOfOwlsSystem : EntitySystem
         base.Update(frameTime);
 
         var vocalQuery = GetEntityQuery<VocalComponent>();
-        var query = EntityQueryEnumerator<FeastOfOwlsComponent, StatusEffectsComponent, MindContainerComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var status, out var mindContainer))
+        var query = EntityQueryEnumerator<FeastOfOwlsComponent, StatusEffectReceiverComponent, MindContainerComponent>();
+        while (query.MoveNext(out var uid, out var comp, out _, out var mindContainer))
         {
             if (comp.CurrentStep >= comp.Reward)
             {
@@ -51,7 +51,7 @@ public sealed class FeastOfOwlsSystem : EntitySystem
                 continue;
             }
 
-            _jitter.DoJitter(uid, comp.JitterStutterTime, true, 10f, 10f,  true, status);
+            _jitter.DoJitter(uid, comp.JitterStutterTime, true, 10f, 10f, true);
             _stutter.DoStutter(uid, comp.JitterStutterTime, true);
 
             if (vocalQuery.TryGetComponent(uid, out var vocal))
@@ -68,8 +68,6 @@ public sealed class FeastOfOwlsSystem : EntitySystem
             if (comp.CurrentStep < comp.Reward)
                 continue;
 
-            _status.TryRemoveStatusEffect(uid, "Stun", status);
-            _status.TryRemoveStatusEffect(uid, "KnockedDown", status);
             RemCompDeferred(uid, comp);
         }
     }

@@ -10,8 +10,10 @@
   - type: Action
     itemIconStyle: NoItem
     useDelay: 120
-    icon:
-      sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Shadowling/shadowling_abilities.rsi
       state: shadow_walk
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:GuiseEvent { }

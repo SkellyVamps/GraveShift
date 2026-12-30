@@ -9,7 +9,7 @@
     sprite: _Goobstation/Structures/Doors/Airlocks/Standard/janitor.rsi
   - type: PaintableAirlock
     group: Standard
-    department: Civilian
+    department: Service # GraveShift: janitors are in Service
   - type: Wires
     layoutId: AirlockService
 
@@ -22,7 +22,7 @@
     sprite: _Goobstation/Structures/Doors/Airlocks/Glass/janitor.rsi
   - type: PaintableAirlock
     group: Glass
-    department: Civilian
+    department: Service # GraveShift: janitors are in Service
   - type: Wires
     layoutId: AirlockService
 

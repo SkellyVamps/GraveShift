@@ -10,13 +10,9 @@
     sprite: Nyanotrasen/Objects/Specific/Species/felinid.rsi
     state: icon
   - type: Hairball
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      hairball:
-        maxVol: 25
-        reagents:
-        - ReagentId: Protein
-          Quantity: 2
+    - SolutionHairball
   - type: Extractable
     grindableSolutionName: hairball
   - type: Tag

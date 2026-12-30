@@ -1,4 +1,5 @@
 
+using Content.Goobstation.Server._GraveShift.Status; // GraveShift
 using Content.Goobstation.Server.IoC;
 using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Common.JoinQueue;
@@ -37,6 +38,8 @@ public sealed class EntryPoint : GameServer
 
         _curr = IoCManager.Resolve<ICommonCurrencyManager>();
         _curr.Initialize();
+
+        new StatusLogFilter().Initialize(); // GraveShift: has to come before the engine starts its status server
     }
 
     public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)

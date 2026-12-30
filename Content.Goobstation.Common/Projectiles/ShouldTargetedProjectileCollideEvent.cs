@@ -2,7 +2,10 @@
 
 namespace Content.Goobstation.Common.Projectiles;
 
-public sealed class ShouldTargetedProjectileCollideEvent(EntityUid target) : HandledEntityEventArgs
+public sealed class ShouldTargetedProjectileCollideEvent(EntityUid target) : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public EntityUid Target = target;
 }

@@ -36,8 +36,14 @@ namespace Content.Shared.Doors
     /// Raised when the door is determining whether it is able to open.
     /// Cancel to stop the door from being opened.
     /// </summary>
-    public sealed class BeforeDoorOpenedEvent : CancellableEntityEventArgs
+    public sealed class BeforeDoorOpenedEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         public EntityUid? User = null;
     }
 
@@ -51,8 +57,14 @@ namespace Content.Shared.Doors
     /// closed (opaque &amp; collidable). If canceled while partially closing, it will start opening again. Useful in case
     /// an entity entered the door just as it was about to become "solid".
     /// </remarks>
-    public sealed class BeforeDoorClosedEvent : CancellableEntityEventArgs
+    public sealed class BeforeDoorClosedEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
+
         /// <summary>
         /// If true, this check is being performed when the door is partially closing.
         /// </summary>
@@ -70,8 +82,13 @@ namespace Content.Shared.Doors
     /// Called when the door is determining whether it is able to deny.
     /// Cancel to stop the door from being able to deny.
     /// </summary>
-    public sealed class BeforeDoorDeniedEvent : CancellableEntityEventArgs
+    public sealed class BeforeDoorDeniedEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
     }
 
     /// <summary>
@@ -81,8 +98,13 @@ namespace Content.Shared.Doors
     /// <remarks>
     /// This is called when a door decides whether it SHOULD auto close, not when it actually closes.
     /// </remarks>
-    public sealed class BeforeDoorAutoCloseEvent : CancellableEntityEventArgs
+    public sealed class BeforeDoorAutoCloseEvent : EntityEventArgs, ICancellableEvent
     {
+        /// <inheritdoc/>
+        public bool Cancelled { get; set; }
+
+        /// <inheritdoc/>
+        public void Cancel() => Cancelled = true;
     }
 
 

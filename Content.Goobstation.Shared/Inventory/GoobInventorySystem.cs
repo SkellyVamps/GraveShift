@@ -46,7 +46,7 @@ public sealed partial class GoobInventorySystem : EntitySystem
 
                 foreach (var item in container.ContainedEntities)
                 {
-                    if (HasComp<MindContainerComponent>(item) && !HasComp<OrganComponent>(item))
+                    if (HasComp<MindContainerComponent>(item) && !HasComp<SurgicalOrganComponent>(item))
                         toRemove.Add(item);
                 }
             }

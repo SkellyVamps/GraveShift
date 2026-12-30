@@ -24,33 +24,20 @@ public sealed partial class WeldbotWeldOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    private RepairableSystem _repairableSystem = default!;
-    private ChatSystem _chat = default!;
-    private WeldbotSystem _weldbot = default!;
-    private SharedAudioSystem _audio = default!;
-    private SharedInteractionSystem _interaction = default!;
-    private SharedPopupSystem _popup = default!;
-    private DamageableSystem _damageableSystem = default!;
-    private TagSystem _tagSystem = default!;
+    [Dependency] private RepairableSystem _repairableSystem = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private WeldbotSystem _weldbot = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     /// <summary>
     /// Target entity to inject.
     /// </summary>
     [DataField(required: true)]
     public string TargetKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _chat = sysManager.GetEntitySystem<ChatSystem>();
-        _weldbot = sysManager.GetEntitySystem<WeldbotSystem>();
-        _audio = sysManager.GetEntitySystem<SharedAudioSystem>();
-        _interaction = sysManager.GetEntitySystem<SharedInteractionSystem>();
-        _popup = sysManager.GetEntitySystem<SharedPopupSystem>();
-        _damageableSystem = sysManager.GetEntitySystem<DamageableSystem>();
-        _tagSystem = sysManager.GetEntitySystem<TagSystem>();
-        _repairableSystem = sysManager.GetEntitySystem<RepairableSystem>();
-    }
 
     public override void TaskShutdown(NPCBlackboard blackboard, HTNOperatorStatus status)
     {

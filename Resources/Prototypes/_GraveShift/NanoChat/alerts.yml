@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: alertCategory
+  id: NanoChatCall
+
+- type: alert
+  id: NanoChatCallIncoming
+  category: NanoChatCall
+  icons:
+  - sprite: /Textures/_GraveShift/Interface/Alerts/nanochat_call.rsi
+    state: incoming
+  clickEvent: !type:NanoChatAnswerAlertEvent
+  name: alerts-nanochat-call-incoming-name
+  description: alerts-nanochat-call-incoming-desc
+
+- type: alert
+  id: NanoChatCallOutgoing
+  category: NanoChatCall
+  icons:
+  - sprite: /Textures/_GraveShift/Interface/Alerts/nanochat_call.rsi
+    state: outgoing
+  clickEvent: !type:NanoChatHangUpAlertEvent
+  checkCanInteract: false
+  name: alerts-nanochat-call-outgoing-name
+  description: alerts-nanochat-call-outgoing-desc
+
+- type: alert
+  id: NanoChatCallActive
+  category: NanoChatCall
+  icons:
+  - sprite: /Textures/_GraveShift/Interface/Alerts/nanochat_call.rsi
+    state: active
+  clickEvent: !type:NanoChatHangUpAlertEvent
+  checkCanInteract: false
+  name: alerts-nanochat-call-active-name
+  description: alerts-nanochat-call-active-desc

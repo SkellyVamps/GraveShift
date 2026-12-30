@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Engineering forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-engineering.ftl.
+
+- type: printedForm
+  id: EngWorkOrder
+  category: Engineering
+  number: 1
+  name: graveshift-form-eng-work-order-name
+  description: graveshift-form-eng-work-order-desc
+  content: graveshift-form-eng-work-order-content
+
+- type: printedForm
+  id: EngBuildingPermit
+  category: Engineering
+  number: 2
+  name: graveshift-form-eng-building-permit-name
+  description: graveshift-form-eng-building-permit-desc
+  content: graveshift-form-eng-building-permit-content
+
+- type: printedForm
+  id: EngCondemned
+  category: Engineering
+  number: 3
+  name: graveshift-form-eng-condemned-name
+  description: graveshift-form-eng-condemned-desc
+  content: graveshift-form-eng-condemned-content
+
+- type: printedForm
+  id: EngEngineLog
+  category: Engineering
+  number: 4
+  name: graveshift-form-eng-engine-log-name
+  description: graveshift-form-eng-engine-log-desc
+  content: graveshift-form-eng-engine-log-content

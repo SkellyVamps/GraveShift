@@ -28,7 +28,7 @@ public sealed partial class DevilSystem
         if (!TryUseAbility(args))
             return;
 
-        var contract = Spawn(devil.Comp.ContractPrototype, Transform(devil).Coordinates);
+        var contract = SpawnAttachedTo(devil.Comp.ContractPrototype, Transform(devil).Coordinates);
         _hands.TryPickupAnyHand(devil, contract);
 
         if (!TryComp<DevilContractComponent>(contract, out var contractComponent))
@@ -45,7 +45,7 @@ public sealed partial class DevilSystem
         if (!TryUseAbility(args))
             return;
 
-        var contract = Spawn(devil.Comp.RevivalContractPrototype, Transform(devil).Coordinates);
+        var contract = SpawnAttachedTo(devil.Comp.RevivalContractPrototype, Transform(devil).Coordinates);
         _hands.TryPickupAnyHand(devil, contract);
 
         if (!TryComp<RevivalContractComponent>(contract, out var contractComponent))
@@ -62,8 +62,8 @@ public sealed partial class DevilSystem
         if (!TryUseAbility(args))
             return;
 
-        Spawn(devil.Comp.JauntAnimationProto, Transform(devil).Coordinates);
-        Spawn(devil.Comp.PentagramEffectProto, Transform(devil).Coordinates);
+        SpawnAttachedTo(devil.Comp.JauntAnimationProto, Transform(devil).Coordinates);
+        SpawnAttachedTo(devil.Comp.PentagramEffectProto, Transform(devil).Coordinates);
 
         if (TryComp<CuffableComponent>(devil, out var cuffableComponent))
             _container.EmptyContainer(cuffableComponent.Container, true);
@@ -88,7 +88,7 @@ public sealed partial class DevilSystem
             }
         }
 
-        var grasp = Spawn(devil.Comp.GripPrototype, Transform(devil).Coordinates);
+        var grasp = SpawnAttachedTo(devil.Comp.GripPrototype, Transform(devil).Coordinates);
         if (!_hands.TryPickupAnyHand(devil, grasp))
             QueueDel(grasp);
 
@@ -114,8 +114,8 @@ public sealed partial class DevilSystem
         if (!_possession.TryPossessTarget(args.Target, args.Performer, devil.Comp.PossessionDuration, true, polymorphPossessor: true))
             return;
 
-        Spawn(devil.Comp.JauntAnimationProto, Transform(args.Target).Coordinates);
-        Spawn(devil.Comp.PentagramEffectProto, Transform(args.Target).Coordinates);
+        SpawnAttachedTo(devil.Comp.JauntAnimationProto, Transform(args.Target).Coordinates);
+        SpawnAttachedTo(devil.Comp.PentagramEffectProto, Transform(args.Target).Coordinates);
 
         args.Handled = true;
     }

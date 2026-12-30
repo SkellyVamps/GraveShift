@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared._GraveShift.StatusIcon; // GraveShift
 using System.Linq;
 using System.Numerics;
 using Content.Client.Stylesheets;
@@ -56,8 +57,10 @@ public sealed partial class IntrinsicVoiceModulatorWindow : DefaultWindow
 
     public void ReloadJobIcons()
     {
+        // Goob - AllowSelection was replaced upstream by job icon groups: an icon is selectable if it is in any group.
+        var selectable = SelectableJobIcons.GetAll(_protoManager); // GraveShift
         var icons = _protoManager.EnumeratePrototypes<JobIconPrototype>()
-            .Where(icon => icon.AllowSelection)
+            .Where(icon => selectable.Contains(icon.ID))
             .ToList();
 
         icons.Sort((x, y) => string.Compare(x.LocalizedJobName, y.LocalizedJobName, StringComparison.CurrentCulture));
@@ -67,7 +70,7 @@ public sealed partial class IntrinsicVoiceModulatorWindow : DefaultWindow
 
     public void AddJobIcons()
     {
-        IconGrid.DisposeAllChildren();
+        IconGrid.RemoveAllChildren();
 
         for (var i = 0; i < _jobIcons.Count; i++)
         {

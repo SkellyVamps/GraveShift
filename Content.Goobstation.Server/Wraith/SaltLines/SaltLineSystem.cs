@@ -16,7 +16,7 @@ public sealed partial class SaltLineSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
-    
+
     public override void Initialize()
     {
         base.Initialize();
@@ -52,7 +52,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         var gridUid = _transform.GetGrid(args.ClickLocation)!.Value;
         var snapPos = _map.TileIndicesFor((gridUid, grid), args.ClickLocation);
 
-        var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, snapPos);
+        var anchored = _map.GetAnchoredEntities(gridUid, grid, snapPos);
         while (anchored.MoveNext(out var entity))
         {
             if (HasComp<SaltLineComponent>(entity.Value)) // dont place in same tile
@@ -66,7 +66,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         if (ev.Cancelled)
             return;
 
-        var newSaltLine = Spawn(ent.Comp.SaltLine, _map.GridTileToLocal(gridUid, grid, snapPos));
+        var newSaltLine = SpawnAttachedTo(ent.Comp.SaltLine, _map.GridTileToLocal(gridUid, grid, snapPos));
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(args.User)} placed {ToPrettyString(newSaltLine):saltline} at {Transform(newSaltLine).Coordinates}");
         args.Handled = true;
@@ -82,7 +82,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         var reagentsalt = "TableSalt";
         var solution = sol.Value;
         var saltAmount = solution.Comp.Solution.GetTotalPrototypeQuantity(reagentsalt);
-        
+
         if (saltAmount < ent.Comp.Amount)
         {
             _popupSystem.PopupEntity(Loc.GetString("consume-on-salt-line-component-not-enough-salt-message"), ent.Owner, args.User);
@@ -113,7 +113,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         foreach (var (offset, flag) in directions)
         {
             var checkTile = tile + offset;
-            var anchored = _map.GetAnchoredEntitiesEnumerator(transform.GridUid.Value, grid, checkTile);
+            var anchored = _map.GetAnchoredEntities(transform.GridUid.Value, grid, checkTile);
 
             while (anchored.MoveNext(out var entity))
             {
@@ -140,7 +140,7 @@ public sealed partial class SaltLineSystem : EntitySystem
         foreach (var offset in offsets)
         {
             var checkTile = tile + offset;
-            var anchored = _map.GetAnchoredEntitiesEnumerator(transform.GridUid.Value, grid, checkTile);
+            var anchored = _map.GetAnchoredEntities(transform.GridUid.Value, grid, checkTile);
 
             while (anchored.MoveNext(out var entity))
             {

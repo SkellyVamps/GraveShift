@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Goobstation.Server.StationEvents.SecretPlus;
 using Content.Server.Antag;
@@ -42,9 +44,9 @@ public sealed class SecretPlusTest
 
                 foreach (var proto in protos)
                 {
-                    if (!proto.TryGetComponent<SecretPlusComponent>(out var secretComp, compFac))
+                    if (!proto.TryComp<SecretPlusComponent>(out var secretComp, compFac))
                         continue;
-                    if (!proto.TryGetComponent<SelectedGameRulesComponent>(out var selectedComp, compFac))
+                    if (!proto.TryComp<SelectedGameRulesComponent>(out var selectedComp, compFac))
                         continue;
 
                     foreach (var ev in entTable.GetSpawns(selectedComp.ScheduledGameRules))
@@ -63,16 +65,17 @@ public sealed class SecretPlusTest
 
                         var evProto = protoMan.Index(id);
 
-                        evProto.TryGetComponent<GameRuleComponent>(out var ruleComp, compFac);
+                        evProto.TryComp<GameRuleComponent>(out var ruleComp, compFac);
 
                         Assert.That(ruleComp, Is.Not.Null, $"Entity prototype {id} is used as gamerule by {proto.ID}, but has no GameRuleComponent!");
 
                         bool any = false;
-                        if (evProto.TryGetComponent<AntagSelectionComponent>(out var selection, compFac))
+                        if (evProto.TryComp<AntagSelectionComponent>(out var selection, compFac))
                         {
-                            any = selection.Definitions.Any(def => def.ChaosScore != null);
+                            var definitions = selection.Antags.Select(antag => protoMan.Index(antag.Proto)).ToList();
+                            any = definitions.Any(def => def.ChaosScore != null);
                             if (any)
-                                Assert.That(selection.Definitions.All(def => def.ChaosScore != null), Is.True, $"Gamerule {id} is fireable by {proto.ID}, but only some of its antag selection definitions have a choas score!");
+                                Assert.That(definitions.All(def => def.ChaosScore != null), Is.True, $"Gamerule {id} is fireable by {proto.ID}, but only some of its antag selection definitions have a choas score!");
                         }
 
                         // allow null chaos score if we have non-null chaos score on antag selections

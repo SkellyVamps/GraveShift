@@ -28,12 +28,12 @@ public sealed partial class QueenRoarSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<QueenRoarComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<QueenRoarComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<QueenRoarComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<QueenRoarComponent, QueenRoarActionEvent>(OnQueenRoar);
         SubscribeLocalEvent<QueenRoarComponent, QueenRoarDoAfterEvent>(OnQueenRoarDoAfter);
     }
 
-    private void OnInit(Entity<QueenRoarComponent> ent, ref ComponentInit args)
+    private void OnMapInit(Entity<QueenRoarComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.RoarActionEntity = GetNetEntity(_actions.AddAction(ent.Owner, ent.Comp.RoarAction));
     }
@@ -46,7 +46,7 @@ public sealed partial class QueenRoarSystem : EntitySystem
         if (args.Handled)
             return;
 
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("queen-roar-start"),
             Loc.GetString("queen-roar-start-others"),
             ent.Owner,
@@ -89,7 +89,7 @@ public sealed partial class QueenRoarSystem : EntitySystem
             _stun.KnockdownOrStun(mob, ent.Comp.RoarStunTime);
         }
 
-        _popup.PopupPredicted(Loc.GetString("queen-roar-complete"), ent.Owner, args.User, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("queen-roar-complete"), ent.Owner, PopupType.MediumCaution);
 
         args.Handled = true;
     }

@@ -21,27 +21,29 @@ public sealed partial class PollVotingWindow : FancyWindow
 
         RefreshButton.OnPressed += _ => RefreshPolls();
 
+        RefreshPolls();
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
         _pollManager.OnActivePollsUpdated += HandlePollsUpdated;
         _pollManager.OnPollUpdated += HandlePollUpdated;
         _pollManager.OnPollClosed += HandlePollClosed;
         _pollManager.OnVoteResponse += HandleVoteResponse;
         _pollManager.OnPollDetailsReceived += HandlePollDetailsReceived;
-
-        RefreshPolls();
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
+        base.ExitedTree();
 
-        if (disposing)
-        {
-            _pollManager.OnActivePollsUpdated -= HandlePollsUpdated;
-            _pollManager.OnPollUpdated -= HandlePollUpdated;
-            _pollManager.OnPollClosed -= HandlePollClosed;
-            _pollManager.OnVoteResponse -= HandleVoteResponse;
-            _pollManager.OnPollDetailsReceived -= HandlePollDetailsReceived;
-        }
+        _pollManager.OnActivePollsUpdated -= HandlePollsUpdated;
+        _pollManager.OnPollUpdated -= HandlePollUpdated;
+        _pollManager.OnPollClosed -= HandlePollClosed;
+        _pollManager.OnVoteResponse -= HandleVoteResponse;
+        _pollManager.OnPollDetailsReceived -= HandlePollDetailsReceived;
     }
 
     private void RefreshPolls()

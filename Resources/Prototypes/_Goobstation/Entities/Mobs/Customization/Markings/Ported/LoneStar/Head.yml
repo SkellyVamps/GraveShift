@@ -3,8 +3,7 @@
 - type: marking
   id: ResomiForehead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi
     state: forehead
@@ -12,8 +11,7 @@
 - type: marking
   id: ResomiHeadCoat
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi
     state: head_coat
@@ -21,8 +19,7 @@
 - type: marking
   id: ResomiHeadStripes
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi
     state: head_stripes
@@ -30,8 +27,7 @@
 - type: marking
   id: ResomiHeadWar
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi
     state: head_war
@@ -40,26 +36,22 @@
   id: ResomiTattooEyeLeft
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Resomi]
-  coloring:
-    layers:
-      eye_left:
-        type:
-          !type:EyeColoring
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_eyes.rsi
     state: eye_left
+    coloring:
+      type:
+        !type:EyeColoring
 
 - type: marking
   id: ResomiTattooEyeRight
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Resomi]
-  coloring:
-    layers:
-      eye_right:
-        type:
-          !type:EyeColoring
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_eyes.rsi
     state: eye_right
+    coloring:
+      type:
+        !type:EyeColoring

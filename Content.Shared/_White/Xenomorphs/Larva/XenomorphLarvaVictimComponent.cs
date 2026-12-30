@@ -1,6 +1,6 @@
-using Content.Shared._White.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Content.Shared.StatusIcon;
 
 namespace Content.Shared._White.Xenomorphs.Larva;
 
@@ -9,5 +9,5 @@ namespace Content.Shared._White.Xenomorphs.Larva;
 public sealed partial class XenomorphLarvaVictimComponent : Component
 {
     [AutoNetworkedField, ViewVariables]
-    public ProtoId<InfectionIconPrototype>? InfectedIcon;
+    public ProtoId<StatusIconPrototype>? InfectedIcon;
 }

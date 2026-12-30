@@ -1,0 +1,181 @@
+How the client draws the markings of the kind RightHand. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Arachnid Unsexed, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingChitinRHand: chitin_r_hand
+
+== on Felinid Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingPantherRHand: panther_r_hand
+
+== on Feroxi Male, starts with skin: over RHand _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiRHandStripesTiger: feroxi-Rhand-stripes-tiger
+FeroxiRHandTip: feroxi-Rhand-tip
+
+== on Human Male, starts with #112222FF: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingTattooTigerRHand: tattoo_tiger_r_hand
+
+== on Human Male, starts with #424242FF: over RHand Mobs/Customization/wrist.rsi, colours 1 2
+WristWatchColorableRight: watch_colorable_r_tone_1, watch_colorable_r_tone_2
+
+== on Human Male, starts with #664228FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1
+HandDollJointsTattooRight: doll
+
+== on Human Male, starts with #664228FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1 2
+HandHeavyTattoosRight: heavy1, heavy2
+
+== on Human Male, starts with #702020FF: over RHand Mobs/Customization/makeup.rsi, colours 1
+MakeupNailPolishRight: nail_polish_r
+
+== on Human Male, starts with #CDCDCDFF: over RHand Mobs/Customization/wrist.rsi, colours 1
+WristBraceletRight: bracelet_r
+
+== on Human Male, starts with #E4E4E4FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1
+HandProstheticRight: prosthetic
+
+== on Human Male, starts with #FFC833FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1
+HandBraceletRight: bracelet
+
+== on Human Male, starts with #FFC833FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1 2
+HandRingsRight: rings1, rings2
+
+== on Human Male, starts with #FFE5D6FF, always has #FFE5D6FF: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1
+VitiligoHandR: vitiligo
+
+== on Human Male, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi, colours 1
+CyberLimbsMarkingBishopRHand: r_hand
+
+== on Human Male, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_main.rsi, colours 1 2
+CyberLimbsMarkingHesphiastosRHand: r_hand-1, r_hand-2
+
+== on Human Male, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingBandsAndStripesRHand: bands_and_stripes_r_hand
+
+== on Human Male, starts with skin: over RHand _Impstation/Mobs/Customization/Humanoid/rhand.rsi, colours 1
+HandTwistingRight: twisting
+
+== on Human Male, starts with white: over RHand Mobs/Customization/wrist.rsi, colours 1
+WristWatchGoldRight: watch_gold_r
+WristWatchHoloRight: watch_holo_r
+WristWatchLeatherRight: watch_leather_r
+WristWatchRight: watch_r
+WristWatchSilverRight: watch_silver_r
+
+== on Human Male, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/hephaestus_titan.rsi, colours 1
+CyberlimbRHandHephaestusTitan: r_hand
+
+== on Human Male, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/morpheus.rsi, colours 1
+CyberlimbRHandMorpheus: r_hand
+
+== on Human Male, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/xion.rsi, colours 1
+CyberlimbRHandXion: r_hand
+
+== on Human Male, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/zenghu.rsi, colours 1
+CyberlimbRHandZenghu: r_hand
+
+== on Human Male, starts with white: over RHand _Impstation/Mobs/Customization/Dwarf/rhand.rsi, shader unshaded, colours 1
+DwarfMarkKangarooRHand: markkangaroo
+
+== on Hydrakin Unsexed, starts with #CCCCCCFF: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingDrakeBoneRHand: drake_bone_r_hand
+
+== on Hydrakin Unsexed, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingGuilmonMarkRHand: guilmon_mark_r_hand
+WFMeridianMarkingGuilmonRHand: guilmon_r_hand
+
+== on IPC Unsexed, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_main.rsi, colours 1 2
+CyberLimbsMarkingShellguardRHand: r_hand-1, r_hand-2
+
+== on IPC Unsexed, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi, colours 1
+CyberLimbsMarkingWardtakahashiRHand: r_hand
+
+== on IPC Unsexed, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_main.rsi, colours 1 2
+CyberLimbsMarkingXionRHand: r_hand-1, r_hand-2
+
+== on IPC Unsexed, starts with skin: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi, colours 1 2
+CyberLimbsMarkingZenghuRHand: r_hand-1, r_hand-2
+
+== on IPC Unsexed, starts with skin: over RHand _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCRHandDefault: r_hand
+
+== on IPC Unsexed, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi, colours 1
+BS2RHand: bs2ipc_r_hand
+BSHRHand: bshipc_r_hand
+IPCRHand: ipc_r_hand
+IPSRHand: ips_r_hand
+MCGRHand: mcgipc_r_hand
+PawsitronsRHand: pawsitrons_r_hand
+SGMRHand: sgmipc_r_hand
+SteampunkRHand: staripc_r_hand
+
+== on IPC Unsexed, starts with white: over RHand _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi, colours 1
+CyberLimbsMarkingMorpheusRHand: r_hand
+
+== on IPC Unsexed, starts with white: over RHand _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidScrapHandRight: r_hand_scrap
+AndroidSyntHandRight: r_hand_synt
+
+== on Reptilian Male, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingClawTipsRHand: claw_tips_r_hand
+WFMeridianMarkingColorBandsRHand: color_bands_r_hand
+
+== on Resomi Unsexed, starts with skin: over RHand _Floofstation/Mobs/Customization/resomi_parts.rsi, colours 1
+ResomiRArmFeathers: r_hand_feathers
+
+== on Resomi Unsexed, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi, colours 1
+ResomiRArmFade: r_arm_fade
+
+== on Resomi Unsexed, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi, colours 1 2
+ResomiRArmFeathersComplex: r_hand_feathers_primary, r_hand_feathers_secondary
+
+== on Rodentia Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingPossumSockRHand: possum_sock_r_hand
+WFMeridianMarkingRaccoonRHand: raccoon_r_hand
+
+== on Rodentia Male, starts with skin: over RHand _DV/Mobs/Species/Rodentia/parts.rsi, colours 1
+RodentiaHandRightBasic: r_hand
+
+== on Rodentia Male, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingSplotchesRHand: splotches_r_hand
+
+== on Shadowkin Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingTigerStripeRHand: tiger_stripe_r_hand
+
+== on SlimePerson Male, starts with #F8F8F8FF: over RHand _Impstation/Mobs/Customization/SlimePerson/rhand.rsi, colours 1
+SlimeBonehandright: bone
+
+== on SlimePerson Male, starts with skin: over RHand Mobs/Customization/slime_parts.rsi, colours 1
+SlimeGradientRightHand: gradient_r_hand
+
+== on Tajaran Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Tajaran/leopard_markings.rsi, colours 1
+TajaranLeopardRHand: leopard_r_hand
+
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over RHand Mobs/Customization/vox_parts.rsi, colours 1
+VoxRHandScales: r_hand
+
+== on Vox Unsexed, starts with #BC7D3EFF: over RHand _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxScutesArmsRight: scutes_arms_right
+
+== on Vox Unsexed, starts with #E4E4E4FF: over RHand _Impstation/Mobs/Customization/Vox/rhand.rsi, colours 1
+VoxRArmProsthetic: prosthetic
+
+== on Vox Unsexed, starts with skin: over RHand _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxRoboticHandRight: robotic_hand_right
+
+== on Vox Unsexed, starts with skin: over RHand _Impstation/Mobs/Customization/Vox/rhand.rsi, colours 1 2 3
+VoxHandGradientRHand: gradient1, gradient2, gradient3
+
+== on Vulpkanin Male, starts with #E5E3D1FF: over RHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpClawsHandRight: claws_r_hand
+VulpPointsCrestHandRight: crest-hand-r
+VulpPointsFadeHandRight: points_fade-hand-r
+
+== on Vulpkanin Male, starts with hair: over RHand _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingDalmatianRHand: dalmatian_r_hand
+WFMeridianMarkingDogRHand: dog_r_hand
+WFMeridianMarkingSabresuneRHand: sabresune_r_hand
+
+== on Vulpkanin Male, starts with skin: over RHand Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsSharpHandRight: points_sharp-hand-r
+
+== on Vulpkanin Male, starts with skin: over RHand _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
+VulpPointsHands: points_hands

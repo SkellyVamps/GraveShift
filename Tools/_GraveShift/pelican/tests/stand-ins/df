@@ -1,0 +1,5 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# FREE_MB=n: so much is free.
+[[ $FREE_MB ]] || exec /bin/df "$@"
+printf 'Avail\n%s\n' "$FREE_MB"

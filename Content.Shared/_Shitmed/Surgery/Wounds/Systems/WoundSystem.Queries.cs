@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
@@ -393,7 +394,7 @@ public sealed partial class WoundSystem
     private bool IsWoundPrototypeValid(string protoId)
     {
         return _prototype.TryIndex<EntityPrototype>(protoId, out var woundPrototype)
-               && woundPrototype.TryGetComponent<WoundComponent>(out _, _factory);
+               && woundPrototype.TryComp<WoundComponent>(out _, _factory);
     }
 
     private void UpdateWoundableAppearance(EntityUid woundable)
@@ -472,6 +473,7 @@ public sealed partial class WoundSystem
         WoundableComponent childWoundable)
     {
         parentWoundable.ChildWoundables.Add(childEntity);
+        Dirty(parentEntity, parentWoundable); // GraveShift - the client no longer works this out itself
         childWoundable.ParentWoundable = parentEntity;
         childWoundable.RootWoundable = parentWoundable.RootWoundable;
 
@@ -504,6 +506,7 @@ public sealed partial class WoundSystem
             return;
 
         parentWoundable.ChildWoundables.Remove(childEntity);
+        Dirty(parentEntity, parentWoundable); // GraveShift - the client no longer works this out itself
         childWoundable.ParentWoundable = null;
         childWoundable.RootWoundable = childEntity;
 
@@ -531,6 +534,10 @@ public sealed partial class WoundSystem
     /// <summary>
     /// Parents a woundable to another
     /// </summary>
+    /// <remarks>
+    /// GraveShift: the only place where the wounds of a limb are linked to those of its parent. The body system calls it
+    /// for every limb that is put onto another, so nothing else has to.
+    /// </remarks>
     /// <param name="parentEntity">Owner of the new parent</param>
     /// <param name="childEntity">Owner of the woundable we want to attach</param>
     /// <param name="parentWoundable">The new parent woundable component</param>
@@ -543,17 +550,20 @@ public sealed partial class WoundSystem
         WoundableComponent? childWoundable = null)
     {
         if (!Resolve(parentEntity, ref parentWoundable, false)
-            || !Resolve(childEntity, ref childWoundable, false)
-            || childWoundable.ParentWoundable == null)
+            || !Resolve(childEntity, ref childWoundable, false)) // GraveShift: works without an earlier parent
             return false;
 
         InternalAddWoundableToParent(parentEntity, childEntity, parentWoundable, childWoundable);
+        UpdateBoneAlertOf(parentEntity); // GraveShift
         return true;
     }
 
     /// <summary>
     /// Removes a woundable from its parent (if present)
     /// </summary>
+    /// <remarks>
+    /// GraveShift: the only place where that link is broken. The body system calls it for every limb that comes off.
+    /// </remarks>
     /// <param name="parentEntity">Owner of the parent woundable</param>
     /// <param name="childEntity">Owner of the child woundable</param>
     /// <param name="parentWoundable"></param>
@@ -566,12 +576,40 @@ public sealed partial class WoundSystem
         WoundableComponent? childWoundable = null)
     {
         if (!Resolve(parentEntity, ref parentWoundable, false)
-            || !Resolve(childEntity, ref childWoundable, false)
-            || childWoundable.ParentWoundable == null)
+            || !Resolve(childEntity, ref childWoundable, false)) // GraveShift: works without a known parent
             return false;
 
         InternalRemoveWoundableFromParent(parentEntity, childEntity, parentWoundable, childWoundable);
+        UpdateBoneAlertOf(parentEntity); // GraveShift
         return true;
+    }
+
+    /// <summary>
+    /// GraveShift: links two limbs of a body from a saved map again. Nothing new was attached, so nobody is told.
+    /// Does nothing if one of them has not started yet. It is called again for that one.
+    /// </summary>
+    public void RestoreWoundLink(EntityUid parent, EntityUid child)
+    {
+        if (!TryComp<WoundableComponent>(parent, out var parentWoundable)
+            || !TryComp<WoundableComponent>(child, out var childWoundable)
+            || !parentWoundable.Initialized
+            || !childWoundable.Initialized
+            || !parentWoundable.ChildWoundables.Add(child))
+            return;
+
+        childWoundable.ParentWoundable = parent;
+        childWoundable.RootWoundable = parentWoundable.RootWoundable;
+        FixWoundableRoots(child, childWoundable);
+        Dirty(parent, parentWoundable);
+        Dirty(child, childWoundable);
+    }
+
+    // GraveShift: a limb that comes or goes can bring or take broken bones
+    private void UpdateBoneAlertOf(EntityUid limb)
+    {
+        if (TryComp<BodyPartComponent>(limb, out var bodyPart)
+            && bodyPart.Body is { } body)
+            _trauma.UpdateBodyBoneAlert(body);
     }
 
     private void FixWoundableRoots(EntityUid targetEntity, WoundableComponent targetWoundable)
@@ -657,7 +695,7 @@ public sealed partial class WoundSystem
             || !Resolve(uid, ref woundable))
             return false;
 
-        var wound = EntityManager.PredictedSpawn(woundProtoId); // why isnt predicted spawn not exposed to entitysystems?
+        var wound = PredictedSpawn(woundProtoId);
         if (AddWound(uid, wound, severity, damageGroup))
         {
             woundCreated = (wound, Comp<WoundComponent>(wound));
@@ -665,7 +703,7 @@ public sealed partial class WoundSystem
         else
         {
             // The wound failed some important checks, and we cannot let an invalid wound to be spawned!
-            PredictedQueueDel(wound);
+            QueueDel(wound);
 
             return false;
         }

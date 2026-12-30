@@ -25,7 +25,6 @@ public sealed partial class SharedSpiritCandleSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedVisibilitySystem _visibility = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private Content.Shared.StatusEffect.StatusEffectsSystem _oldStatusEffects = default!;
     [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private INetManager _netManager = default!;
@@ -144,7 +143,7 @@ public sealed partial class SharedSpiritCandleSystem : EntitySystem
             if (ghost is not {} ghostUid)
                 continue;
 
-            _oldStatusEffects.TryAddStatusEffect<CorporealComponent>(ghostUid, ent.Comp.Corporeal, ent.Comp.CorporealDuration, true);
+            _statusEffects.TryUpdateStatusEffectDuration(ghostUid, ent.Comp.Corporeal, ent.Comp.CorporealDuration); // GraveShift
             _statusEffects.TryAddStatusEffectDuration(ghostUid, ent.Comp.Weakened, out _, ent.Comp.WeakenedDuration);
         }
 
@@ -211,4 +210,3 @@ public sealed partial class SharedSpiritCandleSystem : EntitySystem
 
     #endregion
 }
-

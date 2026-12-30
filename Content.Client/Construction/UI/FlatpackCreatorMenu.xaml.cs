@@ -18,8 +18,8 @@ namespace Content.Client.Construction.UI;
 [GenerateTypedNameReferences]
 public sealed partial class FlatpackCreatorMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private readonly ItemSlotsSystem _itemSlots;
     private readonly FlatpackSystem _flatpack;
@@ -89,20 +89,21 @@ public sealed partial class FlatpackCreatorMenu : FancyWindow
             return;
         }
 
-        if (_flatpack.TryGetFlatpackResultPrototype(_currentBoard.Value, out var prototype) &&
-            _flatpack.TryGetFlatpackCreationCost(flatpackerEnt, _currentBoard.Value, out var cost))
+        if (!_flatpack.TryGetFlatpackResultPrototype(_currentBoard.Value, out var prototype))
+            return;
+
+        var proto = _prototypeManager.Index<EntityPrototype>(prototype);
+        MachineSprite.SetPrototype(prototype);
+        MachineNameLabel.SetMessage(proto.Name);
+
+        if (_flatpack.TryGetFlatpackCreationCost(flatpackerEnt, _currentBoard.Value, out var cost))
         {
-            var proto = _prototypeManager.Index<EntityPrototype>(prototype);
-            MachineSprite.SetPrototype(prototype);
-            MachineNameLabel.SetMessage(proto.Name);
             CostLabel.SetMarkup(GetCostString(cost));
             CostHeaderLabel.Visible = true;
         }
         else
         {
-            MachineSprite.SetPrototype(NoBoardEffectId);
             CostLabel.SetMarkup(Loc.GetString("flatpacker-ui-board-invalid-label"));
-            MachineNameLabel.SetMessage(string.Empty);
             PackButton.Disabled = true;
         }
     }

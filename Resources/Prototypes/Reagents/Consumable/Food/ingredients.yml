@@ -16,7 +16,8 @@
       - !type:AdjustReagent
         reagent: Sugar
         amount: 0.4
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2 #its flour
       - !type:AdjustReagent
         reagent: Nutriment
@@ -34,7 +35,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2 #its cornflour
       - !type:AdjustReagent
         reagent: Nutriment
@@ -118,7 +120,6 @@
       effects:
       - !type:Emote
         emote: Cough
-        showInChat: true
         showInGuidebook: true
         probability: 0.05
   reactiveEffects:
@@ -265,7 +266,8 @@
       - !type:AdjustReagent
         reagent: Theobromine #Goob - Fix
         amount: 0.25
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         conditions:
         - !type:ReagentCondition #Only satiates when eaten with nutriment
           reagent: Nutriment
@@ -310,7 +312,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -0.2
       - !type:AdjustReagent
         reagent: Nutriment
@@ -347,3 +350,42 @@
         type: Local
         messages: [ "frost-oil-effect-light-cold" ]
         probability: 0.2
+  plantMetabolism:
+  - !type:PlantAdjustHighHeatTolerance
+    amount: -1
+  - !type:PlantAdjustLowHeatTolerance
+    amount: -1
+
+- type: reagent
+  id: SolarOil
+  name: reagent-name-solar-oil
+  group: Foods
+  desc: reagent-desc-solar-oil
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: spicy
+  color: "#fffb00"
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectGlowing
+        time: 2
+        type: Add
+  metabolisms:
+    Food: # GraveShift: Goob metabolism group
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectGlowing
+        time: 12.5 # ~1 minute per 5u
+        type: Add
+      - !type:AdjustTemperature
+        amount: 10000 # thermal energy, not temperature
+        conditions:
+        - !type:TemperatureCondition
+          max: 313.15
+  plantMetabolism:
+  - !type:PlantAdjustHighHeatTolerance
+    amount: 1
+  - !type:PlantAdjustLowHeatTolerance
+    amount: 1

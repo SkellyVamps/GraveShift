@@ -39,7 +39,7 @@
   name: research-technology-rescue
   icon:
     sprite: Objects/Specific/Medical/handheldcrewmonitor.rsi
-    state: scanner
+    state: base # GraveShift - official split the old scanner state into base + screen
   discipline: CivilianServices
   tier: 1
   cost: 7500

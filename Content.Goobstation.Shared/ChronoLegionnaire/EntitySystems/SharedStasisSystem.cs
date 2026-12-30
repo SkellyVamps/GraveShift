@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.ChronoLegionnaire.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -16,7 +17,6 @@ using Content.Shared.Movement.Events;
 using Content.Shared.Pulling.Events;
 using Content.Shared.Speech;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.Storage.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
@@ -29,7 +29,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
 
     public override void Initialize()
@@ -73,7 +73,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
 
         _blocker.UpdateCanMove(stasised);
         _audio.PlayPredicted(comp.StasisSound, stasised, null);
-        comp.Effect = Spawn(comp.EffectEntityProto, Transform(stasised.Owner).Coordinates);
+        comp.Effect = SpawnAttachedTo(comp.EffectEntityProto, Transform(stasised.Owner).Coordinates);
         _transformSystem.SetParent(comp.Effect, stasised);
     }
 
@@ -103,7 +103,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
     /// <summary>
     /// Prevents any attempt by the player to do anything
     /// </summary>
-    private void OnAttempt(EntityUid uid, InsideStasisComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, InsideStasisComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }
@@ -138,7 +138,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
 
     #endregion
 
-    public bool TryStasis(Entity<StatusEffectsComponent?> target, bool refresh, TimeSpan? time = null)
+    public bool TryStasis(Entity<StatusEffectReceiverComponent?> target, bool refresh, TimeSpan? time = null)
     {
         var statusTime = time;
         var comp = target.Comp;
@@ -153,7 +153,12 @@ public abstract partial class SharedStasisSystem : EntitySystem
         if (HasComp<StasisImmunityComponent>(target))
             return false;
 
-        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh))
+        // GraveShift - new status effects
+        var applied = refresh
+            ? _statusEffects.TryUpdateStatusEffectDuration(target, TimedStatusEffects.Stasis, statusTime.Value)
+            : _statusEffects.TryAddStatusEffectDuration(target, TimedStatusEffects.Stasis, statusTime.Value);
+
+        if (!applied)
             return false;
 
         var ev = new StasisEvent();
@@ -168,26 +173,26 @@ public abstract partial class SharedStasisSystem : EntitySystem
     public void OnEquip(Entity<StasisProtectionComponent> protection, ref GotEquippedEvent args)
     {
         // Making x10 staminaDamage to make sure no one stunbaton them (until stun resist will be added)
-        if (TryComp<StaminaComponent>(args.Equipee, out var staminaComp))
+        if (TryComp<StaminaComponent>(args.EquipTarget, out var staminaComp))
         {
             staminaComp.CritThreshold *= protection.Comp.StaminaModifier;
             staminaComp.Decay *= protection.Comp.StaminaModifier;
         }
 
         // Applying stasis immune
-        EnsureComp<StasisImmunityComponent>(args.Equipee);
+        EnsureComp<StasisImmunityComponent>(args.EquipTarget);
     }
 
     public void OnUnequip(Entity<StasisProtectionComponent> protection, ref GotUnequippedEvent args)
     {
-        if (TryComp<StaminaComponent>(args.Equipee, out var staminaComp))
+        if (TryComp<StaminaComponent>(args.EquipTarget, out var staminaComp))
         {
             staminaComp.CritThreshold /= protection.Comp.StaminaModifier;
             staminaComp.Decay /= protection.Comp.StaminaModifier;
         }
 
-        if (HasComp<StasisImmunityComponent>(args.Equipee) )
-            EntityManager.RemoveComponent<StasisImmunityComponent>(args.Equipee);
+        if (HasComp<StasisImmunityComponent>(args.EquipTarget) )
+            RemComp<StasisImmunityComponent>(args.EquipTarget);
     }
 
     #endregion
@@ -217,6 +222,6 @@ public abstract partial class SharedStasisSystem : EntitySystem
     /// </summary>
     public void OnContainRemoved(Entity<StasisContainerComponent> container, ref ContainerIsRemovingAttemptEvent args)
     {
-        _statusEffects.TryRemoveStatusEffect(args.EntityUid, "Stasis");
+        _statusEffects.TryRemoveStatusEffect(args.EntityUid, TimedStatusEffects.Stasis); // GraveShift
     }
 }

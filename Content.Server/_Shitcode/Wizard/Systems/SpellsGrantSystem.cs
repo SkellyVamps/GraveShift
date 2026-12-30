@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using System.Linq;
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._Goobstation.Wizard.Store;
@@ -133,10 +134,10 @@ public sealed class SpellsGrantSystem : EntitySystem
 
         comp.Granted = true;
 
-        if (comp.AntagProfile != null)
+        // GraveShift: only for a mind that has a player
+        if (comp.AntagProfile is { } antagRule && _player.TryGetSessionById(args.Mind.Comp.UserId, out var session))
         {
-            _player.TryGetSessionById(args.Mind.Comp.UserId, out var session);
-            _antag.ForceMakeAntag<SpellsGrantComponent>(session, comp.AntagProfile);
+            _antag.ForceMakeAntag<SpellsGrantComponent>(session, antagRule);
         }
 
         var container = EnsureComp<ActionsContainerComponent>(args.Mind.Owner);

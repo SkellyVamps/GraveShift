@@ -11,20 +11,21 @@ using Content.Shared.Administration.Systems;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Content.Shared.Follower;
+using Content.Shared.Players;
 using Robust.Server.Player;
 using Robust.Shared.Player;
 
 namespace Content.Server.Administration;
 
-public sealed class PlayerPanelEui : BaseEui
+public sealed partial class PlayerPanelEui : BaseEui
 {
-    [Dependency] private readonly IAdminManager _admins = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly IAdminNotesManager _notesMan = default!;
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly EuiManager _eui = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
+    [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private IAdminNotesManager _notesMan = default!;
+    [Dependency] private IEntityManager _entity = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private EuiManager _eui = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
 
     private readonly LocatedPlayerData _targetPlayer;
     private int? _notes;
@@ -38,6 +39,7 @@ public sealed class PlayerPanelEui : BaseEui
     private bool _canAhelp;
     private float _trustScore;
     private TimeSpan? _accountAge; //goob edit
+    private DateTime? _accountCreationDate;
     private FollowerSystem _follower;
 
     public PlayerPanelEui(LocatedPlayerData player)
@@ -73,7 +75,8 @@ public sealed class PlayerPanelEui : BaseEui
             _frozen,
             _canAhelp,
             _trustScore,
-            _accountAge); // goob edit
+            _accountAge, // goob edit
+            _accountCreationDate);
     }
 
     private void OnPermsChanged(AdminPermsChangedEventArgs args)
@@ -210,6 +213,7 @@ public sealed class PlayerPanelEui : BaseEui
             var userData = session.Channel.UserData;
             _trustScore = userData.Trust;
             _accountAge = DateTime.UtcNow - userData.CreatedTime; // goob edit
+            _accountCreationDate = userData.CreatedTime;
         }
         else
         {

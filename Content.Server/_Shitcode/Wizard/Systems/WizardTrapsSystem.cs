@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Goobstation.Wizard.Traps;
-using Content.Shared.Atmos.Components;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
@@ -24,6 +24,6 @@ public sealed class WizardTrapsSystem : SharedWizardTrapsSystem
         var victim = args.Victim;
 
         if (TryComp(victim, out FlammableComponent? flammable))
-            _flammable.AdjustFireStacks(victim, comp.FireStacks, flammable, true);
+            _flammable.AdjustFireStacks((victim, flammable), comp.FireStacks, true);
     }
 }

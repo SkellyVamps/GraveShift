@@ -1,0 +1,250 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The handbooks of the crew skills: one for each skill. Right-click one and choose Study to learn from it.
+# Using a handbook opens its pages, like any other book.
+
+- type: entity
+  parent: BookBase
+  id: CrewSkillHandbookBase
+  abstract: true
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookMarksmanship
+  name: "breathe, aim, squeeze"
+  description: A Marksmanship handbook, about guns. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#5a1f1f"
+    - state: decor_wingette
+      color: "#7a2c2c"
+    - state: detail_rivets
+      color: gold
+    - sprite: _GraveShift/Skills/handbooks.rsi
+      state: icon_crosshair
+  - type: Paper
+    content: crew-skills-handbook-marksmanship
+  - type: CrewSkillHandbook
+    skill: Marksmanship
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookHelm
+  name: thrust and patience
+  description: A Helm handbook, about flying shuttles and driving mechs. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1f3556"
+    - state: decor_wingette
+      color: "#2b4a77"
+    - state: detail_rivets
+      color: gold
+    - sprite: _GraveShift/Skills/handbooks.rsi
+      state: icon_wheel
+  - type: Paper
+    content: crew-skills-handbook-helm
+  - type: CrewSkillHandbook
+    skill: Helm
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookWirecraft
+  name: "which wire was it?"
+  description: A Wirecraft handbook, about wire panels and hacking. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#8a5a12"
+    - state: decor_wingette
+      color: "#b0761c"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_hacking
+  - type: Paper
+    content: crew-skills-handbook-wirecraft
+  - type: CrewSkillHandbook
+    skill: Wirecraft
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookStationSystems
+  name: "pipes, pressure and plasma"
+  description: A Station Systems handbook, about engines, pipes and atmospherics machines. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1d4a52"
+    - state: decor_wingette
+      color: "#28646e"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_atmos
+  - type: Paper
+    content: crew-skills-handbook-station-systems
+  - type: CrewSkillHandbook
+    skill: StationSystems
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookCompounding
+  name: a steady hand at the beaker
+  description: A Compounding handbook, about mixing, grinding and portioning chemicals. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#7a4a1a"
+    - state: decor_wingette
+      color: "#9c6126"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_chemical
+  - type: Paper
+    content: crew-skills-handbook-compounding
+  - type: CrewSkillHandbook
+    skill: Compounding
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookScalpelWork
+  name: cut once
+  description: A Scalpel Work handbook, about surgery. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#d5dbe0"
+    - state: decor_wingette
+      color: "#5f7f94"
+    - state: detail_rivets
+      color: gold
+    - sprite: _GraveShift/Skills/handbooks.rsi
+      state: icon_scalpel
+  - type: Paper
+    content: crew-skills-handbook-scalpel-work
+  - type: CrewSkillHandbook
+    skill: ScalpelWork
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookLabWork
+  name: poke it with a longer stick
+  description: A Lab Work handbook, about artifacts and anomalies. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#4b2a63"
+    - state: decor_wingette
+      color: "#653a85"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_magnifier
+  - type: Paper
+    content: crew-skills-handbook-lab-work
+  - type: CrewSkillHandbook
+    skill: LabWork
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookWorkmanship
+  name: "measure twice, weld once"
+  description: A Workmanship handbook, about building and repairing. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#4a4d52"
+    - state: decor_wingette
+      color: "#63676e"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_wrench
+  - type: Paper
+    content: crew-skills-handbook-workmanship
+  - type: CrewSkillHandbook
+    skill: Workmanship
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookPatientCare
+  name: keeping them breathing
+  description: A Patient Care handbook, about bandaging and treating other people. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#2c6f7f"
+    - state: decor_wingette
+      color: "#3a90a5"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_medical
+  - type: Paper
+    content: crew-skills-handbook-patient-care
+  - type: CrewSkillHandbook
+    skill: PatientCare
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookGalleyCraft
+  name: the hungry crew
+  description: A Galley Craft handbook, about cooking, slicing and butchering. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#e0d2b4"
+    - state: decor_wingette
+      color: "#c9b68e"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_apple
+  - type: Paper
+    content: crew-skills-handbook-galley-craft
+  - type: CrewSkillHandbook
+    skill: GalleyCraft
+
+- type: entity
+  parent: CrewSkillHandbookBase
+  id: CrewSkillHandbookGreenThumb
+  name: talk to your tomatoes
+  description: A Green Thumb handbook, about growing and harvesting plants. Studying it teaches you the basics.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#2c5a2a"
+    - state: decor_wingette
+      color: "#3b7838"
+    - state: detail_rivets
+      color: gold
+    - sprite: Objects/Misc/books.rsi
+      state: icon_cabbage
+  - type: Paper
+    content: crew-skills-handbook-green-thumb
+  - type: CrewSkillHandbook
+    skill: GreenThumb

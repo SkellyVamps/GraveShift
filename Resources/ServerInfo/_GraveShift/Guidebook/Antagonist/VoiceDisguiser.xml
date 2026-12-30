@@ -1,0 +1,40 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# Voice Disguisers
+
+A voice disguiser changes how you sound and the name others see when you talk or type.
+
+## Where to find one
+- Every radio that can use the Syndicate, Gang, Cosmic Cult, Xenoborg or Mothership channel has one. Wear the headset and
+  leave it switched on. The encryption key is enough: put it in any headset.
+- The Identity Mask implant is one too. While its disguise is on, it also changes the name people see when they examine
+  you, and the name on an agent ID you wear.
+
+All of them share one setting and one switch. If you lose your last one, the disguise stops. It carries on as you left it
+once you have another.
+
+## Using it
+The [bold]Voice disguise[/bold] button on your action bar switches it on and off. It starts off, and the button is the only
+sign of whether it is on. You can also give it a key in Options under Controls.
+
+Choose how you sound and what you are called in the [bold]Headset channels[/bold] panel, under Voice:
+- Pick a voice. Until you do, it is a deep one.
+- Type a name, or leave the field empty to use the made-up name shown in grey.
+- Under More, choose whether your accent is hidden, how chat describes your speech, and the job icon beside your name on
+  the radio.
+- Press Test to hear yourself. Nobody else hears you until the test ends.
+
+## What it covers
+While it is on, it covers everything you say: nearby, on every radio channel, on phones, holopads and NanoChat calls, and
+in typed chat.
+
+It does not hide your body. Anyone who sees you talk knows whose voice it is. Emotes still show who you are, and a NanoChat
+call shows the name on your ID card.
+
+Cyborgs, IPCs, xenos and abductors keep their own voice. Only their name changes.
+
+## Voice masks
+With an ordinary voice mask you can pick a voice in the same place. The name is still set on the mask.
+</Document>

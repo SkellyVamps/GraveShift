@@ -19,7 +19,7 @@
   components:
   - type: Sprite
     state: health
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PassiveDamage
       allowedStates:
@@ -40,7 +40,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Access
       enabled: true
@@ -55,7 +55,7 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Insulated
     - type: LightningArcShooter
@@ -72,14 +72,14 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
-      maxVisibility: 1.2
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.25
-      movementVisibilityRate: 0.25
+      data:
+        maxVisibility: 1.2
+        passiveVisibilityRate: -0.25
+        movementVisibilityRate: 0.25
 
 - type: entity
   id: OrganDubiousGoliath
@@ -87,7 +87,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: GoliathTentacle
 
@@ -97,7 +97,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: PressureImmunity
     - type: BreathingImmunity
@@ -108,12 +108,12 @@
   components:
   - type: Sprite
     state: mindshock
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: XenoArtifact
     - type: RandomStatusActivation
       statusEffects:
-        ActivateArtifactEffect: ActivateArtifactEffect
+      - GraveShiftStatusEffectActivateArtifact
 
 - type: entity
   id: OrganDubiousScrambleDna
@@ -121,11 +121,11 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ScrambleDnaEffect: ScrambleDnaEffect
+      - GraveShiftStatusEffectScrambleDna
 
 - type: entity
   id: OrganDubiousScrambleLocation
@@ -133,11 +133,11 @@
   components:
   - type: Sprite
     state: vent
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ScrambleLocationEffect: ScrambleLocationEffect
+      - GraveShiftStatusEffectScrambleLocation
 
 - type: entity
   id: OrganDubiousSpiderEggs
@@ -145,13 +145,13 @@
   components:
   - type: Sprite
     state: spider
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       minActivationTime: 120
       maxActivationTime: 360
       statusEffects:
-        SpawnSpiderEggs: SpawnSpiderEggs
+      - GraveShiftStatusEffectSpawnSpiderEggs
 
 - type: entity
   id: OrganDubiousSlimeEggs
@@ -159,13 +159,13 @@
   components:
   - type: Sprite
     state: slime
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       minActivationTime: 120
       maxActivationTime: 360
       statusEffects:
-        SpawnSlimes: SpawnSlimes
+      - GraveShiftStatusEffectSpawnSlimes
 
 - type: entity
   id: OrganDubiousEMP
@@ -173,11 +173,11 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnEmp: SpawnEmp
+      - GraveShiftStatusEffectSpawnEmp
 
 - type: entity
   id: OrganDubiousGravityWell
@@ -185,11 +185,11 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnGravityWell: SpawnGravityWell
+      - GraveShiftStatusEffectSpawnGravityWell
 
 - type: entity
   id: OrganDubiousFlash
@@ -197,11 +197,11 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnFlash: SpawnFlash
+      - GraveShiftStatusEffectSpawnFlash
 
 - type: entity
   id: OrganDubiousSmoke
@@ -209,11 +209,11 @@
   components:
   - type: Sprite
     state: emp
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        SpawnSmoke: SpawnSmoke
+      - GraveShiftStatusEffectSpawnSmoke
 
 - type: entity
   id: OrganDubiousGas
@@ -221,11 +221,11 @@
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: RandomStatusActivation
       statusEffects:
-        ExpelGas: ExpelGas
+      - GraveShiftStatusEffectExpelGas
 
 - type: entity
   id: OrganDubiousSteptriggerImmune
@@ -233,7 +233,7 @@
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: StepTriggerImmune
       whitelist:
@@ -246,14 +246,14 @@
         - SlipTile
         - SlipEntity
         - ContrabandDetector
-          
+
 - type: entity
   id: OrganDubiousVentcrawler
   parent: OrganDubiousBase
   components:
   - type: Sprite
     state: viral
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: VentCrawler
       allowInventory: false
@@ -264,7 +264,7 @@
   components:
   - type: Sprite
     state: species
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: Repairable
       fuelCost: 5

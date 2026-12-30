@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kinds of limbs and organs that official's Body/organ_categories.yml doesn't have.
+# An organ's category is its slot name without "_" and with capitals: hive_node becomes HiveNode.
+
+# Lower half of the torso. Official's torso is in one piece.
+- type: organCategory
+  id: Groin
+
+# Limbs of animals that aren't split into left and right.
+- type: organCategory
+  id: Hands
+
+- type: organCategory
+  id: Legs
+
+- type: organCategory
+  id: Feet
+
+- type: organCategory
+  id: Tail
+
+# Repeated limbs, for example of drones.
+- type: organCategory
+  id: ArmRight2
+
+- type: organCategory
+  id: ArmRight3
+
+- type: organCategory
+  id: ArmRight4
+
+- type: organCategory
+  id: ArmLeft2
+
+- type: organCategory
+  id: HandRight2
+
+- type: organCategory
+  id: HandRight3
+
+- type: organCategory
+  id: HandRight4
+
+- type: organCategory
+  id: HandLeft2
+
+# Organs that official doesn't have.
+- type: organCategory
+  id: Butt
+
+- type: organCategory
+  id: Core
+
+# A second organ of a kind official has once: ruminants, arachnids, smart corgis, a brain put into a chest.
+- type: organCategory
+  id: Brain2
+
+- type: organCategory
+  id: Stomach2
+
+- type: organCategory
+  id: Liver2
+
+- type: organCategory
+  id: Kidneys2
+
+# Parts of machines.
+- type: organCategory
+  id: Posbrain
+
+- type: organCategory
+  id: Pump
+
+- type: organCategory
+  id: Battery
+
+# Augments, one for each slot name.
+- type: organCategory
+  id: ArmImplant
+
+- type: organCategory
+  id: PowerCell
+
+- type: organCategory
+  id: Charger
+
+# Xenomorphs.
+- type: organCategory
+  id: HiveNode
+
+- type: organCategory
+  id: ResinSpinner
+
+- type: organCategory
+  id: AcidGland
+
+- type: organCategory
+  id: NeurotoxinGland
+
+- type: organCategory
+  id: PlasmaVessel
+
+- type: organCategory
+  id: EggSack
+
+- type: organCategory
+  id: XenomorphLarva

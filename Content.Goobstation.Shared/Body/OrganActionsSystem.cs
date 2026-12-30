@@ -13,13 +13,13 @@ public sealed partial class OrganActionsSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
 
-    private EntityQuery<OrganComponent> _organQuery;
+    private EntityQuery<SurgicalOrganComponent> _organQuery;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _organQuery = GetEntityQuery<OrganComponent>();
+        _organQuery = GetEntityQuery<SurgicalOrganComponent>();
 
         SubscribeLocalEvent<OrganActionsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<OrganActionsComponent, OrganAddedEvent>(OnAdded);

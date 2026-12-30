@@ -2,9 +2,12 @@
 
 - type: vendingMachineInventory
   id: HotfoodInventory
-  startingInventory:
-    FoodSnackAncientBurger: 1
-    FoodSnackAncientPizza: 1
-    FoodSnackAncientFries: 1
-    FoodSnackAncientHotdog: 1
-    FoodSnackAncientTaco: 1
+  categories: # Goob - vending categories (#45688)
+  - name: vending-machine-category-food
+    icon: { entity: FoodSnackAncientBurger }
+    startingInventory:
+      FoodSnackAncientBurger: 1
+      FoodSnackAncientPizza: 1
+      FoodSnackAncientFries: 1
+      FoodSnackAncientHotdog: 1
+      FoodSnackAncientTaco: 1

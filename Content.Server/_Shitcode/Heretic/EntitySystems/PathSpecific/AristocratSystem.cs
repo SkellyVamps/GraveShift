@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
+using Content.Shared.Wall;
 using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
@@ -27,7 +29,6 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Effects;
 using Content.Shared.Heretic;
@@ -35,7 +36,8 @@ using Content.Shared.Light.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Physics.Components;
@@ -52,7 +54,6 @@ public sealed class AristocratSystem : EntitySystem
     [Dependency] private readonly TileSystem _tile = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
     [Dependency] private readonly IPrototypeManager _prot = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly AtmosphereSystem _atmos = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
@@ -74,7 +75,9 @@ public sealed class AristocratSystem : EntitySystem
 
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
     private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
-    private static readonly EntProtoId IceWallPrototype = "WallIce";
+    private static readonly EntProtoId IceWallPrototype = "WallRockSnow";
+    private static readonly EntProtoId<WeatherStatusEffectComponent> SnowfallMagicWeather = "WeatherSnowfallMagic";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 
     private const float ConduitDelay = 2f;
 
@@ -217,7 +220,7 @@ public sealed class AristocratSystem : EntitySystem
 
         // the fog (snow) is coming
         var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, _prot.Index<WeatherPrototype>("SnowfallMagic"), null);
+        _weather.TrySetWeather(xform.MapID, SnowfallMagicWeather, out _);
     }
 
     private void EndWaltz(Entity<AristocratComponent> ent)
@@ -228,7 +231,7 @@ public sealed class AristocratSystem : EntitySystem
         _globalSound.StopStationEventMusic(ent, StationEventMusicType.VoidAscended);
 
         var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, null, null);
+        _weather.TrySetWeather(xform.MapID, null, out _);
     }
 
     private void OnMobStateChange(Entity<AristocratComponent> ent, ref MobStateChangedEvent args)
@@ -303,7 +306,6 @@ public sealed class AristocratSystem : EntitySystem
         var xformQuery = GetEntityQuery<TransformComponent>();
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
 
         HashSet<EntityUid> ignored = new();
         var conduitQuery = EntityQueryEnumerator<VoidConduitComponent, TransformComponent>();
@@ -332,14 +334,9 @@ public sealed class AristocratSystem : EntitySystem
                 if (_heretic.IsHereticOrGhoul(ent))
                 {
                     ignored.Add(ent);
-                    if (statusQuery.TryComp(ent, out var status))
-                    {
-                        _status.TryAddStatusEffect<PressureImmunityComponent>(ent,
-                            "PressureImmunity",
-                            TimeSpan.FromSeconds(2),
-                            true,
-                            status);
-                    }
+                    _status.TryUpdateStatusEffectDuration(ent,
+                        TimedStatusEffects.PressureImmunity,
+                        TimeSpan.FromSeconds(2));
                     continue;
                 }
 
@@ -362,7 +359,7 @@ public sealed class AristocratSystem : EntitySystem
                             conduit.MinMaxAirlockDamageMultiplier.Y),
                         origin: ent);
                 }
-                else if (_tag.HasTag(ent, "Window"))
+                else if (_tag.HasTag(ent, WindowTag))
                 {
                     _audio.PlayPvs(conduit.WindowDamageSound, Transform(ent).Coordinates);
                     ignored.Add(ent);
@@ -520,7 +517,7 @@ public sealed class AristocratSystem : EntitySystem
         foreach (var (uid, flam) in fires)
         {
             if (flam.OnFire)
-                _flammable.Extinguish(uid, flam);
+                _flammable.TryExtinguish((uid, flam));
         }
 
         ExtinguishFiresTiles(ent);
@@ -533,16 +530,16 @@ public sealed class AristocratSystem : EntitySystem
 
         var coords = ent.Comp2.Coordinates;
 
-        var tags = _lookup.GetEntitiesInRange<TagComponent>(coords, ent.Comp1.Range, LookupFlags.Static);
+        var walls = _lookup.GetEntitiesInRange<WallComponent>(coords, ent.Comp1.Range, LookupFlags.Static); // GraveShift - official replaced the Wall tag with WallComponent
 
-        foreach (var (uid, tag) in tags)
+        foreach (var (uid, _) in walls)
         {
             // walls
-            if (!_tag.HasTag(tag, "Wall") || !_rand.Prob(.45f) ||
+            if (!_rand.Prob(.45f) ||
                 (Prototype(uid)?.ID ?? string.Empty) == IceWallPrototype)
                 continue;
 
-            Spawn(IceWallPrototype, Transform(uid).Coordinates);
+            SpawnAttachedTo(IceWallPrototype, Transform(uid).Coordinates);
             QueueDel(uid);
         }
     }
@@ -599,7 +596,7 @@ public sealed class AristocratSystem : EntitySystem
             var condition = _lookup.GetEntitiesInRange(pos, .1f, LookupFlags.Static | LookupFlags.Sensors)
                 .All(e => Prototype(e)?.ID != IceTilePrototype.Id);
             if (condition)
-                Spawn(IceTilePrototype, pos);
+                SpawnAttachedTo(IceTilePrototype, pos);
         }
     }
 }

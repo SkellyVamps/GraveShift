@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Bed.Sleep;
 using System.Linq;
 using Content.Goobstation.Common.Weapons.DelayedKnockdown;
@@ -26,7 +28,7 @@ using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
 using Content.Shared.Stunnable;
 using Robust.Shared.Map;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 using Content.Server.Station.Systems;
 using Content.Shared.Localizations;
@@ -62,6 +64,7 @@ using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Tag;
 using Content.Shared.Temperature.Components;
 using Robust.Server.Containers;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server.Heretic.Abilities;
 
@@ -81,7 +84,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly PhysicsSystem _phys = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly ThrowingSystem _throw = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
@@ -90,7 +92,6 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private readonly IComponentFactory _compFactory = default!;
     [Dependency] private readonly ProtectiveBladeSystem _pblade = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
     [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
     [Dependency] private readonly BloodstreamSystem _blood = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
@@ -110,6 +111,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
+    private static readonly ProtoId<TagPrototype> HereticBladeBladeTag = "HereticBladeBlade";
 
     private const float LeechingWalkUpdateInterval = 1f;
     private float _accumulator;
@@ -201,7 +203,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             return;
         }
 
-        var st = Spawn(GetMansusGraspProto((ent, heretic)), Transform(uid).Coordinates);
+        var st = SpawnAttachedTo(GetMansusGraspProto((ent, heretic)), Transform(uid).Coordinates);
 
         if (!_hands.TryPickup(uid, st, emptyHand, animate: false, handsComp: handsComp))
         {
@@ -228,10 +230,10 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             var success = false;
             foreach (var blade in blades)
             {
-                if (!EntityManager.EntityExists(blade))
+                if (!Exists(blade))
                     continue;
 
-                if (!_tag.HasTag(blade, "HereticBladeBlade"))
+                if (!_tag.HasTag(blade, HereticBladeBladeTag))
                     continue;
 
                 if (TryComp(blade, out MansusInfusedComponent? infused) &&
@@ -371,11 +373,11 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (args.Cancelled)
             return;
 
-        EnsureComp<CollectiveMindComponent>(args.Target).Channels.Add(MansusLinkMind);
+        EnsureComp<CollectiveMindComponent>(args.LinkTarget).Channels.Add(MansusLinkMind);
 
         // this "* 1000f" (divided by 1000 in FlashSystem) is gonna age like fine wine :clueless:
         // updated: get upstream'ed you clanker
-        _flash.Flash(args.Target, null, null, TimeSpan.FromSeconds(2f), 0f, false, true, stunDuration: TimeSpan.FromSeconds(1f));
+        _flash.Flash(args.LinkTarget, null, null, TimeSpan.FromSeconds(2f), 0f, false, true, stunDuration: TimeSpan.FromSeconds(1f));
     }
 
     private float GetFleshHealMultiplier(Entity<MartialArtModifiersComponent> ent)
@@ -455,7 +457,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             if (!IsTileRust(xform.Coordinates, out _))
                 continue;
 
-            Spawn(rustBringer.Effect, xform.Coordinates);
+            SpawnAttachedTo(rustBringer.Effect, xform.Coordinates);
         }
 
         _accumulator += frameTime;
@@ -468,7 +470,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         var damageableQuery = GetEntityQuery<DamageableComponent>();
         var temperatureQuery = GetEntityQuery<TemperatureComponent>();
         var staminaQuery = GetEntityQuery<StaminaComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        var statusQuery = GetEntityQuery<StatusEffectReceiverComponent>();
         var resiratorQuery = GetEntityQuery<RespiratorComponent>();
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
@@ -544,18 +546,12 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                     visual: false);
             }
 
-            if (statusQuery.TryComp(uid, out var status))
+            if (statusQuery.HasComp(uid))
             {
-                var reduction = leech.StunReduction * multiplier;
-                _statusEffect.TryRemoveTime(uid, "Stun", reduction, status);
-                _statusEffect.TryRemoveTime(uid, "KnockedDown", reduction, status);
-
-                _statusEffect.TryRemoveStatusEffect(uid, "Pacified", status);
+                _statusNew.TryRemoveStatusEffect(uid, TimedStatusEffects.Pacified);
                 _statusNew.TryRemoveStatusEffect(uid, SleepingSystem.StatusEffectForcedSleeping);
-                _statusEffect.TryRemoveStatusEffect(uid, "SlowedDown", status);
-                _statusEffect.TryRemoveStatusEffect(uid, "BlurryVision", status);
-                _statusEffect.TryRemoveStatusEffect(uid, "TemporaryBlindness", status);
-                _statusEffect.TryRemoveStatusEffect(uid, "SeeingRainbows", status);
+                _statusNew.TryRemoveStatusEffect(uid, TimedStatusEffects.BlurryVision);
+                _statusNew.TryRemoveStatusEffect(uid, BlindnessSystem.BlindingStatusEffect);
             }
         }
     }

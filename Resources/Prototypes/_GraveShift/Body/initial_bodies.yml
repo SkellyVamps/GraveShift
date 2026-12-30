@@ -1,0 +1,2225 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Written by Tools/_GraveShift/write_initial_bodies.py from body_layouts.yml. Don't change it by hand.
+# A mob gets one of these bodies by taking the entity as its first parent.
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimal
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Animal
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyMouse
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Mouse
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganMouseStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      EggSack: OrganMouseEggSack
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys, EggSack ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyBloodsucker
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Bloodsucker
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganBloodsuckerHeart
+      Groin: GroinAnimal
+      Stomach: OrganBloodsuckerStomach
+      Liver: OrganBloodsuckerLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyCak
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Cak
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganCakLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganCakStomach
+      Liver: OrganCakLiver
+      Kidneys: OrganCakKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyBreadDog
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: BreadDog
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganBreadDogLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganBreadDogStomach
+      Liver: OrganBreadDogLiver
+      Kidneys: OrganBreadDogKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimalHemocyanin
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: AnimalHemocyanin
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganArachnidHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimalNymphBrain
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: AnimalNymphBrain
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Brain: OrganDionaBrain
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs, Brain ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimalNymphLungs
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: AnimalNymphLungs
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganDionaLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimalNymphStomach
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: AnimalNymphStomach
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganDionaStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAnimalRuminant
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: AnimalRuminant
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalRuminantStomach
+      Stomach2: OrganAnimalRuminantStomach2
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys, Stomach2 ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySlimes
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Slimes
+  - type: InitialBody
+    organs:
+      Torso: ChestSlime
+      Core: SentientSlimesCore
+      Lungs: OrganSlimesLungs
+      Groin: GroinSlime
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Lungs, Core ]
+      Groin: [ Legs ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenobioSlimes
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenobioSlimes
+  - type: InitialBody
+    organs:
+      Torso: ChestSlime
+      Core: XenobioSentientSlimesCore
+      Lungs: OrganSlimesLungs
+      Groin: GroinSlime
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Lungs, Core ]
+      Groin: [ Legs ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyMothroach
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Mothroach
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganMothStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySmartCorgi
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SmartCorgi
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Brain: OrganHumanBrain
+      Lungs: OrganAnimalLungs
+      Stomach2: OrganAnimalStomach
+      Liver2: OrganAnimalLiver
+      Heart: OrganAnimalHeart
+      Kidneys2: OrganAnimalKidneys
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      HandRight: RightHandSmartCorgi
+      HandLeft: LeftHandSmartCorgi
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, HandRight, HandLeft, Heart, Lungs, Brain, Stomach2, Liver2, Kidneys2 ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAghost
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Aghost
+  - type: InitialBody
+    organs:
+      Torso: ChestHuman
+      ArmRight: RightArmHuman
+      ArmLeft: LeftArmHuman
+      HandRight: RightHandHuman
+      HandLeft: LeftHandHuman
+    relationships:
+      Torso: [ ArmRight, ArmLeft ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyArachnid
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Arachnid
+  - type: InitialBody
+    organs:
+      Torso: ChestArachnid
+      Heart: OrganArachnidHeart
+      Lungs: OrganArachnidLungs
+      Stomach2: OrganArachnidStomach
+      Liver2: OrganArachnidLiver
+      Kidneys2: OrganArachnidKidneys
+      ArmRight: RightArmArachnid
+      ArmLeft: LeftArmArachnid
+      Head: HeadArachnid
+      Brain: OrganHumanBrain
+      Eyes: OrganArachnidEyes
+      Tongue: OrganArachnidTongue
+      Ears: OrganArachnidEars
+      Groin: GroinArachnid
+      Stomach: OrganArachnidStomach
+      Liver: OrganArachnidLiver
+      Kidneys: OrganArachnidKidneys
+      Butt: Butt
+      Appendix: OrganArachnidAppendix
+      HandRight: RightHandArachnid
+      HandLeft: LeftHandArachnid
+      LegRight: RightLegArachnid
+      LegLeft: LeftLegArachnid
+      FootRight: RightFootArachnid
+      FootLeft: LeftFootArachnid
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Stomach2, Liver2, Kidneys2 ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyBot
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Bot
+  - type: InitialBody
+    organs:
+      ArmLeft: LeftArmBorg
+    relationships: {}
+
+- type: entity
+  abstract: true
+  id: InitialBodyHugBot
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: HugBot
+  - type: InitialBody
+    organs:
+      Torso: TorsoBorg
+      ArmRight: RightArmBorg
+      ArmLeft: LeftArmBorg
+      HandRight: RightHandHuman
+      HandLeft: LeftHandHuman
+    relationships:
+      Torso: [ ArmRight, ArmLeft ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyDiona
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Diona
+  - type: InitialBody
+    organs:
+      Torso: ChestDiona
+      Lungs: OrganDionaLungsNymph
+      ArmRight: RightArmDiona
+      ArmLeft: LeftArmDiona
+      Groin: GroinDiona
+      Stomach: OrganDionaStomachNymph
+      Head: HeadDiona
+      Brain: OrganDionaBrainNymph
+      HandRight: RightHandDiona
+      HandLeft: LeftHandDiona
+      LegRight: RightLegDiona
+      LegLeft: LeftLegDiona
+      FootRight: RightFootDiona
+      FootLeft: LeftFootDiona
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach ]
+      Head: [ Brain ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyDwarf
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Dwarf
+  - type: InitialBody
+    organs:
+      Torso: ChestDwarf
+      Heart: OrganDwarfHeart
+      Lungs: OrganHumanLungs
+      ArmRight: RightArmDwarf
+      ArmLeft: LeftArmDwarf
+      Groin: GroinDwarf
+      Stomach: OrganDwarfStomach
+      Liver: OrganDwarfLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Appendix: OrganHumanAppendix
+      Head: HeadDwarf
+      Brain: OrganHumanBrain
+      Eyes: OrganDwarfEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganHumanEars
+      HandRight: RightHandDwarf
+      HandLeft: LeftHandDwarf
+      LegRight: RightLegDwarf
+      LegLeft: LeftLegDwarf
+      FootRight: RightFootDwarf
+      FootLeft: LeftFootDwarf
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyGingerbread
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Gingerbread
+  - type: InitialBody
+    organs:
+      Torso: ChestGingerbread
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      ArmRight: RightArmGingerbread
+      ArmLeft: LeftArmGingerbread
+      Groin: GroinGingerbread
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+      Appendix: OrganHumanAppendix
+      Head: HeadGingerbread
+      Brain: OrganHumanBrain
+      Eyes: OrganGingerbreadEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganHumanEars
+      HandRight: RightHandGingerbread
+      HandLeft: LeftHandGingerbread
+      LegRight: RightLegGingerbread
+      LegLeft: LeftLegGingerbread
+      FootRight: RightFootGingerbread
+      FootLeft: LeftFootGingerbread
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyHuman
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Human
+  - type: InitialBody
+    organs:
+      Torso: ChestHuman
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinHuman
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Appendix: OrganHumanAppendix
+      ArmRight: RightArmHuman
+      ArmLeft: LeftArmHuman
+      Head: HeadHuman
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganHumanEars
+      LegRight: RightLegHuman
+      LegLeft: LeftLegHuman
+      HandRight: RightHandHuman
+      HandLeft: LeftHandHuman
+      FootRight: RightFootHuman
+      FootLeft: LeftFootHuman
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyMoth
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Moth
+  - type: InitialBody
+    organs:
+      Torso: ChestMoth
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      ArmRight: RightArmMoth
+      ArmLeft: LeftArmMoth
+      Groin: GroinMoth
+      Stomach: OrganMothStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Appendix: OrganMothAppendix
+      Head: HeadMoth
+      Brain: OrganHumanBrain
+      Eyes: OrganMothEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganMothEars
+      HandRight: RightHandMoth
+      HandLeft: LeftHandMoth
+      LegRight: RightLegMoth
+      LegLeft: LeftLegMoth
+      FootRight: RightFootMoth
+      FootLeft: LeftFootMoth
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyPrimate
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Primate
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Hands: HandsAnimal
+      Legs: LegsAnimal
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Head: HeadAnimal
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Hands, Legs, Head, Heart, Lungs ]
+      Legs: [ Feet ]
+      Groin: [ Stomach, Liver, Kidneys ]
+      Head: [ Brain, Eyes ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyRat
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Rat
+  - type: InitialBody
+    organs:
+      Torso: ChestRat
+      Lungs: OrganRatLungs
+      Stomach: OrganRatStomach
+      Liver: OrganAnimalLiver
+      Heart: OrganAnimalHeart
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Legs, Heart, Lungs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyReptilian
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Reptilian
+  - type: InitialBody
+    organs:
+      Torso: ChestReptilian
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      ArmRight: RightArmReptilian
+      ArmLeft: LeftArmReptilian
+      Groin: GroinReptilian
+      Stomach: OrganReptilianStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Appendix: OrganReptilianAppendix
+      Head: HeadReptilian
+      Brain: OrganHumanBrain
+      Eyes: OrganReptilianEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganReptilianEars
+      HandRight: RightHandReptilian
+      HandLeft: LeftHandReptilian
+      LegRight: RightLegReptilian
+      LegLeft: LeftLegReptilian
+      FootRight: RightFootReptilian
+      FootLeft: LeftFootReptilian
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySkeleton
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Skeleton
+  - type: InitialBody
+    organs:
+      Torso: ChestSkeleton
+      ArmRight: RightArmSkeleton
+      ArmLeft: LeftArmSkeleton
+      Head: HeadSkeleton
+      Groin: GroinSkeleton
+      HandRight: RightHandSkeleton
+      HandLeft: LeftHandSkeleton
+      LegRight: RightLegSkeleton
+      LegLeft: LeftLegSkeleton
+      FootRight: RightFootSkeleton
+      FootLeft: LeftFootSkeleton
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySlime
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Slime
+  - type: InitialBody
+    organs:
+      Torso: ChestSlime
+      Lungs: OrganSlimeLungs
+      ArmRight: RightArmSlime
+      ArmLeft: LeftArmSlime
+      Groin: GroinSlime
+      Core: SentientSlimeCore
+      Head: HeadSlime
+      HandRight: RightHandSlime
+      HandLeft: LeftHandSlime
+      LegRight: RightLegSlime
+      LegLeft: LeftLegSlime
+      FootRight: RightFootSlime
+      FootLeft: LeftFootSlime
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Core ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyVox
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Vox
+  - type: InitialBody
+    organs:
+      Torso: ChestVox
+      Heart: OrganVoxHeart
+      Lungs: OrganVoxLungs
+      ArmRight: RightArmVox
+      ArmLeft: LeftArmVox
+      Groin: GroinVox
+      Stomach: OrganVoxStomach
+      Liver: OrganVoxLiver
+      Kidneys: OrganVoxKidneys
+      Butt: Butt
+      Appendix: OrganVoxAppendix
+      Head: HeadVox
+      Brain: OrganHumanBrain
+      Eyes: OrganVoxEyes
+      Tongue: OrganVoxTongueA
+      Ears: OrganVoxEars
+      HandRight: RightHandVox
+      HandLeft: LeftHandVox
+      LegRight: RightLegVox
+      LegLeft: LeftLegVox
+      FootRight: RightFootVox
+      FootLeft: LeftFootVox
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyFelinid
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Felinid
+  - type: InitialBody
+    organs:
+      Torso: ChestFelinid
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      ArmRight: RightArmFelinid
+      ArmLeft: LeftArmFelinid
+      Groin: GroinFelinid
+      Stomach: OrganVulpkaninStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Head: HeadFelinid
+      Brain: OrganHumanBrain
+      Eyes: OrganFelinidEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganFelinidEars
+      HandRight: RightHandFelinid
+      HandLeft: LeftHandFelinid
+      LegRight: RightLegFelinid
+      LegLeft: LeftLegFelinid
+      FootRight: RightFootFelinid
+      FootLeft: LeftFootFelinid
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySynth
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Synth
+  - type: InitialBody
+    organs:
+      Torso: ChestSynth
+      Heart: OrganSynthHeart
+      Lungs: OrganSynthLungs
+      Battery: OrganSynthPowerCell
+      Groin: GroinSynth
+      Stomach: OrganSynthStomach
+      Liver: OrganSynthLiver
+      Kidneys: OrganSynthKidneys
+      Appendix: OrganSynthAppendix
+      ArmRight: RightArmSynth
+      ArmLeft: LeftArmSynth
+      Head: HeadSynth
+      Brain: OrganSynthBrain
+      Eyes: OrganSynthEyes
+      Tongue: OrganSynthTongue
+      Ears: OrganSynthEars
+      LegRight: RightLegSynth
+      LegLeft: LeftLegSynth
+      HandRight: RightHandSynth
+      HandLeft: LeftHandSynth
+      FootRight: RightFootSynth
+      FootLeft: LeftFootSynth
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Battery ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyChitinid
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Chitinid
+  - type: InitialBody
+    organs:
+      Torso: ChestChitinid
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinChitinid
+      Stomach: OrganChitinidStomach
+      Liver: OrganChitinidLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmChitinid
+      ArmLeft: LeftArmChitinid
+      Head: HeadChitinid
+      Brain: OrganHumanBrain
+      Eyes: OrganChitinidEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegChitinid
+      LegLeft: LeftLegChitinid
+      HandRight: RightHandChitinid
+      HandLeft: LeftHandChitinid
+      FootRight: RightFootChitinid
+      FootLeft: LeftFootChitinid
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyFeroxi
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Feroxi
+  - type: InitialBody
+    organs:
+      Torso: ChestFeroxi
+      Heart: OrganAnimalHeart
+      Lungs: OrganFeroxiLungs
+      Groin: GroinFeroxi
+      Stomach: OrganFeroxiStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmFeroxi
+      ArmLeft: LeftArmFeroxi
+      Head: HeadFeroxi
+      Brain: OrganHumanBrain
+      Eyes: OrganFeroxiEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegFeroxi
+      LegLeft: LeftLegFeroxi
+      HandRight: RightHandFeroxi
+      HandLeft: LeftHandFeroxi
+      FootRight: RightFootFeroxi
+      FootLeft: LeftFootFeroxi
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyHarpy
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Harpy
+  - type: InitialBody
+    organs:
+      Torso: ChestHarpy
+      Heart: OrganHumanHeart
+      Lungs: OrganHarpyLungs
+      Groin: GroinHarpy
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Butt: Butt
+      ArmRight: RightArmHarpy
+      ArmLeft: LeftArmHarpy
+      Head: HeadHarpy
+      Brain: OrganHumanBrain
+      Eyes: OrganHarpyEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegHarpy
+      LegLeft: LeftLegHarpy
+      HandRight: RightHandHarpy
+      HandLeft: LeftHandHarpy
+      FootRight: RightFootHarpy
+      FootLeft: LeftFootHarpy
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyOni
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Oni
+  - type: InitialBody
+    organs:
+      Torso: ChestOni
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinOni
+      Stomach: OrganOniStomach
+      Liver: OrganOniLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmOni
+      ArmLeft: LeftArmOni
+      Head: HeadOni
+      Brain: OrganHumanBrain
+      Eyes: OrganOniEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegOni
+      LegLeft: LeftLegOni
+      HandRight: RightHandOni
+      HandLeft: LeftHandOni
+      FootRight: RightFootOni
+      FootLeft: LeftFootOni
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyRodentia
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Rodentia
+  - type: InitialBody
+    organs:
+      Torso: ChestRodentia
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinRodentia
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmRodentia
+      ArmLeft: LeftArmRodentia
+      Head: HeadRodentia
+      Brain: OrganHumanBrain
+      Eyes: OrganRodentiaEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegRodentia
+      LegLeft: LeftLegRodentia
+      HandRight: RightHandRodentia
+      HandLeft: LeftHandRodentia
+      FootRight: RightFootRodentia
+      FootLeft: LeftFootRodentia
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyVulpkanin
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Vulpkanin
+  - type: InitialBody
+    organs:
+      Torso: ChestVulpkanin
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinVulpkanin
+      Stomach: OrganVulpkaninStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      Appendix: OrganVulpkaninAppendix
+      ArmRight: RightArmVulpkanin
+      ArmLeft: LeftArmVulpkanin
+      Head: HeadVulpkanin
+      Brain: OrganHumanBrain
+      Eyes: OrganVulpkaninEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganVulpkaninEars
+      LegRight: RightLegVulpkanin
+      LegLeft: LeftLegVulpkanin
+      HandRight: RightHandVulpkanin
+      HandLeft: LeftHandVulpkanin
+      FootRight: RightFootVulpkanin
+      FootLeft: LeftFootVulpkanin
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySquackroach
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Squackroach
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganHarpyLungs
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Heart: OrganAnimalHeart
+      Kidneys: OrganAnimalKidneys
+    relationships:
+      Torso: [ Heart, Lungs, Stomach, Liver, Kidneys ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyIPC
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: IPC
+  - type: InitialBody
+    organs:
+      Torso: ChestIPC
+      Posbrain: PositronicBrain
+      Pump: OrganIPCPump
+      ArmRight: RightArmIPC
+      ArmLeft: LeftArmIPC
+      Groin: GroinIPC
+      Head: HeadIPC
+      Eyes: OrganIPCEyes
+      Tongue: OrganIPCTongue
+      Ears: OrganIPCEars
+      HandRight: RightHandIPC
+      HandLeft: LeftHandIPC
+      LegRight: RightLegIPC
+      LegLeft: LeftLegIPC
+      FootRight: RightFootIPC
+      FootLeft: LeftFootIPC
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Posbrain, Pump ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft ]
+      Head: [ Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyPlasmaman
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Plasmaman
+  - type: InitialBody
+    organs:
+      Torso: ChestPlasmaman
+      Heart: OrganPlasmamanHeart
+      Lungs: OrganPlasmamanLungs
+      ArmRight: RightArmPlasmaman
+      ArmLeft: LeftArmPlasmaman
+      Groin: GroinPlasmaman
+      Stomach: OrganPlasmamanStomach
+      Liver: OrganPlasmamanLiver
+      Kidneys: OrganPlasmamanKidneys
+      Butt: Butt
+      Head: HeadPlasmaman
+      Brain: OrganPlasmamanBrain
+      Eyes: OrganPlasmamanEyes
+      Tongue: OrganPlasmamanTongue
+      HandRight: RightHandPlasmaman
+      HandLeft: LeftHandPlasmaman
+      LegRight: RightLegPlasmaman
+      LegLeft: LeftLegPlasmaman
+      FootRight: RightFootPlasmaman
+      FootLeft: LeftFootPlasmaman
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyShadow
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Shadow
+  - type: InitialBody
+    organs:
+      Torso: ChestShadow
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinShadow
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+      ArmRight: RightArmShadow
+      ArmLeft: LeftArmShadow
+      Head: HeadShadow
+      Brain: OrganHumanBrain
+      Eyes: OrganShadowEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegShadow
+      LegLeft: LeftLegShadow
+      HandRight: RightHandShadow
+      HandLeft: LeftHandShadow
+      FootRight: RightFootShadow
+      FootLeft: LeftFootShadow
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyShadowkin
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Shadowkin
+  - type: InitialBody
+    organs:
+      Torso: ChestShadowkin
+      Heart: OrganShadowkinHeart
+      Lungs: OrganShadowkinCore
+      Groin: GroinShadowkin
+      Stomach: OrganShadowkinStomach
+      Liver: OrganShadowkinLiver
+      Kidneys: OrganShadowkinKidneys
+      Butt: Butt
+      Appendix: OrganShadowkinAppendix
+      ArmRight: RightArmShadowkin
+      ArmLeft: LeftArmShadowkin
+      Head: HeadShadowkin
+      Brain: OrganShadowkinBrain
+      Eyes: OrganShadowkinEyes
+      Tongue: OrganShadowkinTongue
+      Ears: OrganShadowkinEars
+      LegRight: RightLegShadowkin
+      LegLeft: LeftLegShadowkin
+      HandRight: RightHandShadowkin
+      HandLeft: LeftHandShadowkin
+      FootRight: RightFootShadowkin
+      FootLeft: LeftFootShadowkin
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyShadowling
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Shadowling
+  - type: InitialBody
+    organs:
+      Torso: ChestShadowling
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinShadowling
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+      ArmRight: RightArmShadowling
+      ArmLeft: LeftArmShadowling
+      Head: HeadShadowling
+      Brain: OrganHumanBrain
+      Eyes: OrganShadowlingEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegShadowling
+      LegLeft: LeftLegShadowling
+      HandRight: RightHandShadowling
+      HandLeft: LeftHandShadowling
+      FootRight: RightFootShadowling
+      FootLeft: LeftFootShadowling
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyResomi
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Resomi
+  - type: InitialBody
+    organs:
+      Torso: ChestResomi
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinResomi
+      Stomach: OrganResomiStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmResomi
+      ArmLeft: LeftArmResomi
+      Head: HeadResomi
+      Brain: OrganHumanBrain
+      Eyes: OrganResomiEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegResomi
+      LegLeft: LeftLegResomi
+      HandRight: RightHandResomi
+      HandLeft: LeftHandResomi
+      FootRight: RightFootResomi
+      FootLeft: LeftFootResomi
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyColossusBody
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: ColossusBody
+  - type: InitialBody
+    organs:
+      Torso: ChestColossus
+    relationships: {}
+
+- type: entity
+  abstract: true
+  id: InitialBodyBananaMen
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: BananaMen
+  - type: InitialBody
+    organs:
+      Torso: ChestBananaMen
+      Heart: OrganBananaMenHeart
+      Lungs: OrganBananaMenLungs
+      Groin: GroinBananaMen
+      Stomach: OrganBananaMenStomach
+      Liver: OrganBananaMenLiver
+      Kidneys: OrganBananaMenKidneys
+      ArmRight: RightArmBananaMen
+      ArmLeft: LeftArmBananaMen
+      Head: HeadBananaMen
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      LegRight: RightLegBananaMen
+      LegLeft: LeftLegBananaMen
+      HandRight: RightHandBananamen
+      HandLeft: LeftHandBananamen
+      FootRight: RightFootBananaMen
+      FootLeft: LeftFootBananaMen
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyRatKing
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: RatKing
+  - type: InitialBody
+    organs:
+      Torso: ChestRat
+      Lungs: OrganRatLungs
+      Stomach: OrganRatKingStomach
+      Liver: OrganAnimalLiver
+      Heart: OrganAnimalHeart
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Legs, Heart, Lungs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySnail
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Snail
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganMouseStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyTajaran
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Tajaran
+  - type: InitialBody
+    organs:
+      Torso: ChestTajaran
+      Heart: OrganAnimalHeart
+      Lungs: OrganHumanLungs
+      Groin: GroinTajaran
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmTajaran
+      ArmLeft: LeftArmTajaran
+      Head: HeadTajaran
+      Brain: OrganHumanBrain
+      Eyes: OrganTajaranEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegTajaran
+      LegLeft: LeftLegTajaran
+      HandRight: RightHandTajaran
+      HandLeft: LeftHandTajaran
+      FootRight: RightFootTajaran
+      FootLeft: LeftFootTajaran
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyYowie
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Yowie
+  - type: InitialBody
+    organs:
+      Torso: ChestYowie
+      Heart: OrganYowieHeart
+      Lungs: OrganYowieLungs
+      Groin: GroinYowie
+      Stomach: OrganYowieStomach
+      Liver: OrganYowieLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmYowie
+      ArmLeft: LeftArmYowie
+      Head: HeadYowie
+      Brain: OrganHumanBrain
+      Tongue: OrganHumanTongue
+      LegRight: RightLegYowie
+      LegLeft: LeftLegYowie
+      HandRight: RightHandYowie
+      HandLeft: LeftHandYowie
+      FootRight: RightFootYowie
+      FootLeft: LeftFootYowie
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySlaughterDemon
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SlaughterDemon
+  - type: InitialBody
+    organs:
+      Torso: ChestSlaughter
+      Lungs: OrganSpaceAnimalLungs
+      Heart: OrganSlaughterHeart
+      Groin: GroinSlaughter
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      ArmRight: RightArmSlaughter
+      ArmLeft: LeftArmSlaughter
+      HandRight: RightHandSlaughter
+      HandLeft: LeftHandSlaughter
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Heart, Lungs ]
+      Groin: [ Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyDrone
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Drone
+  - type: InitialBody
+    organs:
+      Torso: TorsoBorg
+      ArmRight: RightArmBorg
+      ArmRight2: RightArmBorg
+      ArmRight3: RightArmBorg
+      ArmRight4: RightArmBorg
+      ArmLeft: LeftArmBorg
+      ArmLeft2: LeftArmBorg
+      HandRight: RightHandHuman
+      HandRight2: RightHandHuman
+      HandRight3: RightHandHuman
+      HandRight4: RightHandHuman
+      HandLeft: LeftHandHuman
+      HandLeft2: LeftHandHuman
+    relationships:
+      Torso: [ ArmRight, ArmLeft, ArmRight2, ArmRight3, ArmRight4, ArmLeft2 ]
+      ArmRight: [ HandRight ]
+      ArmRight2: [ HandRight2 ]
+      ArmRight3: [ HandRight3 ]
+      ArmRight4: [ HandRight4 ]
+      ArmLeft: [ HandLeft ]
+      ArmLeft2: [ HandLeft2 ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyHydrakin
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Hydrakin
+  - type: InitialBody
+    organs:
+      Torso: TorsoHydrakin
+      Heart: OrganHydrakinHeart
+      Lungs: OrganHydrakinLungs
+      Groin: GroinHydrakin
+      Stomach: OrganHydrakinStomach
+      Liver: OrganHydrakinLiver
+      Kidneys: OrganHumanKidneys
+      Butt: Butt
+      ArmRight: RightArmHydrakin
+      ArmLeft: LeftArmHydrakin
+      Head: HeadHydrakin
+      Brain: OrganHydrakinBrain
+      Eyes: OrganHydrakinEyes
+      Tongue: OrganHumanTongue
+      LegRight: RightLegHydrakin
+      LegLeft: LeftLegHydrakin
+      HandRight: RightHandHydrakin
+      HandLeft: LeftHandHydrakin
+      FootRight: RightFootHydrakin
+      FootLeft: LeftFootHydrakin
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyCarp
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Carp
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Tail: TailCarp
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Tail, Stomach, Liver, Kidneys ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceDragon
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceDragon
+  - type: InitialBody
+    organs:
+      Torso: ChestDragon
+      Lungs: OrganDragonLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinDragon
+      Liver: OrganAnimalLiver
+      Stomach: OrganAnimalStomach
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsDragon
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyGoliath
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Goliath
+  - type: InitialBody
+    organs:
+      Torso: ChestGoliath
+      Lungs: OrganAnimalLungs
+      Heart: OrganGoliathHeart
+      Groin: GroinGoliath
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsGoliath
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyKobold
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Kobold
+  - type: InitialBody
+    organs:
+      Torso: ChestKobold
+      Heart: OrganAnimalHeart
+      Lungs: OrganAnimalLungs
+      Groin: GroinKobold
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      ArmRight: RightArmKobold
+      ArmLeft: LeftArmKobold
+      Head: HeadKobold
+      Brain: OrganAnimalBrain
+      Eyes: OrganKoboldEyes
+      Tongue: OrganAnimalTongue
+      LegRight: RightLegKobold
+      LegLeft: LeftLegKobold
+      HandRight: RightHandKobold
+      HandLeft: LeftHandKobold
+      FootRight: RightFootKobold
+      FootLeft: LeftFootKobold
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyLaserRaptor
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: LaserRaptor
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Head: HeadAnimal
+      Eyes: OrganLaserEyes
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Head, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Head: [ Eyes ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyMonkey
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Monkey
+  - type: InitialBody
+    organs:
+      Torso: ChestMonkey
+      Heart: OrganAnimalHeart
+      Lungs: OrganAnimalLungs
+      Groin: GroinMonkey
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      ArmRight: RightArmMonkey
+      ArmLeft: LeftArmMonkey
+      Head: HeadMonkey
+      Brain: OrganAnimalBrain
+      Eyes: OrganAnimalEyes
+      Tongue: OrganAnimalTongue
+      LegRight: RightLegMonkey
+      LegLeft: LeftLegMonkey
+      HandRight: RightHandMonkey
+      HandLeft: LeftHandMonkey
+      FootRight: RightFootMonkey
+      FootLeft: LeftFootMonkey
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyScurret
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Scurret
+  - type: InitialBody
+    organs:
+      Torso: ChestScurret
+      Heart: OrganAnimalHeart
+      Lungs: OrganAnimalLungs
+      Groin: GroinScurret
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      ArmRight: RightArmScurret
+      ArmLeft: LeftArmScurret
+      Head: HeadScurret
+      Brain: OrganAnimalBrain
+      Eyes: OrganScurretEyes
+      Tongue: OrganAnimalTongue
+      LegRight: RightLegScurret
+      LegLeft: LeftLegScurret
+      HandRight: RightHandScurret
+      HandLeft: LeftHandScurret
+      FootRight: RightFootScurret
+      FootLeft: LeftFootScurret
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceAdder
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceAdder
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceBear
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceBear
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceCobra
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceCobra
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganCobraHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceKangaroo
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceKangaroo
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySpaceSpider
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SpaceSpider
+  - type: InitialBody
+    organs:
+      Torso: ChestAnimal
+      Lungs: OrganAnimalLungs
+      Heart: OrganAnimalHeart
+      Groin: GroinAnimal
+      Stomach: OrganAnimalStomach
+      Liver: OrganAnimalLiver
+      Kidneys: OrganAnimalKidneys
+      Legs: LegsAnimal
+      Feet: FeetAnimal
+    relationships:
+      Torso: [ Groin, Heart, Lungs ]
+      Groin: [ Legs, Stomach, Liver, Kidneys ]
+      Legs: [ Feet ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyAbductor
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: Abductor
+  - type: InitialBody
+    organs:
+      Torso: ChestAbductor
+      Heart: OrganAbductorHeart
+      Lungs: OrganAbductorLungs
+      Groin: GroinAbductor
+      Stomach: OrganAbductorStomach
+      Liver: OrganAbductorLiver
+      Kidneys: OrganAbductorKidneys
+      Butt: Butt
+      ArmRight: RightArmAbductor
+      ArmLeft: LeftArmAbductor
+      Head: HeadAbductor
+      Brain: OrganAbductorBrain
+      Eyes: OrganAbductorEyes
+      Tongue: OrganHumanTongue
+      Ears: OrganAbductorEars
+      LegRight: RightLegAbductor
+      LegLeft: LeftLegAbductor
+      HandRight: RightHandAbductor
+      HandLeft: LeftHandAbductor
+      FootRight: RightFootAbductor
+      FootLeft: LeftFootAbductor
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Head: [ Brain, Eyes, Tongue, Ears ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodySiliconHand
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: SiliconHand
+  - type: InitialBody
+    organs:
+      ArmRight: RightArmSiliconIndestructible
+      HandRight: RightHandSiliconIndestructible
+    relationships:
+      ArmRight: [ HandRight ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphDrone
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphDrone
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVesselLarge
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      ResinSpinner: OrganXenomorphResinSpinner
+      AcidGland: OrganXenomorphAcidGland
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver ]
+      Head: [ Brain, Eyes, HiveNode, ResinSpinner, AcidGland ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphHunter
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphHunter
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVesselSmall
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver ]
+      Head: [ Brain, Eyes, HiveNode ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphLarva
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphLarva
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      Liver: OrganXenomorphLiver
+      PlasmaVessel: OrganXenomorphPlasmaVesselTiny
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+    relationships:
+      Torso: [ Head, Liver, PlasmaVessel ]
+      Head: [ Brain, Eyes, HiveNode ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphMaid
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphMaid
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVessel
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver ]
+      Head: [ Brain, Eyes, HiveNode ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphPraetorian
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphPraetorian
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVesselLarge
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      ResinSpinner: OrganXenomorphResinSpinner
+      NeurotoxinGland: OrganXenomorphNeurotoxinGland
+      AcidGland: OrganXenomorphAcidGland
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver ]
+      Head: [ Brain, Eyes, HiveNode, ResinSpinner, NeurotoxinGland, AcidGland ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphQueen
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphQueen
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVesselLargeQueen
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      EggSack: OrganXenomorphEggSack
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      ResinSpinner: OrganXenomorphResinSpinner
+      NeurotoxinGland: OrganXenomorphNeurotoxinGland
+      AcidGland: OrganXenomorphAcidGland
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver, EggSack ]
+      Head: [ Brain, Eyes, HiveNode, ResinSpinner, NeurotoxinGland, AcidGland ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]
+
+- type: entity
+  abstract: true
+  id: InitialBodyXenomorphSentinel
+  components:
+  - type: Body
+  - type: SurgicalBody
+    layout: XenomorphSentinel
+  - type: InitialBody
+    organs:
+      Torso: ChestXenomorph
+      PlasmaVessel: OrganXenomorphPlasmaVessel
+      ArmRight: RightArmXenomorph
+      ArmLeft: LeftArmXenomorph
+      Groin: GroinXenomorph
+      Stomach: OrganXenomorphStomach
+      Liver: OrganXenomorphLiver
+      Head: HeadXenomorph
+      Brain: OrganXenomorphBrain
+      Eyes: OrganXenomorphEyes
+      HiveNode: OrganXenomorphHiveNode
+      NeurotoxinGland: OrganXenomorphNeurotoxinGland
+      AcidGland: OrganXenomorphAcidGland
+      HandRight: RightHandXenomorph
+      HandLeft: LeftHandXenomorph
+      LegRight: RightLegXenomorph
+      LegLeft: LeftLegXenomorph
+      FootRight: RightFootXenomorph
+      FootLeft: LeftFootXenomorph
+    relationships:
+      Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+      ArmRight: [ HandRight ]
+      ArmLeft: [ HandLeft ]
+      Groin: [ LegRight, LegLeft, Stomach, Liver ]
+      Head: [ Brain, Eyes, HiveNode, NeurotoxinGland, AcidGland ]
+      LegRight: [ FootRight ]
+      LegLeft: [ FootLeft ]

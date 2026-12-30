@@ -6,16 +6,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <BoxContainer xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:humanoid="clr-namespace:Content.Client.Humanoid"
-         xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
          xmlns:ui="clr-namespace:Content.Client.Lobby.UI"
          xmlns:hull="clr-namespace:Content.Goobstation.UIKit.UserInterface.Lobby;assembly=Content.Goobstation.UIKit"
+         xmlns:graveshift="clr-namespace:Content.Client._GraveShift.Lobby"
          xmlns:goob="clr-namespace:Content.Goobstation.UIKit.UserInterface.Humanoid;assembly=Content.Goobstation.UIKit"
          HorizontalExpand="True"
          SeparationOverride="10">
     <BoxContainer Orientation="Vertical" MinWidth="300" SeparationOverride="6">
         <PanelContainer StyleClasses="HullInset" VerticalExpand="True">
-            <SpriteView Name="SpriteView" Scale="8 8" Margin="4"
-                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <!-- GraveShift: a size of its own, so that a wide tail doesn't move the buttons. It is shown smaller instead, and so is everybody in a low window. -->
+            <graveshift:RemainingRoom Margin="4" SetWidth="320" MinHeight="56" MaxHeight="256" HorizontalAlignment="Center">
+                <SpriteView Name="SpriteView" Scale="8 8" />
+            </graveshift:RemainingRoom>
         </PanelContainer>
         <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="4">
             <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="HullPlate" />
@@ -73,11 +76,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <hull:SegmentedOptions Name="SexButton" />
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
+                    <hull:SegmentedOptions Name="VoiceButton" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                     <Label Text="{Loc 'humanoid-profile-editor-pronouns-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
                     <hull:SegmentedOptions Name="PronounsButton" />
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6" Visible="False" Name="BarksContainer">
-                    <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
+                    <Label Text="{Loc 'humanoid-profile-editor-bark-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
                     <PanelContainer StyleClasses="HullInset" HorizontalExpand="True">
                         <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="180">
                             <hull:VoiceList Name="BarkVoiceButton" Margin="4" />
@@ -85,20 +92,34 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     </PanelContainer>
                 </BoxContainer>
 
+                <!-- GraveShift: how the character sounds in voice chat -->
+                <graveshift:CharacterVoiceControl Name="CharacterVoice" Access="Public" />
+
                 <Label Text="{Loc 'humanoid-profile-editor-section-arrival'}" StyleClasses="HullSection" Margin="0 8 0 0" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                     <Label Text="{Loc 'humanoid-profile-editor-spawn-priority-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
                     <hull:SegmentedOptions Name="SpawnPriorityButton" />
                 </BoxContainer>
 
-                <Button Name="RandomizeEverythingButton" HorizontalAlignment="Left" Margin="0 14 0 0"
-                        Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" StyleClasses="HullPlate" />
+                <Label Text="{Loc 'humanoid-profile-editor-randomize'}" StyleClasses="HullSection" Margin="0 8 0 0" />
+                <GridContainer Columns="2" MinWidth="250" HorizontalExpand="True">
+                    <ui:RandomizeLockButton For="Name" LabelText="{Loc 'humanoid-profile-editor-randomize-name-button'}"/>
+                    <ui:RandomizeLockButton For="Species" LabelText="{Loc 'humanoid-profile-editor-randomize-species-button'}"/>
+                    <ui:RandomizeLockButton For="Age" LabelText="{Loc 'humanoid-profile-editor-randomize-age-button'}"/>
+                    <ui:RandomizeLockButton For="Sex" LabelText="{Loc 'humanoid-profile-editor-randomize-sex-button'}"/>
+                    <ui:RandomizeLockButton For="Skin" LabelText="{Loc 'humanoid-profile-editor-randomize-skin-button'}"/>
+                    <ui:RandomizeLockButton For="Eyes" LabelText="{Loc 'humanoid-profile-editor-randomize-eye-button'}"/>
+                    <ui:RandomizeLockButton For="Markings" LabelText="{Loc 'humanoid-profile-editor-randomize-markings-button'}"/>
+                </GridContainer>
+                <Button Name="RandomizeUnlockedButton" HorizontalAlignment="Left" Margin="0 6 0 0"
+                        Text="{Loc 'humanoid-profile-editor-randomize-unlocked-button'}" StyleClasses="HullPlate" />
             </BoxContainer>
         </ScrollContainer>
 
             <BoxContainer Name="AppearanceBox" Orientation="Vertical" Margin="12 10" SeparationOverride="6" VerticalExpand="True">
-                <PanelContainer StyleClasses="HullCard">
-                <ScrollContainer Name="BodyScroll" HScrollEnabled="False" ReturnMeasure="True" MaxHeight="360" Margin="8 6 4 6">
+                <!-- GraveShift: the whole tab, since the hair moved to the markings -->
+                <PanelContainer StyleClasses="HullCard" VerticalExpand="True">
+                <ScrollContainer Name="BodyScroll" HScrollEnabled="False" Margin="8 6 4 6">
                     <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="0 0 8 0">
                     <Label Text="{Loc 'humanoid-profile-editor-section-body'}" StyleClasses="HullSection" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -128,15 +149,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </ScrollContainer>
                 </PanelContainer>
 
-                <BoxContainer Name="HairSection" Orientation="Vertical" SeparationOverride="6" Margin="0 8 0 0" VerticalExpand="True">
-                    <Label Text="{Loc 'humanoid-profile-editor-section-hair'}" StyleClasses="HullSection" />
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                        <Button Name="HairTabButton" ToggleMode="True" Pressed="True" StyleClasses="HullTab" />
-                        <Button Name="FacialHairTabButton" ToggleMode="True" StyleClasses="HullTab" />
-                    </BoxContainer>
-                    <goob:MarkingTilePicker Name="HairStylePicker" Category="Hair" />
-                    <goob:MarkingTilePicker Name="FacialHairPicker" Category="FacialHair" Visible="False" />
-                </BoxContainer>
             </BoxContainer>
 
         <!-- Jobs -->
@@ -147,6 +159,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Control HorizontalExpand="True" />
                 <Button Name="HideLockedJobsCheck" ToggleMode="True" StyleClasses="HullTab" Text="{Loc 'humanoid-profile-editor-hide-locked-jobs'}" />
             </BoxContainer>
+            <!-- GraveShift: the player's standing points per department, filled by the service record client -->
+            <BoxContainer Name="StandingRow" Access="Public" Orientation="Horizontal" HorizontalExpand="True" Visible="False" />
             <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                 <BoxContainer Name="JobList" Orientation="Vertical" />
             </ScrollContainer>
@@ -168,7 +182,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
         <!-- Markings -->
         <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="10">
-            <goob:MarkingGridPicker Name="Markings" IgnoreCategories="Hair,FacialHair" />
+            <!-- GraveShift: official's window, with hair and beard -->
+            <humanoid:MarkingPicker Name="Markings" HorizontalExpand="True" VerticalExpand="True" />
         </BoxContainer>
     </TabContainer>
     </ScrollContainer>

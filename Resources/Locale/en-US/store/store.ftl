@@ -31,3 +31,9 @@ store-preset-name-spellbook = Spellbook
 store-preset-name-nukie-delivery = NukeOps Bluespace Delivery
 store-preset-name-changeling = DNA Store
 store-preset-name-spellbook-ghost = Ghostly Spellshop
+
+store-listing-locked = Locked
+
+store-generator-examine = { CAPITALIZE(SUBJECT($entity)) } contains [color=yellow]{$amount} {$currency}[/color].
+store-generator-collect-empty-popup = There is nothing to collect.
+store-generator-collect-popup = You gather {$amount} {$currency} from {THE($entity)}.

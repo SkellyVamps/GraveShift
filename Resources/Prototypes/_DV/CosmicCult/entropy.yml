@@ -73,17 +73,16 @@
           components:
           - type: CosmicCult
       - !type:Jitter
-      - !type:GenericStatusEffect
-        key: StaminaModifier
-        component: StaminaModifier
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStaminaModifier
         time: 3
         type: Add
-      - !type:GenericStatusEffect
-        key: Stun
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectStun
         time: 3
         type: Remove
-      - !type:GenericStatusEffect
-        key: KnockedDown
+      - !type:ModifyStatusEffect
+        effectProto: GraveShiftStatusEffectKnockedDown
         time: 3
         type: Remove
       - !type:HealthChange # Only affects non-cultists. Examine text is there for a reason.

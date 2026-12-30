@@ -184,7 +184,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         RestoreVirtualItemBlockers(ent.Owner, parent);
 
         if (!RemoveShadowCloak(parent))
-            PredictedQueueDel(ent.Owner);
+            QueueDel(ent.Owner);
     }
 
     private void RestoreVirtualItemBlockers(EntityUid cloak, EntityUid user)
@@ -233,7 +233,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         // If old parent isn't shadow cloaked either or it is being deleted - delete us
         if (TerminatingOrDeleted(args.OldParent) || !HasComp<ShadowCloakedComponent>(args.OldParent))
         {
-            PredictedQueueDel(ent.Owner);
+            QueueDel(ent.Owner);
             return;
         }
 
@@ -260,10 +260,10 @@ public abstract class SharedShadowCloakSystem : EntitySystem
                 continue;
 
             revealCooldown = cloak.RevealCooldown;
-            PredictedQueueDel(child);
+            QueueDel(child);
         }
 
-        _modifier.RefreshMovementSpeedModifiers(ent);
+        _modifier.RefreshMovementSpeedModifiers(ent.Owner);
 
         ResetAbilityCooldown(ent, revealCooldown);
     }
@@ -272,7 +272,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
     {
         Startup(ent);
 
-        _modifier.RefreshMovementSpeedModifiers(ent);
+        _modifier.RefreshMovementSpeedModifiers(ent.Owner);
 
         if (_net.IsClient)
             return;
@@ -347,7 +347,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         foreach (var effect in effects)
         {
             result = true;
-            PredictedQueueDel(effect.Owner);
+            QueueDel(effect.Owner);
         }
 
         return result;

@@ -2,6 +2,28 @@
 # Tier 1
 
 - type: technology
+  id: PackagedLights
+  name: research-technology-packaged-lights
+  icon:
+    sprite: Objects/Storage/EntityProvider/packaged_lights.rsi
+    state: base # Doesn't seem to work with sprite layers.
+  discipline: CivilianServices
+  tier: 1
+  cost: 5000
+  position: 2,4 # GraveShift: Goob's research tree needs a unique position; free slot on the tier 1 civilian row (1,2 is RestraintTechnology)
+  recipeUnlocks:
+  - BoxLighttube
+  - BoxExteriorLighttube
+  - BoxLedLighttube
+  - BoxSodiumLighttube
+  - BoxLightbulb
+  - BoxDimLightbulb
+  - BoxWarmLightbulb
+  - BoxLedLightbulb
+  - BoxLightMixed
+  - BoxLedLightMixed
+
+- type: technology
   id: Hydroponics
   name: research-technology-basic-hydroponics
   icon:
@@ -25,8 +47,8 @@
   id: CritterMechs
   name: research-technology-critter-mechs
   icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: hamtr
+    sprite: Objects/Specific/Mech/Mechs/hamtr.rsi
+    state: base
   discipline: CivilianServices
   tier: 1
   cost: 7500
@@ -125,10 +147,10 @@
   - FauxTileMowedAstroGrass
   - FauxTileJungleAstroGrass
   - FauxTileDarkAstroGrass
-  - FauxTileLightAstroGrass
   - FauxTileAstroIce
   - FauxTileAstroSnow
   - FauxTileAstroAsteroidSand
+  - FauxTileAstroAsteroidSandBorderless
   - FauxTileDesertAstroSand
   - FauxTileAstroIronsand
   - FauxTileAstroIronsandBorderless
@@ -165,7 +187,7 @@
   id: MechanizedTreatment
   name: research-technology-mechanized-treatment
   icon:
-    sprite: Mobs/Silicon/chassis.rsi
+    sprite: Mobs/Silicon/Chassis/medical.rsi
     state: medical
   discipline: CivilianServices
   tier: 2
@@ -195,6 +217,7 @@
   - AdvMopItem
   - MegaSprayBottle
   - BorgModuleAdvancedCleaning
+  - TrashBagHolding
   # Goobstation R&D Console rework start
   position: -1,4
   technologyPrerequisites:
@@ -206,13 +229,14 @@
   id: HONKMech
   name: research-technology-honk-mech
   icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: honker
+    sprite: Objects/Specific/Mech/Mechs/honker.rsi
+    state: base
   discipline: CivilianServices
   tier: 2
   cost: 7500
   recipeUnlocks:
   - HonkerHarness
+  - HonkerHead
   - HonkerLArm
   - HonkerRArm
   - HonkerLLeg
@@ -340,4 +364,3 @@
   technologyPrerequisites:
   - BiochemicalStasis
   # Goobstation R&D Console rework end
-

@@ -6,6 +6,8 @@
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Objects/Tanks/emergency.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _EinsteinEngines/Objects/Tanks/emergency.rsi
   - type: Clothing
@@ -21,7 +23,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 5.325
+    releasePressure: 5.325
     air:
       # 16 minutes with Plasmaman lungs
       volume: 0.66
@@ -40,6 +42,8 @@
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Objects/Tanks/regular.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _EinsteinEngines/Objects/Tanks/regular.rsi
   - type: Clothing
@@ -55,7 +59,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 5.325
+    releasePressure: 5.325
     air:
       # 36 minutes with Plasmaman lungs
       volume: 1.5
@@ -74,6 +78,8 @@
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Objects/Tanks/double-emergency.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _EinsteinEngines/Objects/Tanks/double-emergency.rsi
   - type: Clothing
@@ -89,10 +95,10 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 5.325
+    releasePressure: 5.325
     air:
       # 60 minutes with Plasmaman lungs
-      volume: 1.5
+      volume: 2.5 # GraveShift - was 1.5: above the pressure limit, so it exploded soon after spawning
       moles:
         - 0           # oxygen
         - 0           # nitrogen
@@ -108,7 +114,7 @@
   components:
   - type: GasTank
     # 120 minutes with Plasmaman lungs
-    outputPressure: 5.325
+    releasePressure: 5.325
     air:
       # 125.2 minutes with plasmaman lungs
       volume: 5

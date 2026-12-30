@@ -7,8 +7,12 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 0.1 # not zero: the barrier, not the tile's own air, decides
+    muffle: 0
   - type: Transform
     anchored: true
+  - type: Pullable
   - type: Physics
     bodyType: Static
   - type: Sprite
@@ -20,6 +24,8 @@
         shape:
           !type:PhysShapeAabb
             bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - DoorPassable
   - type: Airtight
     noAirWhenFullyAirBlocked: false
   - type: Clickable
@@ -34,8 +40,12 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: VoiceAcousticBarrier # GraveShift - voice acoustics
+    penalty: 0.1 # not zero: the barrier, not the tile's own air, decides
+    muffle: 0
   - type: Transform
     anchored: true
+  - type: Pullable
   - type: Physics
     bodyType: Static
   - type: Sprite
@@ -47,6 +57,8 @@
         shape:
           !type:PhysShapeAabb
             bounds: "-0.48,-0.48,0.48,-0.40"
+        mask:
+        - DoorPassable
   - type: Airtight
     noAirWhenFullyAirBlocked: false
     airBlockedDirection:

@@ -4,19 +4,10 @@
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Plasmaman/organs.rsi
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5 # Not very nutritious
-        - ReagentId: Plasma
-          Quantity: 2.5
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Plasma
-          Quantity: 5
+    - SolutionOrganPlasmaman
+    - SolutionOrganFleshPlasmaman
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:
@@ -40,22 +31,11 @@
     metabolizerTypes: [ Plasmaman ]
   - type: Lung
     alert: LowPlasma
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 5
-        - ReagentId: Plasma
-          Quantity: 2.5
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Plasma
-          Quantity: 5
+    - SolutionOrganPlasmaman
+    - SolutionLung
+    - SolutionOrganFleshPlasmaman
 
 - type: entity
   id: OrganPlasmamanStomach
@@ -65,21 +45,11 @@
   components:
   - type: Metabolizer
     metabolizerTypes: [ Plasmaman ]
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 8
-        - ReagentId: Plasma
-          Quantity: 4
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 8
-        reagents:
-        - ReagentId: Plasma
-          Quantity: 8
+    - SolutionOrganPlasmamanStomach
+    - SolutionStomach50
+    - SolutionOrganFleshPlasmamanStomach
   - type: Extractable
     juiceSolution:
       reagents:
@@ -133,20 +103,7 @@
   parent: [ BasePlasmamanOrgan, OrganHumanBrain ]
   name: plasmaman brain
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: UncookedAnimalProteins #goob
-          Quantity: 5
-        - ReagentId: Plasma
-          Quantity: 2.5
-        - ReagentId: GreyMatter #goob
-          Quantity: 5
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: GreyMatter
-          Quantity: 5
-        - ReagentId: Plasma
-          Quantity: 5
+    - SolutionBrainPlasmaman
+    - SolutionBrainFleshPlasmaman

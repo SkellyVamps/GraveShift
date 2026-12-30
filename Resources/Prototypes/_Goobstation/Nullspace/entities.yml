@@ -30,7 +30,7 @@
       state: r_hand
     - sprite: Mobs/Species/Human/parts.rsi
       state: head_m
-    - sprite: Clothing/Uniforms/Jumpsuit/color.rsi
+    - sprite: Clothing/Uniforms/Jumpsuits/Color/color.rsi
       state: equipped-INNERCLOTHING
       color: "#4a4a4a"
   - type: Physics
@@ -88,7 +88,7 @@
       state: r_hand
     - sprite: Mobs/Species/Human/parts.rsi
       state: head_m
-    - sprite: Clothing/Uniforms/Jumpsuit/clown.rsi
+    - sprite: Clothing/Uniforms/Jumpsuits/Service/clown.rsi
       state: equipped-INNERCLOTHING
     - sprite: Clothing/Shoes/Specific/clown.rsi
       state: equipped-FEET
@@ -155,9 +155,13 @@
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
     drawdepth: Walls
-  - type: IconSmooth
+  - type: IconSmooth # GraveShift - IconSmooth 2.0: solid.rsi now uses official's wall0-13 set, same setup as WallSolid
     key: walls
-    base: solid
+    states:
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ walls ]
+      altMask: [ walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: wall
   - type: Occluder
   - type: Physics
     bodyType: Static

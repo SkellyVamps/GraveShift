@@ -1,3 +1,6 @@
+using System.Linq;
+using Content.Shared.Antag;
+using Content.Shared.Antag.Components;
 using Content.Goobstation.Shared.RoundIntro;
 using Content.Server.Antag.Components;
 using Content.Shared.GameTicking;
@@ -17,6 +20,7 @@ public sealed partial class RoundIntroSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _role = default!;
 
@@ -178,12 +182,13 @@ public sealed partial class RoundIntroSystem : EntitySystem
         var teammates = new List<(EntityUid, RoundIntroCoworker)>();
 
         var query = EntityQueryEnumerator<AntagSelectionComponent, ActiveGameRuleComponent>();
-        while (query.MoveNext(out var selection, out _))
+        while (query.MoveNext(out var rule, out var selection, out _))
         {
-            if (!ContainsMind(selection, mindId))
+            var minds = _antag.GetAntagIdentities((rule, selection)).Select(antag => antag.Item1).ToList();
+            if (!minds.Contains(mindId))
                 continue;
 
-            foreach (var (otherMind, _) in selection.AssignedMinds)
+            foreach (var otherMind in minds)
             {
                 if (teammates.Count >= MaxCoworkers)
                     return teammates;
@@ -199,17 +204,6 @@ public sealed partial class RoundIntroSystem : EntitySystem
         }
 
         return teammates;
-    }
-
-    private static bool ContainsMind(AntagSelectionComponent selection, EntityUid mindId)
-    {
-        foreach (var (assigned, _) in selection.AssignedMinds)
-        {
-            if (assigned == mindId)
-                return true;
-        }
-
-        return false;
     }
 
     private ProtoId<AntagPrototype>? GetAntag(EntityUid mindId)

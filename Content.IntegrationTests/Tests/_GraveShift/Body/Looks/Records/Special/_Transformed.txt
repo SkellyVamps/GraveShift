@@ -1,0 +1,340 @@
+What a creature that keeps its species takes over from another, compared with a bare one. LooksRecord says how to renew this file.
+
+== a Arachnid with the looks of a Abductor
+~ Groin: Mobs/Species/Arachnid/parts.rsi groin_m, #99633DFF
+~ Chest: Mobs/Species/Arachnid/parts.rsi chest_m, #99633DFF
+~ Head: Mobs/Species/Arachnid/parts.rsi head_m, #99633DFF
+~ RArm: Mobs/Species/Arachnid/parts.rsi r_arm, #99633DFF
+~ LArm: Mobs/Species/Arachnid/parts.rsi l_arm, #99633DFF
+~ RLeg: Mobs/Species/Arachnid/parts.rsi r_leg, #99633DFF
+~ LLeg: Mobs/Species/Arachnid/parts.rsi l_leg, #99633DFF
+~ LFoot: Mobs/Species/Arachnid/parts.rsi l_foot, #99633DFF
+~ RFoot: Mobs/Species/Arachnid/parts.rsi r_foot, #99633DFF
+~ LHand: Mobs/Species/Arachnid/parts.rsi l_hand, #99633DFF
+~ RHand: Mobs/Species/Arachnid/parts.rsi r_hand, #99633DFF
+~ ArachnidAppendagesDefault-long_primary: Mobs/Customization/Arachnid/appendages.rsi long_primary, #99633DFF
+~ ArachnidAppendagesDefault-long_secondary: Mobs/Customization/Arachnid/appendages.rsi long_secondary, #99633DFF
+~ ArachnidCheliceraeDownwards-downwards: Mobs/Customization/Arachnid/chelicerae.rsi downwards, #99633DFF
+
+== a BananaMen with the looks of a Arachnid
+~ Groin: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_m, #D8D4DCFF
+~ Chest: _Goobstation/Mobs/Species/BananaMen/parts.rsi chest_m, #D8D4DCFF
+~ Head: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_m, #D8D4DCFF
+
+== a Chitinid with the looks of a BananaMen
+~ Groin: _DV/Mobs/Species/Chitinid/parts.rsi groin_m, #D8D4DCFF
+~ Chest: _DV/Mobs/Species/Chitinid/parts.rsi chest_m, #D8D4DCFF
+~ Head: _DV/Mobs/Species/Chitinid/parts.rsi head_m, #D8D4DCFF
+~ RArm: _DV/Mobs/Species/Chitinid/parts.rsi r_arm, #D8D4DCFF
+~ LArm: _DV/Mobs/Species/Chitinid/parts.rsi l_arm, #D8D4DCFF
+~ RLeg: _DV/Mobs/Species/Chitinid/parts.rsi r_leg, #D8D4DCFF
+~ LLeg: _DV/Mobs/Species/Chitinid/parts.rsi l_leg, #D8D4DCFF
+~ LHand: _DV/Mobs/Species/Chitinid/parts.rsi l_hand, #D8D4DCFF
+~ RHand: _DV/Mobs/Species/Chitinid/parts.rsi r_hand, #D8D4DCFF
+~ LFoot: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #D8D4DCFF
+~ RFoot: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #D8D4DCFF
+~ ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #D8D4DCFF
+~ ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #D8D4DCFF
+
+== a Diona with the looks of a Chitinid
+~ Groin: Mobs/Species/Diona/parts.rsi groin_m, #7F55AAFF
+~ Chest: Mobs/Species/Diona/parts.rsi chest_m, #7F55AAFF
+~ Head: Mobs/Species/Diona/parts.rsi head_m, #7F55AAFF
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
+
+== a Dwarf with the looks of a Diona
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #B27E59FF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #B27E59FF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #B27E59FF
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
+~ RArm: Mobs/Species/Human/parts.rsi r_arm, #B27E59FF
++ WristBraceletArmRight-bracelet_arm_r: Mobs/Customization/wrist.rsi bracelet_arm_r, #AA1111FF [over RArm]
+~ LArm: Mobs/Species/Human/parts.rsi l_arm, #B27E59FF
+~ RLeg: Mobs/Species/Human/parts.rsi r_leg, #B27E59FF
+~ LLeg: Mobs/Species/Human/parts.rsi l_leg, #B27E59FF
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers, #AA1111FF [over LLeg]
++ UndergarmentTopBinder-binder: Mobs/Customization/undergarments.rsi binder, #AA1111FF [over UndergarmentBottomBoxers-boxers]
+~ LFoot: Mobs/Species/Human/parts.rsi l_foot, #B27E59FF
+~ RFoot: Mobs/Species/Human/parts.rsi r_foot, #B27E59FF
+~ LHand: Mobs/Species/Human/parts.rsi l_hand, #B27E59FF
+~ RHand: Mobs/Species/Human/parts.rsi r_hand, #B27E59FF
++ WristBraceletRight-bracelet_r: Mobs/Customization/wrist.rsi bracelet_r, #AA1111FF [over RHand]
+
+== a Felinid with the looks of a Dwarf
++ WFMeridianHeadDoubleHalo-double_halo_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories_32x48.rsi double_halo_BEHIND, #AA1111FF [over nothing]
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #99633DFF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #99633DFF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #99633DFF
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
++ RMCUnderwearBriefs-c_briefs: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi c_briefs, #99633DFF [over LLeg]
++ RMCUndershirtClassic-c_classic: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/undershirt.rsi c_classic, #99633DFF [over RMCUnderwearBriefs-c_briefs]
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
+- FelinidEarsBasic-basic_outer: Nyanotrasen/Mobs/Customization/felinid_ears.rsi basic_outer, #99633DFF
+- FelinidEarsBasic-basic_inner: Nyanotrasen/Mobs/Customization/felinid_ears.rsi basic_inner, #99633DFF
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF [over CyberLimbsMarkingBishopRHand-r_hand]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FaceBindi-bindi]
++ EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF [over HumanFacialHair3oclock-3oclock]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over EarringsBangleLeft-bangle_l]
++ WFMeridianHeadDoubleHalo-double_halo: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/accessories_32x48.rsi double_halo, #AA1111FF [over ADTAllShavedFemale-shaved_female]
+
+== a Feroxi with the looks of a Felinid
+~ Chest: _Goobstation/Mobs/Species/Feroxi/parts.rsi chest_m, #99633DFF
+~ Groin: _Goobstation/Mobs/Species/Feroxi/parts.rsi groin_m, #99633DFF
+~ Head: _Goobstation/Mobs/Species/Feroxi/parts.rsi head_m, #99633DFF
+~ FeroxiSnout-feroxi-snout: _Goobstation/Mobs/Customization/Feroxi/snout_markings.rsi feroxi-snout, #99633DFF
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
+~ RArm: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_arm, #99633DFF
+~ LArm: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_arm, #99633DFF
+~ RLeg: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_leg, #99633DFF
+~ LLeg: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_leg, #99633DFF
+~ LHand: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_hand, #99633DFF
+~ RHand: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_hand, #99633DFF
+~ LFoot: _Goobstation/Mobs/Species/Feroxi/parts.rsi l_foot, #99633DFF
+~ RFoot: _Goobstation/Mobs/Species/Feroxi/parts.rsi r_foot, #99633DFF
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over RFoot]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over HumanFacialHair3oclock-3oclock]
+~ FeroxiEars-feroxi-ears: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi feroxi-ears, #99633DFF
+~ FeroxiEars-feroxi-ears-inner: _Goobstation/Mobs/Customization/Feroxi/ear_markings.rsi feroxi-ears-inner, #99633DFF
+~ FeroxiTailAndDorsal-feroxi-tail: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi feroxi-tail, #99633DFF
+~ FeroxiTailAndDorsal-feroxi-dorsal: _Goobstation/Mobs/Customization/Feroxi/tail_markings.rsi feroxi-dorsal, #99633DFF
+
+== a Gingerbread with the looks of a Feroxi
+~ Groin: Mobs/Species/Gingerbread/parts.rsi groin_m, #B27E59FF
+~ Chest: Mobs/Species/Gingerbread/parts.rsi chest_m, #B27E59FF
+~ Head: Mobs/Species/Gingerbread/parts.rsi head_m, #B27E59FF
+~ RArm: Mobs/Species/Gingerbread/parts.rsi r_arm, #B27E59FF
+~ LArm: Mobs/Species/Gingerbread/parts.rsi l_arm, #B27E59FF
+~ RLeg: Mobs/Species/Gingerbread/parts.rsi r_leg, #B27E59FF
+~ LLeg: Mobs/Species/Gingerbread/parts.rsi l_leg, #B27E59FF
+~ LFoot: Mobs/Species/Gingerbread/parts.rsi l_foot, #B27E59FF
+~ RFoot: Mobs/Species/Gingerbread/parts.rsi r_foot, #B27E59FF
+~ LHand: Mobs/Species/Gingerbread/parts.rsi l_hand, #B27E59FF
+~ RHand: Mobs/Species/Gingerbread/parts.rsi r_hand, #B27E59FF
+
+== a Harpy with the looks of a Gingerbread
+~ Groin: _DV/Mobs/Species/Harpy/parts.rsi groin_m, #99633DFF
+~ Chest: _DV/Mobs/Species/Harpy/parts.rsi chest_m, #99633DFF
+~ Head: _DV/Mobs/Species/Harpy/parts.rsi head_m, #99633DFF
++ EarringsCrystalBasicLeft-crystal_tone_1_l: Mobs/Customization/earrings.rsi crystal_tone_1_l, #AA1111FF [over RHand]
++ EarringsCrystalBasicLeft-crystal_tone_2_l: Mobs/Customization/earrings.rsi crystal_tone_2_l, #11AA11FF [over EarringsCrystalBasicLeft-crystal_tone_1_l]
+
+== a Human with the looks of a Harpy
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #99633DFF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #99633DFF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #99633DFF
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over TattooEyeLeftGlowy-tattoo_eye_l]
++ UnderwearBriefs-briefs: Mobs/Customization/underwear.rsi briefs, #AA1111FF [over LLeg]
++ UndershirtBinder-binder: Mobs/Customization/undershirt.rsi binder, #AA1111FF [over UnderwearBriefs-briefs]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over RHand]
++ PointyEarsLarge-pointy_ears_large: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_large, #99633DFF [over HumanFacialHair3oclock-3oclock]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over PointyEarsLarge-pointy_ears_large]
+
+== a Hydrakin with the looks of a Human
+~ Chest: _Obelisk/Mobs/Species/Hydrakin/parts.rsi chest_m, #99633DFF
+~ Head: _Obelisk/Mobs/Species/Hydrakin/parts.rsi head_m, #99633DFF
+~ RArm: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_arm, #99633DFF
+~ LArm: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_arm, #99633DFF
+~ RLeg: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_leg, #99633DFF
+~ LLeg: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_leg, #99633DFF
+~ LFoot: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_foot, #99633DFF
+~ RFoot: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_foot, #99633DFF
+~ LHand: _Obelisk/Mobs/Species/Hydrakin/parts.rsi l_hand, #99633DFF
+~ RHand: _Obelisk/Mobs/Species/Hydrakin/parts.rsi r_hand, #99633DFF
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over RHand]
+~ HydrakinEarsDefault-ears_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi ears_default, #99633DFF
+~ HydrakinTailDefault-tail_default: _Obelisk/Mobs/Customization/hydrakin_parts.rsi tail_default, #99633DFF
+
+== a IPC with the looks of a Hydrakin
+no difference
+
+== a Kobold with the looks of a IPC
+~ Head: Mobs/Animals/kobold.rsi head_m, #7F55AAFF
+~ Chest: Mobs/Animals/kobold.rsi chest_m, #7F55AAFF
+~ Groin: Mobs/Animals/kobold.rsi groin_m, #7F55AAFF
+
+== a Monkey with the looks of a Kobold
+~ Chest: Mobs/Animals/monkey.rsi chest_m, #7F55AAFF
+~ Groin: Mobs/Animals/monkey.rsi groin_m, #7F55AAFF
+~ Head: Mobs/Animals/monkey.rsi head_m, #7F55AAFF
+
+== a Moth with the looks of a Monkey
+~ Groin: Mobs/Species/Moth/parts.rsi groin_m, #7F55AAFF
+~ Chest: Mobs/Species/Moth/parts.rsi chest_m, #7F55AAFF
+~ Head: Mobs/Species/Moth/parts.rsi head_m, #7F55AAFF
+
+== a Oni with the looks of a Moth
+~ Groin: Mobs/Species/Human/parts.rsi groin_m, #7F55AAFF
+~ Chest: Mobs/Species/Human/parts.rsi chest_m, #7F55AAFF
+~ Head: Mobs/Species/Human/parts.rsi head_m, #7F55AAFF
++ CyberLimbsMarkingBishopRArm-r_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-primary, #AA1111FF [over RArm]
++ CyberLimbsMarkingBishopRArm-r_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-secondary, #11AA11FF [over CyberLimbsMarkingBishopRArm-r_arm-primary]
++ CyberLimbsMarkingBishopRArm-r_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-tertiary, #1111AAFF [over CyberLimbsMarkingBishopRArm-r_arm-secondary]
++ CyberLimbsMarkingBishopLArm-l_arm-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-primary, #AA1111FF [over LArm]
++ CyberLimbsMarkingBishopLArm-l_arm-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-secondary, #11AA11FF [over CyberLimbsMarkingBishopLArm-l_arm-primary]
++ CyberLimbsMarkingBishopLArm-l_arm-tertiary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-tertiary, #1111AAFF [over CyberLimbsMarkingBishopLArm-l_arm-secondary]
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
+
+== a Plasmaman with the looks of a Oni
+no difference
+
+== a Reptilian with the looks of a Plasmaman
+~ Groin: Mobs/Species/Reptilian/parts.rsi groin_m, #7F55AAFF
+~ Chest: Mobs/Species/Reptilian/parts.rsi chest_m, #7F55AAFF
+~ Head: Mobs/Species/Reptilian/parts.rsi head_m, #7F55AAFF
+
+== a Resomi with the looks of a Reptilian
+~ Groin: _Floofstation/Mobs/Species/Resomi/parts.rsi groin_m, #7F55AAFF
+~ Chest: _Floofstation/Mobs/Species/Resomi/parts.rsi chest_m, #7F55AAFF
+~ Head: _Floofstation/Mobs/Species/Resomi/parts.rsi head_m, #7F55AAFF
+
+== a Rodentia with the looks of a Resomi
+~ Groin: _DV/Mobs/Species/Rodentia/parts.rsi groin_m, #7F55AAFF
+~ Chest: _DV/Mobs/Species/Rodentia/parts.rsi chest_m, #7F55AAFF
+~ Head: _DV/Mobs/Species/Rodentia/parts.rsi head_m, #7F55AAFF
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over RFoot]
+
+== a Scurret with the looks of a Rodentia
+no difference
+
+== a Shadow with the looks of a Scurret
+~ Groin: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi groin_m, #B27E59FF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi chest_m, #B27E59FF
+~ Head: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi head_m, #B27E59FF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi r_arm, #B27E59FF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi l_arm, #B27E59FF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi r_leg, #B27E59FF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi l_leg, #B27E59FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi l_foot, #B27E59FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi r_foot, #B27E59FF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi l_hand, #B27E59FF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi r_hand, #B27E59FF
+
+== a Shadowkin with the looks of a Shadow
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #99633DFF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #99633DFF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #99633DFF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #99633DFF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #99633DFF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #99633DFF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #99633DFF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #99633DFF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #99633DFF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #99633DFF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #99633DFF
+~ EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #99633DFF
+~ TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #99633DFF
+
+== a Shadowling with the looks of a Shadowkin
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi groin_m, #B27E59FF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi chest_m, #B27E59FF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi head_m, #B27E59FF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi r_arm, #B27E59FF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi l_arm, #B27E59FF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi r_leg, #B27E59FF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi l_leg, #B27E59FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi l_foot, #B27E59FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi r_foot, #B27E59FF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi l_hand, #B27E59FF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi r_hand, #B27E59FF
+
+== a Skeleton with the looks of a Shadowling
+~ Groin: Mobs/Species/Skeleton/parts.rsi groin_m, #DCD8D4FF
+~ Chest: Mobs/Species/Skeleton/parts.rsi chest_m, #DCD8D4FF
+~ Head: Mobs/Species/Skeleton/parts.rsi head_m, #DCD8D4FF
+~ RArm: Mobs/Species/Skeleton/parts.rsi r_arm, #DCD8D4FF
+~ LArm: Mobs/Species/Skeleton/parts.rsi l_arm, #DCD8D4FF
+~ RLeg: Mobs/Species/Skeleton/parts.rsi r_leg, #DCD8D4FF
+~ LLeg: Mobs/Species/Skeleton/parts.rsi l_leg, #DCD8D4FF
+~ LFoot: Mobs/Species/Skeleton/parts.rsi l_foot, #DCD8D4FF
+~ RFoot: Mobs/Species/Skeleton/parts.rsi r_foot, #DCD8D4FF
+~ LHand: Mobs/Species/Skeleton/parts.rsi l_hand, #DCD8D4FF
+~ RHand: Mobs/Species/Skeleton/parts.rsi r_hand, #DCD8D4FF
+
+== a SlimePerson with the looks of a Skeleton
+~ Groin: Mobs/Species/Slime/parts.rsi groin_m, #D8D4DCFF
+~ Chest: Mobs/Species/Slime/parts.rsi chest_m, #D8D4DCFF
+~ Head: Mobs/Species/Slime/parts.rsi head_m, #D8D4DCFF
+~ RArm: Mobs/Species/Slime/parts.rsi r_arm, #D8D4DCFF
+~ LArm: Mobs/Species/Slime/parts.rsi l_arm, #D8D4DCFF
+~ RLeg: Mobs/Species/Slime/parts.rsi r_leg, #D8D4DCFF
+~ LLeg: Mobs/Species/Slime/parts.rsi l_leg, #D8D4DCFF
+~ LFoot: Mobs/Species/Slime/parts.rsi l_foot, #D8D4DCFF
+~ RFoot: Mobs/Species/Slime/parts.rsi r_foot, #D8D4DCFF
+~ LHand: Mobs/Species/Slime/parts.rsi l_hand, #D8D4DCFF
+~ RHand: Mobs/Species/Slime/parts.rsi r_hand, #D8D4DCFF
+
+== a Synth with the looks of a SlimePerson
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AABF [over RHand]
+
+== a Tajaran with the looks of a Synth
+~ Groin: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_m, #AA9455FF
+~ Chest: _Goobstation/Mobs/Species/Tajaran/parts.rsi chest_m, #AA9455FF
+~ Head: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_m, #AA9455FF
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over RHand]
+
+== a Vox with the looks of a Tajaran
+~ Groin: Mobs/Species/Vox/parts.rsi groin_m, #8C7A46FF
+~ Chest: Mobs/Species/Vox/parts.rsi chest_m, #8C7A46FF
+~ Head: Mobs/Species/Vox/parts.rsi head, #8C7A46FF
+~ RArm: Mobs/Species/Vox/parts.rsi r_arm, #8C7A46FF
+~ LArm: Mobs/Species/Vox/parts.rsi l_arm, #8C7A46FF
+~ RLeg: Mobs/Species/Vox/parts.rsi r_leg, #8C7A46FF
+~ LLeg: Mobs/Species/Vox/parts.rsi l_leg, #8C7A46FF
+~ LFoot: Mobs/Species/Vox/parts.rsi l_foot, #8C7A46FF
+~ RFoot: Mobs/Species/Vox/parts.rsi r_foot, #8C7A46FF
+~ LHand: Mobs/Species/Vox/parts.rsi l_hand, #8C7A46FF
+~ RHand: Mobs/Species/Vox/parts.rsi r_hand, #8C7A46FF
+
+== a Vulpkanin with the looks of a Vox
+~ Groin: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_m, #644386FF
+~ Chest: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi chest_m, #644386FF
+~ Head: _GraveShift/Mobs/Species/Vulpkanin/head.rsi head, #644386FF
+~ RArm: Mobs/Species/Vulpkanin/parts.rsi r_arm, #644386FF
+~ LArm: Mobs/Species/Vulpkanin/parts.rsi l_arm, #644386FF
+~ RLeg: Mobs/Species/Vulpkanin/parts.rsi r_leg, #644386FF
+~ LLeg: Mobs/Species/Vulpkanin/parts.rsi l_leg, #644386FF
+~ LHand: Mobs/Species/Vulpkanin/parts.rsi l_hand, #644386FF
+~ RHand: Mobs/Species/Vulpkanin/parts.rsi r_hand, #644386FF
+~ LFoot: Mobs/Species/Vulpkanin/parts.rsi l_foot, #644386FF
+~ RFoot: Mobs/Species/Vulpkanin/parts.rsi r_foot, #644386FF
+~ VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #644386FF
+~ VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #644386FF
+~ VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #644386FF
+~ VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #644386FF
+
+== a Yowie with the looks of a Vulpkanin
+~ Groin: _Goobstation/Mobs/Species/Yowie/parts.rsi groin_m, #D8D4DCFF
+~ Chest: _Goobstation/Mobs/Species/Yowie/parts.rsi chest_m, #D8D4DCFF
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF [over Chest]
+~ Head: _Goobstation/Mobs/Species/Yowie/parts.rsi head_m, #D8D4DCFF
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF [over RHand]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FaceBindi-bindi]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over HumanFacialHair3oclock-3oclock]
+
+== a Abductor with the looks of a Yowie
+~ Groin: _Shitmed/Mobs/Species/Abductor/parts.rsi groin, #FFEFCCFF
+~ Chest: _Shitmed/Mobs/Species/Abductor/parts.rsi chest, #FFEFCCFF
+~ Head: _Shitmed/Mobs/Species/Abductor/parts.rsi head, #FFEFCCFF
+~ RArm: _Shitmed/Mobs/Species/Abductor/parts.rsi r_arm, #FFEFCCFF
+~ LArm: _Shitmed/Mobs/Species/Abductor/parts.rsi l_arm, #FFEFCCFF
+~ RLeg: _Shitmed/Mobs/Species/Abductor/parts.rsi r_leg, #FFEFCCFF
+~ LLeg: _Shitmed/Mobs/Species/Abductor/parts.rsi l_leg, #FFEFCCFF
+~ LFoot: _Shitmed/Mobs/Species/Abductor/parts.rsi l_foot, #FFEFCCFF
+~ RFoot: _Shitmed/Mobs/Species/Abductor/parts.rsi r_foot, #FFEFCCFF
+~ LHand: _Shitmed/Mobs/Species/Abductor/parts.rsi l_hand, #FFEFCCFF
+~ RHand: _Shitmed/Mobs/Species/Abductor/parts.rsi r_hand, #FFEFCCFF

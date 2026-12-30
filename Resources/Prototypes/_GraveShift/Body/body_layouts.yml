@@ -1,0 +1,3329 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The limbs, organs and slots of every body. The names in "organs" and "relationships" are official's organ categories.
+# After a change run Tools/_GraveShift/write_initial_bodies.py, which writes initial_bodies.yml from this.
+# Ears and appendix do nothing yet, see InertOrganComponent.
+
+- type: bodyLayout
+  id: Animal
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Mouse
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganMouseStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    EggSack: OrganMouseEggSack
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys, EggSack ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, egg_sack: EggSack }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Bloodsucker
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganBloodsuckerHeart
+    Groin: GroinAnimal
+    Stomach: OrganBloodsuckerStomach
+    Liver: OrganBloodsuckerLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+# Official fills the cak and the bread dog from a table. Here the same organs (Body/Animals/dishes.yml) are given like all others.
+- type: bodyLayout
+  id: Cak
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganCakLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganCakStomach
+    Liver: OrganCakLiver
+    Kidneys: OrganCakKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: BreadDog
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganBreadDogLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganBreadDogStomach
+    Liver: OrganBreadDogLiver
+    Kidneys: OrganBreadDogKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: AnimalHemocyanin
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganArachnidHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: AnimalNymphBrain
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Brain: OrganDionaBrain
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs, Brain ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs, brain: Brain }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: AnimalNymphLungs
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganDionaLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: AnimalNymphStomach
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganDionaStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+# Two organs may not share a slotId, so the second stomach has a prototype of its own.
+- type: bodyLayout
+  id: AnimalRuminant
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalRuminantStomach
+    Stomach2: OrganAnimalRuminantStomach2
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys, Stomach2 ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, stomach2: Stomach2 }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Slimes
+  root: Torso
+  organs:
+    Torso: ChestSlime
+    Core: SentientSlimesCore
+    Lungs: OrganSlimesLungs
+    Groin: GroinSlime
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Lungs, Core ]
+    Groin: [ Legs ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, core: Core }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: XenobioSlimes
+  root: Torso
+  organs:
+    Torso: ChestSlime
+    Core: XenobioSentientSlimesCore
+    Lungs: OrganSlimesLungs
+    Groin: GroinSlime
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Lungs, Core ]
+    Groin: [ Legs ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, core: Core }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Mothroach
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganMothStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: SmartCorgi
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Brain: OrganHumanBrain
+    Lungs: OrganAnimalLungs
+    Stomach2: OrganAnimalStomach
+    Liver2: OrganAnimalLiver
+    Heart: OrganAnimalHeart
+    Kidneys2: OrganAnimalKidneys
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    HandRight: RightHandSmartCorgi
+    HandLeft: LeftHandSmartCorgi
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, HandRight, HandLeft, Heart, Lungs, Brain, Stomach2, Liver2, Kidneys2 ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right hand: { category: HandRight, type: Hand, side: Right }
+        left hand: { category: HandLeft, type: Hand, side: Left }
+      organs: { heart: Heart, lungs: Lungs, brain: Brain, stomach: Stomach2, liver: Liver2, kidneys: Kidneys2 }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Aghost
+  root: Torso
+  organs:
+    Torso: ChestHuman
+    ArmRight: RightArmHuman
+    ArmLeft: LeftArmHuman
+    HandRight: RightHandHuman
+    HandLeft: LeftHandHuman
+  relationships:
+    Torso: [ ArmRight, ArmLeft ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+
+- type: bodyLayout
+  id: Arachnid
+  root: Torso
+  organs:
+    Torso: ChestArachnid
+    Heart: OrganArachnidHeart
+    Lungs: OrganArachnidLungs
+    Stomach2: OrganArachnidStomach
+    Liver2: OrganArachnidLiver
+    Kidneys2: OrganArachnidKidneys
+    ArmRight: RightArmArachnid
+    ArmLeft: LeftArmArachnid
+    Head: HeadArachnid
+    Brain: OrganHumanBrain
+    Eyes: OrganArachnidEyes
+    Tongue: OrganArachnidTongue
+    Ears: OrganArachnidEars
+    Groin: GroinArachnid
+    Stomach: OrganArachnidStomach
+    Liver: OrganArachnidLiver
+    Kidneys: OrganArachnidKidneys
+    Butt: Butt
+    Appendix: OrganArachnidAppendix
+    HandRight: RightHandArachnid
+    HandLeft: LeftHandArachnid
+    LegRight: RightLegArachnid
+    LegLeft: LeftLegArachnid
+    FootRight: RightFootArachnid
+    FootLeft: LeftFootArachnid
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Stomach2, Liver2, Kidneys2 ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, stomach: Stomach2, liver: Liver2, kidneys: Kidneys2 }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Bot
+  root: ArmLeft
+  organs:
+    ArmLeft: LeftArmBorg
+  slots:
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+
+# It's like a medibot or a cleanbot except it has two arms to hug :)
+- type: bodyLayout
+  id: HugBot
+  root: Torso
+  organs:
+    Torso: TorsoBorg
+    ArmRight: RightArmBorg
+    ArmLeft: LeftArmBorg
+    HandRight: RightHandHuman
+    HandLeft: LeftHandHuman
+  relationships:
+    Torso: [ ArmRight, ArmLeft ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+  slots:
+    Torso:
+      limbs:
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+
+- type: bodyLayout
+  id: Diona
+  root: Torso
+  organs:
+    Torso: ChestDiona
+    Lungs: OrganDionaLungsNymph
+    ArmRight: RightArmDiona
+    ArmLeft: LeftArmDiona
+    Groin: GroinDiona
+    Stomach: OrganDionaStomachNymph
+    Head: HeadDiona
+    Brain: OrganDionaBrainNymph
+    HandRight: RightHandDiona
+    HandLeft: LeftHandDiona
+    LegRight: RightLegDiona
+    LegLeft: LeftLegDiona
+    FootRight: RightFootDiona
+    FootLeft: LeftFootDiona
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach ]
+    Head: [ Brain ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Dwarf
+  root: Torso
+  organs:
+    Torso: ChestDwarf
+    Heart: OrganDwarfHeart
+    Lungs: OrganHumanLungs
+    ArmRight: RightArmDwarf
+    ArmLeft: LeftArmDwarf
+    Groin: GroinDwarf
+    Stomach: OrganDwarfStomach
+    Liver: OrganDwarfLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Appendix: OrganHumanAppendix
+    Head: HeadDwarf
+    Brain: OrganHumanBrain
+    Eyes: OrganDwarfEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
+    HandRight: RightHandDwarf
+    HandLeft: LeftHandDwarf
+    LegRight: RightLegDwarf
+    LegLeft: LeftLegDwarf
+    FootRight: RightFootDwarf
+    FootLeft: LeftFootDwarf
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Gingerbread
+  root: Torso
+  organs:
+    Torso: ChestGingerbread
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    ArmRight: RightArmGingerbread
+    ArmLeft: LeftArmGingerbread
+    Groin: GroinGingerbread
+    Stomach: OrganHumanStomach
+    Liver: OrganHumanLiver
+    Kidneys: OrganHumanKidneys
+    Appendix: OrganHumanAppendix
+    Head: HeadGingerbread
+    Brain: OrganHumanBrain
+    Eyes: OrganGingerbreadEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
+    HandRight: RightHandGingerbread
+    HandLeft: LeftHandGingerbread
+    LegRight: RightLegGingerbread
+    LegLeft: LeftLegGingerbread
+    FootRight: RightFootGingerbread
+    FootLeft: LeftFootGingerbread
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, appendix: Appendix }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Human
+  root: Torso
+  organs:
+    Torso: ChestHuman
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinHuman
+    Stomach: OrganHumanStomach
+    Liver: OrganHumanLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Appendix: OrganHumanAppendix
+    ArmRight: RightArmHuman
+    ArmLeft: LeftArmHuman
+    Head: HeadHuman
+    Brain: OrganHumanBrain
+    Eyes: OrganHumanEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganHumanEars
+    LegRight: RightLegHuman
+    LegLeft: LeftLegHuman
+    HandRight: RightHandHuman
+    HandLeft: LeftHandHuman
+    FootRight: RightFootHuman
+    FootLeft: LeftFootHuman
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Moth
+  root: Torso
+  organs:
+    Torso: ChestMoth
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    ArmRight: RightArmMoth
+    ArmLeft: LeftArmMoth
+    Groin: GroinMoth
+    Stomach: OrganMothStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Appendix: OrganMothAppendix
+    Head: HeadMoth
+    Brain: OrganHumanBrain
+    Eyes: OrganMothEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganMothEars
+    HandRight: RightHandMoth
+    HandLeft: LeftHandMoth
+    LegRight: RightLegMoth
+    LegLeft: LeftLegMoth
+    FootRight: RightFootMoth
+    FootLeft: LeftFootMoth
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Primate
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Hands: HandsAnimal
+    Legs: LegsAnimal
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Head: HeadAnimal
+    Brain: OrganHumanBrain
+    Eyes: OrganHumanEyes
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Hands, Legs, Head, Heart, Lungs ]
+    Legs: [ Feet ]
+    Groin: [ Stomach, Liver, Kidneys ]
+    Head: [ Brain, Eyes ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        hands: { category: Hands, type: Hand }
+        legs: { category: Legs, type: Leg }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+
+- type: bodyLayout
+  id: Rat
+  root: Torso
+  organs:
+    Torso: ChestRat
+    Lungs: OrganRatLungs
+    Stomach: OrganRatStomach
+    Liver: OrganAnimalLiver
+    Heart: OrganAnimalHeart
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Legs, Heart, Lungs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        legs: { category: Legs, type: Leg }
+      organs: { heart: Heart, lungs: Lungs, stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Reptilian
+  root: Torso
+  organs:
+    Torso: ChestReptilian
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    ArmRight: RightArmReptilian
+    ArmLeft: LeftArmReptilian
+    Groin: GroinReptilian
+    Stomach: OrganReptilianStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Appendix: OrganReptilianAppendix
+    Head: HeadReptilian
+    Brain: OrganHumanBrain
+    Eyes: OrganReptilianEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganReptilianEars
+    HandRight: RightHandReptilian
+    HandLeft: LeftHandReptilian
+    LegRight: RightLegReptilian
+    LegLeft: LeftLegReptilian
+    FootRight: RightFootReptilian
+    FootLeft: LeftFootReptilian
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Skeleton
+  root: Torso
+  organs:
+    Torso: ChestSkeleton
+    ArmRight: RightArmSkeleton
+    ArmLeft: LeftArmSkeleton
+    Head: HeadSkeleton
+    Groin: GroinSkeleton
+    HandRight: RightHandSkeleton
+    HandLeft: LeftHandSkeleton
+    LegRight: RightLegSkeleton
+    LegLeft: LeftLegSkeleton
+    FootRight: RightFootSkeleton
+    FootLeft: LeftFootSkeleton
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Slime
+  root: Torso
+  organs:
+    Torso: ChestSlime
+    Lungs: OrganSlimeLungs
+    ArmRight: RightArmSlime
+    ArmLeft: LeftArmSlime
+    Groin: GroinSlime
+    Core: SentientSlimeCore
+    Head: HeadSlime
+    HandRight: RightHandSlime
+    HandLeft: LeftHandSlime
+    LegRight: RightLegSlime
+    LegLeft: LeftLegSlime
+    FootRight: RightFootSlime
+    FootLeft: LeftFootSlime
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Core ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, core: Core }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Vox
+  root: Torso
+  organs:
+    Torso: ChestVox
+    Heart: OrganVoxHeart
+    Lungs: OrganVoxLungs
+    ArmRight: RightArmVox
+    ArmLeft: LeftArmVox
+    Groin: GroinVox
+    Stomach: OrganVoxStomach
+    Liver: OrganVoxLiver
+    Kidneys: OrganVoxKidneys
+    Butt: Butt
+    Appendix: OrganVoxAppendix
+    Head: HeadVox
+    Brain: OrganHumanBrain
+    Eyes: OrganVoxEyes
+    Tongue: OrganVoxTongueA
+    Ears: OrganVoxEars
+    HandRight: RightHandVox
+    HandLeft: LeftHandVox
+    LegRight: RightLegVox
+    LegLeft: LeftLegVox
+    FootRight: RightFootVox
+    FootLeft: LeftFootVox
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Felinid
+  root: Torso
+  organs:
+    Torso: ChestFelinid
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    ArmRight: RightArmFelinid
+    ArmLeft: LeftArmFelinid
+    Groin: GroinFelinid
+    Stomach: OrganVulpkaninStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Head: HeadFelinid
+    Brain: OrganHumanBrain
+    Eyes: OrganFelinidEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganFelinidEars
+    HandRight: RightHandFelinid
+    HandLeft: LeftHandFelinid
+    LegRight: RightLegFelinid
+    LegLeft: LeftLegFelinid
+    FootRight: RightFootFelinid
+    FootLeft: LeftFootFelinid
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Synth
+  root: Torso
+  organs:
+    Torso: ChestSynth
+    Heart: OrganSynthHeart
+    Lungs: OrganSynthLungs
+    Battery: OrganSynthPowerCell
+    Groin: GroinSynth
+    Stomach: OrganSynthStomach
+    Liver: OrganSynthLiver
+    Kidneys: OrganSynthKidneys
+    Appendix: OrganSynthAppendix
+    ArmRight: RightArmSynth
+    ArmLeft: LeftArmSynth
+    Head: HeadSynth
+    Brain: OrganSynthBrain
+    Eyes: OrganSynthEyes
+    Tongue: OrganSynthTongue
+    Ears: OrganSynthEars
+    LegRight: RightLegSynth
+    LegLeft: LeftLegSynth
+    HandRight: RightHandSynth
+    HandLeft: LeftHandSynth
+    FootRight: RightFootSynth
+    FootLeft: LeftFootSynth
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs, Battery ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Appendix ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, battery: Battery }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, appendix: Appendix }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Chitinid
+  root: Torso
+  organs:
+    Torso: ChestChitinid
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinChitinid
+    Stomach: OrganChitinidStomach
+    Liver: OrganChitinidLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmChitinid
+    ArmLeft: LeftArmChitinid
+    Head: HeadChitinid
+    Brain: OrganHumanBrain
+    Eyes: OrganChitinidEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegChitinid
+    LegLeft: LeftLegChitinid
+    HandRight: RightHandChitinid
+    HandLeft: LeftHandChitinid
+    FootRight: RightFootChitinid
+    FootLeft: LeftFootChitinid
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Feroxi
+  root: Torso
+  organs:
+    Torso: ChestFeroxi
+    Heart: OrganAnimalHeart
+    Lungs: OrganFeroxiLungs
+    Groin: GroinFeroxi
+    Stomach: OrganFeroxiStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmFeroxi
+    ArmLeft: LeftArmFeroxi
+    Head: HeadFeroxi
+    Brain: OrganHumanBrain
+    Eyes: OrganFeroxiEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegFeroxi
+    LegLeft: LeftLegFeroxi
+    HandRight: RightHandFeroxi
+    HandLeft: LeftHandFeroxi
+    FootRight: RightFootFeroxi
+    FootLeft: LeftFootFeroxi
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Harpy
+  root: Torso
+  organs:
+    Torso: ChestHarpy
+    Heart: OrganHumanHeart
+    Lungs: OrganHarpyLungs
+    Groin: GroinHarpy
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Butt: Butt
+    ArmRight: RightArmHarpy
+    ArmLeft: LeftArmHarpy
+    Head: HeadHarpy
+    Brain: OrganHumanBrain
+    Eyes: OrganHarpyEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegHarpy
+    LegLeft: LeftLegHarpy
+    HandRight: RightHandHarpy
+    HandLeft: LeftHandHarpy
+    FootRight: RightFootHarpy
+    FootLeft: LeftFootHarpy
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Oni
+  root: Torso
+  organs:
+    Torso: ChestOni
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinOni
+    Stomach: OrganOniStomach
+    Liver: OrganOniLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmOni
+    ArmLeft: LeftArmOni
+    Head: HeadOni
+    Brain: OrganHumanBrain
+    Eyes: OrganOniEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegOni
+    LegLeft: LeftLegOni
+    HandRight: RightHandOni
+    HandLeft: LeftHandOni
+    FootRight: RightFootOni
+    FootLeft: LeftFootOni
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Rodentia
+  root: Torso
+  organs:
+    Torso: ChestRodentia
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinRodentia
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmRodentia
+    ArmLeft: LeftArmRodentia
+    Head: HeadRodentia
+    Brain: OrganHumanBrain
+    Eyes: OrganRodentiaEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegRodentia
+    LegLeft: LeftLegRodentia
+    HandRight: RightHandRodentia
+    HandLeft: LeftHandRodentia
+    FootRight: RightFootRodentia
+    FootLeft: LeftFootRodentia
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Vulpkanin
+  root: Torso
+  organs:
+    Torso: ChestVulpkanin
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinVulpkanin
+    Stomach: OrganVulpkaninStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    Appendix: OrganVulpkaninAppendix
+    ArmRight: RightArmVulpkanin
+    ArmLeft: LeftArmVulpkanin
+    Head: HeadVulpkanin
+    Brain: OrganHumanBrain
+    Eyes: OrganVulpkaninEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganVulpkaninEars
+    LegRight: RightLegVulpkanin
+    LegLeft: LeftLegVulpkanin
+    HandRight: RightHandVulpkanin
+    HandLeft: LeftHandVulpkanin
+    FootRight: RightFootVulpkanin
+    FootLeft: LeftFootVulpkanin
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Squackroach
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganHarpyLungs
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Heart: OrganAnimalHeart
+    Kidneys: OrganAnimalKidneys
+  relationships:
+    Torso: [ Heart, Lungs, Stomach, Liver, Kidneys ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs, stomach: Stomach, liver: Liver, kidneys: Kidneys }
+
+- type: bodyLayout
+  id: IPC
+  root: Torso
+  organs:
+    Torso: ChestIPC
+    Posbrain: PositronicBrain
+    Pump: OrganIPCPump
+    ArmRight: RightArmIPC
+    ArmLeft: LeftArmIPC
+    Groin: GroinIPC
+    Head: HeadIPC
+    Eyes: OrganIPCEyes
+    Tongue: OrganIPCTongue
+    Ears: OrganIPCEars
+    HandRight: RightHandIPC
+    HandLeft: LeftHandIPC
+    LegRight: RightLegIPC
+    LegLeft: LeftLegIPC
+    FootRight: RightFootIPC
+    FootLeft: LeftFootIPC
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Posbrain, Pump ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft ]
+    Head: [ Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { posbrain: Posbrain, pump: Pump }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Plasmaman
+  root: Torso
+  organs:
+    Torso: ChestPlasmaman
+    Heart: OrganPlasmamanHeart
+    Lungs: OrganPlasmamanLungs
+    ArmRight: RightArmPlasmaman
+    ArmLeft: LeftArmPlasmaman
+    Groin: GroinPlasmaman
+    Stomach: OrganPlasmamanStomach
+    Liver: OrganPlasmamanLiver
+    Kidneys: OrganPlasmamanKidneys
+    Butt: Butt
+    Head: HeadPlasmaman
+    Brain: OrganPlasmamanBrain
+    Eyes: OrganPlasmamanEyes
+    Tongue: OrganPlasmamanTongue
+    HandRight: RightHandPlasmaman
+    HandLeft: LeftHandPlasmaman
+    LegRight: RightLegPlasmaman
+    LegLeft: LeftLegPlasmaman
+    FootRight: RightFootPlasmaman
+    FootLeft: LeftFootPlasmaman
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Shadow
+  root: Torso
+  organs:
+    Torso: ChestShadow
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinShadow
+    Stomach: OrganHumanStomach
+    Liver: OrganHumanLiver
+    Kidneys: OrganHumanKidneys
+    ArmRight: RightArmShadow
+    ArmLeft: LeftArmShadow
+    Head: HeadShadow
+    Brain: OrganHumanBrain
+    Eyes: OrganShadowEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegShadow
+    LegLeft: LeftLegShadow
+    HandRight: RightHandShadow
+    HandLeft: LeftHandShadow
+    FootRight: RightFootShadow
+    FootLeft: LeftFootShadow
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Shadowkin
+  root: Torso
+  organs:
+    Torso: ChestShadowkin
+    Heart: OrganShadowkinHeart
+    Lungs: OrganShadowkinCore
+    Groin: GroinShadowkin
+    Stomach: OrganShadowkinStomach
+    Liver: OrganShadowkinLiver
+    Kidneys: OrganShadowkinKidneys
+    Butt: Butt
+    Appendix: OrganShadowkinAppendix
+    ArmRight: RightArmShadowkin
+    ArmLeft: LeftArmShadowkin
+    Head: HeadShadowkin
+    Brain: OrganShadowkinBrain
+    Eyes: OrganShadowkinEyes
+    Tongue: OrganShadowkinTongue
+    Ears: OrganShadowkinEars
+    LegRight: RightLegShadowkin
+    LegLeft: LeftLegShadowkin
+    HandRight: RightHandShadowkin
+    HandLeft: LeftHandShadowkin
+    FootRight: RightFootShadowkin
+    FootLeft: LeftFootShadowkin
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt, Appendix ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt, appendix: Appendix }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Shadowling
+  root: Torso
+  organs:
+    Torso: ChestShadowling
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinShadowling
+    Stomach: OrganHumanStomach
+    Liver: OrganHumanLiver
+    Kidneys: OrganHumanKidneys
+    ArmRight: RightArmShadowling
+    ArmLeft: LeftArmShadowling
+    Head: HeadShadowling
+    Brain: OrganHumanBrain
+    Eyes: OrganShadowlingEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegShadowling
+    LegLeft: LeftLegShadowling
+    HandRight: RightHandShadowling
+    HandLeft: LeftHandShadowling
+    FootRight: RightFootShadowling
+    FootLeft: LeftFootShadowling
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Resomi
+  root: Torso
+  organs:
+    Torso: ChestResomi
+    Heart: OrganHumanHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinResomi
+    Stomach: OrganResomiStomach
+    Liver: OrganHumanLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmResomi
+    ArmLeft: LeftArmResomi
+    Head: HeadResomi
+    Brain: OrganHumanBrain
+    Eyes: OrganResomiEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegResomi
+    LegLeft: LeftLegResomi
+    HandRight: RightHandResomi
+    HandLeft: LeftHandResomi
+    FootRight: RightFootResomi
+    FootLeft: LeftFootResomi
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: ColossusBody
+  root: Torso
+  organs:
+    Torso: ChestColossus
+
+- type: bodyLayout
+  id: BananaMen
+  root: Torso
+  organs:
+    Torso: ChestBananaMen
+    Heart: OrganBananaMenHeart
+    Lungs: OrganBananaMenLungs
+    Groin: GroinBananaMen
+    Stomach: OrganBananaMenStomach
+    Liver: OrganBananaMenLiver
+    Kidneys: OrganBananaMenKidneys
+    ArmRight: RightArmBananaMen
+    ArmLeft: LeftArmBananaMen
+    Head: HeadBananaMen
+    Brain: OrganHumanBrain
+    Tongue: OrganHumanTongue
+    LegRight: RightLegBananaMen
+    LegLeft: LeftLegBananaMen
+    HandRight: RightHandBananamen
+    HandLeft: LeftHandBananamen
+    FootRight: RightFootBananaMen
+    FootLeft: LeftFootBananaMen
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: RatKing
+  root: Torso
+  organs:
+    Torso: ChestRat
+    Lungs: OrganRatLungs
+    Stomach: OrganRatKingStomach
+    Liver: OrganAnimalLiver
+    Heart: OrganAnimalHeart
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Legs, Heart, Lungs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        legs: { category: Legs, type: Leg }
+      organs: { heart: Heart, lungs: Lungs, stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Snail
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganMouseStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Tajaran
+  root: Torso
+  organs:
+    Torso: ChestTajaran
+    Heart: OrganAnimalHeart
+    Lungs: OrganHumanLungs
+    Groin: GroinTajaran
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmTajaran
+    ArmLeft: LeftArmTajaran
+    Head: HeadTajaran
+    Brain: OrganHumanBrain
+    Eyes: OrganTajaranEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegTajaran
+    LegLeft: LeftLegTajaran
+    HandRight: RightHandTajaran
+    HandLeft: LeftHandTajaran
+    FootRight: RightFootTajaran
+    FootLeft: LeftFootTajaran
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Yowie
+  root: Torso
+  organs:
+    Torso: ChestYowie
+    Heart: OrganYowieHeart
+    Lungs: OrganYowieLungs
+    Groin: GroinYowie
+    Stomach: OrganYowieStomach
+    Liver: OrganYowieLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmYowie
+    ArmLeft: LeftArmYowie
+    Head: HeadYowie
+    Brain: OrganHumanBrain
+    Tongue: OrganHumanTongue
+    LegRight: RightLegYowie
+    LegLeft: LeftLegYowie
+    HandRight: RightHandYowie
+    HandLeft: LeftHandYowie
+    FootRight: RightFootYowie
+    FootLeft: LeftFootYowie
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+# The lungs prevent airloss, the heart gives the blood crawl ability.
+- type: bodyLayout
+  id: SlaughterDemon
+  root: Torso
+  organs:
+    Torso: ChestSlaughter
+    Lungs: OrganSpaceAnimalLungs
+    Heart: OrganSlaughterHeart
+    Groin: GroinSlaughter
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    ArmRight: RightArmSlaughter
+    ArmLeft: LeftArmSlaughter
+    HandRight: RightHandSlaughter
+    HandLeft: LeftHandSlaughter
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Heart, Lungs ]
+    Groin: [ Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+
+- type: bodyLayout
+  id: Drone
+  root: Torso
+  organs:
+    Torso: TorsoBorg
+    ArmRight: RightArmBorg
+    ArmRight2: RightArmBorg
+    ArmRight3: RightArmBorg
+    ArmRight4: RightArmBorg
+    ArmLeft: LeftArmBorg
+    ArmLeft2: LeftArmBorg
+    HandRight: RightHandHuman
+    HandRight2: RightHandHuman
+    HandRight3: RightHandHuman
+    HandRight4: RightHandHuman
+    HandLeft: LeftHandHuman
+    HandLeft2: LeftHandHuman
+  relationships:
+    Torso: [ ArmRight, ArmLeft, ArmRight2, ArmRight3, ArmRight4, ArmLeft2 ]
+    ArmRight: [ HandRight ]
+    ArmRight2: [ HandRight2 ]
+    ArmRight3: [ HandRight3 ]
+    ArmRight4: [ HandRight4 ]
+    ArmLeft: [ HandLeft ]
+    ArmLeft2: [ HandLeft2 ]
+  slots:
+    Torso:
+      limbs:
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+        right arm 2: { category: ArmRight2, type: Arm, side: Right }
+        right arm 3: { category: ArmRight3, type: Arm, side: Right }
+        right arm 4: { category: ArmRight4, type: Arm, side: Right }
+        left arm 2: { category: ArmLeft2, type: Arm, side: Left }
+      organs: { heart: Heart, lungs: Lungs }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmRight2:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+        right hand 2: { category: HandRight2, type: Hand, side: Right }
+    ArmRight3:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+        right hand 3: { category: HandRight3, type: Hand, side: Right }
+    ArmRight4:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+        right hand 4: { category: HandRight4, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    ArmLeft2:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+        left hand 2: { category: HandLeft2, type: Hand, side: Left }
+
+- type: bodyLayout
+  id: Hydrakin
+  root: Torso
+  organs:
+    Torso: TorsoHydrakin
+    Heart: OrganHydrakinHeart
+    Lungs: OrganHydrakinLungs
+    Groin: GroinHydrakin
+    Stomach: OrganHydrakinStomach
+    Liver: OrganHydrakinLiver
+    Kidneys: OrganHumanKidneys
+    Butt: Butt
+    ArmRight: RightArmHydrakin
+    ArmLeft: LeftArmHydrakin
+    Head: HeadHydrakin
+    Brain: OrganHydrakinBrain
+    Eyes: OrganHydrakinEyes
+    Tongue: OrganHumanTongue
+    LegRight: RightLegHydrakin
+    LegLeft: LeftLegHydrakin
+    HandRight: RightHandHydrakin
+    HandLeft: LeftHandHydrakin
+    FootRight: RightFootHydrakin
+    FootLeft: LeftFootHydrakin
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Carp
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Tail: TailCarp
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Tail, Stomach, Liver, Kidneys ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+        tail: { category: Tail, type: Tail }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+
+# The lungs breathe fire.
+- type: bodyLayout
+  id: SpaceDragon
+  root: Torso
+  organs:
+    Torso: ChestDragon
+    Lungs: OrganDragonLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinDragon
+    Liver: OrganAnimalLiver
+    Stomach: OrganAnimalStomach
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsDragon
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+# The heart gives a slower version of their tentacles.
+- type: bodyLayout
+  id: Goliath
+  root: Torso
+  organs:
+    Torso: ChestGoliath
+    Lungs: OrganAnimalLungs
+    Heart: OrganGoliathHeart
+    Groin: GroinGoliath
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsGoliath
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+# Shitmed - this is just a copy of human body but with animal organs.
+- type: bodyLayout
+  id: Kobold
+  root: Torso
+  organs:
+    Torso: ChestKobold
+    Heart: OrganAnimalHeart
+    Lungs: OrganAnimalLungs
+    Groin: GroinKobold
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    ArmRight: RightArmKobold
+    ArmLeft: LeftArmKobold
+    Head: HeadKobold
+    Brain: OrganAnimalBrain
+    Eyes: OrganKoboldEyes
+    Tongue: OrganAnimalTongue
+    LegRight: RightLegKobold
+    LegLeft: LeftLegKobold
+    HandRight: RightHandKobold
+    HandLeft: LeftHandKobold
+    FootRight: RightFootKobold
+    FootLeft: LeftFootKobold
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: LaserRaptor
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Head: HeadAnimal
+    Eyes: OrganLaserEyes
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Head, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Head: [ Eyes ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+# Shitmed - this is just a copy of human body but with animal organs.
+- type: bodyLayout
+  id: Monkey
+  root: Torso
+  organs:
+    Torso: ChestMonkey
+    Heart: OrganAnimalHeart
+    Lungs: OrganAnimalLungs
+    Groin: GroinMonkey
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    ArmRight: RightArmMonkey
+    ArmLeft: LeftArmMonkey
+    Head: HeadMonkey
+    Brain: OrganAnimalBrain
+    Eyes: OrganAnimalEyes
+    Tongue: OrganAnimalTongue
+    LegRight: RightLegMonkey
+    LegLeft: LeftLegMonkey
+    HandRight: RightHandMonkey
+    HandLeft: LeftHandMonkey
+    FootRight: RightFootMonkey
+    FootLeft: LeftFootMonkey
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: Scurret
+  root: Torso
+  organs:
+    Torso: ChestScurret
+    Heart: OrganAnimalHeart
+    Lungs: OrganAnimalLungs
+    Groin: GroinScurret
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    ArmRight: RightArmScurret
+    ArmLeft: LeftArmScurret
+    Head: HeadScurret
+    Brain: OrganAnimalBrain
+    Eyes: OrganScurretEyes
+    Tongue: OrganAnimalTongue
+    LegRight: RightLegScurret
+    LegLeft: LeftLegScurret
+    HandRight: RightHandScurret
+    HandLeft: LeftHandScurret
+    FootRight: RightFootScurret
+    FootLeft: LeftFootScurret
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: SpaceAdder
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: SpaceBear
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: SpaceCobra
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganCobraHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: SpaceKangaroo
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: SpaceSpider
+  root: Torso
+  organs:
+    Torso: ChestAnimal
+    Lungs: OrganAnimalLungs
+    Heart: OrganAnimalHeart
+    Groin: GroinAnimal
+    Stomach: OrganAnimalStomach
+    Liver: OrganAnimalLiver
+    Kidneys: OrganAnimalKidneys
+    Legs: LegsAnimal
+    Feet: FeetAnimal
+  relationships:
+    Torso: [ Groin, Heart, Lungs ]
+    Groin: [ Legs, Stomach, Liver, Kidneys ]
+    Legs: [ Feet ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        legs: { category: Legs, type: Leg }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Legs:
+      limbs:
+        feet: { category: Feet, type: Foot }
+
+- type: bodyLayout
+  id: Abductor
+  root: Torso
+  organs:
+    Torso: ChestAbductor
+    Heart: OrganAbductorHeart
+    Lungs: OrganAbductorLungs
+    Groin: GroinAbductor
+    Stomach: OrganAbductorStomach
+    Liver: OrganAbductorLiver
+    Kidneys: OrganAbductorKidneys
+    Butt: Butt
+    ArmRight: RightArmAbductor
+    ArmLeft: LeftArmAbductor
+    Head: HeadAbductor
+    Brain: OrganAbductorBrain
+    Eyes: OrganAbductorEyes
+    Tongue: OrganHumanTongue
+    Ears: OrganAbductorEars
+    LegRight: RightLegAbductor
+    LegLeft: LeftLegAbductor
+    HandRight: RightHandAbductor
+    HandLeft: LeftHandAbductor
+    FootRight: RightFootAbductor
+    FootLeft: LeftFootAbductor
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, Heart, Lungs ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, Kidneys, Butt ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Head: [ Brain, Eyes, Tongue, Ears ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, butt: Butt }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, ears: Ears }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+# It's a silicon that has a hand. And nothing else.
+- type: bodyLayout
+  id: SiliconHand
+  root: ArmRight
+  organs:
+    ArmRight: RightArmSiliconIndestructible
+    HandRight: RightHandSiliconIndestructible
+  relationships:
+    ArmRight: [ HandRight ]
+  slots:
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+
+- type: bodyLayout
+  id: XenomorphDrone
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVesselLarge
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    ResinSpinner: OrganXenomorphResinSpinner
+    AcidGland: OrganXenomorphAcidGland
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver ]
+    Head: [ Brain, Eyes, HiveNode, ResinSpinner, AcidGland ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode, resin_spinner: ResinSpinner, acid_gland: AcidGland }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: XenomorphHunter
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVesselSmall
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver ]
+    Head: [ Brain, Eyes, HiveNode ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: XenomorphLarva
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    Liver: OrganXenomorphLiver
+    PlasmaVessel: OrganXenomorphPlasmaVesselTiny
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+  relationships:
+    Torso: [ Head, Liver, PlasmaVessel ]
+    Head: [ Brain, Eyes, HiveNode ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, liver: Liver, plasma_vessel: PlasmaVessel }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode }
+
+- type: bodyLayout
+  id: XenomorphMaid
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVessel
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver ]
+    Head: [ Brain, Eyes, HiveNode ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: XenomorphPraetorian
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVesselLarge
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    ResinSpinner: OrganXenomorphResinSpinner
+    NeurotoxinGland: OrganXenomorphNeurotoxinGland
+    AcidGland: OrganXenomorphAcidGland
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver ]
+    Head: [ Brain, Eyes, HiveNode, ResinSpinner, NeurotoxinGland, AcidGland ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode, resin_spinner: ResinSpinner, neurotoxin_gland: NeurotoxinGland, acid_gland: AcidGland }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: XenomorphQueen
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVesselLargeQueen
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    EggSack: OrganXenomorphEggSack
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    ResinSpinner: OrganXenomorphResinSpinner
+    NeurotoxinGland: OrganXenomorphNeurotoxinGland
+    AcidGland: OrganXenomorphAcidGland
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver, EggSack ]
+    Head: [ Brain, Eyes, HiveNode, ResinSpinner, NeurotoxinGland, AcidGland ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys, egg_sack: EggSack }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode, resin_spinner: ResinSpinner, neurotoxin_gland: NeurotoxinGland, acid_gland: AcidGland }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }
+
+- type: bodyLayout
+  id: XenomorphSentinel
+  root: Torso
+  organs:
+    Torso: ChestXenomorph
+    PlasmaVessel: OrganXenomorphPlasmaVessel
+    ArmRight: RightArmXenomorph
+    ArmLeft: LeftArmXenomorph
+    Groin: GroinXenomorph
+    Stomach: OrganXenomorphStomach
+    Liver: OrganXenomorphLiver
+    Head: HeadXenomorph
+    Brain: OrganXenomorphBrain
+    Eyes: OrganXenomorphEyes
+    HiveNode: OrganXenomorphHiveNode
+    NeurotoxinGland: OrganXenomorphNeurotoxinGland
+    AcidGland: OrganXenomorphAcidGland
+    HandRight: RightHandXenomorph
+    HandLeft: LeftHandXenomorph
+    LegRight: RightLegXenomorph
+    LegLeft: LeftLegXenomorph
+    FootRight: RightFootXenomorph
+    FootLeft: LeftFootXenomorph
+  relationships:
+    Torso: [ Groin, ArmRight, ArmLeft, Head, PlasmaVessel ]
+    ArmRight: [ HandRight ]
+    ArmLeft: [ HandLeft ]
+    Groin: [ LegRight, LegLeft, Stomach, Liver ]
+    Head: [ Brain, Eyes, HiveNode, NeurotoxinGland, AcidGland ]
+    LegRight: [ FootRight ]
+    LegLeft: [ FootLeft ]
+  slots:
+    Torso:
+      limbs:
+        groin: { category: Groin, type: Groin }
+        right arm: { category: ArmRight, type: Arm, side: Right }
+        left arm: { category: ArmLeft, type: Arm, side: Left }
+        head: { category: Head, type: Head }
+      organs: { heart: Heart, lungs: Lungs, plasma_vessel: PlasmaVessel }
+    ArmRight:
+      limbs:
+        right hand: { category: HandRight, type: Hand, side: Right }
+    ArmLeft:
+      limbs:
+        left hand: { category: HandLeft, type: Hand, side: Left }
+    Groin:
+      limbs:
+        right leg: { category: LegRight, type: Leg, side: Right }
+        left leg: { category: LegLeft, type: Leg, side: Left }
+      organs: { stomach: Stomach, liver: Liver, kidneys: Kidneys }
+    Head:
+      organs: { brain: Brain, eyes: Eyes, tongue: Tongue, hive_node: HiveNode, neurotoxin_gland: NeurotoxinGland, acid_gland: AcidGland }
+    LegRight:
+      limbs:
+        right foot: { category: FootRight, type: Foot, side: Right }
+    LegLeft:
+      limbs:
+        left foot: { category: FootLeft, type: Foot, side: Left }

@@ -27,6 +27,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Goobstation.Common.Clothing;
 using Content.Shared.Actions;
 using Content.Shared.Body.Components;
@@ -50,22 +51,21 @@ using Robust.Shared.Prototypes;
 using System.Linq;
 namespace Content.Shared.Clothing.EntitySystems;
 
-// GOOBSTATION - MODSUITS - THIS SYSTEM FULLY CHANGED
-public sealed class ToggleableClothingSystem : EntitySystem
+public sealed partial class ToggleableClothingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedStrippableSystem _strippable = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _netMan = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private InventorySystem _inventorySystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedStrippableSystem _strippable = default!;
+    [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
 
     public override void Initialize()
     {
@@ -122,7 +122,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         var verb = new EquipmentVerb()
         {
             Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/outfit.svg.192dpi.png")),
-            Text = Loc.GetString(text),
+            Text = Loc.TryGetString(text, out var locText) ? locText : text, // GraveShift - official verb texts are loc ids
         };
 
         if (user == wearer)
@@ -139,7 +139,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
     private void StartDoAfter(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid wearer)
     {
-        _popupSystem.PopupClient("You begin toggling the suit.", wearer, user);
+        _popupSystem.PopupEntity("You begin toggling the suit.", wearer, user);
         var comp = toggleable.Comp;
 
         if (comp.StripDelay == null)
@@ -266,7 +266,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (GetAttachedToggleStatus(args.UnEquipTarget, toggleable, true) == ToggleableClothingAttachedStatus.NoneToggled)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-all-attached-first"), args.Unequipee, args.Unequipee);
+        _popupSystem.PopupEntity(Loc.GetString("toggleable-clothing-remove-all-attached-first"), args.User, args.User);
 
         args.Cancel();
     }
@@ -282,7 +282,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        if (_transferringInventory.Contains(args.Equipee)) // Goobstation
+        if (_transferringInventory.Contains(args.EquipTarget)) // Goobstation
             return;
 
         _clothing.SetEquippedPrefix(toggleable, null);
@@ -298,7 +298,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
             if (comp.Container.Contains(partUid) || string.IsNullOrEmpty(slot))
                 continue;
 
-            _inventorySystem.TryUnequip(args.Equipee, slot, force: true, triggerHandContact: true);
+            _inventorySystem.TryUnequip(args.EquipTarget, slot, force: true, triggerHandContact: true);
         }
     }
 
@@ -331,9 +331,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
             return;
 
         var attachedEnt = new Entity<AttachedClothingComponent>(args.Equipment, attachedComp);
-        if (args.UnEquipTarget != args.Unequipee)
+        if (args.UnEquipTarget != args.User)
         {
-            StartAttachedDoAfter(args.Unequipee, attachedEnt, args.UnEquipTarget);
+            StartAttachedDoAfter(args.User, attachedEnt, args.UnEquipTarget);
             args.Cancel(); // Cancel original unequip, DoAfter will handle it
         }
         else
@@ -379,7 +379,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        if (_transferringInventory.Contains(args.Equipee)) // Goobstation
+        if (_transferringInventory.Contains(args.EquipTarget)) // Goobstation
             return;
 
         if (comp.LifeStage > ComponentLifeStage.Running)
@@ -400,7 +400,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
             return;
 
         // Handle re-equipping contained items
-        UnequipClothing(args.Equipee, (comp.AttachedUid, toggleableComp), attached.Owner, slot);
+        UnequipClothing(args.EquipTarget, (comp.AttachedUid, toggleableComp), attached.Owner, slot);
 
         if (toggleableComp.Container != null)
             _containerSystem.Insert(attached.Owner, toggleableComp.Container);
@@ -445,7 +445,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
     private void ForceSuitStorage(EntityUid user, EntityUid? suitStorageItem)
     {
         if (suitStorageItem != null && !_inventorySystem.TryEquip(user, suitStorageItem.Value, "suitstorage", silent: true))
-            _popupSystem.PopupClient(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), user, user);
+            _popupSystem.PopupEntity(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), user, user);
     }
 
     /// <summary>
@@ -579,7 +579,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
             // Check if we need to replace current clothing
             if (!TryComp<AttachedClothingComponent>(clothing, out var attachedComp) || !comp.ReplaceCurrentClothing)
             {
-                _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", currentClothing)), user, user);
+                _popupSystem.PopupEntity(Loc.GetString("toggleable-clothing-remove-first", ("entity", currentClothing)), user, user);
                 return false; // Goobstation
             }
 
@@ -654,7 +654,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
         foreach (var prototype in prototypes)
         {
-            var spawned = Spawn(prototype.Value, xform.Coordinates);
+            var spawned = SpawnAttachedTo(prototype.Value, xform.Coordinates);
             var attachedClothing = EnsureComp<AttachedClothingComponent>(spawned);
             attachedClothing.AttachedUid = toggleable;
             EnsureComp<ContainerManagerComponent>(spawned);
@@ -727,8 +727,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
     /// <returns>An enum indicating the equipment ability status</returns>
     public EquipAbility CheckEquipped(EntityUid equipTarget, EntityUid toEquip, string slot)
     {
-        if (!TryComp(equipTarget, out BodyComponent? targetBody)
-            || targetBody.Prototype == null
+        if (!TryComp(equipTarget, out SurgicalBodyComponent? targetBody) // GraveShift
+            || targetBody.Layout == null
             || HasComp<BorgChassisComponent>(equipTarget))
             return EquipAbility.CannotEquip;
 
@@ -743,11 +743,8 @@ public sealed class ToggleableClothingSystem : EntitySystem
         // Is there a body part associated with the slot?
         if (_body.TryGetPartFromSlotContainer(slot, out var bodyPart)) // If this fails, that means there's not an associated part.
         {
-            var bodyPartString = bodyPart.Value.ToString().ToLower();
-            var prototype = _prototypes.Index(targetBody.Prototype.Value);
-
-            var hasPartConnection = prototype.Slots.Values.Any(protoSlot =>
-                protoSlot.Connections.Contains(bodyPartString));
+            var layout = _prototypes.Index(targetBody.Layout.Value); // GraveShift
+            var hasPartConnection = layout.HasSingleLimb(bodyPart.Value); // GraveShift
 
             // If this is a slot that requires a body part, and the part is missing
             if (hasPartConnection && !_body.GetBodyChildrenOfType(equipTarget, bodyPart.Value).Any())

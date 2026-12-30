@@ -3,8 +3,7 @@
 - type: marking
   id: ResomiLFootFade
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi
     state: l_foot_fade
@@ -12,8 +11,7 @@
 - type: marking
   id: ResomiRFootFade
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi
     state: r_foot_fade
@@ -21,8 +19,7 @@
 - type: marking
   id: ResomiRLegFeathersComplex
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi
     state: r_foot_feathers_primary

@@ -31,7 +31,7 @@ public sealed partial class BloodCrayonSystem : EntitySystem
         else
         {
             _handsSystem.RemoveHand(ent.Owner, ent.Comp.HandName);
-            PredictedQueueDel(ent.Comp.BloodCrayon);
+            QueueDel(ent.Comp.BloodCrayon);
             ent.Comp.BloodCrayon = null;
         }
         Dirty(ent);

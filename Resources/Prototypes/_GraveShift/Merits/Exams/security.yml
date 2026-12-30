@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Security exam, for the Head of Security.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Security
+  name: Security exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: sec-alert-escalation
+    question: "The station was on blue alert and has now gone to yellow. Which Security rules apply?"
+    right: "The blue alert rules still apply"
+    wrong:
+    - "The green alert rules apply again"
+    - "The red alert rules apply"
+    - "Security has no rules until the yellow alert ends"
+
+  - id: sec-red-announcement
+    question: "Red alert has been set over a confirmed threat. What does procedure require of the Head of Security?"
+    right: "Make a station announcement about the nature of the threat"
+    wrong:
+    - "Hand every crew member a weapon from the Armory"
+    - "Fax Central Command and wait before doing anything"
+    - "Lock all prisoners in the permanent brig at once"
+
+  - id: sec-hos-sentence
+    question: "A sentence has already been set. When may the Head of Security overrule it?"
+    right: "When new evidence appears or the prisoner tries to escape"
+    wrong:
+    - "Whenever they personally think it was too short"
+    - "As soon as the alert level goes up"
+    - "When the prisoner complains about it over the radio"
+
+  - id: sec-sentencing
+    question: "Who normally handles sentencing, and who takes over if that person is not available?"
+    right: "The Warden, then the Head of Security"
+    wrong:
+    - "The arresting officer, then the Detective"
+    - "The Captain, then the Head of Personnel"
+    - "The Head of Security, then the Captain"
+
+  - id: sec-max-time
+    question: "A prisoner's stacked charges add up to 14 minutes. How long is the cell time?"
+    right: "10 minutes, the most that may be served as brig time"
+    wrong:
+    - "14 minutes, since crimes always stack in full"
+    - "7 minutes, half of the combined total"
+    - "Permanent brig, automatically, since it passed 10 minutes"
+
+  - id: sec-green-search
+    question: "On green alert, officers have no reason to suspect someone but want to search them. What do they need?"
+    right: "A signed and stamped warrant from the Captain or the Head of Personnel"
+    wrong:
+    - "Approval over the radio from the Head of Security"
+    - "A second officer standing by as a witness"
+    - "Nothing more, officers may search anyone they like"
+
+  - id: sec-implant-surgery
+    question: "Security suspects someone carries an illegal implant but has no other case against them. What permits a surgical search?"
+    right: "A warrant from the Captain or the Head of Security, on reasonable suspicion"
+    wrong:
+    - "The say-so of any officer who holds the suspect"
+    - "The request of the surgeon who would operate"
+    - "A blue alert, which permits all kinds of searches"
+
+  - id: sec-execution-auth
+    question: "Who has to authorise an execution?"
+    right: "The Captain, or whoever stands in by the chain of command"
+    wrong:
+    - "The Head of Security, as the head of the arresting department"
+    - "The Warden, as the person who handles the sentence"
+    - "A majority of the Security officers on shift"
+
+  - id: sec-perma-riot
+    question: "Prisoners in the permanent brig start to riot. Which tool does procedure name first?"
+    right: "The nitrous oxide control"
+    wrong:
+    - "Lethal fire through the windows"
+    - "Venting the area to space"
+    - "Cutting power to the whole brig"
+
+  - id: sec-prisoner-headset
+    question: "When may a prisoner's headset be taken from them?"
+    right: "When they flood channels with noise or seriously call for violence"
+    wrong:
+    - "Whenever they are first placed in their cell"
+    - "When their sentence is longer than five minutes"
+    - "When they ask to speak with a lawyer"
+
+  - id: sec-cell-windows
+    question: "A prisoner is trying to break the windows of their cell. What is the response?"
+    right: "Flash them and restart their timer"
+    wrong:
+    - "Move them straight to the permanent brig"
+    - "Leave them cuffed for the rest of the shift"
+    - "Take their uniform, headset and shoes away"
+
+  - id: sec-warden-green-armory
+    question: "On green alert, what may the Warden hand out from the Armory?"
+    right: "Only extra disablers"
+    wrong:
+    - "Any armour, but no weapons"
+    - "Laser guns to officers who ask"
+    - "Whatever the officers need for patrol"
+
+  - id: sec-warden-blue-lethals
+    question: "On blue alert with no lethal emergency, whose approval does the Warden need to hand out energy and laser guns?"
+    right: "The Captain's or the Head of Security's"
+    wrong:
+    - "Nobody's, blue alert opens the whole Armory"
+    - "The Head of Personnel's"
+    - "The officer's own written request is enough"
+
+  - id: sec-warden-arrests
+    question: "On green alert, officers are on duty and the Warden spots a petty thief. What does procedure say about the Warden arresting them?"
+    right: "The Warden may not, while officers are active"
+    wrong:
+    - "The Warden may, if the thief is inside any department"
+    - "The Warden must, as officers report to the Warden"
+    - "The Warden may, after asking the Head of Personnel"
+
+  - id: sec-officer-uniform
+    question: "An officer patrols in plain clothes on green alert. What must they still wear?"
+    right: "At least one visible, recognisable piece of security gear"
+    wrong:
+    - "Nothing, as long as their ID card shows the job"
+    - "A full set of armour, helmet and jumpsuit"
+    - "Security sunglasses hidden in a pocket"
+
+  - id: sec-officer-first-approach
+    question: "On green alert, how should an officer first try to bring a suspect or witness to the Brig?"
+    right: "Without cuffing or incapacitating them"
+    wrong:
+    - "Stunned first, so they cannot run"
+    - "Cuffed, then told the reason on arrival"
+    - "At gunpoint with a disabler drawn"
+
+  - id: sec-cadet-departments
+    question: "A Cadet on a routine green alert patrol wants to look inside a locked department. What is right?"
+    right: "Do not demand entry, though asking the Head of Personnel for access is fine"
+    wrong:
+    - "Demand that the department staff open up at once"
+    - "Force the door, since Security may go anywhere"
+    - "Ask the Warden for a laser gun before going in"
+
+  - id: sec-detective-priority
+    question: "The Detective may help with patrols and arrests. What should still come first for them?"
+    right: "Investigations and gathering forensic evidence"
+    wrong:
+    - "Guarding the Armory while the Warden is out"
+    - "Treating injured officers and prisoners"
+    - "Setting sentences for the people in cells"
+
+  - id: sec-detective-undercover
+    question: "The Detective wants to wear civilian clothes to investigate undercover. Whose permission is needed?"
+    right: "The Captain's or the Head of Security's"
+    wrong:
+    - "None, detectives choose their own clothes"
+    - "The Head of Personnel's"
+    - "The Warden's or any officer's"
+
+  - id: sec-logprobe-name
+    question: "A LogProbe scan of an airlock shows a crew member's name. How much does that prove?"
+    right: "Not who did it, only the name on the ID card that was used"
+    wrong:
+    - "It proves that person opened it, since it reads their DNA"
+    - "It proves that person opened it, since it reads fingerprints"
+    - "Nothing at all, since the names shown are picked at random"
+
+  - id: sec-fibers
+    question: "A suspect wore gloves at the scene. What can the forensic scanner still report?"
+    right: "The fibres left behind"
+    wrong:
+    - "Their fingerprints through the gloves"
+    - "Their name and job"
+    - "The time they touched it"
+
+  - id: sec-records-edit
+    question: "Who can change entries on the criminal records console?"
+    right: "Only those with Security access"
+    wrong:
+    - "Anyone who can open the screen"
+    - "Only the Warden and Head of Security"
+    - "Any head of staff with a command ID"
+
+  - id: sec-brigmed-priority
+    question: "A Brigmedic may make arrests and searches. What is their first priority?"
+    right: "The health of Security staff and prisoners"
+    wrong:
+    - "Patrolling the halls alongside officers"
+    - "Staffing the Medical department's front desk"
+    - "Guarding the Armory when the Warden leaves"
+
+  - id: sec-brigmed-dismissal
+    question: "A Brigmedic keeps ignoring prisoners and injured officers. Who does procedure say may end their contract?"
+    right: "The Head of Security or the Warden"
+    wrong:
+    - "The Detective or any Security Officer"
+    - "Only Central Command, by fax"
+    - "The injured prisoner, by filing a complaint"
+
+  - id: sec-bomb-bolts
+    question: "An armed large bomb has bolted itself to the floor. How do you free it to throw it into space?"
+    right: "Cut the bolt wire, then unwrench it"
+    wrong:
+    - "Cut the boom wire, then drag it away"
+    - "Cut the proceed wire, then pry it up"
+    - "Unwrench it first, then mend the bolt wire"

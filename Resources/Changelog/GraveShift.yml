@@ -1,0 +1,485 @@
+Name: GraveShift
+Order: -2
+Entries:
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Everything new from the official game up to December 2026 is in, next to what Goob Station added."
+  - type: Add
+    message: "New things on the station: hardsuit injectors, the document printer and the station goal event."
+  id: 1
+  time: '2026-12-22T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can now talk, shout or whisper with your voice. Walls, doors and windows muffle you, and nobody hears you through vacuum."
+  - type: Add
+    message: "The Service Record keeps your standing points, and each department head has an exam."
+  id: 2
+  time: '2026-12-24T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice panel gives you two voice radio channels, one for each ear if you like."
+  - type: Add
+    message: "Headsets that can use the Syndicate channel can change your voice and the name others see."
+  - type: Add
+    message: "Job skills: people are good at what their job teaches them and clumsy at the rest. Read a handbook or find a teacher to learn more."
+  - type: Add
+    message: "NanoChat has a contact list that fills itself, and you can call people."
+  - type: Tweak
+    message: "Jobs now depend on standing points instead of playtime."
+  - type: Tweak
+    message: "The green tint of meson goggles is now a player setting."
+  - type: Tweak
+    message: "Welcome to The Grave Yard Shift: a new name, a new logo and Grave Coins. The Christmas decorations are down and the usual lobby music and maps are back."
+  id: 3
+  time: '2026-12-25T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Weekdays are light roleplay and weekends medium roleplay. The lobby and the rules show which level this round has."
+  - type: Add
+    message: "Handheld radios and intercoms have a voice volume, and your key for local talk also reaches a radio in your hands or an open intercom window. For a radio in a pocket, pick an extra talk key. Intercoms also have a Hold to talk button."
+  - type: Tweak
+    message: "Voices on handheld radios and intercoms follow the frequency, and the microphones no longer hear through walls or vacuum."
+  - type: Tweak
+    message: "Security handheld radios start on the frequency of the Security headsets, and intercoms without power are silent."
+  - type: Fix
+    message: "Radio jammers no longer block the Syndicate and Xenoborg channels."
+  id: 4
+  time: '2026-12-25T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can choose a voice for each character in the character editor. It changes how your microphone sounds in voice chat, and you can listen to it in the lobby first."
+  - type: Add
+    message: "Masks and helmets have their own sound in voice chat."
+  - type: Add
+    message: "Many species add a light touch to the voice, such as a hiss or a purr. New characters have it, and you can turn it off for each character."
+  id: 5
+  time: '2026-12-25T23:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The station AI can talk through any powered intercom whose window it opens, with Hold to talk or its key for local talk."
+  - type: Fix
+    message: "The buttons of the lobby and the character editor are no longer darker after some starts of the game."
+  id: 6
+  time: '2026-12-26T02:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "In voice chat, the station AI now normally talks on the Binary channel. People near its cameras no longer hear it."
+  - type: Tweak
+    message: "Cyborgs start with Binary as their secondary voice channel, so they hear the station AI and can answer it."
+  - type: Add
+    message: "Cyborgs and the station AI have a Voice channels button beside their other actions."
+  id: 7
+  time: '2026-12-26T03:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The channel list of an intercom has All channels, which sends to and plays every channel the intercom has."
+  - type: Tweak
+    message: "Several people can use the same intercom at once."
+  - type: Fix
+    message: "An intercom's window no longer closes at once for the station AI when someone else has it open. Other machines for one person at a time no longer flash their window when they are in use."
+  id: 8
+  time: '2026-12-26T04:45:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The voice you pick in the character editor now decides how your character screams, laughs, cries and makes other emote sounds. Every species has its own voices to pick from."
+  - type: Tweak
+    message: "If your sex changes during a round, your voice changes with it."
+  - type: Tweak
+    message: "Clones and disguised changelings have the voice of the person they copy."
+  - type: Fix
+    message: "Kobolds and scurrets no longer make monkey noises."
+  - type: Fix
+    message: "Holo-clones of men and women make robot emote sounds instead of none."
+  id: 9
+  time: '2026-12-26T14:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Energy shields and medical beam guns that ran empty no longer stay locked after they have recharged."
+  - type: Fix
+    message: "Microreactor power cells no longer recharge while disabled by an EMP."
+  - type: Fix
+    message: "Buildable ship guns only recharge while they have power, and lose their charge without it."
+  id: 10
+  time: '2026-12-26T14:05:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Several kinds of weather can be active at the same time."
+  - type: Tweak
+    message: "Admins: the weather command is replaced by weatherset, weatheradd and weatherremove."
+  - type: Fix
+    message: "The sound of weather stops when you return to the lobby."
+  id: 11
+  time: '2026-12-26T14:10:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Writing in admin help counts as being active, so you are no longer marked as away while you do."
+  id: 12
+  time: '2026-12-26T14:15:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "The janicart has a new look and a slot for a trash bag, including the trash bag of holding."
+  - type: Tweak
+    message: "Getting on a vehicle that needs a hand drops a held item if both hands are full. You get off by unbuckling."
+  - type: Tweak
+    message: "Pacifists can no longer attack a vehicle, mech or cardboard box while someone is driving it."
+  - type: Tweak
+    message: "Patients who wake up in a wheelchair can drive it right away."
+  - type: Fix
+    message: "The clown car takes up one hand instead of two."
+  id: 13
+  time: '2026-12-26T15:37:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The station AI can read who last used a door or console that checks IDs. Right-click it and choose Read access log, or use the clipboard in the AI's door menus. It doesn't work without power or with the AI wire cut."
+  id: 14
+  time: '2026-12-26T17:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: The station AI can fax an access log it reads to any fax machine on the station that has power.
+  id: 15
+  time: '2026-12-26T16:40:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "All ghosts share a voice channel called Dead. It reaches every ghost wherever they are, and the living never hear it."
+  - type: Add
+    message: "Ghosts have a Voice channels button to see and mute the channels they hear."
+  - type: Add
+    message: "Admin ghosts can talk on every voice channel. They choose a primary and a secondary one in the Voice channels window or on their PDA."
+  - type: Add
+    message: "Admin ghosts can choose the name shown beside their voice on channels: their ghost's name, their admin name or Central Command."
+  - type: Add
+    message: "For server owners: voice.ghost_channels decides which channels of the living ghosts hear by voice: all (default), alive (those their radio had when they died) or none."
+  - type: Fix
+    message: "In the menu of the voice radio button, the mute buttons no longer cover the last channels."
+  id: 16
+  time: '2026-12-26T17:21:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The equipment button in a mech opens a menu to pick a tool from."
+  - type: Tweak
+    message: "Walking in a mech now uses its battery, about 18 minutes of walking on a high-capacity cell. Standing still and the lamp are free."
+  - type: Add
+    message: "Mechs play a sound when you get in and when they break down."
+  - type: Tweak
+    message: "The battery falls out when a mech breaks, and the control window closes when you leave."
+  - type: Tweak
+    message: "You can't drive a mech while handcuffed."
+  - type: Fix
+    message: "A mech gun removed through the control window no longer charges from its old mech."
+  id: 17
+  time: '2026-12-26T18:27:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Mech guns only fire from a mech, no longer by hand. Server owners can change it with mech.gun_outside_mech."
+  id: 18
+  time: '2026-12-26T18:35:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The job list in the lobby marks jobs that the next station doesn't have, such as Chief Engineer on Hike Habitat."
+  id: 19
+  time: '2026-12-26T19:20:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The wizard's spellbook also sells a tarot deck. It gives the same guardian as the magical lamp, for the same 2 points."
+  - type: Add
+    message: "Releasing a guardian makes a sound that people nearby can hear."
+  - type: Tweak
+    message: "Releasing and recalling a guardian responds immediately."
+  - type: Tweak
+    message: "The warning that a guardian can't attack its host no longer floods the screen."
+  - type: Fix
+    message: "A mech can be hit in melee again when its pilot hosts a guardian."
+  - type: Fix
+    message: "A released guardian no longer stays behind when its host changes body."
+  id: 20
+  time: '2026-12-26T20:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Bodies cool down and warm up more slowly. Without a suit, the cold of space starts to hurt after about two minutes instead of two seconds, and warming up again takes longer too."
+  - type: Fix
+    message: "Winter coats and emergency suits protect against the cold properly again."
+  - type: Fix
+    message: "Leporazine, ignisol and cryo medicines no longer heat and cool patients far too much."
+  - type: Tweak
+    message: "Temperature guns and other cold and heat weapons match the new body temperatures. Four temperature gun hits cool you by about 20 degrees."
+  - type: Tweak
+    message: "The changeling's cryogenic sting cools its victim by about 10 degrees."
+  - type: Fix
+    message: "Icy Veins wears off in a warm room."
+  - type: Fix
+    message: "IPCs have their insulation against heat and cold back, and xenomorphs and drones no longer start chilled."
+  - type: Tweak
+    message: "Wizards can buy the magical lamp only once."
+  id: 21
+  time: '2026-12-26T21:05:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Antagonists for all modes of a round are now drawn together, so nobody is drawn for two of them."
+  - type: Tweak
+    message: "If a chosen antagonist can no longer take the role, the place is offered as a ghost role where one exists."
+  - type: Tweak
+    message: "Medical interns, research assistants, technical assistants and tram drivers can no longer be antagonists."
+  - type: Tweak
+    message: "Heads of staff can now be Corporate Agents, except the Captain, Blueshield and Nanotrasen Representative. They can be no other antagonist, except that the Quartermaster can still lead a gang."
+  - type: Fix
+    message: "The Corporate Agent option in the character editor now works. Ticking Traitor is enough too."
+  - type: Tweak
+    message: "Only living players now count when the game decides whether a late joiner becomes an antagonist."
+  - type: Fix
+    message: "Xenoborgs, pirates, cosmic cultists, heretics, changelings and shadowlings no longer have their antagonist role twice."
+  - type: Fix
+    message: "The token for a rogue xenomorph king now works."
+  - type: Fix
+    message: "The slasher always finds a place to appear."
+  - type: Fix
+    message: "Paradox clones no longer copy people who are immune to antagonists, such as the Blueshield, and are not offered to ghosts when nobody can be cloned."
+  - type: Fix
+    message: "A gas tank lets go of you when you take your mask off right after switching it on."
+  - type: Tweak
+    message: "Admins: the options that make someone an antagonist now add exactly the antagonist they name."
+  id: 22
+  time: '2026-12-26T22:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Gibbed bodies spill their blood and leave DNA on the remains again. Items hidden in a storage implant drop, and gibbed cyborgs drop their brain, battery and modules."
+  - type: Fix
+    message: "The meat spike, artifact crusher, immovable rod, gib implants, butchering, inner anomalies and gibbing at the end of the round leave organs and the brain again."
+  - type: Fix
+    message: "People swallowed by a space dragon now also come out when it is torn apart for having no rift."
+  - type: Fix
+    message: "People who are nearly blind from eye damage can close their eyes again."
+  - type: Fix
+    message: "Hypersomnolene now speeds up the metabolism of sleeping patients, as its alert says."
+  - type: Fix
+    message: "A Diona who loses their brain or is gibbed goes on as the brain nymph."
+  - type: Tweak
+    message: "The slow healing by oneself pauses for 5 seconds after you take damage, for all species and for creatures such as xenomorphs, bingles and rat kings."
+  id: 23
+  time: '2026-12-26T23:50:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Skeletons can be gibbed again."
+  - type: Fix
+    message: "The left arm gauze marking is visible again."
+  id: 24
+  time: '2026-12-27T05:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Doctor's Delight heals again."
+  - type: Fix
+    message: "Joker cards, modsuit misters, the changeling's claw, the lollychop and nukie carp refill themselves again, and mouse bites carry their reagent again."
+  - type: Fix
+    message: "Eggs hatch a homunculus from unstable mutagen again, and no longer from water or holy water."
+  - type: Fix
+    message: "A worn ninja suit can make throwing stars and nanostraps again."
+  - type: Fix
+    message: "Shadowling eggs hold air inside again."
+  - type: Fix
+    message: "Ordered mousetraps arrive in a crate again, and flippo lighters shine further."
+  id: 25
+  time: '2026-12-27T09:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "The flower pin can spray water while it is worn."
+  - type: Tweak
+    message: "The radiation of the radioactive xenoborg module ends at 4 tiles."
+  - type: Tweak
+    message: "Ship plasma shots glow purple."
+  - type: Fix
+    message: "Voice masks, voice modulators and voice disguisers no longer offer the icons of the senior jobs and of admins."
+  id: 26
+  time: '2026-12-27T14:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Bodies are built in the official way inside. Surgery, wounds and limbs work as before."
+  - type: Add
+    message: "Many species have ears and an appendix as organs. They do nothing yet."
+  - type: Fix
+    message: "Blood and damage show on a hand or foot again after its whole arm or leg was put back on."
+  id: 27
+  time: '2026-12-27T19:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Mice can call other mice and gather them into a swarm again."
+  - type: Tweak
+    message: "A dragon that dies for having no rift leaves its limbs and organs behind."
+  id: 28
+  time: '2026-12-27T19:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Discord can be told when new rounds change between light and medium roleplay, with messages that server owners can write themselves."
+  - type: Tweak
+    message: "Medium roleplay is now from Friday 6 PM to Monday 12 AM, US Eastern time."
+  id: 29
+  time: '2026-12-28T02:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The character editor has a new window for hair, beards and markings in one tab, sorted by body part. Markings that cover each other can be dragged into another order."
+  - type: Remove
+    message: "The preview tiles for hair and markings, their starred favourites and the option to match the beard to the hair are gone."
+  - type: Tweak
+    message: "Magic mirrors and barber scissors apply all chosen changes in one go."
+  - type: Tweak
+    message: "Tails and wings of Chitinids, Feroxi, Harpies, IPCs, Resomi, Rodentia, Shadowkin and Vulpkanin that were partly invisible are now drawn completely. Some characters suddenly show more of them, so have a look at yours."
+  - type: Tweak
+    message: "Eyes vanish from the face when they are removed, and come back with new ones."
+  - type: Tweak
+    message: "Tails, ears, horns and snouts of zombies take the zombie colour."
+  id: 30
+  time: '2026-12-28T09:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Most characters blink now and then, and you see whose eyes are closed. It is only for looks. Abductors, Banana Men, Gingerbread, Hydrakin, Kobolds, Monkeys, Plasmamen, Resomi, Scurrets, Shadowkin, Shadowlings and Synths keep their eyes open until they get eyelids."
+  id: 31
+  time: '2026-12-28T12:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "The message about somebody turning into a zombie says who it is."
+  - type: Fix
+    message: "While you listen to your character's voice, the hint about a silent microphone no longer appears although you spoke."
+  id: 32
+  time: '2026-12-28T14:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Zombies keep the look of the person they were: hair, beard, markings, sex, age and size. Skin, tail, ears, horns and snout still take the zombie colour. A clone of a zombie looks like the person again."
+  - type: Add
+    message: "You can star your favourite markings, hairstyles and beards again, in the character editor and at every mirror. They stand right after what your character wears. Stars from before the new marking window are still there."
+  id: 33
+  time: '2026-12-28T18:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "The newest changes from the official game are in: signal timers show a countdown, jetpacks leave coloured sparkles, plants can be harvested with slicing tools, and broken generators on wrecks can be fultoned."
+  - type: Tweak
+    message: "Guns with several fire modes let you pick the mode from a round menu."
+  - type: Tweak
+    message: "The A.P.E. can no longer be locked. It asks for Research access, and Alt+Click opens a round menu for its particle type."
+  - type: Tweak
+    message: "Space is darker, some shapes in the interface are a little brighter, and with Runechat-style speech switched off, speech bubbles show the name of the speaker again."
+  - type: Tweak
+    message: "Switching a singularity emitter needs Engineering access now, even when it is unlocked."
+  - type: Tweak
+    message: "39 things from lathes, such as synthetic limbs, door electronics, surgery tools and plasma rifles, sell for about what their materials cost."
+  - type: Fix
+    message: "Runechat colours the words of somebody with a voice mask by the name they use, no longer by their own."
+  id: 34
+  time: '2026-12-28T20:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Vulpkanin have the body of the official game, with its muzzle, eyes and torso, and clothes, masks and helmets fit it. Your characters keep all their markings. 49 markings that the official game has too got its picture, and loose pixels of our own patterns are gone. Humans with Vulpkanin ears get the new picture of them too."
+  - type: Add
+    message: "Vulpkanin can leap up to 3 tiles. Don't crash into anything."
+  - type: Add
+    message: "12 new markings for Vulpkanin: gauze for the head, eyes and thighs, sharp points for hands and feet, a tattoo of the right eye and another tail with a fade."
+  - type: Tweak
+    message: "Vulpkanin take 15% less cold damage and stand more cold, but hot air hurts them earlier, and they spill about every third sip."
+  - type: Tweak
+    message: "Helmets and hoods hide the ears, snout markings and beards of Vulpkanin, not only their hair."
+  id: 35
+  time: '2026-12-28T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Tweak
+    message: "Vulpkanin have yellow sulfur blood, as in the official game. Blood packs, saline and iron work as before, but blood drawn from other species with a syringe no longer helps them, and theirs no longer helps others. Slaughter demons, plague rats and flesh heretics take it like any other blood, but slime extracts, abomination cubes, tomato killers, plants and most recipes don't."
+  id: 36
+  time: '2026-12-28T22:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can link your game account with your Discord account through the Night Clerk, the server's Discord bot. The lobby has a button that gives you the code. Linking brings 500 Grave Coins once you have played here for 5 hours."
+  - type: Tweak
+    message: "Second accounts are still forbidden, unless staff have agreed beforehand and recorded it."
+  - type: Fix
+    message: "Grave Coins no longer get lost when two payments reach the same player at the same moment."
+  id: 37
+  time: '2026-12-29T03:00:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Staff can answer admin help from Discord. Their answers show [Discord] and their title, and use the name of their game account. If you left before the answer came, you get it when you join again."
+  - type: Add
+    message: "Each round has a message on Discord with players, map, round time and roleplay level. Its thread is connected to OOC before and after the round, and closed during it. Linked players can write from there."
+  - type: Fix
+    message: "The admin help window for staff works again after a reconnect."
+  id: 38
+  time: '2026-12-29T06:20:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "On Discord, linked players can see their own record with /record: playtime, standing, exams and the next jobs."
+  - type: Add
+    message: "Linked players get roles on Discord for their standing in each department, and for the command jobs they have qualified for. The roles only change between rounds."
+  - type: Add
+    message: "With /messages, the Night Clerk writes to you when a round has moved your standing or when a ban of yours has ended. This is off until you switch it on."
+  id: 39
+  time: '2026-12-29T10:35:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "Staff can act from Discord: control the round, make announcements, kick, ban, lift bans, and write notes and warnings. Each action needs the same right as in the game and a second click."
+  - type: Add
+    message: "Staff can set the roleplay level of the next rounds with the command setroleplaylevel."
+  - type: Tweak
+    message: "The screen that a banned player sees no longer names the admin. Reason and length are still there."
+  id: 40
+  time: '2026-12-29T12:45:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "On Discord you can show your standing at any time, also during a round. It has the points of finished rounds only."
+  - type: Tweak
+    message: "A warning that staff write from Discord appears at once if you are in the game."
+  - type: Tweak
+    message: "A game mode that staff set from Discord stays secret until the round is over."
+  - type: Fix
+    message: "The lobby header and the join queue no longer give away a mode that staff have hidden."
+  - type: Add
+    message: "Patron perks can come from a role on Discord, for the main account that you have linked. If you lose the role, they go on for 7 days, and what you chose is kept for when you come back."
+  id: 41
+  time: '2026-12-29T17:41:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Add
+    message: "You can appeal a ban on our Discord, a role ban too, with the button \"Appeal\" or the command /appeal. The same button shows you the answer. If your account is not linked, the ban screen gives you a code for it."
+  id: 42
+  time: '2026-12-29T21:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Secret+ Lowpop now starts only with traitors and thieves, as it was meant to. Before, it could also start with nuclear operatives, zombies and other big threats."
+  id: 43
+  time: '2026-12-30T14:40:00.0000000+00:00'

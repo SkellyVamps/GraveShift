@@ -29,30 +29,30 @@ public sealed partial class ModHolsterModuleSystem : EntitySystem
         {
             if (!_hands.TryPickupAnyHand(user, holstered))
             {
-                _popup.PopupClient(Loc.GetString("modsuit-holster-hands-full"), user, user);
+                _popup.PopupEntity(Loc.GetString("modsuit-holster-hands-full"), user, user);
                 return;
             }
 
             _audio.PlayPredicted(ent.Comp.DrawSound, user, user);
-            _popup.PopupClient(Loc.GetString("modsuit-holster-draw", ("item", holstered)), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-holster-draw", ("item", holstered)), user, user);
             args.Handled = true;
             return;
         }
 
         if (!_hands.TryGetActiveItem(user, out var held))
         {
-            _popup.PopupClient(Loc.GetString("modsuit-holster-empty"), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-holster-empty"), user, user);
             return;
         }
 
         if (_whitelist.IsWhitelistFail(ent.Comp.Whitelist, held.Value) || !_container.Insert(held.Value, ent.Comp.Container))
         {
-            _popup.PopupClient(Loc.GetString("modsuit-holster-invalid", ("item", held.Value)), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-holster-invalid", ("item", held.Value)), user, user);
             return;
         }
 
         _audio.PlayPredicted(ent.Comp.HolsterSound, user, user);
-        _popup.PopupClient(Loc.GetString("modsuit-holster-store", ("item", held.Value)), user, user);
+        _popup.PopupEntity(Loc.GetString("modsuit-holster-store", ("item", held.Value)), user, user);
         args.Handled = true;
     }
 }

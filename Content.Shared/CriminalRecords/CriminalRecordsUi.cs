@@ -59,6 +59,16 @@ public sealed class CriminalRecordsConsoleState : BoundUserInterfaceState
     public bool IsEmpty() => SelectedKey == null && StationRecord == null && CriminalRecord == null && RecordListing == null;
 }
 
+// GraveShift - in place of the SelectStationRecord that only the server answered
+/// <summary>
+/// Selects the record of a crewmember for everyone at the console, or deselects. Predicted.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class CriminalRecordSelect(uint? key) : BoundUserInterfaceMessage
+{
+    public readonly uint? Key = key;
+}
+
 /// <summary>
 /// Used to change status, respecting the wanted/reason nullability rules in <see cref="CriminalRecord"/>.
 /// </summary>

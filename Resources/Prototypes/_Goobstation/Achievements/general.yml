@@ -509,7 +509,7 @@
   name: achievement-za-warudo-name
   description: achievement-za-warudo-desc
   category: General
-  icon: { entity: ClothingHeadHatWizard }
+  icon: { entity: ClothingHeadHatWizardBlue }
   condition: !type:ChronofieldCondition
     requirements:
     - !type:AnyCondition

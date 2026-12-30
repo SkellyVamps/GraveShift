@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Cargo exam, for the Quartermaster.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Cargo
+  name: Cargo exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: car-delivery-time
+    question: "An order has been placed and approved. How soon must Cargo have it delivered?"
+    right: "Within 15 minutes"
+    wrong:
+    - "Within 5 minutes"
+    - "Within 30 minutes"
+    - "Before the shift ends"
+
+  - id: car-crisis-paperwork
+    question: "Nuclear Operatives are attacking the station. How should the Quartermaster treat order paperwork?"
+    right: "Put speed ahead of paperwork"
+    wrong:
+    - "Keep every step, to avoid fraud"
+    - "Stop all orders until it is over"
+    - "Ask Central Command to sign each one"
+
+  - id: car-nondept-order
+    question: "A doctor asks Cargo for insulated gloves. What may the Quartermaster do?"
+    right: "Approve it on their own judgement, or ask for a stamped form"
+    wrong:
+    - "Refuse it until the Chief Engineer has given express permission"
+    - "Send it to the Head of Personnel, who decides such orders"
+    - "Approve it only if the Chief Medical Officer pays for it"
+
+  - id: car-order-blame
+    question: "The Quartermaster authorises an order for someone outside Cargo, without their Head of Staff's permission. The order leads to a breach of Space Law. Where does this leave the Quartermaster?"
+    right: "They are implicated in the breach too"
+    wrong:
+    - "Only the person who asked is to blame"
+    - "They are clear if the form was stamped by anyone"
+    - "The technician who delivered it takes their place"
+
+  - id: car-qm-radio
+    question: "Salvage is out on an expedition. What must the Quartermaster carry?"
+    right: "A handheld radio to keep in contact with them"
+    wrong:
+    - "A spare hardsuit in case a rescue is needed"
+    - "A handheld GPS to track them across space"
+    - "A fulton beacon to bring their loot home"
+
+  - id: car-qm-baton
+    question: "What self-defence gear may the Quartermaster carry, and when?"
+    right: "A telescopic baton and flash, on any alert level"
+    wrong:
+    - "A telescopic baton and flash, only on red alert or higher"
+    - "A disabler and stun baton, on any alert level"
+    - "Nothing until the Head of Security issues a permit"
+
+  - id: car-succession
+    question: "Where does the Quartermaster stand in the line of succession for Acting Captain?"
+    right: "Last of the heads, just ahead of Security Officers"
+    wrong:
+    - "Second, directly after the Head of Personnel"
+    - "Ahead of the Chief Engineer and Chief Medical Officer"
+    - "Nowhere, as Supply cannot hold command"
+
+  - id: car-demotion
+    question: "The Quartermaster decides to demote a Salvage Specialist. What choice does procedure give?"
+    right: "A lower rank in Cargo, or a transfer to Service with HoP approval"
+    wrong:
+    - "A transfer to any department the salvager would like to join"
+    - "Time in the brig, or a fine paid into the Cargo account"
+    - "A week of hauling duty, or a written warning from the Captain"
+
+  - id: car-restricted-crates
+    question: "Which crates is a Cargo Technician not permitted to handle?"
+    right: "Crates for Security or Command"
+    wrong:
+    - "Crates for Medical or Science"
+    - "Crates holding engine or atmos parts"
+    - "Any crate that arrives locked"
+
+  - id: car-personal-order
+    question: "When may a Cargo Technician order something just for themselves without asking the Quartermaster?"
+    right: "With over 7,500 spesos spare and no orders waiting, not emptying the account"
+    wrong:
+    - "With over 2,000 spesos spare, even if some orders are still waiting"
+    - "Whenever they have personally sold that much value on the same shift"
+    - "Once per shift, provided the item is not on the contraband list"
+
+  - id: car-verify-request
+    question: "What must a Cargo Technician check on a request before filling it?"
+    right: "That it is from a crew member, with correct ID and reason"
+    wrong:
+    - "That the requester has already paid the price in spesos"
+    - "That the Captain has stamped the form for that department"
+    - "That the item was not already ordered once this shift"
+
+  - id: car-order-form-copy
+    question: "A department hands Cargo a requisition slip. What should happen to Cargo's copy?"
+    right: "Cargo keeps it until the order is finished"
+    wrong:
+    - "It is faxed to Central Command and then shredded"
+    - "It goes back to the requester as soon as the order is approved"
+    - "The Head of Personnel files the only copy in their office"
+
+  - id: car-charging-crew
+    question: "May a Cargo Technician charge a crew member spesos for a legal crate order or autolathe request?"
+    right: "No, they may not ask for payment for these"
+    wrong:
+    - "Yes, up to the listed price of the crate"
+    - "Yes, if the department account is running low"
+    - "Only for autolathe work, never for crates"
+
+  - id: car-locked-crates
+    question: "When may a Cargo Technician force open a locked crate?"
+    right: "When it is an abandoned crate found by salvaging"
+    wrong:
+    - "When the recipient has not collected it in 15 minutes"
+    - "When the invoice on it names no particular recipient"
+    - "When it was ordered on the Cargo department account"
+
+  - id: car-disposals-contraband
+    question: "An illegal item is flushed down disposals and turns up in Cargo. What should happen to it?"
+    right: "Deliver it to Security"
+    wrong:
+    - "Sell it at the trade station"
+    - "Lock it away in Cargo"
+    - "Send it back down disposals"
+
+  - id: car-salvage-materials
+    question: "Where must Salvage Specialists and Shaft Miners put the materials they bring back?"
+    right: "All of it into the Ore Silo"
+    wrong:
+    - "Into lockers in their own bay"
+    - "Straight to whoever asked first"
+    - "Onto the pallets to be sold"
+
+  - id: car-weapon-permit
+    question: "A salvager wants to keep using a weapon found in space back on the station. Who must approve the permit?"
+    right: "The Captain, HoS or Warden, and also the Quartermaster"
+    wrong:
+    - "The Quartermaster alone, as head of their department"
+    - "The Head of Personnel, and also the Quartermaster"
+    - "Any Security Officer, provided the weapon is declared"
+
+  - id: car-space-contraband
+    question: "A Salvage Specialist finds contraband drifting in space. What should they do with it?"
+    right: "Hand it to Security as soon as they return"
+    wrong:
+    - "Give it to the Quartermaster to sell off"
+    - "Keep it for self-defence on later trips"
+    - "Log it and store it in the salvage bay"
+
+  - id: car-miner-limits
+    question: "What does procedure say about a Shaft Miner doing a Salvage Specialist's work in space?"
+    right: "They may not mine in space or use the salvage locker gear"
+    wrong:
+    - "They may mine in space if they borrow the salvage locker gear"
+    - "They may join any magnet pull once Lavaland is mined out"
+    - "They may swap freely, since both answer to the Quartermaster"
+
+  - id: car-magnet-time
+    question: "A salvage magnet offer has been claimed. How long is there before loot left on it disappears?"
+    right: "6 minutes"
+    wrong:
+    - "3 minutes"
+    - "10 minutes"
+    - "15 minutes"
+
+  - id: car-bounty-pack
+    question: "You have gathered everything on a bounty manifest. How do you prepare it for sale?"
+    right: "Shut it in a crate, then apply the manifest to the crate"
+    wrong:
+    - "Put the manifest inside a crate with the goods, left open"
+    - "Lay the goods loose on a pallet with the manifest on top"
+    - "Apply the manifest to each item before loading the shuttle"
+
+  - id: car-bounty-skip
+    question: "What happens when you skip a cargo bounty?"
+    right: "It is replaced, and skipping then has a 15-minute cooldown"
+    wrong:
+    - "It is replaced at once, and you may keep skipping freely"
+    - "It leaves an empty slot until the next shuttle sale"
+    - "It is removed for good and costs the account a fee"
+
+  - id: car-shuttle-undock
+    question: "You are about to fly the cargo shuttle to the trade station. What do you do first at the console?"
+    right: "Undock its airlocks on the DOCK screen"
+    wrong:
+    - "Press the Sell button on the sale computer"
+    - "Brake, so the autopilot can take over"
+    - "Refresh the magnet offers on the scanner"
+
+  - id: car-meteor-recall
+    question: "A meteor storm hits while Cargo has people out on EVA or in the shuttle. What should they do?"
+    right: "Come back and stay until the storm is over"
+    wrong:
+    - "Carry on working but check in by radio"
+    - "Take cover behind the nearest asteroid"
+    - "Dock at the trade station and keep selling"
+
+  - id: car-war-priority
+    question: "Enemy forces have declared war on the station. What should Cargo concentrate on getting?"
+    right: "As many weapons and materials as possible"
+    wrong:
+    - "As many spesos as possible, held in reserve"
+    - "Only the items each head has stamped a form for"
+    - "Medical supplies, leaving weapons to Security"
+
+  - id: car-goal-goods
+    question: "A station goal asks Cargo to sell certain goods. Which goods do not count towards it?"
+    right: "Goods that Cargo can simply order"
+    wrong:
+    - "Goods sold loose instead of in a crate"
+    - "Goods that another department produced"
+    - "Goods sold on the ordinary cargo pallets"

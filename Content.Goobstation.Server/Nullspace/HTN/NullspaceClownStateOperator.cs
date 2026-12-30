@@ -11,7 +11,7 @@ public sealed partial class NullspaceClownStateOperator : HTNOperator
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    private NullspaceSystem _nullspace = default!;
+    [Dependency] private NullspaceSystem _nullspace = default!;
 
     private static readonly TimeSpan StingerCooldown = TimeSpan.FromSeconds(30);
 
@@ -20,12 +20,6 @@ public sealed partial class NullspaceClownStateOperator : HTNOperator
 
     [DataField]
     public string TargetKey = "Target";
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _nullspace = sysManager.GetEntitySystem<NullspaceSystem>();
-    }
 
     public override void Startup(NPCBlackboard blackboard)
     {

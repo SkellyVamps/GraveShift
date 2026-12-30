@@ -5,7 +5,7 @@
   id: OrganSpaceAnimalLungs
   name: space animal lungs
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 140
     integrity: 140
     integrityThresholds:
@@ -20,7 +20,7 @@
   id: OrganSpaceAnimalHeart
   name: space animal heart
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -35,7 +35,7 @@
   id: OrganGoliathHeart
   name: goliath heart
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: GoliathTentacle
   - type: Sprite
@@ -47,7 +47,7 @@
   id: OrganDragonLungs
   name: dragon lungs
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: ActionGun
       action: ActionDragonsBreath
@@ -58,7 +58,7 @@
   id: OrganLaserEyes
   name: laser raptor eyes
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: BatteryAmmoProvider
       proto: RedLightLaser
@@ -81,14 +81,14 @@
   id: OrganCobraHeart
   name: cobra gland
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
-      maxVisibility: 1.2
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.25
-      movementVisibilityRate: 0.25
+      data:
+        maxVisibility: 1.2
+        passiveVisibilityRate: -0.25
+        movementVisibilityRate: 0.25
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Space/Cobra/organs.rsi
     state: heart-on

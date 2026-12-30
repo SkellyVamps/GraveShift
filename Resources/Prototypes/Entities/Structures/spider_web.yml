@@ -1,6 +1,6 @@
 - type: entity
-  id: SpiderWebBase
   abstract: true
+  id: SpiderWebBase
   placement:
     mode: SnapgridCenter
     snap:
@@ -24,6 +24,7 @@
   - type: Damageable
     damageModifierSet: Wood
   - type: Temperature
+    heatCapacity: 21000 # GraveShift - official now sets this from the web's mass when it spawns
   - type: TemperatureDamage
     heatDamage:
       types:
@@ -42,9 +43,13 @@
   - type: SpiderWebObject
   - type: IconSmooth
     key: web
-    additionalKeys:
-    - walls
-    base: web_
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ web, walls ]
+      base: web_
+  - type: Construction
+    graph: CobwebsGraph
+    node: start
 
 - type: entity
   id: SpiderWeb
@@ -66,12 +71,6 @@
         - MidImpassable
   - type: Destructible
     thresholds:
-    - trigger: # Excess damage, don't spawn entities
-        !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
         damage: 10
@@ -92,31 +91,27 @@
 
 - type: entity
   id: SpiderWebClown
-  parent: SpiderWebBase
+  parent: [SolutionFood, SolutionVeryTiny, SpiderWebBase]
   name: clown spider web
   description: It's stringy and slippy.
   components:
   - type: Sprite
     color: "#ffa3fc"
+  - type: Temperature # GraveShift - matches the value set from this web's mass when it spawns
+    heatCapacity: 13440.002
   - type: Slippery
   - type: StepTrigger
     intersectRatio: 0.2
   - type: Fixtures
     fixtures:
-      slips:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.4,-0.4,0.4,0.4"
-        hard: false
-        layer:
-        - SlipLayer
       fix1:
+        hard: false
+        density: 7
         shape:
           !type:PhysShapeAabb
           bounds: "-0.4,-0.4,0.4,0.4"
-        density: 1000
-        mask:
-        - ItemMask
+        layer:
+        - MidImpassable
   - type: Destructible
     thresholds:
     - trigger:
@@ -130,9 +125,12 @@
       - sweet
   - type: Edible
     delay: 2
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Sugar
-          Quantity: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 2.5
+      - ReagentId: Honk
+        Quantity: 2.5
+      - ReagentId: SpaceLube
+        Quantity: 2.5

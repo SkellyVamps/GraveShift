@@ -3,9 +3,12 @@
 - type: entity
   name: hellspawn
   parent:
+  - InitialBodyAnimal # GraveShift
   - BaseSimpleMob
   - MobCombat
   - MobBloodstream
+  - BaseSlicingRefinableButchering
+  - BaseMobDestructible
   id: MobHellspawn
   description: An unstoppable force of carnage.
   components:
@@ -30,7 +33,7 @@
     factions:
       - SimpleHostile
   - type: Body
-    prototype: Animal
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: Damageable
     damageContainer: BiologicalMetaphysical
@@ -84,10 +87,10 @@
     thresholds:
       0: Alive
       450: Dead
-  - type: Butcherable
-    spawned:
-      - id: ArtifactFragment
-        amount: 4
+  - type: ToolRefinable
+    refineResult:
+    - id: ArtifactFragment
+      amount: 4
   - type: MeleeWeapon
     attackRate: 0.6
     hidden: true
@@ -96,7 +99,6 @@
     damage:
       types:
         Blunt: 150
-        Structural: 70
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepThud

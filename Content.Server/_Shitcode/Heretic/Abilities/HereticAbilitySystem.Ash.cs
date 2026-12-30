@@ -11,7 +11,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 
 namespace Content.Server.Heretic.Abilities;
 
@@ -35,7 +34,7 @@ public sealed partial class HereticAbilitySystem
         if (!TryUseAbility(args))
             return;
 
-        Spawn("PolymorphAshJauntAnimation", Transform(args.Performer).Coordinates);
+        SpawnAttachedTo("PolymorphAshJauntAnimation", Transform(args.Performer).Coordinates);
         _poly.PolymorphEntity(args.Performer, args.Jaunt);
     }
 
@@ -48,7 +47,7 @@ public sealed partial class HereticAbilitySystem
         Heretic.TryGetHereticComponent(args.Performer, out var heretic, out _);
 
         if (heretic is not { Ascended: true, CurrentPath: "Ash" })
-            _flammable.Extinguish(args.Performer);
+            _flammable.TryExtinguish(args.Performer);
 
         var lookup = GetNearbyPeople(args.Performer, args.Range, heretic?.CurrentPath ?? "Ash");
         var toHeal = 0f;
@@ -64,7 +63,7 @@ public sealed partial class HereticAbilitySystem
 
             toHeal += args.HealAmount;
 
-            _flammable.AdjustFireStacks(look, args.FireStacks, flam, true, args.FireProtectionPenetration);
+            _flammable.AdjustFireStacks((look.Owner, flam), args.FireStacks, true, args.FireProtectionPenetration);
             _dmg.TryChangeDamage(look.Owner,
                 args.Damage * _body.GetVitalBodyPartRatio(look),
                 true,
@@ -93,7 +92,7 @@ public sealed partial class HereticAbilitySystem
         if (!Transform(args.Performer).GridUid.HasValue || !TryUseAbility(args))
             return;
 
-        CombustArea(args.Performer, 9, false);
+        _ = CombustArea(args.Performer, 9, false);
     }
 
     #region Helper methods
@@ -111,14 +110,14 @@ public sealed partial class HereticAbilitySystem
             await Task.Delay((int) 500f);
         }
 
-        EntityManager.DeleteEntity(beacon); // cleanup
+        Del(beacon); // cleanup
     }
 
     public void SpawnFireBox(EntityUid relative, int range = 0, bool hollow = true)
     {
         if (range == 0)
         {
-            Spawn(FirePrototype, Transform(relative).Coordinates);
+            SpawnAttachedTo(FirePrototype, Transform(relative).Coordinates);
             return;
         }
 

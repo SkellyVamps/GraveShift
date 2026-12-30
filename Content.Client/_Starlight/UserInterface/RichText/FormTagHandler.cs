@@ -21,7 +21,7 @@ public sealed class FormTagHandler : IMarkupTagHandler
     private static int _formCounter = 0;
     private static readonly Dictionary<string, int> _formPositions = new();
     private static string _lastText = "";
-    
+
     /// <summary>
     /// Font line height set by PaperWindow to ensure buttons match text height
     /// </summary>
@@ -43,7 +43,7 @@ public sealed class FormTagHandler : IMarkupTagHandler
         var root = clickedButton;
 
         // Find the root container
-        while (root.Parent != null)
+        while (root.Parent != null && root is not PaperWindow) // GraveShift - count only inside this paper window
             root = root.Parent;
 
         // Count form buttons in document order

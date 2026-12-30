@@ -1,14 +1,13 @@
 - type: entity
   save: false
   name: Urist McSling
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyShadowling, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobShadowling
   categories: [HideSpawnMenu]
   abstract: true
   components:
   - type: Absorbable # idk why
   - type: HumanoidAppearance
-    species: Shadowling
   - type: Fingerprint
   - type: Blindable
   - type: TypingIndicator
@@ -24,7 +23,7 @@
   - type: Insulated
   - type: ProtectedFromStepTriggers
   - type: Body
-    prototype: Shadowling
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Tag
     tags:
@@ -40,6 +39,7 @@
       types:
         Heat: 10
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damageCap: 40
@@ -74,12 +74,11 @@
   - type: ZombieImmune  # Goobstation
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyShadowling, BaseSpeciesDummy ] # GraveShift
   id: MobShadowlingDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Shadowling
 
 # for yaml linter
 - type: entity

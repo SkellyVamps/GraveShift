@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
-using System.Threading.Tasks;
 using Content.Goobstation.Common.DoAfter; // Goobstation
 using Content.Shared._Shitmed.DoAfter; // Shitmed
 using Content.Shared._ES.Interaction.ForcedFacing; // Goob
 using Content.Shared.ActionBlocker;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
+using Content.Shared.Movement.Events;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Tag;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -21,11 +22,12 @@ namespace Content.Shared.DoAfter;
 
 public abstract partial class SharedDoAfterSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming GameTiming = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ESForcedFacingSystem _forcedFacing = default!; // Goob
+    [Dependency] protected IGameTiming GameTiming = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMoverController _mover = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private ESForcedFacingSystem _forcedFacing = default!; // Goob
 
     /// <summary>
     ///     We'll use an excess time so stuff like finishing effects can show.
@@ -38,11 +40,33 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DoAfterComponent, DamageChangedEvent>(OnDamage);
+        SubscribeLocalEvent<DoAfterComponent, DamageDealtEvent>(OnDamage);
         SubscribeLocalEvent<DoAfterComponent, EntityUnpausedEvent>(OnUnpaused);
         SubscribeLocalEvent<DoAfterComponent, ComponentGetState>(OnDoAfterGetState);
         SubscribeLocalEvent<DoAfterComponent, ComponentHandleState>(OnDoAfterHandleState);
+        SubscribeLocalEvent<DoAfterComponent, EffectiveMoverChangedEvent>(OnEffectiveMoverChanged);
+        SubscribeLocalEvent<DoAfterComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<GetInteractingEntitiesEvent>(OnGetInteractingEntities);
+    }
+
+    private void OnEffectiveMoverChanged(EntityUid uid, DoAfterComponent comp, ref EffectiveMoverChangedEvent args)
+    {
+        // Effective mover changed, so move-sensitive do-afters cancel now
+        var dirty = false;
+        foreach (var doAfter in comp.DoAfters.Values)
+        {
+            if (doAfter.Cancelled || doAfter.Completed || !doAfter.Args.BreakOnMove)
+                continue;
+
+            if (doAfter.MovementEntity != args.OldMover)
+                continue;
+
+            InternalCancel(doAfter, comp);
+            dirty = true;
+        }
+
+        if (dirty)
+            Dirty(uid, comp);
     }
 
     private void OnUnpaused(EntityUid uid, DoAfterComponent component, ref EntityUnpausedEvent args)
@@ -60,27 +84,27 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     /// <summary>
     /// Cancels DoAfter if it breaks on damage and it meets the threshold
     /// </summary>
-    private void OnDamage(EntityUid uid, DoAfterComponent component, DamageChangedEvent args)
+    private void OnDamage(Entity<DoAfterComponent> ent, ref DamageDealtEvent args)
     {
         // If we're applying state then let the server state handle the do_after prediction.
         // This is to avoid scenarios where a do_after is erroneously cancelled on the final tick.
-        if (!args.InterruptsDoAfters || !args.DamageIncreased || args.DamageDelta == null || GameTiming.ApplyingState)
+        if (!args.InterruptsDoAfters || !args.AnyPositive || GameTiming.ApplyingState)
             return;
 
-        var delta = args.DamageDelta.GetTotal();
+        var delta = args.Damage.GetTotal();
 
         var dirty = false;
-        foreach (var doAfter in component.DoAfters.Values)
+        foreach (var doAfter in ent.Comp.DoAfters.Values)
         {
             if (doAfter.Args.BreakOnDamage && delta >= doAfter.Args.DamageThreshold)
             {
-                InternalCancel(doAfter, component);
+                InternalCancel(doAfter, ent.Comp);
                 dirty = true;
             }
         }
 
         if (dirty)
-            Dirty(uid, component);
+            Dirty(ent);
     }
 
     private void RaiseDoAfterEvents(DoAfter doAfter, DoAfterComponent component)
@@ -103,9 +127,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             RaiseLocalEvent(doAfter.Args.User, ref ended);
         }
         // </Goobstation>
-
-        if (component.AwaitedDoAfters.Remove(doAfter.Index, out var tcs))
-            tcs.SetResult(doAfter.Cancelled ? DoAfterStatus.Cancelled : DoAfterStatus.Finished);
 
         if (doAfter.Args.FaceTarget && (doAfter.Cancelled || !ev.Repeat)) // Goob
             _forcedFacing.RefreshForcedFacing(doAfter.Args.User); // Goob
@@ -134,6 +155,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             // Networking yay (if you have an easier way dear god please).
             newDoAfter.UserPosition = EnsureCoordinates<DoAfterComponent>(newDoAfter.NetUserPosition, uid);
             newDoAfter.InitialItem = EnsureEntity<DoAfterComponent>(newDoAfter.NetInitialItem, uid);
+            newDoAfter.MovementEntity = EnsureEntity<DoAfterComponent>(newDoAfter.NetMovementEntity, uid);
 
             var doAfterArgs = newDoAfter.Args;
             doAfterArgs.Target = EnsureEntity<DoAfterComponent>(doAfterArgs.NetTarget, uid);
@@ -171,31 +193,31 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
     }
 
-    #region Creation
-    /// <summary>
-    ///     Tasks that are delayed until the specified time has passed
-    ///     These can be potentially cancelled by the user moving or when other things happen.
-    /// </summary>
-    // TODO remove this, as well as AwaitedDoAfterEvent and DoAfterComponent.AwaitedDoAfters
-    [Obsolete("Use the synchronous version instead.")]
-    public async Task<DoAfterStatus> WaitDoAfter(DoAfterArgs doAfter, DoAfterComponent? component = null)
+    private void OnExamined(Entity<DoAfterComponent> ent, ref ExaminedEvent args)
     {
-        if (!Resolve(doAfter.User, ref component))
-            return DoAfterStatus.Cancelled;
+        if (!args.IsInDetailsRange)
+            return;
 
-        if (!TryStartDoAfter(doAfter, out var id, component))
-            return DoAfterStatus.Cancelled;
+        var msg = new FormattedMessage();
+        var examined = new HashSet<string>(ent.Comp.DoAfters.Count);
 
-        if (doAfter.Delay <= TimeSpan.Zero)
+        foreach (var doAfter in ent.Comp.DoAfters.Values)
         {
-            Log.Warning("Awaited instant DoAfters are not supported fully supported");
-            return DoAfterStatus.Finished;
+            if (doAfter.Args.ExamineText is not null)
+                examined.Add(doAfter.Args.ExamineText);
         }
 
-        var tcs = new TaskCompletionSource<DoAfterStatus>();
-        component.AwaitedDoAfters.Add(id.Value.Index, tcs);
-        return await tcs.Task;
+        foreach (var entry in examined)
+        {
+            msg.AddMarkupOrThrow(entry);
+            msg.PushNewline();
+        }
+
+        args.PushMessage(msg, -5);
     }
+
+    #region Creation
+    // GraveShift - removed WaitDoAfter and what belonged to it, as official's TODO asked. Construction was the last user.
 
     /// <summary>
     ///     Attempts to start a new DoAfter. Note that even if this function returns true, an interaction may have
@@ -217,7 +239,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     /// <returns></returns>
     public bool TryStartDoAfter(DoAfterArgs args, [NotNullWhen(true)] out DoAfterId? id, DoAfterComponent? comp = null)
     {
-        DebugTools.Assert(args.Broadcast || Exists(args.EventTarget) || args.Event.GetType() == typeof(AwaitedDoAfterEvent));
+        DebugTools.Assert(args.Broadcast || Exists(args.EventTarget));
         DebugTools.Assert(args.Event.GetType().HasCustomAttribute<NetSerializableAttribute>()
             || args.Event.GetType().Namespace is {} ns && ns.StartsWith("Content.IntegrationTests"), // classes defined in tests cannot be marked as serializable.
             $"Do after event is not serializable. Event: {args.Event.GetType()}");
@@ -239,7 +261,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // Goobstation start
         if (args.MultiplyDelay)
         {
-            var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent();
+            var delayMultiplierEv = new GetDoAfterDelayMultiplierEvent(doAfter: args); // GraveShift - says which action
             RaiseLocalEvent(args.User, delayMultiplierEv);
             args.Delay *= delayMultiplierEv.Multiplier;
         }
@@ -255,7 +277,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         args.NetEventTarget = GetNetEntity(args.EventTarget);
 
         if (args.BreakOnMove)
-            doAfter.UserPosition = Transform(args.User).Coordinates;
+        {
+            doAfter.MovementEntity = _mover.GetEffectiveMover(args.User);
+            doAfter.UserPosition = Transform(doAfter.MovementEntity).Coordinates;
+        }
 
         if (args.Target != null && args.BreakOnMove)
         {
@@ -264,22 +289,31 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
 
         doAfter.NetUserPosition = GetNetCoordinates(doAfter.UserPosition);
+        doAfter.NetMovementEntity = GetNetEntity(doAfter.MovementEntity);
 
-        // For this we need to stay on the same hand slot and need the same item in that hand slot
-        // (or if there is no item there we need to keep it free).
-        if (args.NeedHand && (args.BreakOnHandChange || args.BreakOnDropItem))
+        // Check hand statuses; whether you have one, if its free (or any), and set up for breaking on change/drop.
+        if (args.NeedHand)
         {
             if (!TryComp(args.User, out HandsComponent? handsComponent))
                 return false;
 
-            doAfter.InitialHand = handsComponent.ActiveHandId;
-            doAfter.InitialItem = _hands.GetActiveItem((args.User, handsComponent));
+            if (args.NeedFreeHand && !_hands.ActiveHandIsEmpty(args.User))
+                return false;
+
+            if (args.NeedAnyFreeHand && _hands.GetEmptyHandCount((args.User, handsComponent)) == 0)
+                return false;
+
+            if (args.BreakOnHandChange || args.BreakOnDropItem)
+            {
+                doAfter.InitialHand = handsComponent.ActiveHandId;
+                doAfter.InitialItem = _hands.GetActiveItem((args.User, handsComponent));
+            }
         }
 
         doAfter.NetInitialItem = GetNetEntity(doAfter.InitialItem);
 
         // Initial checks
-        if (ShouldCancel(doAfter, GetEntityQuery<TransformComponent>(), GetEntityQuery<HandsComponent>()))
+        if (ShouldCancel(doAfter))
             return false;
 
         if (args.AttemptFrequency == AttemptFrequency.StartAndEnd && !TryAttemptEvent(doAfter))

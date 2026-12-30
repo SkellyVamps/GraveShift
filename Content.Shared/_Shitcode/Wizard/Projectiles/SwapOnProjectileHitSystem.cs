@@ -35,6 +35,6 @@ public sealed class SwapOnProjectileHitSystem : EntitySystem
             comp.Effect);
 
         if (comp.DeleteProjectileOnSwap)
-            PredictedDel(uid); // Trauma - projectile hits are predicted
+            Del(uid); // Trauma - projectile hits are predicted
     }
 }

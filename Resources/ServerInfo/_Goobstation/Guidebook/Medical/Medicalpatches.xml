@@ -19,17 +19,17 @@ There are 6 types of patches:
 - Makeshift
 
 ## Basic
-The (basic) patch holds 40 units of chemicals and transfers 1 unit every second.
+The (basic) patch holds 20 units of chemicals and transfers 1 unit every second.
 
 ## Rapid
-The rapid patch holds 40 units and transfers 2 units every second.
+The rapid patch holds 20 units and transfers 2 units every second.
 
 ## Large
-The large patch holds 60 units and transfers 1 unit every second.
-However, the large patch also transfers 15% of its chemicals immediately when applied (10 units if full).
+The large patch holds 40 units and transfers 1 unit every second.
+However, the large patch also transfers 10% of its chemicals immediately when applied (4 units if full).
 
 ## Therapeutic
-The therapeutic patch holds 40 units and transfers 0.5 units every second.
+The therapeutic patch holds 20 units and transfers 0.5 units every second.
 
 ## Prefilled
 NanoMed Plus machines and some medkits contain prefilled patches for treating Brute or Burn damage.

@@ -33,7 +33,7 @@ public sealed class BatteryElectrocuteChargeSystem : EntitySystem
                 battery.MaxCharge * 0.25f)
             * _random.NextFloat(0.75f, 1.25f);
 
-        _battery.SetCharge(uid, battery.LastCharge + charge);
+        _battery.SetCharge(uid, _battery.GetBatteryCharge((uid, battery)) + charge); // GraveShift - current charge
 
         _popup.PopupEntity(Loc.GetString("battery-electrocute-charge"), uid, uid);
     }

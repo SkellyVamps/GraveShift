@@ -8,3 +8,58 @@
   setPreference: true
   objective: roles-antag-corporate-agent-description
   guides: [ CorporateAgents ]
+
+# Heads of staff only, so this is the one antag without the RestrictedAntag parent. Captain, Blueshield and
+# Nanotrasen Representative stay barred by the base.
+- type: antagSpecifier
+  parent: BaseAntagSpecifier
+  id: CorporateAgent
+  prefRoles:
+  - CorporateAgent # GraveShift: nothing read its own option in the character editor
+  - Traitor
+  chaosScore: 300
+  whitelist:
+    components:
+    - CommandStaff
+  blacklist:
+    components:
+    - Condemned # Stops the NTR from rolling it
+  mindRoles:
+  - MindRoleTraitor
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: TraitorMidround
+  prefRoles:
+  - Traitor
+  blacklist:
+    components:
+    - AntagImmune
+    - CommandStaff
+  mindRoles:
+  - MindRoleTraitor
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: TraitorSubgamemode
+  prefRoles:
+  - Traitor
+  blacklist:
+    components:
+    - AntagImmune
+  mindRoles:
+  - MindRoleTraitor
+
+# Woken when the wizard dies
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: TraitorSleeperWizard
+  prefRoles:
+  - TraitorSleeper
+  fallbackRoles:
+  - Traitor
+  blacklist:
+    components:
+    - AntagImmune
+  mindRoles:
+  - MindRoleTraitorSleeper

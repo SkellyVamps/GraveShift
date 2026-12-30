@@ -110,7 +110,7 @@ public sealed partial class ModSuitSystem
             {
                 comp.DeployQueue.Clear();
                 if (!comp.DeployQueueRetracting)
-                    _popup.PopupClient(Loc.GetString("modsuit-deploy-failed"), wearer, wearer);
+                    _popup.PopupEntity(Loc.GetString("modsuit-deploy-failed"), wearer, wearer);
             }
 
             comp.NextDeployStep = now + comp.DeployStepTime;
@@ -160,7 +160,7 @@ public sealed partial class ModSuitSystem
             {
                 RestoreSuitStorage(wearer, suitStorage);
                 if (user != null && !silent)
-                    _popup.PopupClient(Loc.GetString("modsuit-part-slot-occupied", ("item", current.Value)), ent, user.Value);
+                    _popup.PopupEntity(Loc.GetString("modsuit-part-slot-occupied", ("item", current.Value)), ent, user.Value);
                 return false;
             }
         }
@@ -306,9 +306,9 @@ public sealed partial class ModSuitSystem
     {
         if (_timing.ApplyingState
             || _movingParts.Contains(ent)
-            || _toggleableClothing.IsInventoryTransferring(args.Equipee)
+            || _toggleableClothing.IsInventoryTransferring(args.EquipTarget)
             || TerminatingOrDeleted(ent)
-            || TerminatingOrDeleted(args.Equipee)
+            || TerminatingOrDeleted(args.EquipTarget)
             || ent.Comp.Suit is not { } suitUid
             || TerminatingOrDeleted(suitUid)
             || !TryComp<ModSuitComponent>(suitUid, out var suit))
@@ -322,7 +322,7 @@ public sealed partial class ModSuitSystem
             SetPartSealed(ent, suitEnt, false, true);
 
         _container.Insert(ent.Owner, suit.PartsContainer);
-        RestoreStoredClothing(ent, args.Equipee, ent.Comp.Slot);
+        RestoreStoredClothing(ent, args.EquipTarget, ent.Comp.Slot);
         Dirty(suitUid, suit);
     }
 }

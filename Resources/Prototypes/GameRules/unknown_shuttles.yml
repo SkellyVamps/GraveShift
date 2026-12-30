@@ -35,6 +35,7 @@
     - id: LoneOpsSpawn
     #- id: UnknownShuttleManOWar # Goob - Nuke the man-o-war
     - id: UnknownShuttleInstigator
+    - id: UnknownShuttleNTQuark
 
 # Shuttle Game Rules
 
@@ -51,6 +52,7 @@
     reoccurrenceDelay: 30
     earliestStart: 20 # Goobstation
     duration: 1
+    occursDuringRoundEnd: false
     maxOccurrences: 1
     eventType: FriendlySpawn # Goobstation
   # Goobstation
@@ -281,3 +283,15 @@
   - type: LoadMapRule
     gridPath: /Maps/Shuttles/ShuttleEvent/spacebus.yml
 
+# GraveShift - added from upstream (MERGE_HEAD)
+- type: entity
+  abstract: true
+  parent: BaseUnknownShuttleRule
+  id: BaseUnknownShuttleAnnouncedRule
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-unknown-shuttle-incoming
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+
+# The power of 3 clowns proved too strong for the players and may need to be 1984'ed. Replace this with a more engaging clown shuttle.

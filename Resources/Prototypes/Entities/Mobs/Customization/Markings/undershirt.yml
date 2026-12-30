@@ -3,8 +3,7 @@
 - type: marking
   id: UndershirtDefault
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: UndershirtRolled
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: UndershirtSleeveless
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: UndershirtRolledSleeveless
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -59,8 +55,7 @@
 - type: marking
   id: UndershirtGrossSleeveless
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -73,8 +68,7 @@
 - type: marking
   id: UndershirtNanotrasen
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -87,8 +81,7 @@
 - type: marking
   id: UndershirtBinder
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -101,8 +94,7 @@
 - type: marking
   id: UndershirtBraClassic
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -115,8 +107,7 @@
 - type: marking
   id: UndershirtBraSports
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -129,8 +120,7 @@
 - type: marking
   id: UndershirtBraStrapless
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:

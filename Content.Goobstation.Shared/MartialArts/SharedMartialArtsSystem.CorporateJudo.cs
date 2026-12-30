@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.StatusEffects;
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Shared.GrabIntent;
@@ -8,12 +10,10 @@ using Content.Goobstation.Shared.MartialArts.Events;
 using Content.Shared.Clothing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
-using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio;
@@ -78,7 +78,7 @@ public partial class SharedMartialArtsSystem
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out _)
-            || !TryComp(target, out StatusEffectsComponent? status))
+            || !HasComp<StatusEffectReceiverComponent>(target))
             return;
 
         _movementMod.TryUpdateMovementSpeedModDuration(target, MartsGenericSlow, TimeSpan.FromSeconds(5), 0.5f, 0.5f);
@@ -94,20 +94,13 @@ public partial class SharedMartialArtsSystem
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out _)
-            || !TryComp(target, out StatusEffectsComponent? status))
+            || !HasComp<StatusEffectReceiverComponent>(target))
             return;
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(target,
-            "TemporaryBlindness",
-            TimeSpan.FromSeconds(2),
-            true,
-            status);
+        _newStatus.TryUpdateStatusEffectDuration(target, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(2));
 
-        _status.TryAddStatusEffect<BlurryVisionComponent>(target,
-            "BlurryVision",
-            TimeSpan.FromSeconds(5),
-            true,
-            status);
+        // GraveShift - new status effects
+        _newStatus.TryUpdateStatusEffectDuration(target, TimedStatusEffects.BlurryVision, TimeSpan.FromSeconds(5));
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage, out _);
 
@@ -197,7 +190,6 @@ public partial class SharedMartialArtsSystem
             5,
             behavior: proto.DropItems);
 
-        _status.TryRemoveStatusEffect(ent, "KnockedDown");
         _standingState.Stand(ent);
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Weapons/genhit3.ogg"), target);
@@ -210,7 +202,7 @@ public partial class SharedMartialArtsSystem
     {
         if (!_proto.TryIndex(ent.Comp.BeingPerformed, out var proto)
             || !TryUseMartialArt(ent, proto, out var target, out var _)
-            || !TryComp(target, out StatusEffectsComponent? status)
+            || !HasComp<StatusEffectReceiverComponent>(target)
             || !TryComp<PullableComponent>(target, out var pullable))
             return;
 
@@ -240,9 +232,6 @@ public partial class SharedMartialArtsSystem
     {
         if (args.PullerUid != ent.Comp.Puller)
             return;
-
-        if (!_status.HasStatusEffect(ent, "Stun"))
-            _status.TryRemoveStatusEffect(ent, "KnockedDown");
 
         RemComp<ArmbarredComponent>(ent);
     }

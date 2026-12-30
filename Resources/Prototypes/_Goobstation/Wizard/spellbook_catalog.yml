@@ -872,6 +872,9 @@
     WizCoin: 2
   categories:
   - SpellbookSummons
+  conditions: # GraveShift - one purchase, like SpellbookGuardianDeck
+  - !type:ListingLimitedStockCondition
+    stock: 1
   disableRefund: true
 
 - type: listing

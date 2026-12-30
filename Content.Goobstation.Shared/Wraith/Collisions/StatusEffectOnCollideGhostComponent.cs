@@ -1,4 +1,4 @@
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -9,10 +9,7 @@ namespace Content.Goobstation.Shared.Wraith.Collisions;
 public sealed partial class StatusEffectOnCollideGhostComponent : Component
 {
     [DataField]
-    public ProtoId<StatusEffectPrototype> StatusEffect = "Corporeal";
-
-    [DataField]
-    public string Component = "Corporeal";
+    public EntProtoId StatusEffect = TimedStatusEffects.Corporeal; // GraveShift
 
     [DataField]
     public EntityWhitelist? Whitelist;

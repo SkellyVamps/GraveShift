@@ -14,7 +14,8 @@ namespace Content.Shared.Construction.Steps
         public override bool EntityValid(EntityUid uid, IEntityManager entityManager, IComponentFactory compFactory)
         {
             var tagSystem = entityManager.EntitySysManager.GetEntitySystem<TagSystem>();
-            return tagSystem.HasTag(uid, Tag); // Goobstation - dont need null check anymore
+            return base.EntityValid(uid, entityManager, compFactory)
+                   && tagSystem.HasTag(uid, Tag); // Goobstation - dont need null check anymore
         }
     }
 }

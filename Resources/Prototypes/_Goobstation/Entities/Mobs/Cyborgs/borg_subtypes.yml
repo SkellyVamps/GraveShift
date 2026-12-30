@@ -4,7 +4,7 @@
 - type: borgSubtype
   parentBorgType: generic
   id: generic_default
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/robot.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisGeneric
 
 - type: borgSubtype  # Omu bugborgs
@@ -17,7 +17,7 @@
 - type: borgSubtype
   parentBorgType: mining
   id: mining_default
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/miner.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisMining
 
 - type: borgSubtype
@@ -78,7 +78,7 @@
 - type: borgSubtype
   parentBorgType: engineering
   id: engineer_default
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/engineer.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisEngineer
 
 - type: borgSubtype
@@ -145,7 +145,7 @@
 - type: borgSubtype
   parentBorgType: janitor
   id: janitor_default
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/janitor.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisJanitor
 
 - type: borgSubtype
@@ -206,7 +206,7 @@
 - type: borgSubtype
   parentBorgType: medical
   id: default_medical
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/medical.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisMedical
 
 - type: borgSubtype
@@ -273,7 +273,7 @@
 - type: borgSubtype
   parentBorgType: service
   id: default_service
-  spritePath: Mobs/Silicon/chassis.rsi
+  spritePath: Mobs/Silicon/Chassis/service.rsi # official split chassis.rsi per borg type (#43410)
   dummyPrototype: BorgChassisService
 
 - type: borgSubtype

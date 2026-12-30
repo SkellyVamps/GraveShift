@@ -9,9 +9,14 @@ namespace Content.Server.Heretic.Ritual;
 
 public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
 {
-    protected EntityLookupSystem _lookup = default!;
+    private EntityLookupSystem _lookup = default!;
 
     [DataField] public ProtoId<ReagentPrototype>? Reagent;
+
+    /// <summary>
+    /// GraveShift: reagents that do as well as <see cref="Reagent"/>.
+    /// </summary>
+    [DataField] public List<ProtoId<ReagentPrototype>> OtherReagents = new();
 
     private List<EntityUid> uids = new();
 
@@ -36,7 +41,8 @@ public sealed partial class RitualReagentPuddleBehavior : RitualCustomBehavior
 
             var soln = puddle.Solution.Value;
 
-            if (!soln.Comp.Solution.ContainsPrototype(Reagent))
+            var puddleSolution = soln.Comp.Solution; // GraveShift - SolutionComponent is access-restricted upstream
+            if (!puddleSolution.ContainsPrototype(Reagent) && !OtherReagents.Exists(other => puddleSolution.ContainsPrototype(other))) // GraveShift
                 continue;
 
             uids.Add(ent);

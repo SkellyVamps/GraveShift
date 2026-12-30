@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
+using Content.Shared.Antag;
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Actions;
@@ -11,6 +13,7 @@ using Content.Goobstation.Shared.Religion;
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Antag;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Emp;
@@ -47,7 +50,6 @@ using Content.Shared.Friction;
 using Content.Shared.Gibbing.Events;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Item;
 using Content.Shared.Magic.Components;
 using Content.Shared.Maps;
@@ -74,13 +76,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Actions.Components;
-using Content.Shared.Body.Components;
-using Content.Shared.Construction.Components;
-using Content.Shared.Friction;
-using Content.Shared.Item;
-using Content.Shared.Tag;
-using Content.Goobstation.Shared.Teleportation.Systems;
 using Content.Shared._Shitcode.Wizard.Components;
 using Content.Shared.Power.Components;
 
@@ -114,6 +109,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
     [Dependency] private readonly PuddleSystem _puddle = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -217,7 +213,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
             return;
 
         var coords = Map.MapToGrid(gridUid, mapCoords);
-        var ent = Spawn(ev.Proto, coords.SnapToGrid());
+        var ent = SpawnAttachedTo(ev.Proto, coords.SnapToGrid());
         if (!TryComp<SmokeComponent>(ent, out var smoke))
         {
             Log.Error($"Smoke prototype {ev.Proto} was missing SmokeComponent");
@@ -320,17 +316,13 @@ public sealed class SpellsSystem : SharedSpellsSystem
         int? age = null;
         Gender? gender = null;
         Sex? sex = null;
-        if (TryComp(oldEnt, out HumanoidAppearanceComponent? humanoid))
+        if (_humanoid.TryGetTraits(oldEnt, out var traits)) // GraveShift
         {
-            age = humanoid.Age;
-            gender = humanoid.Gender;
-            sex = humanoid.Sex;
-            if (TryComp(newEntity, out HumanoidAppearanceComponent? newHumanoid))
+            age = traits.Age;
+            gender = traits.Gender;
+            sex = traits.Sex;
+            if (_humanoid.SetAgeGenderSex(newEntity, age, gender, sex))
             {
-                newHumanoid.Age = age.Value;
-                newHumanoid.Gender = gender.Value;
-                newHumanoid.Sex = sex.Value;
-                Dirty(newEntity, newHumanoid);
                 if (TryComp(newEntity, out GrammarComponent? grammar))
                     Grammar.SetGender((newEntity, grammar), gender.Value);
                 var identity = Identity.Entity(newEntity, EntityManager);
@@ -457,7 +449,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
         for (var i = 0; i < ev.ProjectilesAmount; i++)
         {
-            var newUid = Spawn(proto, spawnCoords);
+            var newUid = SpawnAttachedTo(proto, spawnCoords);
             _gun.ShootProjectile(newUid, angles[i].ToVec(), velocity, ev.Performer, ev.Performer, ev.ProjectileSpeed);
 
             if (!TryComp(newUid, out PhysicsComponent? physics))
@@ -659,18 +651,18 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
     protected override bool ChargeItem(EntityUid uid, ChargeMagicEvent ev)
     {
-        if (!TryComp(uid, out BatteryComponent? battery) || battery.LastCharge >= battery.MaxCharge)
+        if (!TryComp(uid, out BatteryComponent? battery) || _battery.IsFull((uid, battery))) // GraveShift - current charge
             return false;
 
         if (Tag.HasTag(uid, ev.WandTag))
         {
-            var difference = battery.MaxCharge - battery.LastCharge;
+            var difference = _battery.GetChargeDifference(uid, battery); // GraveShift - current charge
             var charge = MathF.Min(difference, ev.WandChargeRate);
             var degrade = charge * ev.WandDegradePercentagePerCharge;
             var afterDegrade = MathF.Max(ev.MinWandDegradeCharge, battery.MaxCharge - degrade);
             if (battery.MaxCharge > ev.MinWandDegradeCharge)
                 _battery.SetMaxCharge(uid, afterDegrade);
-            _battery.SetCharge(uid, battery.LastCharge + charge);
+            _battery.SetCharge(uid, _battery.GetBatteryCharge((uid, battery)) + charge); // GraveShift - current charge
         }
         else
             _battery.SetCharge(uid, battery.MaxCharge);

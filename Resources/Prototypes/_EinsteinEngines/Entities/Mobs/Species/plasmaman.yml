@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseMobSpeciesNonPerishable ]
+  parent: [ InitialBodyPlasmaman, BaseMobSpeciesNonPerishable ] # GraveShift
   id: BaseMobPlasmaman
   name: Urist McPlasma
   abstract: true
@@ -19,6 +19,7 @@
     - map: [ "enum.HumanoidVisualLayers.Head" ]
     - map: [ "enum.HumanoidVisualLayers.Snout" ]
     - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
     - map: [ "enum.HumanoidVisualLayers.Face" ]
     - map: [ "enum.HumanoidVisualLayers.RArm" ]
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
@@ -67,7 +68,7 @@
       state: "creampie_human"
       visible: false
   - type: Body
-    prototype: Plasmaman
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg
   - type: Bloodstream
@@ -96,22 +97,20 @@
   - type: Speech
     speechVerb: Skeleton
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
-    wilhelmProbability: 0.1 # Goobstation
+    specialScream: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
+    specialScreamProbability: 0.1 # Goobstation
     sounds:
       Male: UnisexPlasmaman
       Female: UnisexPlasmaman
       Unsexed: UnisexPlasmaman
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: SheetPlasma1
       amount: 8
   - type: Inventory
     templateId: plasmaman
   - type: Temperature
-    specificHeat: 46
-    currentTemperature: 270.15  # -3 celsius
+    specificHeat: 3286 # GraveShift - was 46 on the old scale (42 = a human, now 3000)
   - type: TemperatureDamage
     heatDamageThreshold: 308    # 35 celsius, -17 from base heat damage threshold
     coldDamage:
@@ -125,10 +124,6 @@
   - type: Flammable
     firestackFade: -0.05
   - type: HumanoidAppearance
-    species: Plasmaman
-    hideLayersOnEquip:
-    - Hair
-    - Snout
   - type: TypingIndicator
     proto: plasmaman
   - type: LanguageKnowledge
@@ -191,11 +186,10 @@
   # Goobstation end
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyPlasmaman, BaseSpeciesDummy ] # GraveShift
   id: MobPlasmamanDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Plasmaman
   - type: Inventory
     templateId: plasmaman

@@ -20,7 +20,7 @@ public sealed partial class ClientGangColorSystem : EntitySystem
         SubscribeLocalEvent<GangColorComponent, EquipmentVisualsUpdatedEvent>(OnEquipmentVisualsUpdated);
         SubscribeLocalEvent<GangColorComponent, HeldVisualsUpdatedEvent>(OnHeldVisualsUpdated);
         SubscribeLocalEvent<GangColorComponent, BeforePostShaderRenderEvent>(OnShaderRender,
-            after: [typeof(StealthSystem)]);
+            after: [typeof(ClientStealthSystem)]);
     }
 
     private void OnColorStateHandled(Entity<GangColorComponent> ent, ref AfterAutoHandleStateEvent args)

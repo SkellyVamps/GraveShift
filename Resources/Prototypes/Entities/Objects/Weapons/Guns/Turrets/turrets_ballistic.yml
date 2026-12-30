@@ -10,7 +10,7 @@
     - Syndicate
 
 - type: entity
-  parent: BaseWeaponBallisticTurret
+  parent: BaseWeaponBallisticTurretIndestructible # Goobstation - no StructureHealthMachineWeak, Goob has its own thresholds below
   id: WeaponTurretSyndicateDisposable
   name: disposable ballistic turret
   suffix: Syndicate, Disposable
@@ -19,6 +19,9 @@
   - type: NpcFactionMember
     factions:
     - Syndicate
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: SteelMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -88,7 +91,7 @@
     - AllHostile
 
 - type: entity
-  parent: BaseWeaponBallisticTurret
+  parent: [ BaseWeaponBallisticTurretIndestructible, StructureHealthMachine ]
   id: WeaponTurretXeno
   name: xeno turret
   suffix: Xeno
@@ -116,18 +119,16 @@
       SoundTargetInLOS: !type:SoundPathSpecifier
         path: /Audio/Animals/snake_hiss.ogg
   - type: Damageable
-    damageContainer: Biological
+    damageContainer: StructuralBiological
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 175
       behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
       - !type:PlaySoundBehavior
         sound:
-          path: /Audio/Effects/gib1.ogg
+          collection: gib
       - !type:SpawnEntitiesBehavior
         spawn:
           FoodMeatXeno:

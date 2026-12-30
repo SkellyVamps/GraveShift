@@ -25,7 +25,7 @@ public sealed partial class CrawlUnderObjectsSystem : SharedCrawlUnderObjectsSys
     {
         base.Initialize();
 
-        SubscribeLocalEvent<CrawlUnderObjectsComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<CrawlUnderObjectsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, ToggleCrawlingStateEvent>(OnAbilityToggle);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, AttemptClimbEvent>(OnAttemptClimb);
         SubscribeLocalEvent<CrawlUnderObjectsComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
@@ -41,7 +41,7 @@ public sealed partial class CrawlUnderObjectsSystem : SharedCrawlUnderObjectsSys
         return _turf.IsTileBlocked(tile.Value, CollisionGroup.MobMask);
     }
 
-    private void OnInit(EntityUid uid, CrawlUnderObjectsComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, CrawlUnderObjectsComponent component, MapInitEvent args)
     {
         if (component.ToggleHideAction != null)
             return;

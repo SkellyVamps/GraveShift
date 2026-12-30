@@ -7,28 +7,23 @@
   components:
   - type: Sprite
     sprite: Mobs/Species/Diona/organs.rsi
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:
       Normal: 120
       Damaged: 75
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionOrganFleshDiona
   - type: FlavorProfile
     flavors:
       - people
@@ -67,7 +62,7 @@
     heldPrefix: brain
   - type: Sprite
     state: brain
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 140
     integrity: 140
     integrityThresholds:
@@ -76,27 +71,11 @@
       Destroyed: 0
     slotId: brain
   - type: Brain # Shitmed
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 20 # goob edit
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
-        - ReagentId: GreyMatter #Goob
-          Quantity: 5 #Goob
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 15 #Goob
-        reagents:
-        - ReagentId: Nutriment #Goob
-          Quantity: 10 #Goob
-        - ReagentId: GreyMatter
-          Quantity: 5
+    - SolutionBrainDiona
+    - SolutionLung
+    - SolutionBrainFleshDiona
   - type: Tag # goob edit
     tags:
     - Meat
@@ -116,7 +95,7 @@
     layers:
       - state: eyeball-l
       - state: eyeball-r
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 85 # dionas will have better eyes. :fort:
     integrity: 85
     integrityThresholds:
@@ -138,16 +117,11 @@
   components:
   - type: Sprite
     state: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
-  - type: Organ # Shitmed
+    - SolutionStomach50
+    - SolutionOrganFleshDiona
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 175
     integrity: 175
     integrityThresholds:
@@ -184,7 +158,7 @@
   components:
   - type: Sprite
     state: lungs
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -204,21 +178,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100
-        canReact: False
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFleshDiona
   - type: Tag # goob edit
     tags:
     - Meat
@@ -277,7 +241,7 @@
 # Nymphs that the organs will turn into
 - type: entity
   id: OrganDionaNymphBrain
-  parent: MobDionaNymph
+  parent: [ InitialBodyAnimalNymphBrain, MobDionaNymph ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Brain
@@ -285,11 +249,10 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphBrain
 
 - type: entity
   id: OrganDionaNymphStomach
-  parent: MobDionaNymphAccent
+  parent: [ InitialBodyAnimalNymphStomach, MobDionaNymphAccent ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Stomach
@@ -297,11 +260,10 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphStomach
 
 - type: entity
   id: OrganDionaNymphLungs
-  parent: MobDionaNymphAccent
+  parent: [ InitialBodyAnimalNymphLungs, MobDionaNymphAccent ] # GraveShift
   categories: [ HideSpawnMenu ]
   name: diona nymph
   suffix: Lungs
@@ -309,4 +271,3 @@
   components:
   - type: IsDeadIC
   - type: Body
-    prototype: AnimalNymphLungs

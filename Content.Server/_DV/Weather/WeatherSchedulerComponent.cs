@@ -44,10 +44,10 @@ public partial struct WeatherStage
     public MinMax Duration = new(0, 0);
 
     /// <summary>
-    /// The weather prototype to add, or null for clear weather.
+    /// The weather status effect to add, or null for clear weather.
     /// </summary>
     [DataField]
-    public ProtoId<WeatherPrototype>? Weather;
+    public EntProtoId<WeatherStatusEffectComponent>? Weather; // GraveShift: weather is an entity now
 
     /// <summary>
     /// Alert message to send in chat for players on the map when it starts.

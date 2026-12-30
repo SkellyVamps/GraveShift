@@ -1,40 +1,39 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.DeviceNetwork.Systems;
+using Content.Server.SurveillanceCamera.Components;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Events;
+using Content.Shared.DeviceNetwork.Systems;
 using Content.Shared.Power;
 using Content.Shared.SurveillanceCamera;
-using Robust.Server.GameObjects;
-using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 // Goobstation
 using Content.Goobstation.Common.SurveillanceCamera;
 using Content.Shared.UserInterface;
 using Robust.Server.GameStates;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 using System.Runtime.InteropServices;
 
 namespace Content.Server.SurveillanceCamera;
 
-public sealed class SurveillanceCameraMonitorSystem : EntitySystem
+public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
 {
-    [Dependency] private readonly SurveillanceCameraSystem _surveillanceCameras = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] private SurveillanceCameraSystem _surveillanceCameras = default!;
+    [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] private DeviceNetworkRouterSystem _deviceNetworkRouter = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     // Goobstation
-    [Dependency] private readonly PvsOverrideSystem _pvsOverrideSystem = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
+    [Dependency] private PvsOverrideSystem _pvsOverrideSystem = default!;
+    [Dependency] private EntityManager _entityManager = default!;
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, SurveillanceCameraDeactivateEvent>(OnSurveillanceCameraDeactivate);
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
-        // SubscribeLocalEvent<SurveillanceCameraMonitorComponent, ComponentStartup>(OnComponentStartup); Goobstation remove
-        SubscribeLocalEvent<SurveillanceCameraMonitorComponent, AfterActivatableUIOpenEvent>(OnToggleInterface);
+        base.Initialize();
+
         Subs.BuiEvents<SurveillanceCameraMonitorComponent>(SurveillanceCameraMonitorUiKey.Key, subs =>
         {
             subs.Event<SurveillanceCameraRefreshCamerasMessage>(OnRefreshCamerasMessage);
@@ -42,6 +41,7 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
             subs.Event<SurveillanceCameraDisconnectMessage>(OnDisconnectMessage);
             subs.Event<SurveillanceCameraMonitorSwitchMessage>(OnSwitchMessage);
             subs.Event<BoundUIClosedEvent>(OnBoundUiClose);
+            subs.Event<BoundUIOpenedEvent>(OnBoundUiOpen);
         });
     }
 
@@ -80,13 +80,16 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
                 RemComp<ReconnectingSurveillanceCameraMonitorComponent>(uid);
             }
         }
+        // Typed device network packets are delivered immediately, so refreshing inside the query below could
+        // re-add HasMobileCamerasSurveillanceCameraMonitorComponent while it is being enumerated.
+        var monitorsToRefresh = new List<(EntityUid, SurveillanceCameraMonitorComponent)>();
         var queryThree = EntityQueryEnumerator<HasMobileCamerasSurveillanceCameraMonitorComponent, SurveillanceCameraMonitorComponent>();
         while (queryThree.MoveNext(out var uid, out var _, out var monitor))
         {
             if (monitor.KnownMobileCameras.Count > 0)
             {
                 // Collect expired cameras and cache their entity references
-                var expiredCameras = new Dictionary<string, EntityUid>();
+                var expiredCameras = new Dictionary<DeviceAddress, EntityUid>();
 
                 foreach (var (key, cameraData) in monitor.KnownMobileCameras)
                 {
@@ -131,9 +134,12 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
 
                 // Refresh subnets as clearly something went wrong with the networking
                 if (expiredCameras.Count > 0)
-                    RefreshCameras(uid, monitor); // Goobstation
+                    monitorsToRefresh.Add((uid, monitor)); // Goobstation
             }
         }
+
+        foreach (var (uid, monitor) in monitorsToRefresh)
+            RefreshCameras(uid, monitor);
         // Goobstation end
     }
 
@@ -160,81 +166,87 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
     /// Router - [ monitor freq ] -> Monitor
 
     #region Event Handling
-    /*private void OnComponentStartup(EntityUid uid, SurveillanceCameraMonitorComponent component, ComponentStartup args)
-    {
-        RefreshSubnets(uid, component);
-    } Goobstation remove */
 
-    private void OnPacketReceived(EntityUid uid, SurveillanceCameraMonitorComponent component,
-        DeviceNetworkPacketEvent args)
+    [SubscribeLocalEvent]
+    private void OnComponentStartup(EntityUid uid, SurveillanceCameraMonitorComponent component, ComponentStartup args)
     {
-        if (string.IsNullOrEmpty(args.SenderAddress))
+        _meta.AddFlag(uid, MetaDataFlags.ExtraTransformEvents);
+        // RefreshSubnets(uid, component); Goobstation remove
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMonitorGridChanged(Entity<SurveillanceCameraMonitorComponent> ent, ref GridUidChangedEvent args)
+    {
+        if (_userInterface.IsUiOpen(ent.Owner, SurveillanceCameraMonitorUiKey.Key))
+            SendCameraMapUpdate(ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCameraConnect(Entity<SurveillanceCameraMonitorComponent> ent, ref DeviceNetworkPacketEvent<SurveillanceCameraConnectPayload> args)
+    {
+        var payload = args.Data;
+        if (ent.Comp.NextCameraAddress == payload.SenderAddress)
+        {
+            if (payload.SenderAddress != null)
+                ent.Comp.ActiveCameraAddress = payload.SenderAddress.Value;
+            TrySwitchCameraByUid(ent, payload.Sender, ent.Comp);
+        }
+
+        ent.Comp.NextCameraAddress = null;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCameraHeartbeat(Entity<SurveillanceCameraMonitorComponent> ent, ref DeviceNetworkPacketEvent<SurveillanceCameraHeartbeatPayload> args)
+    {
+        if (args.Data.SenderAddress == ent.Comp.ActiveCameraAddress)
+        {
+            ent.Comp.LastHeartbeat = 0;
+        }
+        // Goobstation start
+        if (args.Data.SenderAddress is { } senderAddress
+            && ent.Comp.KnownMobileCamerasLastHeartbeat.ContainsKey(senderAddress))
+            ent.Comp.KnownMobileCamerasLastHeartbeat[senderAddress] = 0;
+        // Goobstation end
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCameraData(Entity<SurveillanceCameraMonitorComponent> ent, ref DeviceNetworkPacketEvent<SurveillanceCameraDataPayload> args)
+    {
+        var payload = args.Data;
+        var (uid, component) = ent;
+
+        // Goobstation start - no active subnet, cameras carry their map position and may be mobile
+        if (payload.SenderAddress is not { } address
+            || !_surveillanceCameras.TryGetCameraMapData(payload.Sender, out var netEntity, out var mobile))
         {
             return;
         }
 
-        if (args.Data.TryGetValue(DeviceNetworkConstants.Command, out string? command))
+        var name = payload.Name;
+        if (mobile) // if camera is mobile, it should be in the mobile cameras list
         {
-            switch (command)
+            if (component.KnownMobileCameras.Count == 0) // was it the first mobile camera added?
+                EnsureComp<HasMobileCamerasSurveillanceCameraMonitorComponent>(uid);
+            if (!component.KnownMobileCameras.ContainsKey(address))
             {
-                case SurveillanceCameraSystem.CameraConnectMessage:
-                    if (component.NextCameraAddress == args.SenderAddress)
-                    {
-                        component.ActiveCameraAddress = args.SenderAddress;
-                        TrySwitchCameraByUid(uid, args.Sender, component);
-                    }
-
-                    component.NextCameraAddress = null;
-                    break;
-                case SurveillanceCameraSystem.CameraHeartbeatMessage:
-                    if (args.SenderAddress == component.ActiveCameraAddress)
-                    {
-                        component.LastHeartbeat = 0;
-                    }
-                    // Goobstation start
-                    if (component.KnownMobileCamerasLastHeartbeat.ContainsKey(args.SenderAddress))
-                        component.KnownMobileCamerasLastHeartbeat[args.SenderAddress] = 0;
-                    // Goobstation end
-                    break;
-                case SurveillanceCameraSystem.CameraDataMessage:
-                    // Goobstation start
-                    if (!args.Data.TryGetValue(SurveillanceCameraSystem.CameraNameData, out string? name)
-                        || !args.Data.TryGetValue(SurveillanceCameraSystem.CameraSubnetData, out string? subnetData)
-                        || !args.Data.TryGetValue(SurveillanceCameraSystem.CameraAddressData, out string? address)
-                        || !args.Data.TryGetValue(SurveillanceCameraSystem.CameraNetEntity, out (NetEntity, NetCoordinates)? netEntity)
-                        || !args.Data.TryGetValue(SurveillanceCameraSystem.CameraMobile, out bool? mobile))
-                    {
-                        return;
-                    }
-                    if (mobile.HasValue && mobile.Value) // if camera is mobile, it should be in the mobile cameras list
-                    {
-                        if (component.KnownMobileCameras.Count == 0) // was it the first mobile camera added?
-                            EnsureComp<HasMobileCamerasSurveillanceCameraMonitorComponent>(uid);
-                        if (!component.KnownMobileCameras.ContainsKey(address))
-                        {
-                            component.KnownMobileCameras.Add(address, (name, netEntity.Value));
-                            foreach (var player in component.Viewers)
-                                if (TryComp<ActorComponent>(player, out var actor))
-                                    _pvsOverrideSystem.AddSessionOverride(_entityManager.GetEntity(netEntity.Value.Item2.NetEntity), actor.PlayerSession);
-                        }
-                    }
-                    else if (!component.KnownCameras.ContainsKey(address))
-                        component.KnownCameras.Add(address, (name, netEntity.Value));
-                    // Goobstation end
-                    UpdateUserInterface(uid, component);
-                    break;
-                case SurveillanceCameraSystem.CameraSubnetData:
-                    if (args.Data.TryGetValue(SurveillanceCameraSystem.CameraSubnetData, out string? subnet)
-                        && !string.IsNullOrEmpty(subnet)
-                        && !component.KnownSubnets.ContainsKey(subnet))
-                    {
-                        component.KnownSubnets.Add(subnet, args.SenderAddress);
-                    }
-
-                    UpdateUserInterface(uid, component);
-                    break;
+                component.KnownMobileCameras.Add(address, (name, netEntity));
+                foreach (var player in component.Viewers)
+                    if (TryComp<ActorComponent>(player, out var actor))
+                        _pvsOverrideSystem.AddSessionOverride(_entityManager.GetEntity(netEntity.Item2.NetEntity), actor.PlayerSession);
             }
         }
+        else if (!component.KnownCameras.ContainsKey(address))
+            component.KnownCameras.Add(address, (name, netEntity));
+        // Goobstation end
+
+        UpdateUserInterface(uid, component);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSubnetData(Entity<SurveillanceCameraMonitorComponent> ent, ref DeviceNetworkPacketEvent<SurveillanceCameraSubnetDataPayload> args)
+    {
+        ent.Comp.KnownSubnets.TryAdd(args.Data.TransmitFrequency, args.SenderAddress);
+        UpdateUserInterface(ent, ent.Comp);
     }
 
     private void OnDisconnectMessage(EntityUid uid, SurveillanceCameraMonitorComponent component,
@@ -276,6 +288,7 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         TrySwitchCameraByAddress(uid, message.Address, component);
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(EntityUid uid, SurveillanceCameraMonitorComponent component, ref PowerChangedEvent args)
     {
         if (!args.Powered)
@@ -283,28 +296,43 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
             RemoveActiveCamera(uid, component);
             component.NextCameraAddress = null;
             // Goobstation start
-            foreach (var subnetwork in component.KnownSubnets.Values)
-                DisconnectFromSubnet(uid, subnetwork);
+            foreach (var subnetwork in component.KnownSubnets.Keys)
+                DisconnectFromSubnet(uid, subnetwork, component);
             // Goobstation end
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnShutdown(EntityUid uid, SurveillanceCameraMonitorComponent component, ref ComponentShutdown args)
     {
         RemoveActiveCamera(uid, component);
     }
 
-
-    private void OnToggleInterface(EntityUid uid, SurveillanceCameraMonitorComponent component,
-        AfterActivatableUIOpenEvent args)
-    {
-        AfterOpenUserInterface(uid, args.User, component);
-    }
-
     // This is to ensure that there's no delay in ensuring that a camera is deactivated.
+    [SubscribeLocalEvent]
     private void OnSurveillanceCameraDeactivate(EntityUid uid, SurveillanceCameraMonitorComponent monitor, SurveillanceCameraDeactivateEvent args)
     {
         DisconnectCamera(uid, false, monitor);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnCameraMapMarkersChanged(Entity<SurveillanceCameraMapComponent> ent, ref SurveillanceCameraMapMarkersChangedEvent args)
+    {
+        var query = EntityQueryEnumerator<SurveillanceCameraMonitorComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.GridUid != ent.Owner)
+                continue;
+
+            if (_userInterface.IsUiOpen(uid, SurveillanceCameraMonitorUiKey.Key))
+                SendCameraMapUpdate(uid);
+        }
+    }
+
+    private void OnBoundUiOpen(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIOpenedEvent args)
+    {
+        AddViewer(uid, args.Actor, component);
+        SendCameraMapUpdate(uid);
     }
 
     private void OnBoundUiClose(EntityUid uid, SurveillanceCameraMonitorComponent component, BoundUIClosedEvent args)
@@ -314,7 +342,7 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
 
     #endregion
 
-    private void SendHeartbeat(EntityUid uid, string cameraAdress, SurveillanceCameraMonitorComponent? monitor = null) // Goobstation
+    private void SendHeartbeat(EntityUid uid, DeviceAddress cameraAdress, SurveillanceCameraMonitorComponent? monitor = null) // Goobstation
     {
         if (!Resolve(uid, ref monitor)
             || monitor.LastHeartbeatSent < HeartbeatDelay) // Goobstation
@@ -323,16 +351,14 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         }
 
         // Goobstation start
-        foreach (var subnetAddress in monitor.KnownSubnets.Values)
+        // No active subnet: ask every known router to relay the heartbeat request on its own subnet frequency.
+        foreach (var (subnet, subnetAddress) in monitor.KnownSubnets)
         {
-            var payload = new NetworkPayload()
-            {
-                { DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraHeartbeatMessage },
-                { SurveillanceCameraSystem.CameraAddressData, cameraAdress } // Goobstation
-            };
-
-            _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
+            var payload = new SurveillanceCameraHeartbeatRequestPayload();
+            _deviceNetworkRouter.SendPacketRouted(uid, ref payload, subnetAddress, cameraAdress, ProtoMan.Index(subnet).Frequency);
         }
+
+        monitor.LastHeartbeatSent = 0;
         // Goobstation end
     }
 
@@ -349,7 +375,7 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         }
 
         monitor.ActiveCamera = null;
-        monitor.ActiveCameraAddress = string.Empty;
+        monitor.ActiveCameraAddress = DeviceAddress.Invalid;
         RemComp<ActiveSurveillanceCameraMonitorComponent>(uid);
         UpdateUserInterface(uid, monitor);
     }
@@ -365,16 +391,13 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         // Goobstation start
         foreach (var subnetAddress in monitor.KnownSubnets.Values)
         {
-            var payload = new NetworkPayload()
-            {
-                {DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraSubnetDisconnectMessage},
-            };
-            _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
+            var payload = new SurveillanceCameraSubnetDisconnectPayload();
+            _deviceNetworkSystem.SendPacket(uid, subnetAddress, ref payload);
         }
         // Goobstation end
 
         monitor.KnownSubnets.Clear();
-        PingCameraNetwork(uid, monitor);
+        PingSubnets(uid, monitor);
 
         EnsureComp<ReconnectingSurveillanceCameraMonitorComponent>(uid); // Goobstation
     }
@@ -388,28 +411,22 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         }
         foreach (var subnetAddress in monitor.KnownSubnets.Values)
         {
-            var payload = new NetworkPayload()
-            {
-                {DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraSubnetConnectMessage},
-            };
-            _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
+            var payload = new SurveillanceCameraSubnetConnectPayload();
+            _deviceNetworkSystem.SendPacket(uid, subnetAddress, ref payload);
         }
     }
     // Goobstation end
 
     // Goobstation start
-    private void PingCameraNetwork(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null)
+    private void PingSubnets(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null)
     {
         if (!Resolve(uid, ref monitor))
         {
             return;
         }
 
-        var payload = new NetworkPayload()
-        {
-            { DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraPingMessage }
-        };
-        _deviceNetworkSystem.QueuePacket(uid, null, payload);
+        var payload = new SurveillanceCameraPingSubnetPayload();
+        _deviceNetworkSystem.SendPacket(uid, null, ref payload);
     }
     // Goobstation end
 
@@ -421,31 +438,25 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
             return;
         }
 
+        // The router pings its subnet when a monitor connects, and every camera on it answers with its data.
         foreach (var subnetAddress in monitor.KnownSubnets.Values)
         {
-            var payload = new NetworkPayload()
-            {
-                {DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraPingSubnetMessage},
-            };
-            _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
+            var payload = new SurveillanceCameraSubnetConnectPayload();
+            _deviceNetworkSystem.SendPacket(uid, subnetAddress, ref payload);
         }
     }
     // Goobstation end
 
-    private void DisconnectFromSubnet(EntityUid uid, string subnet, SurveillanceCameraMonitorComponent? monitor = null)
+    private void DisconnectFromSubnet(EntityUid uid, ProtoId<DeviceFrequencyPrototype> subnet, SurveillanceCameraMonitorComponent? monitor = null)
     {
         if (!Resolve(uid, ref monitor)
-            || string.IsNullOrEmpty(subnet)
             || !monitor.KnownSubnets.TryGetValue(subnet, out var address))
         {
             return;
         }
 
-        var payload = new NetworkPayload()
-        {
-            {DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraSubnetDisconnectMessage},
-        };
-        _deviceNetworkSystem.QueuePacket(uid, address, payload);
+        var payload = new SurveillanceCameraSubnetDisconnectPayload();
+        _deviceNetworkSystem.SendPacket(uid, address, ref payload);
     }
 
     // Adds a viewer to the camera and the monitor.
@@ -511,6 +522,10 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
 
         monitor.ActiveCamera = camera;
 
+        // Reset the heartbeat timers for the new device.
+        monitor.LastHeartbeat = 0;
+        monitor.LastHeartbeatSent = 0;
+
         EnsureComp<ActiveSurveillanceCameraMonitorComponent>(uid); // Goobstation
 
         UpdateUserInterface(uid, monitor);
@@ -529,10 +544,14 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
 
         monitor.ActiveCamera = camera;
 
+        // Reset the heartbeat timers for the new device.
+        monitor.LastHeartbeat = 0;
+        monitor.LastHeartbeatSent = 0;
+
         UpdateUserInterface(uid, monitor);
     }
 
-    private void TrySwitchCameraByAddress(EntityUid uid, string address,
+    private void TrySwitchCameraByAddress(EntityUid uid, DeviceAddress address,
         SurveillanceCameraMonitorComponent? monitor = null)
     {
         if (!Resolve(uid, ref monitor)) // Goobstation - removed extra checks since no more active subnet
@@ -541,16 +560,12 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         }
 
         // Goobstation start
-        foreach (var subnetAddress in monitor.KnownSubnets.Values)
+        // No active subnet: ask every known router to relay the connect request on its own subnet frequency.
+        monitor.NextCameraAddress = address;
+        foreach (var (subnet, subnetAddress) in monitor.KnownSubnets)
         {
-            var payload = new NetworkPayload()
-            {
-                {DeviceNetworkConstants.Command, SurveillanceCameraSystem.CameraConnectMessage},
-                {SurveillanceCameraSystem.CameraAddressData, address}
-            };
-
-            monitor.NextCameraAddress = address;
-            _deviceNetworkSystem.QueuePacket(uid, subnetAddress, payload);
+            var payload = new SurveillanceCameraConnectRequestPayload();
+            _deviceNetworkRouter.SendPacketRouted(uid, ref payload, subnetAddress, address, ProtoMan.Index(subnet).Frequency);
         }
         // Goobstation end
     }
@@ -587,19 +602,6 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         UpdateUserInterface(uid, monitor);
     }
 
-    // This is public primarily because it might be useful to have the ability to
-    // have this component added to any entity, and have them open the BUI (somehow).
-    public void AfterOpenUserInterface(EntityUid uid, EntityUid player, SurveillanceCameraMonitorComponent? monitor = null, ActorComponent? actor = null)
-    {
-        if (!Resolve(uid, ref monitor)
-            || !Resolve(player, ref actor))
-        {
-            return;
-        }
-
-        AddViewer(uid, player);
-    }
-
     private void UpdateUserInterface(EntityUid uid, SurveillanceCameraMonitorComponent? monitor = null, EntityUid? player = null)
     {
         if (!Resolve(uid, ref monitor))
@@ -610,5 +612,13 @@ public sealed class SurveillanceCameraMonitorSystem : EntitySystem
         var state = new SurveillanceCameraMonitorUiState(GetNetEntity(monitor.ActiveCamera), // Goobstation
             monitor.ActiveCameraAddress, monitor.KnownCameras, monitor.KnownMobileCameras); // Goobstation
         _userInterface.SetUiState(uid, SurveillanceCameraMonitorUiKey.Key, state);
+    }
+
+    private void SendCameraMapUpdate(EntityUid uid)
+    {
+        var grid = Transform(uid).GridUid;
+        var markers = TryComp<SurveillanceCameraMapComponent>(grid, out var map) ? map.Cameras : [];
+        var message = new SurveillanceCameraMonitorMapUpdateMessage(GetNetEntity(grid) ?? NetEntity.Invalid, markers);
+        _userInterface.ServerSendUiMessage(uid, SurveillanceCameraMonitorUiKey.Key, message);
     }
 }

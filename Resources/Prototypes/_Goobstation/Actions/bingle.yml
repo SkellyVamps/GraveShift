@@ -6,8 +6,10 @@
   components:
   - type: Action
     useDelay: 1
-    icon:
-      sprite: _Goobstation/Mobs/Bingle/bingle.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Mobs/Bingle/bingle.rsi
       state: Upgraded
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BingleUpgradeActionEvent

@@ -30,7 +30,7 @@ public abstract partial class SharedInteractionSystem
         EntityUid? uidB,
         EntityUid? used,
         bool predicted,
-        HandledEntityEventArgs? args = null,
+        IHandleableEvent? args = null,
         bool interactionParticles = true,
         StellarInteractionParticleType interactionParticleType = StellarInteractionParticleType.Use)
     {

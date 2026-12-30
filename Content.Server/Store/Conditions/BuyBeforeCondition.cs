@@ -54,21 +54,21 @@ public sealed partial class BuyBeforeCondition : ListingCondition
         {
             foreach (var listing in allListings)
             {
-                if (listing.ID == requiredListing.Id)
+                if (listing.ID != requiredListing.Id)
+                    continue;
+
+                purchasesFound = listing.PurchaseAmount > 0;
+
+                // Goobstation
+                switch (purchasesFound)
                 {
-                    purchasesFound = listing.PurchaseAmount > 0;
-
-                    // Goobstation
-                    switch (purchasesFound)
-                    {
-                        case true when !WhitelistRequireAll:
-                            return true;
-                        case false when WhitelistRequireAll:
-                            return false;
-                    }
-
-                    break;
+                    case true when !WhitelistRequireAll:
+                        return true;
+                    case false when WhitelistRequireAll:
+                        return false;
                 }
+
+                break;
             }
         }
 

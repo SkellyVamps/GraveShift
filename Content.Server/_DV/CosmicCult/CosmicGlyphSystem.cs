@@ -34,6 +34,8 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
     public override void Initialize()
     {
+        base.Initialize(); // GraveShift - cultists see how many of them the glyph needs
+
         SubscribeLocalEvent<CosmicGlyphComponent, ActivateInWorldEvent>(OnUseGlyph);
         SubscribeLocalEvent<CosmicGlyphComponent, ComponentStartup>(OnGlyphCreated);
     }
@@ -78,10 +80,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             return;
 
         var cultists = GatherCultists(uid, uid.Comp.ActivationRange);
-        var requiredCultists = uid.Comp.RequiredCultists;
-
-        if (TryComp(args.User, out LoneCosmicCultLeadComponent? leadComp))
-            requiredCultists = Math.Max(requiredCultists - leadComp.CultAbilityDeduction, 1);
+        var requiredCultists = GetRequiredCultists(uid, args.User); // GraveShift - shared with the examine text
 
         if (cultists.Count < requiredCultists)
         {
@@ -125,10 +124,11 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
 
         if (ent.Comp.User is not { } user) return;
         var cultists = GatherCultists(ent, ent.Comp.ActivationRange);
+        var requiredCultists = GetRequiredCultists(ent, user); // GraveShift - asked first: converting somebody ends the lower number
         var tryInvokeEv = new TryActivateGlyphEvent(user, cultists);
         RaiseLocalEvent(ent, ref tryInvokeEv);
         var tgtpos = Transform(ent).Coordinates;
-        if (tryInvokeEv.Cancelled || cultists.Count < ent.Comp.RequiredCultists)
+        if (tryInvokeEv.Cancelled || cultists.Count < requiredCultists) // GraveShift
         {
             _audio.PlayPvs(ent.Comp.FailSFX, tgtpos);
             return;
@@ -139,7 +139,7 @@ public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
             _damageable.TryChangeDamage(cultist.Owner, damage, true);
 
         _audio.PlayPvs(ent.Comp.TriggerSFX, tgtpos, AudioParams.Default.WithVolume(+1f));
-        Spawn(ent.Comp.GlyphVFX, tgtpos);
+        SpawnAttachedTo(ent.Comp.GlyphVFX, tgtpos);
         ent.Comp.User = null;
     }
     #endregion

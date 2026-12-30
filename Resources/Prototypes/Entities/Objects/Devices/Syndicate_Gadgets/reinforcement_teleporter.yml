@@ -50,7 +50,7 @@
     description: ghost-role-information-nukeop-reinforcement-description
     rules: ghost-role-information-nukeop-reinforcement-rules
     mindRoles:
-    - MindRoleGhostRoleSoloAntagonistGoob
+    - MindRoleNukeopsReinforcement
     raffle:
       settings: default
   - type: GhostRoleMobSpawner

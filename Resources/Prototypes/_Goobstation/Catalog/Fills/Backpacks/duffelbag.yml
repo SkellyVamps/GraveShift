@@ -6,13 +6,15 @@
   name: syndicate medic hardsuit bundle
   description: "A surplus combat medic hardsuit, bundled for your LARP."
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitSyndieMedic
-      - id: ClothingMaskGasSyndicate
-      - id: ClothingHandsGlovesCombat
-      - id: DoubleEmergencyOxygenTankFilled
-      - id: DoubleEmergencyNitrogenTankFilled
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitSyndieMedic
+        - id: ClothingMaskGasSyndicate
+        - id: ClothingHandsGlovesCombat
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: DoubleEmergencyNitrogenTankFilled
 
 
 - type: entity
@@ -21,13 +23,15 @@
   name: cybersun stealthsuit bundle
   description: "An advanced cybersun stealth hardsuit bundle."
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitCybersunStealth
-      - id: ClothingMaskGasSyndicate
-      - id: ClothingHandsGlovesCombat
-      - id: DoubleEmergencyOxygenTankFilled
-      - id: DoubleEmergencyNitrogenTankFilled
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitCybersunStealth
+        - id: ClothingMaskGasSyndicate
+        - id: ClothingHandsGlovesCombat
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: DoubleEmergencyNitrogenTankFilled
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -35,12 +39,14 @@
   name: Burner Bundle
   description: "A high caliber Burner rifle, comes with some anti materiel and high explosive ammunition."
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponRifleBurner
-      - id: MagazineHighCaliberExplosive
-      - id: MagazineHighCaliber
-      - id: MagazineHighCaliber
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponRifleBurner
+        - id: MagazineHighCaliberExplosive
+        - id: MagazineHighCaliber
+        - id: MagazineHighCaliber
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -48,11 +54,13 @@
   name: M-90 bundle
   description: "A bundle carrying the syndicate's M-90 assault rifle, packed with 2 spare magazines."
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponRifleM90
-      - id: MagazineRifle
-      - id: MagazineRifle
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponRifleM90
+        - id: MagazineRifle
+        - id: MagazineRifle
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -60,11 +68,13 @@
   name: WSPR bundle
   description: "A bundle carrying the syndicate's WSPR assault rifle, packed with 2 spare magazines."
   components:
-  - type: StorageFill
-    contents:
-      - id: WeaponRifleWSPR
-      - id: MagazineCaselessRifle
-        amount: 2
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponRifleWSPR
+        - id: MagazineCaselessRifle
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -72,22 +82,24 @@
   name: syndicate joy & whimsy bundle
   description: "A bundle containing everything a syndicate needs to have a jolly good time."
   components:
-  - type: StorageFill
-    contents:
-    - id: LollyChop
-    - id: ClothingHeadHatPropeller
-    - id: FoodSnackLollypopWrappedMysteryEvil
-      amount: 5
-    - id: FoodSnackLollypopWrappedOmnizine
-      amount: 3
-    - id: FoodSnackLollypopWrapped
-      amount: 10
-    - id: FoodSnackChocolate
-      amount: 3
-    - id: PlushieCarp
-    - id: CrayonRainbow
-      amount: 3
-    - id: BikeHorn
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LollyChop
+        - id: ClothingHeadHatPropeller
+        - id: PlushieCarp
+        - id: FoodSnackLollypopWrappedMysteryEvil
+          amount: 5
+        - id: FoodSnackLollypopWrappedOmnizine
+          amount: 3
+        - id: FoodSnackLollypopWrapped
+          amount: 10
+        - id: FoodSnackChocolate
+          amount: 3
+        - id: CrayonRainbow
+          amount: 3
+        - id: BikeHorn
 
 - type: entity # GOD I FUCKING LOVE GAMBLING
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -95,14 +107,16 @@
   name: candy bundle
   description: "A bundle packed to the brim with candy. Someone's got a sweet tooth!"
   components:
-  - type: StorageFill
-    contents:
-    - id: FoodSnackLollypopWrappedMysteryEvil
-      amount: 35
-    - id: FoodSnackLollypopWrappedOmnizine
-      amount: 5
-    - id: FoodSnackChocolate
-      amount: 5
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodSnackLollypopWrappedMysteryEvil
+          amount: 35
+        - id: FoodSnackLollypopWrappedOmnizine
+          amount: 5
+        - id: FoodSnackChocolate
+          amount: 5
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -110,13 +124,15 @@
   name: HE1S-G8 bundle
   description: This bundle holds the HE1S-G8 rifle paired with 19 cartridges for some extra funny.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponSniperHE1SG8 # 1 cartridge inside
-    - id: CartridgeG8Demolishing
-      amount: 9
-    - id: CartridgeG8Hypercharged
-      amount: 9
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponSniperHE1SG8 # 1 cartridge inside
+        - id: CartridgeG8Demolishing
+          amount: 9
+        - id: CartridgeG8Hypercharged
+          amount: 9
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -124,13 +140,15 @@
   name: Contractor Hardsuit bundle
   description: "Contains the Guild approved Hardsuit suit."
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterHardsuitContractor
-      - id: ClothingMaskGasSyndicate
-      - id: DoubleEmergencyOxygenTankFilled
-      - id: DoubleEmergencyNitrogenTankFilled
-      - id: DoubleEmergencyPlasmaTankFilled
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitContractor
+        - id: ClothingMaskGasSyndicate
+        - id: DoubleEmergencyOxygenTankFilled
+        - id: DoubleEmergencyNitrogenTankFilled
+        - id: DoubleEmergencyPlasmaTankFilled
 
 
 - type: entity
@@ -139,15 +157,17 @@
   name: tennis game bundle
   description: "Contains all you need to start a tennis match!"
   components:
-  - type: StorageFill
-    contents:
-    - id: TennisBall
-      amount: 2
-    - id: BaseTennisRacket
-      amount: 2
-    - id: NTTennisRacket
-      amount: 2
-    - id: SyndicateTennisRacket
-      amount: 2
-    - id: CrayonRainbow
-      amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BaseTennisRacket
+          amount: 2
+        - id: NTTennisRacket
+          amount: 2
+        - id: SyndicateTennisRacket
+          amount: 2
+        - id: TennisBall
+          amount: 2
+        - id: CrayonRainbow
+          amount: 1

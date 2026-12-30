@@ -27,6 +27,12 @@ public sealed partial class IntercomComponent : Component
     public ProtoId<RadioChannelPrototype>? CurrentChannel;
 
     /// <summary>
+    /// GraveShift - sends to and plays every channel it supports, not only <see cref="CurrentChannel"/>.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool AllChannels;
+
+    /// <summary>
     /// The list of radio channel prototypes this intercom can choose between.
     /// </summary>
     [DataField, AutoNetworkedField]

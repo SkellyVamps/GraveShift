@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.PlushieBite;
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Server.Popups;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -20,6 +21,7 @@ public sealed partial class PlushieBiteSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -57,8 +59,8 @@ public sealed partial class PlushieBiteSystem : EntitySystem
 
             var holder = comp.Holder.Value;
 
-            if (TryComp<HumanoidAppearanceComponent>(holder, out var appearance)
-                && comp.FavoredSpecies.Contains(appearance.Species))
+            if (_humanoid.TryGetSpecies(holder, out var species) // GraveShift
+                && comp.FavoredSpecies.Contains(species))
                 continue;
 
             var message = Loc.GetString("plushie-bite-popup", ("plushie", Name(uid)));

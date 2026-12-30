@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Changeling.GameTicking.Rules;
@@ -14,6 +15,7 @@ using Content.Shared.Database;
 using Content.Shared.Mind.Components;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Server.Administration.Systems;
@@ -22,6 +24,16 @@ public sealed partial class GoobAdminVerbSystem
 {
     [Dependency] private AntagSelectionSystem _antag = default!;
     [Dependency] private IAdminManager _admin = default!;
+
+    // GraveShift: the verbs name the antag as well as the rule
+    private static readonly EntProtoId ChangelingRule = "Changeling";
+    private static readonly ProtoId<AntagSpecifierPrototype> ChangelingSpec = "Changeling";
+    private static readonly EntProtoId DevilRule = "Devil";
+    private static readonly ProtoId<AntagSpecifierPrototype> DevilSpec = "Devil";
+    private static readonly EntProtoId ShadowlingRule = "Shadowling";
+    private static readonly ProtoId<AntagSpecifierPrototype> ShadowlingSpec = "Shadowling";
+    private static readonly EntProtoId GangRule = "Gangwars";
+    private static readonly ProtoId<AntagSpecifierPrototype> GangSpec = "GangLeader";
 
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
     {
@@ -37,7 +49,7 @@ public sealed partial class GoobAdminVerbSystem
             Act = () =>
             {
                 if (!HasComp<SiliconComponent>(args.Target))
-                    _antag.ForceMakeAntag<ChangelingRuleComponent>(targetPlayer, "Changeling");
+                    _antag.ForceMakeAntag<ChangelingRuleComponent>(targetPlayer, ChangelingRule, ChangelingSpec);
             },
             Impact = LogImpact.High,
             Message = Loc.GetString("admin-verb-make-changeling"),
@@ -69,7 +81,7 @@ public sealed partial class GoobAdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("_Goobstation/Actions/devil.rsi"), "summon-contract"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<DevilRuleComponent>(targetPlayer, "Devil");
+                _antag.ForceMakeAntag<DevilRuleComponent>(targetPlayer, DevilRule, DevilSpec);
             },
             Impact = LogImpact.High,
             Message = Loc.GetString("admin-verb-make-devil"),
@@ -86,7 +98,7 @@ public sealed partial class GoobAdminVerbSystem
                 "engage_hatch"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<ShadowlingRuleComponent>(targetPlayer, "Shadowling");
+                _antag.ForceMakeAntag<ShadowlingRuleComponent>(targetPlayer, ShadowlingRule, ShadowlingSpec);
             },
             Impact = LogImpact.High,
             Message = Loc.GetString("admin-verb-make-shadowling"),
@@ -101,7 +113,7 @@ public sealed partial class GoobAdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Goobstation/Gangs/spray_cans.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<GangwarRuleComponent>(targetPlayer, "Gangwars");
+                _antag.ForceMakeAntag<GangwarRuleComponent>(targetPlayer, GangRule, GangSpec);
             },
             Impact = LogImpact.High,
             Message = Loc.GetString("admin-verb-make-gang-leader"),

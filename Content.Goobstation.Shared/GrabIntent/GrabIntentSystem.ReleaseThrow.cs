@@ -39,7 +39,7 @@ public sealed partial class GrabIntentSystem
         var seedArray = new List<int> { (int) _timing.CurTick.Value, GetNetEntity(pullable.Owner).Id };
         var seed = SharedRandomExtensions.HashCodeCombine(seedArray);
         var rand = new Random(seed);
-        if (rand.Prob(pullable.Comp.GrabEscapeChance))
+        if (rand.NextDouble() < pullable.Comp.GrabEscapeChance)
             return GrabResistResult.Succeeded;
 
         pullable.Comp.NextEscapeAttempt = _timing.CurTime.Add(TimeSpan.FromSeconds(pullable.Comp.EscapeAttemptCooldown));
@@ -64,27 +64,23 @@ public sealed partial class GrabIntentSystem
         switch (releaseAttempt)
         {
             case GrabResistResult.Failed:
-                _popup.PopupPredicted(Loc.GetString("popup-grab-release-fail-self"),
-                    pullableUid,
+                _popup.PopupEntity(Loc.GetString("popup-grab-release-fail-self"),
                     pullableUid,
                     PopupType.SmallCaution);
                 return false;
             case GrabResistResult.TooSoon:
-                _popup.PopupPredicted(Loc.GetString("popup-grab-release-too-soon"),
-                    pullableUid,
+                _popup.PopupEntity(Loc.GetString("popup-grab-release-too-soon"),
                     pullableUid,
                     PopupType.SmallCaution);
                 return false;
         }
 
-        _popup.PopupPredicted(Loc.GetString("popup-grab-release-success-self"),
-            pullableUid,
+        _popup.PopupEntity(Loc.GetString("popup-grab-release-success-self"),
             pullableUid,
             PopupType.SmallCaution);
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("popup-grab-release-success-puller",
                 ("target", Identity.Entity(pullableUid, EntityManager))),
-            pullerUid,
             pullerUid,
             PopupType.MediumCaution);
         return true;
@@ -103,7 +99,7 @@ public sealed partial class GrabIntentSystem
         if (component.GrabStage != GrabStage.Suffocate)
             return;
 
-        _popup.PopupPredicted(Loc.GetString("popup-grabbed-cant-speak"), uid, uid, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("popup-grabbed-cant-speak"), uid, PopupType.MediumCaution);
         args.Cancel();
     }
 

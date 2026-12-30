@@ -11,12 +11,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Vulpkanin are canine-like humanoids, sporting distinct ears and tails. They see the world in reds and greens.
 
   ## Benefits
-  
+
   - They deal [color=#ec3a3a]Blunt[/color] and [color=#ec3a3a]Slash[/color] damage with their claws.
-  - Their fur insulates them from environment temperature.
-  
+  - They can [color=#1e90ff]leap[/color] up to 3 tiles, every 12 seconds, also over a chasm. Whoever crashes into something falls down and drops what they hold.
+  - They can digest raw meat and blood without ill effects.
+  - They take [color=#1e90ff]15% less Cold damage[/color], and cold only starts to hurt them at -43 °C.
+
   ## Drawbacks
-  
-  - They take [color=#ffa500]15% more Heat damage.[/color]
+
+  - They take [color=#ffa500]15% more Heat damage[/color], and heat starts to hurt them at 47 °C.
+  - Because of their muzzle, they spill some of the liquid with about every third sip.
+  - Theobromine and allicin [color=#ffa500]poison[/color] them. Chocolate, coffee, garlic and onions contain them.
+  - They have yellow [color=#ffa500]sulfur blood.[/color] Blood packs, saline and iron restore it as usual, but blood drawn from other species doesn't help them, and theirs doesn't help others.
 
 </Document>

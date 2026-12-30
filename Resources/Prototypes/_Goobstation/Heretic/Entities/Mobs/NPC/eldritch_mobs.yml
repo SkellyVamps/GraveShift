@@ -196,7 +196,11 @@
     mindRoles:
     - MindRoleGhoul
   - type: Body
-    prototype: null
+  - type: InitialBody # GraveShift - neither limbs nor organs
+    organs: {}
+    relationships: {}
+  - type: SurgicalBody # GraveShift
+    layout: null
     bodyType: Simple
   - type: IgniteOnMeleeHit
     fireStacks: 2
@@ -352,18 +356,17 @@
     - Shock
     locPrefix: silicon
   - type: MovedByPressure
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stun
-    - KnockedDown
-    - SlowedDown
-    - Stutter
-    - Electrocution
+    - StatusEffectKnockdown
+    - GraveShiftStatusEffectStutter
+    - GraveShiftStatusEffectElectrocution
   - type: Repairable
     doAfterDelay: 8
     fuelCost: 15
   - type: FloatingVisuals
   - type: Body
+  - type: SurgicalBody # GraveShift
     bodyType: Simple
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5

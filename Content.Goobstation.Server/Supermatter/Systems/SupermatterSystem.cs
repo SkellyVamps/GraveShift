@@ -6,6 +6,7 @@ using Content.Goobstation.Shared.Supermatter.Components;
 using Content.Goobstation.Shared.Supermatter.Events;
 using Content.Goobstation.Shared.Supermatter.Systems;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
@@ -43,13 +44,18 @@ using Content.Server.Chat.Managers;
 using Content.Shared.Humanoid;
 using Content.Shared.Tag;
 using Content.Shared._Omu.DiodeDisc;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem : SharedSupermatterSystem
 {
     [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private Content.Server.Radiation.Systems.RadiationSystem _radiation = default!;
     [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private Content.Shared.Tools.Systems.SharedToolSystem _tool = default!;
+
+    private static readonly ProtoId<Content.Shared.Tools.ToolQualityPrototype> SlicingQuality = "Slicing";
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private TransformSystem _xform = default!;
@@ -111,12 +117,12 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (!_gameTiming.IsFirstTimePredicted)
             return;
 
-        foreach (var sm in EntityManager.EntityQuery<SupermatterComponent>())
+        var query = EntityQueryEnumerator<SupermatterComponent>();
+        while (query.MoveNext(out var uid, out var sm))
         {
             if (!sm.Activated)
                 continue;
 
-            var uid = sm.Owner;
             sm.UpdateAccumulator += frameTime;
 
             if (sm.UpdateAccumulator >= sm.UpdateTimer)
@@ -192,7 +198,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
                 var coords = xform.Coordinates;
                 Vector2 xy = new Vector2(0f, -1f);
                 coords = coords.Offset(xy);
-                Spawn(eventToRun.ProtoToSpawn, coords);
+                SpawnAttachedTo(eventToRun.ProtoToSpawn, coords);
             }
             else if (eventToRun.ID == "SMSurge")
             {
@@ -302,7 +308,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (TryComp<RadiationSourceComponent>(uid, out var rad))
         {
             var transmittedpower = sm.Power * Math.Max(0, 1f + transmissionBonus / 10f);
-            rad.Intensity = transmittedpower * sm.RadiationOutputFactor;
+            _radiation.SetIntensity((uid, rad), transmittedpower * sm.RadiationOutputFactor);
         }
 
         //Power * 0.55 * a value between 1 and 0.8
@@ -467,7 +473,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         {
             var sb = new StringBuilder();
             var loc = string.Empty;
-            var alertLevel = "yellow";
+            var alertLevel = "Yellow";
 
             switch (_delamType)
             {
@@ -478,17 +484,17 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
 
                 case DelamType.Singulo:
                     loc = "supermatter-delam-overmass";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
 
                 case DelamType.Tesla:
                     loc = "supermatter-delam-tesla";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
 
                 case DelamType.Cascade:
                     loc = "supermatter-delam-cascade";
-                    alertLevel = "delta";
+                    alertLevel = "DeltaNuke";
                     break;
             }
 
@@ -609,15 +615,15 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
                 break;
 
             case DelamType.Singulo:
-                Spawn(sm.SingularityPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.SingularityPrototypeId, xform.Coordinates);
                 break;
 
             case DelamType.Tesla:
-                Spawn(sm.TeslaPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.TeslaPrototypeId, xform.Coordinates);
                 break;
 
             case DelamType.Cascade:
-                Spawn(sm.SupermatterKudzuPrototypeId, xform.Coordinates);
+                SpawnAttachedTo(sm.SupermatterKudzuPrototypeId, xform.Coordinates);
                 break;
         }
     }
@@ -755,7 +761,7 @@ public sealed partial class SupermatterSystem : SharedSupermatterSystem
         if (sm.SliverRemoved)
             return;
 
-        if (!HasComp<SharpComponent>(args.Used))
+        if (!_tool.HasQuality(args.Used, SlicingQuality)) // GraveShift - Sharp was replaced by the Slicing tool quality
             return;
 
         var dae = new DoAfterArgs(EntityManager, args.User, 30f, new SupermatterDoAfterEvent(), uid)

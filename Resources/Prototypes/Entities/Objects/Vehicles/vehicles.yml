@@ -1,0 +1,166 @@
+- type: entity
+  id: BaseVehicleStrap
+  abstract: true
+  components:
+  - type: Sprite
+    noRot: true
+  - type: InputMover
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Physics
+    bodyType: KinematicController
+  - type: Vehicle
+    canAttack: true
+  - type: StrapVehicle
+  - type: Strap
+  - type: MovementSpeedModifier
+    weightlessModifier: 0
+    acceleration: 2
+    friction: 2
+    frictionNoInput: 6
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 360
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - TableLayer
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+
+- type: entity
+  id: VehicleWheelchair
+  parent: [BaseVehicle, BaseFoldable, BaseItem] # GraveShift: BaseVehicle
+  name: wheelchair
+  description: A chair with big wheels. It looks like you can move in these on your own.
+  components:
+  - type: Sprite
+    sprite: Objects/Vehicles/wheelchair.rsi
+    layers:
+    - state: wheelchair
+      map: ["unfoldedLayer"]
+    - state: wheelchair_folded
+      map: ["foldedLayer"]
+      visible: false
+  # GraveShift - start: Goob's numbers, horn and shape
+  - type: Vehicle
+    requiresHands: false
+  - type: VehicleExtras
+    hornSound:
+      collection: BikeHorn
+      params:
+        variation: 0.125
+    renderOver: North, NorthEast, NorthWest
+  - type: MovementSpeedModifier
+    acceleration: 10
+    friction: 10
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+  - type: Strap
+    buckleOffset: "0,-0.05"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - None # can't be hit by projectiles or lasers
+        hard: true
+  - type: StaticPrice
+    price: 175
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 125
+      Plastic: 125
+  # GraveShift - end
+
+- type: entity
+  parent: VehicleWheelchair
+  id: VehicleWheelchairFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  id: VehicleJanicart
+  parent: BaseVehicleKeyed # GraveShift: Goob's speed and toughness
+  name: janicart
+  description: The janitor's trusty steed.
+  components:
+  - type: Sprite
+    sprite: Objects/Vehicles/janicart.rsi
+    layers:
+    - state: vehicle
+      map: ["movement"]
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: vehicle-moving
+    noMovementLayers:
+      movement:
+        state: vehicle
+  - type: VehicleExtras # GraveShift: instead of official's draw depth
+    renderOver: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest
+  - type: GenericKeyedVehicle
+    keyWhitelist:
+      tags:
+      - JanicartKeys
+  - type: UnpoweredFlashlight
+  - type: PointLight
+    enabled: false
+    radius: 3.5
+    softness: 2
+    lightMask: ConeSingle
+    autoRot: true
+    netsync: false # GraveShift: as in Goob
+  - type: Strap
+    buckleOffset: "0.01,0.15"
+    modifyBuckleDrawDepth: false
+  - type: ItemSlots
+    slots:
+      key_slot:
+        name: vehicle-slot-component-slot-name-keys
+        whitelist:
+          requireAll: true # GraveShift
+          tags:
+          - VehicleKey # GraveShift
+          - JanicartKeys
+        insertSound:
+          path: /Audio/Effects/Vehicle/vehiclestartup.ogg
+          params:
+            volume: -3
+      trashbag_slot:
+        name: janitorial-trolley-slot-component-slot-name-trashbag
+        whitelist:
+          tags:
+          - TrashBag
+          - TrashBagHolding # GraveShift: as on the janitorial trolley
+  - type: ContainerContainer
+    containers:
+      key_slot: !type:ContainerSlot
+      trashbag_slot: !type:ContainerSlot
+  - type: ItemMapper
+    mapLayers:
+      storage:
+        whitelist:
+          tags:
+          - TrashBag
+          - TrashBagHolding # GraveShift
+    sprite: Objects/Vehicles/janicart.rsi

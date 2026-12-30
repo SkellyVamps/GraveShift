@@ -105,6 +105,11 @@ public sealed class ESForcedFacingSystem : EntitySystem
 
     public void RefreshNoRotateOnMove(EntityUid uid)
     {
+        // GraveShift: CombatModeComponent's shutdown calls this while its entity is being deleted (round restart,
+        // QueueDel). Adding NoRotateOnMove to a terminating entity is invalid and asserts in Debug builds.
+        if (TerminatingOrDeleted(uid))
+            return;
+
         var ev = new ESRefreshNoRotateOnMoveEvent();
         RaiseLocalEvent(uid, ref ev);
 

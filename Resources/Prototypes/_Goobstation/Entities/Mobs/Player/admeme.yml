@@ -450,9 +450,7 @@
       behaviors:
       - !type:GibBehavior { }
   - type: NoSlip
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage
     heatDamageThreshold: 5000
     heatDamage:
@@ -467,6 +465,7 @@
   - type: Stamina
     baseCritThreshold: 100000
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     - Critical
@@ -477,7 +476,5 @@
         Heat: -3
       groups:
         Brute: -3
-  - type: StatusEffects
-    allowed:
-    - PressureImmunity
-    - Adrenaline
+  - type: StatusEffectReceiver
+    allowed: []

@@ -1,0 +1,5 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Time runs faster in the tests: 1 second is 1/SPEED second. Notes what was asked for.
+echo "$1" >>"$TEST/sleeps"
+exec /bin/sleep "$(awk -v s="$1" -v speed="${SPEED:-100}" 'BEGIN { printf "%.4f", s / speed }')"

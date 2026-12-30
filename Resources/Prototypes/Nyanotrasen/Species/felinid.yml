@@ -5,52 +5,14 @@
   name: species-name-felinid
   roundStart: false # Goobstation change
   prototype: MobFelinid
-  sprites: MobHumanSprites
-  markingLimits: MobFelinidMarkingLimits
+  markingsGroup: Felinid # GraveShift: the group that markings name
   dollPrototype: MobFelinidDummy
   skinColoration: HumanToned
-
-- type: markingPoints
-  id: MobFelinidMarkingLimits
-  points:
-    Hair:
-      points: 1
-      required: false
-    FacialHair:
-      points: 1
-      required: false
-    Tail:
-      points: 1
-      required: true
-      defaultMarkings: [ FelinidTailBasic ]
-    HeadTop:
-      points: 1
-      required: true
-      defaultMarkings: [ FelinidEarsBasic ]
-    Chest:
-      points: 1
-      required: false
-    RightLeg:
-      points: 2
-      required: false
-    RightFoot:
-      points: 2
-      required: false
-    LeftLeg:
-      points: 2
-      required: false
-    LeftFoot:
-      points: 2
-      required: false
-    RightArm:
-      points: 2
-      required: false
-    RightHand:
-      points: 3
-      required: false
-    LeftArm:
-      points: 2
-      required: false
-    LeftHand:
-      points: 3
-      required: false
+  # GraveShift - voices for the emote sounds
+  defaultSoundsBySex:
+  - MaleFelinid
+  - FemaleFelinid
+  - MaleFelinid
+  voices:
+  - MaleFelinid
+  - FemaleFelinid

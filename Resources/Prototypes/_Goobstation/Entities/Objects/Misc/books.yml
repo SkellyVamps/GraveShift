@@ -56,8 +56,10 @@
   parent: [BaseSyndicateContraband, BoxCardboard]
   name: Guide to Advanced Mimery series box
   components:
-  - type: StorageFill
-    contents:
-    - id: AdvMimeryVol1
-    - id: AdvMimeryVol2
-    - id: ClothingMaskMime
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: AdvMimeryVol1
+        - id: AdvMimeryVol2
+        - id: ClothingMaskMime

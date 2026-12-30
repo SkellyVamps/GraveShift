@@ -47,5 +47,5 @@
 
 - files: ["whip.ogg"]
   license: "CC0-1.0"
-  copyright: "Taken from freesound.org. Converted from m4a to ogg"
+  copyright: "Taken from freesound.org. Converted from m4a to ogg. Converted to mono for GraveShift."
   source: "https://freesound.org/people/SciFiSounds/sounds/529925/"

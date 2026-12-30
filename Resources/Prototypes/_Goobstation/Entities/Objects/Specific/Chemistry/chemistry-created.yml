@@ -6,13 +6,12 @@
   name: styptic crystal shard
   components:
   - type: Extractable
-    grindableSolutionName: crystal
-  - type: SolutionContainerManager
-    solutions:
-      crystal:
-        reagents:
-        - ReagentId: StypticPowder
-          Quantity: 10
+    grindableSolutionName: composite
+  - type: Solution # GraveShift - was an old-format 'crystal' solution; official's parent uses 'composite'
+    solution:
+      reagents:
+      - ReagentId: StypticPowder
+        Quantity: 10
 
 - type: entity
   name: synth meat
@@ -22,16 +21,15 @@
   components:
   - type: Sprite
     state: bear # looks pretty disgusting
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        reagents:
-        - ReagentId: Synthflesh
-          Quantity: 20
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
-        - ReagentId: GastroToxin
-          Quantity: 5
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      reagents:
+      - ReagentId: Synthflesh
+        Quantity: 20
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 5
+      - ReagentId: GastroToxin
+        Quantity: 5
   - type: FoodSequenceElement
     entries:
       Burger: FSE_FoodMeatSynth # just in case you really want to

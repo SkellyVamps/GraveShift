@@ -6,5 +6,5 @@
   name: ruminant stomach 2
   description: electric boogaloo
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: stomach2

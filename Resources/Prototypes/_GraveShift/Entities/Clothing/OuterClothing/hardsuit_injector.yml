@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Emergency injector compartment for hardsuits.
+# Put this FIRST in a suit's `parent:` list. The first-listed parent wins for ContainerContainer.containers, and the
+# cartridge container has to be declared or the prototype save test fails.
+- type: entity
+  abstract: true
+  id: ClothingOuterHardsuitInjector
+  components:
+  - type: HardsuitInjector
+    cartridgeSlot:
+      name: hardsuit-injector-slot-name
+      insertVerbText: hardsuit-injector-verb-load
+      ejectVerbText: hardsuit-injector-verb-eject
+      lockedFailPopup: hardsuit-injector-slot-closed
+      priority: -1
+      whitelist:
+        tags:
+        - AutoinjectorCartridge
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:Container {}
+      hardsuit-injector-cartridge: !type:ContainerSlot {}
+  - type: GuideHelp
+    guides:
+    - HardsuitInjector

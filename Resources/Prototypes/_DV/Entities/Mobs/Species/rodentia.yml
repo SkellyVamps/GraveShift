@@ -3,15 +3,25 @@
 - type: entity
   save: false
   name: Urist McRat
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyRodentia, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobRodentia
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Rodentia
-  - type: Hunger
-    baseDecayRate: 0.054166 # Goobstation base rate changed, 33% faster than base
-  - type: Thirst # // Goob Station //
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: GoobRodentiaHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Carriable # Carrying system from nyanotrasen.
   - type: Inventory
     speciesId: rodentia
@@ -19,7 +29,6 @@
     sprite: _DV/Mobs/Species/Rodentia/parts.rsi
     state: full
   - type: Body
-    prototype: Rodentia
   - type: Speech
     speechVerb: Rodentia
     speechSounds: Squeak
@@ -49,11 +58,13 @@
   - type: Sprite
     # scale: 0.8, 0.8 # Goobstation: port EE height/width sliders
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.RArm" ]
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
@@ -79,6 +90,7 @@
       - map: [ "belt" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "maskalt" ]
@@ -114,8 +126,17 @@
         Slash: 3
   - type: Damageable
     damageModifierSet: Rodentia
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatRat
       amount: 5
   - type: TypingIndicator
@@ -142,12 +163,11 @@
 - type: entity
   save: false
   name: Rodentia Dummy
-  parent: MobHumanDummy
+  parent: [ InitialBodyRodentia, MobHumanDummy ] # GraveShift
   id: MobRodentiaDummy
   categories: [ HideSpawnMenu ]
   description: A dummy rodentia meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Rodentia
   - type: Inventory
     speciesId: rodentia

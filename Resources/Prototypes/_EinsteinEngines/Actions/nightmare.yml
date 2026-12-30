@@ -7,8 +7,10 @@
   - type: Action
     useDelay: 2
     itemIconStyle: NoItem
-    icon:
-      sprite: _EinsteinEngines/Nightmare/nightmare_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _EinsteinEngines/Nightmare/nightmare_abilities.rsi
       state: light_eater
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleLightEaterEvent {}

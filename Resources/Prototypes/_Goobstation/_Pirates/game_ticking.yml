@@ -4,6 +4,8 @@
   parent: BaseGameRule
   id: SpacePirates
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: StationEvent
     weight: 3
     duration: null
@@ -35,18 +37,11 @@
     speciesOverride: Human
     alwaysUseSpeciesOverride: true
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointPirateCaptain
-      pickPlayer: false
-      min: 5
-      max: 5
-      mindRoles:
-      - MindRolePirate
-      startingGear: PirateGear
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesDeathCommando
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: Pirate
+      count: 5
   - type: Tag
     tags:
     - MidroundAntag

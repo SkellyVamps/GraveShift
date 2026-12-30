@@ -1,0 +1,555 @@
+The looks of Vulpkanin. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_m, #7F55AAFF
+Chest: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi chest_m, #7F55AAFF
+Head: _GraveShift/Mobs/Species/Vulpkanin/head.rsi head, #7F55AAFF
+Snout: empty
+Eyes: Mobs/Species/Vulpkanin/parts.rsi eyes, #1EC864FF
+Eyelids: empty
+RArm: Mobs/Species/Vulpkanin/parts.rsi r_arm, #7F55AAFF
+LArm: Mobs/Species/Vulpkanin/parts.rsi l_arm, #7F55AAFF
+RLeg: Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
+LLeg: Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+StencilMask: empty
+jumpsuit: empty
+LHand: Mobs/Species/Vulpkanin/parts.rsi l_hand, #7F55AAFF
+RHand: Mobs/Species/Vulpkanin/parts.rsi r_hand, #7F55AAFF
+LFoot: Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
+RFoot: Mobs/Species/Vulpkanin/parts.rsi r_foot, #7F55AAFF
+Handcuffs: empty
+id: empty
+gloves: empty
+shoes: empty
+ears: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+neck: empty
+back: empty
+TailOversuit: empty
+Face: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
+VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
+Tail: empty
+VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #7F55AAFF
+VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #7F55AAFF
+head: empty
+pocket1: empty
+pocket2: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_f, #7F55AAFF
+~ Chest: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi chest_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi hand, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: Mobs/Species/Vulpkanin/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi hand, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: Mobs/Species/Vulpkanin/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
++ ADTAllShavedFemale-shaved_female-displacement: Mobs/Species/Vulpkanin/displacement.rsi hair, bends ADTAllShavedFemale-shaved_female [over Hair]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw [over ADTAllShavedFemale-shaved_female-displacement]
+
+== marking ArmDollJointsTattooLeft - kind LeftArm, over LArm (compared with: Male, bare)
++ ArmDollJointsTattooLeft-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooLeft-doll [over LArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF, shader DisplacedDraw [over ArmDollJointsTattooLeft-doll-displacement]
+
+== marking ArmDollJointsTattooRight - kind RightArm, over RArm (compared with: Male, bare)
++ ArmDollJointsTattooRight-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooRight-doll [over RArm]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF, shader DisplacedDraw [over ArmDollJointsTattooRight-doll-displacement]
+
+== marking ChestBackstabbed - kind Chest, over Chest (compared with: Male, bare)
++ ChestBackstabbed-backstabbed-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ChestBackstabbed-backstabbed [over Chest]
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF, shader DisplacedDraw [over ChestBackstabbed-backstabbed-displacement]
+
+== marking CyberLimbsMarkingBishopLFoot - kind LeftFoot, over LFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
+
+== marking CyberLimbsMarkingBishopLHand - kind LeftHand, over LHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
+
+== marking CyberLimbsMarkingBishopLLeg - kind LeftLeg, over LLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
+
+== marking CyberLimbsMarkingBishopRFoot - kind RightFoot, over RFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
+
+== marking CyberLimbsMarkingBishopRHand - kind RightHand, over RHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
+
+== marking CyberLimbsMarkingBishopRLeg - kind RightLeg, over RLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
+
+== marking EarringsBangleLeft - kind HeadSide, over HeadSide (compared with: Male, bare)
++ EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF [over HeadSide]
+
+== marking EarsFennec - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
+- VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
++ EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF [over HeadTop]
++ EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF [over EarsFennec-m_ears_fennec_FRONT_primary]
++ EarsFennec-m_ears_fennec_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_primary, #AA1111FF [over EarsFennec-m_ears_fennec_FRONT_tertiary]
++ EarsFennec-m_ears_fennec_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_tertiary, #11AA11FF [over EarsFennec-m_ears_fennec_ADJ_primary]
+
+== marking FaceBindi - kind Face, over Face (compared with: Male, bare)
++ FaceBindi-bindi-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FaceBindi-bindi [over Face]
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF, shader DisplacedDraw [over FaceBindi-bindi-displacement]
+
+== marking FacepaintClownMinimalVulpkanin - forced colours, kind Head, over Snout (compared with: Male, bare)
++ FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FacepaintClownMinimalVulpkanin-facepaint_clown_minimal [over Snout]
++ FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw [over FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement]
+
+== marking GauzeBlindfold - kind Overlay, over Eyes (compared with: Male, bare)
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
+
+== marking HumanFacialHair3oclock - kind FacialHair, over FacialHair (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
+
+== marking HumanoidEyebags - kind Head, over Head (compared with: Male, bare)
++ HumanoidEyebags-eyebags-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends HumanoidEyebags-eyebags [over Head]
++ HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebags, #AA1111FF, shader DisplacedDraw [over HumanoidEyebags-eyebags-displacement]
+
+== marking SnoutBirdSkull - kind Snout, over Snout (compared with: Male, bare)
++ SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF [over Snout]
+
+== marking UndergarmentBottomBoxersVulpkanin - kind UndergarmentBottom, over UndergarmentBottom (compared with: Male, bare)
++ UndergarmentBottomBoxersVulpkanin-boxers_vulpkanin: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi boxers_vulpkanin, #AA1111FF [over UndergarmentBottom]
+
+== marking UndergarmentTopBinderVulpkanin - kind UndergarmentTop, over UndergarmentTop (compared with: Male, bare)
++ UndergarmentTopBinderVulpkanin-binder_vulpkanin: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi binder_vulpkanin, #AA1111FF [over UndergarmentTop]
+
+== marking VulpSnoutTop - kind SnoutCover, over Snout (compared with: Male, bare)
++ VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF [over Snout]
+
+== marking VulpTail - kind Tail, over Tail, several pictures, wags (compared with: Male, bare)
+~ VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111FF
+~ VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #11AA11FF
+
+== wagging VulpTail (compared with: marking VulpTail - kind Tail, over Tail, several pictures, wags)
+- VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111FF
+- VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #11AA11FF
++ VulpTailWag-vulp_wag: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp_wag, #AA1111FF [over Tail]
++ VulpTailWag-vulp_wag-tip: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp_wag-tip, #11AA11FF [over VulpTailWag-vulp_wag]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ ChestBackstabbed-backstabbed-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ChestBackstabbed-backstabbed [over Chest]
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF, shader DisplacedDraw [over ChestBackstabbed-backstabbed-displacement]
++ FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FacepaintClownMinimalVulpkanin-facepaint_clown_minimal [over Snout]
++ FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw [over FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement]
++ VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF [over FacepaintClownMinimalVulpkanin-facepaint_clown_minimal]
++ SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF [over VulpSnoutTop-snout-top]
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
++ ArmDollJointsTattooRight-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooRight-doll [over RArm]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF, shader DisplacedDraw [over ArmDollJointsTattooRight-doll-displacement]
++ ArmDollJointsTattooLeft-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooLeft-doll [over LArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF, shader DisplacedDraw [over ArmDollJointsTattooLeft-doll-displacement]
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
++ UndergarmentBottomBoxersVulpkanin-boxers_vulpkanin: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi boxers_vulpkanin, #AA1111FF [over UndergarmentBottom]
++ UndergarmentTopBinderVulpkanin-binder_vulpkanin: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi binder_vulpkanin, #AA1111FF [over UndergarmentTop]
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
++ FaceBindi-bindi-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FaceBindi-bindi [over Face]
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF, shader DisplacedDraw [over FaceBindi-bindi-displacement]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
++ EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF [over HeadSide]
++ ADTAllShavedFemale-shaved_female-displacement: Mobs/Species/Vulpkanin/displacement.rsi hair, bends ADTAllShavedFemale-shaved_female [over Hair]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw [over ADTAllShavedFemale-shaved_female-displacement]
+- VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
+- VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
++ EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF [over HeadTop]
++ EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF [over EarsFennec-m_ears_fennec_FRONT_primary]
++ EarsFennec-m_ears_fennec_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_primary, #AA1111FF [over EarsFennec-m_ears_fennec_FRONT_tertiary]
++ EarsFennec-m_ears_fennec_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_tertiary, #11AA11FF [over EarsFennec-m_ears_fennec_ADJ_primary]
+~ VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111FF
+~ VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #11AA11FF
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw
+- VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
+- SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
+- EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw
+- EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF
+- EarsFennec-m_ears_fennec_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_tertiary, #11AA11FF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET-vulpkanin [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw
+- VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
+- SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
+- EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw
+- EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF
+- EarsFennec-m_ears_fennec_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_tertiary, #11AA11FF
++ head-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw
+- VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
+- SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK-vulpkanin [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0-displacement: Mobs/Species/Vulpkanin/displacement.rsi outerwear, bends outerClothing-0 [over outerClothing]
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING, shader DisplacedDraw [over outerClothing-0-displacement]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #7F55AAFF
+- VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #7F55AAFF
+
+== severed with the groin: GroinVulpkanin
+limb: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_f, #7F55AAFF
+VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #7F55AAFF
+VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #7F55AAFF
+
+== severed with the groin: RightLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+- VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
+- VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
+
+== severed with the head: HeadVulpkanin
+limb: _GraveShift/Mobs/Species/Vulpkanin/head.rsi head, #7F55AAFF
+VulpEar-vulp-inner: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp-inner, #7F55AAFF
+VulpEar-vulp: Mobs/Customization/Vulpkanin/ear_markings.rsi vulp, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+- VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111FF
+- VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #11AA11FF
+
+== severed with the groin: GroinVulpkanin
+limb: _GraveShift/Mobs/Species/Vulpkanin/torso.rsi groin_m, #7F55AAFF
+VulpTail-vulp-fade: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp-fade, #11AA11FF
+VulpTail-vulp: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi vulp, #AA1111FF
+
+== severed with the groin: RightLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the groin: RightFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_foot, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the groin: LeftLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the groin: LeftFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FacepaintClownMinimalVulpkanin-facepaint_clown_minimal
+- FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw
+- VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
+- SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
+~ Eyes: empty
+- FaceBindi-bindi-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FaceBindi-bindi
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF, shader DisplacedDraw
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+- ADTAllShavedFemale-shaved_female-displacement: Mobs/Species/Vulpkanin/displacement.rsi hair, bends ADTAllShavedFemale-shaved_female
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw
+- EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF
+- EarsFennec-m_ears_fennec_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_primary, #AA1111FF
+- EarsFennec-m_ears_fennec_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_ADJ_tertiary, #11AA11FF
+
+== severed with the head: HeadVulpkanin
+limb: _GraveShift/Mobs/Species/Vulpkanin/head.rsi head, #7F55AAFF
+ADTAllShavedFemale-shaved_female-displacement: Mobs/Species/Vulpkanin/displacement.rsi hair, bends ADTAllShavedFemale-shaved_female
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF, shader DisplacedDraw
+EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+EarsFennec-m_ears_fennec_ADJ_primary: colours not compared
+EarsFennec-m_ears_fennec_ADJ_tertiary: colours not compared
+EarsFennec-m_ears_fennec_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_primary, #AA1111FF
+EarsFennec-m_ears_fennec_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_fennec_FRONT_tertiary, #11AA11FF
+FaceBindi-bindi-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FaceBindi-bindi
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF, shader DisplacedDraw
+FacepaintClownMinimalVulpkanin-facepaint_clown_minimal-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends FacepaintClownMinimalVulpkanin-facepaint_clown_minimal
+FacepaintClownMinimalVulpkanin-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi facepaint_clown_minimal, shader DisplacedDraw
+HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+SnoutBirdSkull-skullbird: _Goobstation/Mobs/Customization/Ported/Floofstation/SimpleStation14/Mobs/Customization/snouts.rsi skullbird, #AA1111FF
+VulpSnoutTop-snout-top: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi snout-top, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ArmDollJointsTattooLeft-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooLeft-doll
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF, shader DisplacedDraw
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left arm: LeftArmVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_arm, #7F55AAFF
+ArmDollJointsTattooLeft-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooLeft-doll
+ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF, shader DisplacedDraw
+
+== severed with the left arm: LeftHandVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_hand, #7F55AAFF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left foot: LeftFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left hand: LeftHandVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_hand, #7F55AAFF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left leg: LeftLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_leg, #7F55AAFF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the left leg: LeftFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi l_foot, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ArmDollJointsTattooRight-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooRight-doll
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF, shader DisplacedDraw
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right arm: RightArmVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_arm, #7F55AAFF
+ArmDollJointsTattooRight-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooRight-doll
+ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF, shader DisplacedDraw
+
+== severed with the right arm: RightHandVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_hand, #7F55AAFF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right foot: RightFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_foot, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right hand: RightHandVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_hand, #7F55AAFF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right leg: RightLegVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_leg, #7F55AAFF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the right leg: RightFootVulpkanin
+limb: Mobs/Species/Vulpkanin/parts.rsi r_foot, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ArmDollJointsTattooLeft-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooLeft-doll
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF, shader DisplacedDraw
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ArmDollJointsTattooRight-doll-displacement: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi fit, bends ArmDollJointsTattooRight-doll
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF, shader DisplacedDraw
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging VulpTail (compared with: marking VulpTail - kind Tail, over Tail, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

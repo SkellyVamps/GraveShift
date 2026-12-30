@@ -6,6 +6,7 @@
   id: WeaponPlasmaCutter
   description: A mining weapon that can mine an entire tunnel with a single shot.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Battery/cutter.rsi
     state: icon
@@ -39,6 +40,8 @@
   components:
   - type: Battery
     startingCharge: 0
+  - type: StaticPrice
+    price: 225 # GraveShift: about what printing one costs
 
 - type: entity
   name: super plasma cutter

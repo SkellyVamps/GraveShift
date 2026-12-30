@@ -3,8 +3,7 @@
 - type: marking
   id: RMCUnderwearBriefs
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi
@@ -13,8 +12,7 @@
 - type: marking
   id: RMCUnderwearLowriders
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi
@@ -23,8 +21,7 @@
 - type: marking
   id: RMCUnderwearSatin
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi
@@ -33,8 +30,7 @@
 - type: marking
   id: RMCUnderwearTanga
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi

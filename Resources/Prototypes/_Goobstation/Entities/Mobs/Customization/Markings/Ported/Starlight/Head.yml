@@ -3,9 +3,7 @@
 - type: marking
   id: HeadScarLeft
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Human, Oni, Reptilian]
-  followSkinColor: true
+  groupWhitelist: [Dwarf, Human, Oni, Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Generic/scars.rsi
     state: scar-head-l
@@ -13,9 +11,7 @@
 - type: marking
   id: HeadScarRight
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Human, Oni, Reptilian]
-  followSkinColor: true
+  groupWhitelist: [Dwarf, Human, Oni, Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Generic/scars.rsi
     state: scar-head-r
@@ -23,8 +19,7 @@
 - type: marking
   id: VulpHeadSkunk
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/head_markings.rsi
     state: skunk

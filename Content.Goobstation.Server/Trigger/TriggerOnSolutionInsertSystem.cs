@@ -55,14 +55,9 @@ public sealed partial class TriggerOnSolutionInsertSystem : EntitySystem
                 }
             }
         }
-        if (TryComp<SolutionContainerManagerComponent>(uid, out var solutionContainerManager)){
-            foreach (var solutionContainer in solutionContainerManager.Containers)
-            {
-                if (_solutionContainers.TryGetSolution(uid, solutionContainer, out var _, out var solution))
-                {
-                    solutionFound += solution.GetTotalPrototypeQuantity(component.SolutionName);
-                }
-            }
+        foreach (var (_, soln) in _solutionContainers.EnumerateSolutions(uid))
+        {
+            solutionFound += soln.Comp.Solution.GetTotalPrototypeQuantity(component.SolutionName);
         }
         return solutionFound;
     }

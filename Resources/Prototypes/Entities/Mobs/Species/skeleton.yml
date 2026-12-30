@@ -4,6 +4,7 @@
   save: false
   name: Urist McSkelly
   parent:
+  - InitialBodySkeleton # GraveShift
   - MobFlammable
   - BaseMobSpecies
   id: BaseMobSkeletonPerson
@@ -11,12 +12,11 @@
   components:
   - type: Carriable # Goobstation
   - type: HumanoidAppearance
-    species: Skeleton
   - type: Icon
     sprite: Mobs/Species/Skeleton/parts.rsi
     state: full
   - type: Body
-    prototype: Skeleton
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg
   - type: Damageable
@@ -52,8 +52,8 @@
     speechVerb: Skeleton
   - type: ZombieImmune
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
-    wilhelmProbability: 0.1 # Goobstation
+    specialScream: "/Audio/_Goobstation/Voice/badtothebone.ogg" # Goobstation
+    specialScreamProbability: 0.1 # Goobstation
     sounds:
       Male: Skeleton
       Female: Skeleton
@@ -160,12 +160,11 @@
   - type: Grabbable #goob
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodySkeleton, BaseSpeciesDummy ] # GraveShift
   id: MobSkeletonPersonDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Skeleton
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

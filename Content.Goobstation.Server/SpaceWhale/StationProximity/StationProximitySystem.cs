@@ -1,3 +1,4 @@
+using Content.Shared.Station.Components;
 using Content.Goobstation.Common.CCVar;
 using Content.Server.Popups;
 using Content.Server.Station.Components;
@@ -10,6 +11,7 @@ using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Server.SpaceWhale.StationProximity;
@@ -151,13 +153,15 @@ public sealed partial class StationProximitySystem : EntitySystem
             entity,
             PopupType.LargeCaution);
 
-        _audio.PlayEntity(new SoundPathSpecifier("/Audio/_Goobstation/Ambience/SpaceWhale/leviathan-appear.ogg"),
-            entity,
-            entity,
+        // GraveShift: the leviathan's call is heard by everyone on the map (station included), not only by its target.
+        // Played globally, so the stereo file is fine; it must not be played positionally.
+        _audio.PlayGlobal(new SoundPathSpecifier("/Audio/_Goobstation/Ambience/SpaceWhale/leviathan-appear.ogg"),
+            Filter.BroadcastMap(Transform(entity).MapID),
+            true,
             AudioParams.Default.WithVolume(1f));
 
         // Spawn a dummy entity at the player's location and lock it onto the player
-        var dummy = Spawn(null, Transform(entity).Coordinates);
+        var dummy = SpawnAttachedTo(null, Transform(entity).Coordinates);
         _transform.SetParent(dummy, entity);
         var mobCaller = EnsureComp<MobCallerComponent>(dummy); // assign the goidacaller to the dummy
 

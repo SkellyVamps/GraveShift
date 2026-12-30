@@ -1,0 +1,52 @@
+What mirrors change in the looks of a dressed up Human. LooksRecord says how to renew this file.
+
+== another hair style, compared with the step before
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ HumanHairAfro-afro: Mobs/Customization/human_hair.rsi afro, #C8641EFF [over EarringsBangleLeft-bangle_l]
+
+== another beard, compared with the step before
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
++ HumanFacialHairAbe-abe: Mobs/Customization/human_facial_hair.rsi abe, #1E64C8FF [over FaceBindi-bindi]
+
+== another hair colour, compared with the step before
+~ HumanHairAfro-afro: Mobs/Customization/human_hair.rsi afro, #1EC864FF
+
+== no beard, compared with the step before
+- HumanFacialHairAbe-abe: Mobs/Customization/human_facial_hair.rsi abe, #1E64C8FF
+
+== a Reptilian through the wizard's mirror, compared with the step before
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary_BEHIND, #AA1111FF
+~ Groin: Mobs/Species/Reptilian/parts.rsi groin_f, #7F55AAFF
+~ Chest: Mobs/Species/Reptilian/parts.rsi chest_f, #7F55AAFF
+- BodyHairBack-hair_back: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_back, #AA1111FF
+~ Head: Mobs/Species/Reptilian/parts.rsi head_f, #7F55AAFF
+- DwarfBearCheeks-bearcheeks: _Impstation/Mobs/Customization/Dwarf/head.rsi bearcheeks, #99633DFF, shader unshaded
+- HeadSeptum-septum: _Impstation/Mobs/Customization/Humanoid/snout.rsi septum, #AA1111FF
++ LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF [over Head]
+- GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF
+~ RArm: Mobs/Species/Reptilian/parts.rsi r_arm, #7F55AAFF
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ LArm: Mobs/Species/Reptilian/parts.rsi l_arm, #7F55AAFF
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ RLeg: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+- BodyHairRightLeg-hair_right_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_right_leg, #AA1111FF
+~ LLeg: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
+- BodyHairLeftLeg-hair_left_leg: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi hair_left_leg, #AA1111FF
+- RMCUnderwearBriefs-c_briefs: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/underwear.rsi c_briefs, #99633DFF
+- RMCUndershirtClassic-c_classic: _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/undershirt.rsi c_classic, #99633DFF
+~ LFoot: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+~ RFoot: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+~ LHand: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+~ RHand: Mobs/Species/Reptilian/parts.rsi r_hand, #7F55AAFF
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
+- EarringsBangleLeft-bangle_l: Mobs/Customization/earrings.rsi bangle_l, #AA1111FF
+- HumanHairAfro-afro: Mobs/Customization/human_hair.rsi afro, #1EC864FF
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_primary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_primary, #AA1111FF
+- WFMeridianEarsCatBigColorableInner-cat_big_colorable_inner_secondary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/ears.rsi cat_big_colorable_inner_secondary, #11AA11FF
+- FelinidCatBig-m_tail_catbig_primary: _RMC14/Mobs/Felinids/catbig_tail.rsi m_tail_catbig_primary, #AA1111FF
++ LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF [over RHand]
++ LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF [over LizardTailSmooth-tail_smooth_primary]

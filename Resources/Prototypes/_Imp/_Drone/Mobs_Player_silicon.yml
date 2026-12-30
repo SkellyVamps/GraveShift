@@ -4,6 +4,7 @@
   save: false
   abstract: true
   id: PlayerSiliconBase #for player controlled silicons. it's a shitty name, idk why they did it like that.
+  parent: InitialBodyDrone # GraveShift
   components:
   - type: VoiceChatEffect # Goobstation - Voice chat
     effect: Robot
@@ -70,7 +71,7 @@
     showInHands: false
   - type: ComplexInteraction
   - type: Body
-    prototype: Drone
+  - type: SurgicalBody # GraveShift
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
     channels:
@@ -196,19 +197,15 @@
       25: Dead
   #- type: Flash # Goobstation - Remove drone flashing.
   - type: NoSlip
-  - type: StatusEffects
+  - type: StatusEffectReceiver
     allowed:
-    - Stun
-    - KnockedDown
-    - SlowedDown
-    - Flashed # Goobstation - counter to shitter drones
+    - StatusEffectKnockdown
   - type: SlowOnDamage
     speedModifierThresholds:
       30: 0.7
       50: 0.5
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+    temperature: 310.15 # GraveShift - was currentTemperature, which the game ignores. Heat capacity is official's default
   - type: TemperatureDamage
     heatDamageThreshold: 5000
     heatDamage:

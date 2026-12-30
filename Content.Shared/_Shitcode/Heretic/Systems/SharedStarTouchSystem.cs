@@ -206,7 +206,7 @@ public sealed class SharedStarTouchSystem : EntitySystem
         if (!_heretic.TryGetHereticComponent(args.User, out var hereticComp, out _) ||
             _heretic.TryGetHereticComponent(args.Target.Value, out var th, out _) && th.CurrentPath == "Cosmos")
         {
-            PredictedQueueDel(uid);
+            QueueDel(uid);
             return;
         }
 

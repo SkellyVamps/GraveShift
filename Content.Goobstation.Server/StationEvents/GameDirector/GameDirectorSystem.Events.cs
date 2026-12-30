@@ -1,12 +1,15 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Common.StationEvents.SecretPlus;
 using Content.Goobstation.Server.StationEvents.Components;
 using Content.Goobstation.Server.StationEvents.Metric;
 using Content.Server.Antag.Components;
 using Content.Server.StationEvents.Components;
+using Content.Shared.StationEvents.Components;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.GameTicking;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 
@@ -92,12 +95,13 @@ public sealed partial class GameDirectorSystem
             return 0;
 
         var required = 0;
-        foreach (var definition in selection.Definitions)
+        foreach (var antag in selection.Antags)
         {
+            var definition = _prototypeManager.Index(antag.Proto);
             if (definition.PickPlayer || definition.SpawnerPrototype == null)
                 continue;
 
-            required += Math.Max(1, definition.MinRange?.Min ?? definition.Min);
+            required += Math.Max(1, antag.MinCount);
         }
 
         return required;

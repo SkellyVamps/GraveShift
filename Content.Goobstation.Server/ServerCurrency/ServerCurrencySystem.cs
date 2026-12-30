@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
 using Content.Server._RMC14.LinkAccount;
@@ -8,11 +10,13 @@ using Content.Server.Popups;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
+using Content.Shared.Players;
 using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player; // GraveShift
 
 namespace Content.Goobstation.Server.ServerCurrency
 {
@@ -25,10 +29,11 @@ namespace Content.Goobstation.Server.ServerCurrency
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private SharedMindSystem _mind = default!;
         [Dependency] private SharedJobSystem _jobs = default!;
+        [Dependency] private AntagSelectionSystem _antag = default!; // GraveShift
         [Dependency] private IPlayerManager _players = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
         [Dependency] private LinkAccountManager _linkAccount = default!;
-        [Dependency] private GameTicker _gameTicker = default!;
+        [Dependency] private ServerGameTicker _gameTicker = default!;
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;
@@ -61,7 +66,7 @@ namespace Content.Goobstation.Server.ServerCurrency
             _currencyMan.BalanceChange -= OnBalanceChange;
         }
 
-        private void OnRoundEndText(RoundEndTextAppendEvent ev)
+        private void OnRoundEndText(ref RoundEndTextAppendEvent ev)
         {
             if (_players.PlayerCount < _goobcoinsMinPlayers)
                 return;
@@ -90,7 +95,7 @@ namespace Content.Goobstation.Server.ServerCurrency
                         if (session is not null)
                         {
                             money += _jobs.GetJobGoobcoins(session);
-                            if (!_jobs.CanBeAntag(session))
+                            if (_jobs.MindTryGetJob(session.GetMind(), out var job) && _antag.IsJobBarredFromAntag(job)) // GraveShift: official's job lists
                                 money *= _goobcoinsNonAntagMultiplier;
                         }
 
@@ -121,6 +126,14 @@ namespace Content.Goobstation.Server.ServerCurrency
             var balance = _currencyMan.GetBalance(senderSession.UserId);
             RaiseNetworkEvent(new PlayerBalanceUpdateEvent(balance, balance), senderSession);
 
+        }
+
+        /// <summary>
+        /// GraveShift: tells a player about coins that the database has added already, such as the reward for linking.
+        /// </summary>
+        public void ShowAdded(ICommonSession player, int balance, int added)
+        {
+            OnBalanceChange(new PlayerBalanceChangeEvent(player, player.UserId, balance, balance - added));
         }
 
         /// <summary>

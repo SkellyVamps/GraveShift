@@ -54,7 +54,7 @@ public sealed partial class TailedEntitySystem : EntitySystem
             var offset = headRot.ToWorldVec() * comp.Spacing * (i + 1);
             var spawnPos = headPos - offset;
 
-            var segment = Spawn(comp.Prototype, new EntityCoordinates(mapUid.Value, spawnPos));
+            var segment = SpawnAttachedTo(comp.Prototype, new EntityCoordinates(mapUid.Value, spawnPos));
             comp.TailSegments.Add(segment);
         }
     }

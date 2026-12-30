@@ -8,8 +8,11 @@
     mustEquip: false
   - type: ItemToggle
     activated: true
-  - type: WeldingMaskOverlay
-    texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlay.png
+  # GraveShift: official's welding view. Listed here (mask starts down) and in the toggler below,
+  # so the overlay is removed while the mask is flipped up; ImageOverlaySystem refreshes on add/remove.
+  - type: ImageOverlay
+    pathToOverlayImage: "/Textures/Clothing/Head/Welding/weldingTexture.png"
+    additionalColorOverlay: "#000000A0"
   - type: ComponentToggler
     components:
     - type: IngestionBlocker
@@ -19,8 +22,9 @@
     - type: HideLayerClothing
       slots:
       - Snout
-    - type: WeldingMaskOverlay
-      texture: /Textures/_Funkystation/Clothing/Head/Welding/weldingOverlay.png
+    - type: ImageOverlay
+      pathToOverlayImage: "/Textures/Clothing/Head/Welding/weldingTexture.png"
+      additionalColorOverlay: "#000000A0"
   - type: ItemTogglePrefix
     prefixOn: null
     prefixOff: up
@@ -53,9 +57,11 @@
   description: Turn the T-ray scanning functionality on or off.
   components:
   - type: Action
-    icon:
-      sprite: Objects/Tools/t-ray.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Tools/t-ray.rsi
       state: tray-on
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleTrayScannerEvent
 

@@ -17,7 +17,7 @@ public sealed partial class SlasherPassiveHealSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SlasherFearSystem _fear = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
 
     public override void Update(float frameTime)
     {

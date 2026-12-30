@@ -13,7 +13,7 @@ public abstract partial class SharedChameleonSkinSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
 
     private EntityQuery<StealthComponent> _stealthQuery;
 
@@ -88,23 +88,19 @@ public abstract partial class SharedChameleonSkinSystem : EntitySystem
 
     private void EnsureStealth(Entity<ChameleonSkinComponent> ent)
     {
-        var stealth = EnsureComp<StealthComponent>(ent);
+        // GraveShift - StealthOnMove is part of the stealth data since official's stealth refactor
+        var stealth = _stealth.EnsureMovementStealth(ent,
+            passiveVisibilityRate: ent.Comp.VisibilityRate,
+            noMoveTime: ent.Comp.WaitTime,
+            breakOnMove: ent.Comp.BreakOnMove);
         _stealth.SetEnabled(ent, ent.Comp.Active, stealth);
         _stealth.SetRevealOnAttack((ent, stealth), ent.Comp.RevealOnAttack);
         _stealth.SetRevealOnDamage((ent, stealth), ent.Comp.RevealOnDamage);
-
-        var stealthMove = EnsureComp<StealthOnMoveComponent>(ent);
-        stealthMove.NoMoveTime = ent.Comp.WaitTime;
-        stealthMove.PassiveVisibilityRate = ent.Comp.VisibilityRate;
-        stealthMove.BreakOnMove = ent.Comp.BreakOnMove;
-
-        Dirty(ent, stealthMove);
     }
 
     private void RemoveStealth(Entity<ChameleonSkinComponent> ent)
     {
         RemComp<StealthComponent>(ent);
-        RemComp<StealthOnMoveComponent>(ent);
     }
 
     private bool OnFire(Entity<ChameleonSkinComponent> ent)
@@ -114,7 +110,7 @@ public abstract partial class SharedChameleonSkinSystem : EntitySystem
 
     private void DoPopup(Entity<ChameleonSkinComponent> ent, LocId popup, PopupType popupType = PopupType.Small)
     {
-        _popup.PopupClient(Loc.GetString(popup), ent, ent, popupType);
+        _popup.PopupEntity(Loc.GetString(popup), ent, ent, popupType);
     }
     #endregion
 }

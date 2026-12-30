@@ -1,0 +1,36 @@
+# The difference to a body that got nothing, after 5.5 seconds. That body itself is under (nothing). "?" depends on chance. Written by MedicineTest.
+(nothing) BasicCyberneticHeart: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) BasicCyberneticLiver: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) BasicCyberneticLungs: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) UpgradedCyberneticHeart: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+(nothing) UpgradedCyberneticLungs: Asphyxiation=4.02 Bleeding=0.11 BloodPercent=100 Bloodloss=2.01 Blunt=5.94 Caustic=5.94 Cellular=6 Cold=5.94 Degrees=310.04 Effect:StatusEffectStaminaLow=1 Heat=5.94 Holy=6 Hunger=99.93 Organs=9 Parts=11 Piercing=5.94 Poison=6 Radiation=6 Shock=5.94 Slash=5.94 Speed=2.36 State=1 Thirst=99.67 TiredBy=0
+BasicCyberneticHeart Bicaridine: Blunt=-2.75 Effect:StatusEffectDrunk=1 Piercing=-2.75 Slash=-2.75 Used=1.75
+BasicCyberneticHeart Dylovene: Poison=-5.25 Used=1.75
+BasicCyberneticHeart Epinephrine: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Speed=1.35 Used=1.75
+BasicCyberneticHeart Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+BasicCyberneticHeart SpaceDrugs: Effect:StatusEffectSeeingRainbow=1 Used=3
+BasicCyberneticHeart Toxin: Poison=27.9 Speed=-0.67 Used=3.5
+BasicCyberneticLiver Bicaridine: Blunt=-3.85 Effect:StatusEffectDrunk=1 Piercing=-3.85 Slash=-3.85 Used=2.5
+BasicCyberneticLiver Dylovene: Poison=-6 Used=2.5
+BasicCyberneticLiver Epinephrine: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Speed=1.35 Used=2.5
+BasicCyberneticLiver Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+BasicCyberneticLiver SpaceDrugs: Effect:StatusEffectSeeingRainbow=1 Used=2.5
+BasicCyberneticLiver Toxin: Poison=19.95 Speed=-0.67 Used=2.5
+BasicCyberneticLungs Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+BasicCyberneticLungs CarbonDioxide, breathed: Used=10
+BasicCyberneticLungs Nitrogen, breathed: Used=10
+BasicCyberneticLungs Oxygen, breathed: Used=10
+BasicCyberneticLungs Plasma, breathed: Poison=4.98 Used=10
+BasicCyberneticLungs Water, breathed: Used=10
+UpgradedCyberneticHeart Bicaridine: Blunt=-1.65 Effect:StatusEffectDrunk=1 Piercing=-1.65 Slash=-1.65 Used=1
+UpgradedCyberneticHeart Dylovene: Poison=-3 Used=1
+UpgradedCyberneticHeart Epinephrine: Effect:ReagentSpeedStatusEffect=1 Effect:StatusEffectAdrenaline=1 Speed=1.35 Used=1
+UpgradedCyberneticHeart Ethanol: Effect:StatusEffectDrunk=1 Used=0.25
+UpgradedCyberneticHeart SpaceDrugs: Effect:StatusEffectSeeingRainbow=1 Used=4
+UpgradedCyberneticHeart Toxin: Poison=55.95 Speed=-0.67 Used=7
+UpgradedCyberneticLungs Ammonia, breathed: Effect:VomitingSlowdownStatusEffect=1 Hunger=-79.99 Poison=9.99 Speed=-1.73 Thirst=-80 Used=10
+UpgradedCyberneticLungs CarbonDioxide, breathed: Used=10
+UpgradedCyberneticLungs Nitrogen, breathed: Used=10
+UpgradedCyberneticLungs Oxygen, breathed: Used=10
+UpgradedCyberneticLungs Plasma, breathed: Poison=4.98 Used=10
+UpgradedCyberneticLungs Water, breathed: Used=10

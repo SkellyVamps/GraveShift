@@ -1,11 +1,11 @@
+using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Diagnosers;
 using Content.IntegrationTests;
 using Content.IntegrationTests.Pair;
-using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.CCVar;
 using Robust.Shared;
 using Robust.Shared.Analyzers;
@@ -17,7 +17,6 @@ using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.UnitTesting.Pool;
-using System.IO;
 
 namespace Content.Benchmarks;
 
@@ -34,7 +33,7 @@ public class DeltaPressureBenchmark
     /// <summary>
     /// Number of entities (windows, really) to spawn with a <see cref="DeltaPressureComponent"/>.
     /// </summary>
-    [Params(1, 10, 100, 1000, 5000, 10000, 50000, 100000)]
+    [Params(100, 1000, 5000, 10000)]
     public int EntityCount;
 
     /// <summary>
@@ -121,14 +120,14 @@ public class DeltaPressureBenchmark
                     var isPerimeter = x == 0 || x == length - 1 || y == 0 || y == height - 1;
                     if (isPerimeter)
                     {
-                        _entMan.SpawnEntity(_wallProtoId, coords);
+                        _entMan.SpawnAttachedTo(_wallProtoId, coords);
                         continue;
                     }
 
                     // Spawn windows only on the middle row, spanning interior (excluding side walls)
                     if (y == midY)
                     {
-                        _entMan.SpawnEntity(_windowProtoId, coords);
+                        _entMan.SpawnAttachedTo(_windowProtoId, coords);
                     }
                 }
             }

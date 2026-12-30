@@ -18,8 +18,6 @@ public sealed class XenomorphQueenSystem : EntitySystem
     [Dependency] private readonly PlasmaSystem _plasma = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly XenomorphEvolutionSystem _xenomorphEvolution = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
 
     public override void Initialize()
     {
@@ -65,7 +63,7 @@ public sealed class XenomorphQueenSystem : EntitySystem
         // Try direct evolution with optional mind transfer
         var target = args.Target;
         var coordinates = Transform(target).Coordinates;
-        var newXeno = Spawn(component.PromoteTo, coordinates);
+        var newXeno = SpawnAttachedTo(component.PromoteTo, coordinates);
 
         // Transfer mind if it exists
         if (_mind.TryGetMind(target, out var mindId, out var mind))

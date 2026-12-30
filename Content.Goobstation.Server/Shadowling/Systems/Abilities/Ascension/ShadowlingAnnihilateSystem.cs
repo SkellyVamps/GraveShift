@@ -20,7 +20,7 @@ namespace Content.Goobstation.Server.Shadowling.Systems.Abilities.Ascension;
 /// </summary>
 public sealed partial class ShadowlingAnnihilateSystem : EntitySystem
 {
-    [Dependency] private BodySystem _body = default!;
+    [Dependency] private ServerSurgicalBodySystem _body = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private ExplosionSystem _explosionSystem = default!;
     [Dependency] private ChatSystem _chat = default!;

@@ -1,3 +1,4 @@
+using Content.Goobstation.Shared._GraveShift.Skills; // GraveShift
 using Content.Server.Research.Systems;
 using Content.Server.Xenoarchaeology.Artifact;
 using Content.Shared.Popups;
@@ -8,12 +9,13 @@ using Robust.Shared.Audio.Systems;
 namespace Content.Server.Xenoarchaeology.Equipment;
 
 /// <inheritdoc />
-public sealed class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSystem
+public sealed partial class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly XenoArtifactSystem _xenoArtifact = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private XenoArtifactSystem _xenoArtifact = default!;
+    [Dependency] private SharedCrewSkillsSystem _crewSkills = default!; // GraveShift
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -43,9 +45,9 @@ public sealed class ArtifactAnalyzerSystem : SharedArtifactAnalyzerSystem
         if (sumResearch <= 0)
             return;
 
-        _research.ModifyServerPoints(server.Value, sumResearch, serverComponent);
+        // GraveShift - the Lab Work skill changes what is credited, not what the artifact loses
+        _research.ModifyServerPoints(server.Value, _crewSkills.GetArtifactPoints(args.Actor, sumResearch), serverComponent);
         _audio.PlayPvs(ent.Comp.ExtractSound, artifact.Value);
         _popup.PopupEntity(Loc.GetString("analyzer-artifact-extract-popup"), artifact.Value, PopupType.Large);
     }
 }
-

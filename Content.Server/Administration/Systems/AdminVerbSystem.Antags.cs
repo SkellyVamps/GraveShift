@@ -4,11 +4,13 @@ using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
 using Content.Server.Antag;
 using Content.Server.GameTicking;
-using Content.Server.GameTicking.Rules.Components;
+using Content.Server.GameTicking.Rules.Components; // Goobstation - HereticRuleComponent lives here
 using Content.Server.Zombies;
 using Content.Shared.Administration;
 using Content.Server.Clothing.Systems;
+using Content.Shared.Antag;
 using Content.Shared.Database;
+using Content.Shared.GameTicking.Rules.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
@@ -22,26 +24,41 @@ namespace Content.Server.Administration.Systems;
 
 public sealed partial class AdminVerbSystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ZombieSystem _zombie = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly OutfitSystem _outfit = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
+    [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private OutfitSystem _outfit = default!;
+    [Dependency] private ZombieSystem _zombie = default!;
 
-    private static readonly EntProtoId DefaultTraitorRule = "Traitor";
-    private static readonly EntProtoId DefaultInitialInfectedRule = "Zombie";
-    private static readonly EntProtoId DefaultNukeOpRule = "LoneOpsSpawn";
-    private static readonly EntProtoId DefaultRevsRule = "Revolutionary";
-    private static readonly EntProtoId DefaultThiefRule = "Thief";
-    private static readonly EntProtoId DefaultChangelingRule = "Changeling";
-    private static readonly EntProtoId ParadoxCloneRuleId = "ParadoxCloneSpawn";
-    private static readonly EntProtoId DefaultWizardRule = "Wizard";
-    private static readonly EntProtoId DefaultNinjaRule = "NinjaSpawn";
+    [Dependency] private EntityQuery<ActorComponent> _actorQuery;
+    [Dependency] private EntityQuery<HumanoidAppearanceComponent> _humanoidQuery; // Goob - HumanoidAppearance instead of official HumanoidProfile
+    [Dependency] private EntityQuery<MindContainerComponent> _mindContainerQuery;
+
+    private static readonly EntProtoId TraitorRule = "Traitor";
+    private static readonly ProtoId<AntagSpecifierPrototype> TraitorSpec = "Traitor";
+    private static readonly EntProtoId InitialInfectedRule = "Zombie";
+    private static readonly ProtoId<AntagSpecifierPrototype> InitialInfectedSpec = "InitialInfected";
+    private static readonly EntProtoId LoneOpRule = "LoneOpsSpawn";
+    private static readonly ProtoId<AntagSpecifierPrototype> LoneOpSpec = "LoneOp";
+    private static readonly EntProtoId RevsRule = "Revolutionary";
+    private static readonly ProtoId<AntagSpecifierPrototype> RevsSpec = "HeadRev";
+    private static readonly EntProtoId ThiefRule = "Thief";
+    private static readonly ProtoId<AntagSpecifierPrototype> ThiefSpec = "Thief";
+    private static readonly EntProtoId ChangelingRule = "Changeling";
+    private static readonly EntProtoId ParadoxCloneRule = "ParadoxCloneSpawn";
+    private static readonly EntProtoId WizardRule = "Wizard";
+    private static readonly ProtoId<AntagSpecifierPrototype> WizardSpec = "Wizard";
+    private static readonly EntProtoId NinjaRule = "NinjaSpawn";
+    private static readonly ProtoId<AntagSpecifierPrototype> NinjaSpec = "SpaceNinja";
+    private static readonly EntProtoId HereticRule = "Heretic"; // Goobstation
+    private static readonly ProtoId<AntagSpecifierPrototype> HereticSpec = "Heretic"; // Goobstation
+    private static readonly EntProtoId CosmicCultRule = "CosmicCult"; // DeltaV
+    private static readonly ProtoId<AntagSpecifierPrototype> CosmicCultSpec = "CosmicCult"; // DeltaV
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
     // All antag verbs have names so invokeverb works.
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
     {
-        if (!TryComp<ActorComponent>(args.User, out var actor))
+        if (!_actorQuery.TryComp(args.User, out var actor))
             return;
 
         var player = actor.PlayerSession;
@@ -49,7 +66,7 @@ public sealed partial class AdminVerbSystem
         if (!_adminManager.HasAdminFlag(player, AdminFlags.Fun))
             return;
 
-        if (!HasComp<MindContainerComponent>(args.Target) || !TryComp<ActorComponent>(args.Target, out var targetActor))
+        if (!_mindContainerQuery.HasComp(args.Target) || !_actorQuery.TryComp(args.Target, out var targetActor))
             return;
 
         var targetPlayer = targetActor.PlayerSession;
@@ -62,7 +79,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "Syndicate"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<TraitorRuleComponent>(targetPlayer, DefaultTraitorRule);
+                _antag.ForceMakeAntag<TraitorRuleComponent>(targetPlayer, TraitorRule, TraitorSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", traitorName,  Loc.GetString("admin-verb-make-traitor")),
@@ -77,7 +94,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "InitialInfected"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<ZombieRuleComponent>(targetPlayer, DefaultInitialInfectedRule);
+                _antag.ForceMakeAntag<ZombieRuleComponent>(targetPlayer, InitialInfectedRule, InitialInfectedSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", initialInfectedName, Loc.GetString("admin-verb-make-initial-infected")),
@@ -107,7 +124,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("/Textures/Clothing/Head/Hardsuits/syndicate.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<NukeopsRuleComponent>(targetPlayer, DefaultNukeOpRule);
+                _antag.ForceMakeAntag<NukeopsRuleComponent>(targetPlayer, LoneOpRule, LoneOpSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", nukeOpName, Loc.GetString("admin-verb-make-nuclear-operative")),
@@ -138,7 +155,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "HeadRevolutionary"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<RevolutionaryRuleComponent>(targetPlayer, DefaultRevsRule);
+                _antag.ForceMakeAntag<RevolutionaryRuleComponent>(targetPlayer, RevsRule, RevsSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", headRevName, Loc.GetString("admin-verb-make-head-rev")),
@@ -153,33 +170,41 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Hands/Gloves/Color/black.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<ThiefRuleComponent>(targetPlayer, DefaultThiefRule);
+                _antag.ForceMakeAntag<ThiefRuleComponent>(targetPlayer, ThiefRule, ThiefSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", thiefName, Loc.GetString("admin-verb-make-thief")),
         };
         args.Verbs.Add(thief);
 
-        var paradoxCloneName = Loc.GetString("admin-verb-text-make-paradox-clone");
-        Verb paradox = new()
+        // only humanoids can be cloned
+        if (_humanoidQuery.HasComp(args.Target))
         {
-            Text = paradoxCloneName,
-            Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "ParadoxClone"),
-            Act = () =>
+            var paradoxCloneName = Loc.GetString("admin-verb-text-make-paradox-clone");
+            Verb paradox = new()
             {
-                var ruleEnt = _gameTicker.AddGameRule(ParadoxCloneRuleId);
+                Text = paradoxCloneName,
+                Category = VerbCategory.Antag,
+                Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "ParadoxClone"),
+                Act = () =>
+                {
+                    if (_gameTicker.AddGameRule(ParadoxCloneRule) is not { } ruleEnt)
+                        return;
 
-                if (!TryComp<ParadoxCloneRuleComponent>(ruleEnt, out var paradoxCloneRuleComp))
-                    return;
+                    if (!TryComp<ParadoxCloneRuleComponent>(ruleEnt, out var paradoxCloneRuleComp))
+                        return;
 
-                paradoxCloneRuleComp.OriginalBody = args.Target; // override the target player
+                    paradoxCloneRuleComp.OriginalBody = args.Target; // override the target player
 
-                _gameTicker.StartGameRule(ruleEnt);
-            },
-            Impact = LogImpact.High,
-            Message = string.Join(": ", paradoxCloneName, Loc.GetString("admin-verb-make-paradox-clone")),
-        };
+                    _gameTicker.StartGameRule(ruleEnt.AsNullable());
+                },
+                Impact = LogImpact.High,
+                Message = string.Join(": ", paradoxCloneName, Loc.GetString("admin-verb-make-paradox-clone")),
+            };
+
+            args.Verbs.Add(paradox);
+        }
+
         /* Goobwizard
         var wizardName = Loc.GetString("admin-verb-text-make-wizard");
         Verb wizard = new()
@@ -190,7 +215,7 @@ public sealed partial class AdminVerbSystem
             Act = () =>
             {
                 // Wizard has no rule components as of writing, but I gotta put something here to satisfy the machine so just make it wizard mind rule :)
-                _antag.ForceMakeAntag<WizardRoleComponent>(targetPlayer, DefaultWizardRule);
+                _antag.ForceMakeAntag<WizardRoleComponent>(targetPlayer, WizardRule, WizardSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", wizardName, Loc.GetString("admin-verb-make-wizard")),
@@ -206,15 +231,12 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("/Textures/Objects/Weapons/Melee/energykatana.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<NinjaRoleComponent>(targetPlayer, DefaultNinjaRule);
+                _antag.ForceMakeAntag<NinjaRoleComponent>(targetPlayer, NinjaRule, NinjaSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", ninjaName, Loc.GetString("admin-verb-make-space-ninja")),
         };
         args.Verbs.Add(ninja);
-
-        if (HasComp<HumanoidAppearanceComponent>(args.Target)) // only humanoids can be cloned
-            args.Verbs.Add(paradox);
 
         // goobstation - heretics
         var hereticName = Loc.GetString("admin-verb-text-make-heretic");
@@ -225,7 +247,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Goobstation/Heretic/Blades/eldritch_blade.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<HereticRuleComponent>(targetPlayer, "Heretic");
+                _antag.ForceMakeAntag<HereticRuleComponent>(targetPlayer, HereticRule, HereticSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", hereticName, Loc.GetString("admin-verb-make-heretic")),
@@ -238,10 +260,10 @@ public sealed partial class AdminVerbSystem
         {
             Text = wizardName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Head/Hats/wizardhat.rsi"), "icon"),
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Head/Hats/wizard_blue.rsi"), "icon"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<WizardRuleComponent>(targetPlayer, "Wizard");
+                _antag.ForceMakeAntag<WizardRuleComponent>(targetPlayer, WizardRule, WizardSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", wizardName, Loc.GetString("admin-verb-make-wizard")),
@@ -257,7 +279,7 @@ public sealed partial class AdminVerbSystem
             Icon = new SpriteSpecifier.Rsi(new("/Textures/_DV/CosmicCult/Icons/antag_icons.rsi"), "CosmicCult"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<CosmicCultRuleComponent>(targetPlayer, "CosmicCult");
+                _antag.ForceMakeAntag<CosmicCultRuleComponent>(targetPlayer, CosmicCultRule, CosmicCultSpec);
             },
             Impact = LogImpact.High,
             Message = string.Join(": ", cosmicCultName, Loc.GetString("admin-verb-make-cosmiccultist")),

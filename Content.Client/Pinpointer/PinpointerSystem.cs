@@ -7,10 +7,10 @@ using Robust.Client.Graphics;
 
 namespace Content.Client.Pinpointer;
 
-public sealed class PinpointerSystem : SharedPinpointerSystem
+public sealed partial class PinpointerSystem : SharedPinpointerSystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private IEyeManager _eyeManager = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     // WD EDIT START
     public override void Initialize()
@@ -34,7 +34,7 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         };
 
         _sprite.LayerSetRotation((args.SpriteViewEnt, sprite), PinpointerLayers.Screen, angle);
-        sprite.LayerSetState(PinpointerLayers.Screen, component.DistanceToTarget.ToString().ToLower());
+        _sprite.LayerSetRsiState((args.SpriteViewEnt, sprite), PinpointerLayers.Screen, component.DistanceToTarget.ToString().ToLower());
     }
     // WD EDIT END
 
@@ -51,13 +51,13 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         while (query.MoveNext(out var uid, out var pinpointer, out var sprite))
         {
             // WD EDIT START
-            if (!sprite.LayerExists(PinpointerLayers.Screen))
+            if (!_sprite.LayerExists((uid, sprite), PinpointerLayers.Screen))
                 continue;
             // WD EDIT END
 
             if (!pinpointer.HasTarget)
             {
-                sprite.LayerSetRotation(PinpointerLayers.Screen, Angle.Zero); // Goob edit
+                _sprite.LayerSetRotation((uid, sprite), PinpointerLayers.Screen, Angle.Zero); // Goob edit
                 continue;
             }
             var eye = _eyeManager.CurrentEye;

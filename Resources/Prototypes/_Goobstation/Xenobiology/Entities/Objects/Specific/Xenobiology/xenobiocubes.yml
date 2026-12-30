@@ -5,24 +5,28 @@
   id: SlimeCubeBox
   description: Drymate brand slime cubes. Just add water!
   components:
-  - type: StorageFill
-    contents:
-      - id: SlimeCubeWrapped
-        amount: 9
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SlimeCubeWrapped
+          amount: 9
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
     state: box_variant
-    
+
 - type: entity
   parent: BoxCardboard
   name: syndicate slime cube box
   id: SlimeCubeBoxSyndie
   description: Interdyne brand slime cubes. Just add water!
   components:
-  - type: StorageFill
-    contents:
-      - id: SlimeCubeWrappedSyndie
-        amount: 9
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SlimeCubeWrappedSyndie
+          amount: 9
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/syndiecubes.rsi
     state: box
@@ -33,9 +37,9 @@
   id: SlimeCubeWrapped
   description: Unwrap this to get a slime cube.
   components:
-  - type: SpawnItemsOnUse
-    items:
-    - id: SlimeCube
+  - type: SpawnTableOnUse # official replaced SpawnItemsOnUse on BaseWrappedCube with an entity table
+    table:
+      id: SlimeCube
   - type: Sprite
     state: wrapper
 
@@ -45,9 +49,9 @@
   id: SlimeCubeWrappedSyndie
   description: Unwrap this to get a slime cube.
   components:
-    - type: SpawnItemsOnUse
-      items:
-        - id: SlimeCube
+    - type: SpawnTableOnUse # official replaced SpawnItemsOnUse on BaseWrappedCube with an entity table
+      table:
+        id: SlimeCube
     - type: Sprite
       sprite: _Goobstation/Objects/Misc/syndiecubes.rsi
       state: wrapper

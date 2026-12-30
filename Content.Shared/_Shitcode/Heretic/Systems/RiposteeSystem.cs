@@ -222,7 +222,7 @@ public sealed class RiposteeSystem : EntitySystem
         _audio.PlayPredicted(data.RiposteSound, user, user);
 
         if (data.RiposteUsedMessage != null)
-            _popup.PopupClient(Loc.GetString(data.RiposteUsedMessage), user, user);
+            _popup.PopupEntity(Loc.GetString(data.RiposteUsedMessage), user, user);
     }
 }
 

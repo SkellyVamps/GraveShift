@@ -1,0 +1,145 @@
+How the client draws the markings of the kind Arms. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Feroxi Male, starts with hair: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingDatasharkLArm: datashark_l_arm
+
+== on Feroxi Male, starts with hair: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingDatasharkRArm: datashark_r_arm
+
+== on Feroxi Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiLArmStripesBlitz: feroxi-Larm-stripes-blitz
+FeroxiLArmStripesTiger: feroxi-Larm-stripes-tiger
+
+== on Feroxi Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiRArmStripesBlitz: feroxi-Rarm-stripes-blitz
+FeroxiRArmStripesTiger: feroxi-Rarm-stripes-tiger
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerLeftArm: hydrakin_arm_enforcer_L
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraLeftArm: hydra_seer_arm_left
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticLeftArm: hydrakin_arm_mystic_L
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelLeftArm: hydrakin_arm_rebel_L
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalLeftArm: hydrakin_arm_tribal_L
+
+== on Hydrakin Unsexed, starts with skin: over LArm _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoLeftArm: arm_left
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerRightArm: hydrakin_arm_enforcer_R
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraRightArm: hydra_seer_arm_right
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticRightArm: hydrakin_arm_mystic_R
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelRightArm: hydrakin_arm_rebel_R
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalRightArm: hydrakin_arm_tribal_R
+
+== on Hydrakin Unsexed, starts with skin: over RArm _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoRightArm: arm_right
+
+== on Moth Male, starts with #7FA954FF: over LArm _Impstation/Mobs/Customization/Moth/larm.rsi, colours 1
+ChimeraArmLeftMoth: chimera
+
+== on Moth Male, starts with #7FA954FF: over LHand _Impstation/Mobs/Customization/Moth/lhand.rsi, colours 1
+HandChimeraLeftMoth: chimera
+
+== on Moth Male, starts with #E4E4E4FF: over LArm _Impstation/Mobs/Customization/Moth/larm.rsi, colours 1
+ProstheticArmLeftMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over LHand _Impstation/Mobs/Customization/Moth/lhand.rsi, colours 1
+HandProstheticLeftMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over RArm _Impstation/Mobs/Customization/Moth/rarm.rsi, colours 1
+ProstheticArmRightMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over RHand _Impstation/Mobs/Customization/Moth/rhand.rsi, colours 1
+HandProstheticRightMoth: prosthetic
+
+== on Moth Male, starts with skin: over LArm Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothLArmCharred: charred_l_arm
+MothLArmDeathhead: deathhead_l_arm
+MothLArmFan: fan_l_arm
+MothLArmFirewatch: firewatch_l_arm
+MothLArmGothic: gothic_l_arm
+MothLArmJungle: jungle_l_arm
+MothLArmMoonfly: moonfly_l_arm
+MothLArmOakworm: oakworm_l_arm
+MothLArmPointy: pointy_l_arm
+MothLArmRagged: ragged_l_arm
+MothLArmRoyal: royal_l_arm
+MothLArmWhitefly: whitefly_l_arm
+MothLArmWitchwing: witchwing_l_arm
+
+== on Moth Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/arms.rsi, colours 1
+MothStrippedArms: stripped-arm-l
+
+== on Moth Male, starts with skin: over LArm _Impstation/Mobs/Customization/Moth/larm.rsi, colours 1
+TwistingArmLeftMoth: twisting
+
+== on Moth Male, starts with skin: over LHand _Impstation/Mobs/Customization/Moth/lhand.rsi, colours 1
+HandTwistingLeftMoth: twisting
+
+== on Moth Male, starts with skin: over RArm Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothRArmCharred: charred_r_arm
+MothRArmDeathhead: deathhead_r_arm
+MothRArmFan: fan_r_arm
+MothRArmFirewatch: firewatch_r_arm
+MothRArmGothic: gothic_r_arm
+MothRArmJungle: jungle_r_arm
+MothRArmMoonfly: moonfly_r_arm
+MothRArmOakworm: oakworm_r_arm
+MothRArmPointy: pointy_r_arm
+MothRArmRagged: ragged_r_arm
+MothRArmRoyal: royal_r_arm
+MothRArmWhitefly: whitefly_r_arm
+MothRArmWitchwing: witchwing_r_arm
+
+== on Moth Male, starts with skin: over RArm _Impstation/Mobs/Customization/Moth/rarm.rsi, colours 1
+TwistingArmRightMoth: twisting
+
+== on Moth Male, starts with skin: over RHand _Impstation/Mobs/Customization/Moth/rhand.rsi, colours 1
+HandTwistingRightMoth: twisting
+
+== on Moth Male, starts with white: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingOakwormGrayscaleLArm: oakworm_grayscale_l_arm
+WFMeridianMarkingWitchwingGrayscaleLArm: witchwing_grayscale_l_arm
+
+== on Moth Male, starts with white: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingOakwormGrayscaleRArm: oakworm_grayscale_r_arm
+WFMeridianMarkingWitchwingGrayscaleRArm: witchwing_grayscale_r_arm
+
+== on Synth Male, starts with hair: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingSynthCollarLightsLArm: synth_collar_lights_l_arm
+
+== on Synth Male, starts with hair: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi, colours 1
+WFMeridianMarkingSynthCollarLightsRArm: synth_collar_lights_r_arm
+
+== on Synth Male, starts with skin: over LArm _Afterlight/Mobs/Customization/Synth/arms.rsi, colours 1
+SynthLArmLight: arm_light_l
+SynthLArmStarPauldron: star_pauldron_l
+
+== on Synth Male, starts with skin: over LArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi, colours 1
+SynthLArmCore: arm_core_l
+SynthLArmStreak: arm_streak_l
+
+== on Synth Male, starts with skin: over RArm _Afterlight/Mobs/Customization/Synth/arms.rsi, colours 1
+SynthRArmLight: arm_light_r
+SynthRArmStarPauldron: star_pauldron_r
+
+== on Synth Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi, colours 1
+SynthRArmCore: arm_core_r
+SynthRArmStreak: arm_streak_r

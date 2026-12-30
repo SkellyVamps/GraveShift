@@ -12,6 +12,8 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Shared._White.Blink;
 
@@ -40,7 +42,7 @@ public abstract class SharedBlinkSystem : EntitySystem
 
         ent.Comp.IsActive = !ent.Comp.IsActive;
         var message = ent.Comp.IsActive ? "blink-activated-message" : "blink-deactivated-message";
-        _popup.PopupClient(Loc.GetString(message), args.User);
+        _popup.PopupEntity(Loc.GetString(message), args.User, args.User);
         Dirty(ent);
         args.Handled = true;
     }

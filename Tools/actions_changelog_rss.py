@@ -45,14 +45,14 @@ HOST_KEYS = [
 ]
 
 # RSS feed parameters, change these
-FEED_TITLE       = "Goob Station Changelog"
-FEED_LINK        = "https://github.com/Goob-Station/Goob-Station"
-FEED_DESCRIPTION = "Changelog for Goob Station, a fork of Space Station 14."
+FEED_TITLE       = "The Grave Yard Shift Changelog"
+FEED_LINK        = "https://github.com/SkellyVamps/GraveShift"
+FEED_DESCRIPTION = "Changelog for The Grave Yard Shift, a fork of Space Station 14."
 FEED_LANGUAGE    = "en-US"
 FEED_GUID_PREFIX = "ss14-changelog-goob-"
 FEED_URL         = "https://rss.goobstation.com/changelog.xml"
 
-CHANGELOG_FILE = "Resources/Changelog/GoobChangelog.yml"
+CHANGELOG_FILE = "Resources/Changelog/GraveShift.yml"
 
 TYPES_TO_EMOJI = {
     "Fix":    "🐛",
@@ -60,6 +60,9 @@ TYPES_TO_EMOJI = {
     "Remove": "❌",
     "Tweak":  "⚒️"
 }
+
+EXPERIMENTAL_LABEL = "Intent: Experimental"
+EXPERIMENTAL_EMOJI = "🧪"
 
 XML_NS = "https://spacestation14.com/changelog_rss"
 XML_NS_B = f"{{{XML_NS}}}"
@@ -187,6 +190,9 @@ def generate_description_for_entries(entries: List[Any]) -> str:
         for entry in sorted(group, key=lambda x: x["time"]):
             for change in entry["changes"]:
                 emoji = TYPES_TO_EMOJI.get(change["type"], "")
+                labels = entry.get("labels") or []
+                if EXPERIMENTAL_LABEL in labels:
+                    emoji = f"{emoji}{EXPERIMENTAL_EMOJI}"
                 msg = change["message"]
                 desc.write(f"<li>{emoji} {html.escape(msg)}</li>")
 

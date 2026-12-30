@@ -33,7 +33,7 @@ public sealed partial class RCDComponent : Component
     /// The ProtoId of the currently selected RCD prototype
     /// </summary>
     [DataField, AutoNetworkedField]
-    public ProtoId<RCDPrototype> ProtoId { get; set; } = "Invalid";
+    public ProtoId<RCDPrototype>? ProtoId { get; set; }
 
     /// <summary>
     /// Indicates if a mirrored version of the construction prototype should be used (if available)

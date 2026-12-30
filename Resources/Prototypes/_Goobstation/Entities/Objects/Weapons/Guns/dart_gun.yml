@@ -33,10 +33,9 @@
     proto: BulletDartGun
     capacity: 5
     count: 5
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      solution:
-        maxVol: 30
+    - SolutionDartGun
   - type: RefillableSolution
     solution: solution
   - type: ExaminableSolution
@@ -66,10 +65,9 @@
     muzzleFlash: null
   - type: Reflective
     reflective: None
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        maxVol: 5
+    - SolutionBulletDartGun
   - type: SolutionInjectOnProjectileHit
     transferAmount: 5
     solution: ammo

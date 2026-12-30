@@ -22,7 +22,7 @@ public sealed partial class MedicalPatchSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainers = default!;
     [Dependency] private ReactiveSystem _reactiveSystem = default!;
-    [Dependency] protected ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
@@ -55,11 +55,11 @@ public sealed partial class MedicalPatchSystem : EntitySystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        foreach (var comp in EntityManager.EntityQuery<MedicalPatchComponent>())
+        var query = EntityQueryEnumerator<MedicalPatchComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
             if (_timing.CurTime < comp.NextUpdate)
                 continue;
-            var uid = comp.Owner; // TODO update thsi to the
 
             if (!TryComp<StickyComponent>(uid, out var stickycomp))
                 continue;
@@ -120,7 +120,7 @@ public sealed partial class MedicalPatchSystem : EntitySystem
             return;
 
         //Logg the Patch stick to.
-        _adminLogger.Add(LogType.ForceFeed, $"{EntityManager.ToPrettyString(args.User):user} stuck a patch on  {EntityManager.ToPrettyString(args.Target):target} using {EntityManager.ToPrettyString(uid):using} containing {SharedSolutionContainerSystem.ToPrettyString(medicalPatchSolution):medicalPatchSolution}");
+        _adminLogger.Add(LogType.ForceFeed, $"{ToPrettyString(args.User):user} stuck a patch on  {ToPrettyString(args.Target):target} using {ToPrettyString(uid):using} containing {SharedSolutionContainerSystem.ToPrettyString(medicalPatchSolution):medicalPatchSolution}");
 
         if (component.InjectAmmountOnAttatch > 0)
         {
@@ -142,7 +142,7 @@ public sealed partial class MedicalPatchSystem : EntitySystem
             if (component.TrashObject!=null)
             {
                 var coordinates = Transform(uid).Coordinates;
-                var finisher = Spawn(component.TrashObject, coordinates);
+                var finisher = SpawnAttachedTo(component.TrashObject, coordinates);
                 // If the user is holding the item
                 if (_hands.IsHolding(args.User, uid, out var hand))
                 {

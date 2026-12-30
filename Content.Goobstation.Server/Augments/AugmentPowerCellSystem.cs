@@ -45,7 +45,7 @@ public sealed partial class AugmentPowerCellSystem : SharedAugmentPowerCellSyste
             return;
         }
 
-        var percent = 100f * battery.Comp.LastCharge / battery.Comp.MaxCharge;
+        var percent = 100f * _battery.GetChargeLevel(battery.AsNullable()); // GraveShift - current charge
         var draw = CompOrNull<PowerCellDrawComponent>(augment)?.DrawRate ?? 0f;
         _popup.PopupEntity(Loc.GetString("augments-power-cell-info", ("percent", $"{percent:F0}"), ("draw", draw)), user, user);
     }
@@ -132,7 +132,7 @@ public sealed partial class AugmentPowerCellSystem : SharedAugmentPowerCellSyste
 
             _alerts.ClearAlert(uid, augment.Comp.NoBatteryAlert);
 
-            var chargePercent = (short) MathF.Round(battery.Comp.LastCharge / battery.Comp.MaxCharge * 10f);
+            var chargePercent = (short) MathF.Round(_battery.GetChargeLevel(battery.AsNullable()) * 10f); // GraveShift - current charge
             _alerts.ShowAlert(uid, augment.Comp.BatteryAlert, chargePercent);
         }
     }

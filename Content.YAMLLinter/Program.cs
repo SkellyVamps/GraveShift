@@ -2,10 +2,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using Content.IntegrationTests;
+using Content.IntegrationTests.Utility;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Reflection;
 using Robust.Shared.Serialization.Markdown.Validation;
@@ -13,7 +15,6 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.UnitTesting;
 using Robust.UnitTesting.Pool;
-using System.IO;
 
 namespace Content.YAMLLinter
 {
@@ -23,6 +24,7 @@ namespace Content.YAMLLinter
 
         private static async Task<int> Main(string[] _)
         {
+            GameDataScrounger.NoScrounging = true; // Ugly hack for YAML Linter.
             PoolManager.Startup();
             var stopwatch = new Stopwatch();
             stopwatch.Start();
@@ -88,7 +90,7 @@ namespace Content.YAMLLinter
             await instance.WaitPost(() =>
             {
                 var engineErrors = protoMan.ValidateDirectory(new ResPath("/EnginePrototypes"), out var engPrototypes);
-                yamlErrors = protoMan.ValidateDirectory(new ResPath("/Prototypes"), out var prototypes);
+                yamlErrors = protoMan.ValidateDirectory(new ResPath("/Prototypes"), out var prototypes, partialNoOriginalError: true); // GraveShift
 
                 // Merge engine & content prototypes
                 foreach (var (kind, instances) in engPrototypes)
@@ -132,7 +134,19 @@ namespace Content.YAMLLinter
 
                 // We include sometimes-relevant errors if they exist both for the client & server
                 if (clientErrors.YamlErrors.TryGetValue(key, out var clientVal))
-                    newErrors.UnionWith(val.Intersect(clientVal));
+                {
+                    // GraveShift: the engine changes the text of an error after it is in the set, so the set can't find it any more.
+                    // As a list, unknown fields of shared types are reported too.
+                    newErrors.UnionWith(val.Intersect(clientVal.ToList()));
+
+                    // GraveShift: some components have a class of the same name on each side, in different namespaces, so the
+                    // texts differ. A field that neither class has is an error too.
+                    var clientFields = clientVal.OfType<FieldNotFoundErrorNode>()
+                        .Select(n => (n.Node, n.FieldType.Name))
+                        .ToHashSet();
+                    newErrors.UnionWith(val.OfType<FieldNotFoundErrorNode>()
+                        .Where(n => clientFields.Contains((n.Node, n.FieldType.Name))));
+                }
 
                 // Include any errors that relate to server-only types
                 foreach (var errorNode in val)

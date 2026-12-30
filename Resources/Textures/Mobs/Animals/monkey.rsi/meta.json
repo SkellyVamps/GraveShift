@@ -11,10 +11,6 @@
             "name": "full"
         },
         {
-            "name": "monkey",
-            "directions": 4
-        },
-		{
             "name": "monkey_skinned",
             "directions": 4
         },

@@ -9,7 +9,7 @@
     Piercing: 0.9
 
 - type: damageModifierSet
-  id: Xenoborg 
+  id: Xenoborg
   coefficients:
     Ion: 0.75
     Heat: 0.9
@@ -366,3 +366,26 @@
     Piercing: 5
     Heat: 3
     Structural: 3
+
+# protects against radiation
+# GraveShift - official moved potassium iodide to a status effect (#43548); Goob's reagents still use the old RadiationProtection effect, which needs this set
+# Goobstation - moved here from Damage/modifier_sets.yml (official split that file into Damage/ModifierSets/, #44755)
+- type: damageModifierSet
+  id: PotassiumIodide
+  coefficients:
+    Radiation: 0.1
+
+- type: damageModifierSet # Goobstation? - moved here from Damage/modifier_sets.yml (#44755)
+  id: AdvancedSpirit
+  coefficients:
+    Blunt: 0.0
+    Slash: 0.0
+    Piercing: 0.0
+    Shock: 0.0
+    Cold: 0.0
+    Poison: 0.0
+    Radiation: 0.0
+    Cellular: 0.0
+    Heat: 0.0
+    Caustic: 0.0
+    Holy: 2.0

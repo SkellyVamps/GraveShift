@@ -12,9 +12,8 @@
     - !type:MovementSpeedModifier
       walkSpeedModifier: 1.35
       sprintSpeedModifier: 1.35
-    - !type:GenericStatusEffect
-      key: Stutter
-      component: StutteringAccent
+    - !type:ModifyStatusEffect
+      effectProto: GraveShiftStatusEffectStutter
     - !type:Jitter
 
 - type: entity

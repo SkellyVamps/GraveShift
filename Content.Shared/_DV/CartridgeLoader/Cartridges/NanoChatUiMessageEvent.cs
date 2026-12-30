@@ -57,6 +57,11 @@ public enum NanoChatUiMessageType : byte
     DeleteChat,
     ToggleMute,
     ToggleListNumber,
+    // GraveShift start - calls
+    Call,
+    AcceptCall,
+    HangUp, // also declines
+    // GraveShift end
 }
 
 // putting this here because i can

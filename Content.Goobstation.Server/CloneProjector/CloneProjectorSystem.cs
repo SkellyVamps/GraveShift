@@ -171,16 +171,16 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
 
     private void OnUnequipped(Entity<CloneProjectorComponent> projector, ref GotUnequippedEvent args)
     {
-        _actions.RemoveProvidedActions(args.Equipee, projector);
+        _actions.RemoveProvidedActions(args.EquipTarget, projector);
         TryInsertClone(projector);
 
         var popup = Loc.GetString(projector.Comp.UnequippedMessage);
-        _popup.PopupEntity(popup, args.Equipee, args.Equipee);
+        _popup.PopupEntity(popup, args.EquipTarget, args.EquipTarget);
 
         if (projector.Comp.DoStun)
-           _stun.TryUpdateParalyzeDuration(args.Equipee, projector.Comp.StunDuration);
+           _stun.TryUpdateParalyzeDuration(args.EquipTarget, projector.Comp.StunDuration);
 
-        RemComp<WearingCloneProjectorComponent>(args.Equipee);
+        RemComp<WearingCloneProjectorComponent>(args.EquipTarget);
     }
 
 
@@ -234,7 +234,7 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
     }
     private bool TryGenerateClone(Entity<CloneProjectorComponent> projector, EntityUid performer, bool force = false, bool removeMind = false)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(performer, out var appearance))
+        if (!_humanoidAppearance.TryGetSpecies(performer, out var speciesId)) // GraveShift
         {
             _sawmill.Error($"Could not resolve {nameof(HumanoidAppearanceComponent)} for {ToPrettyString(performer)}");
             return false;
@@ -244,15 +244,13 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
             && !force)
             return false;
 
-        var speciesId = appearance.Species;
-
         if (!_protoManager.TryIndex(speciesId, out var species))
         {
             _sawmill.Error($"Failed to index species ID of {speciesId}");
             return false;
         }
 
-        var clone = Spawn(species.Prototype, Transform(performer).Coordinates);
+        var clone = SpawnAttachedTo(species.Prototype, Transform(performer).Coordinates);
 
         if (projector.Comp.CloneUid is { } oldClone)
         {

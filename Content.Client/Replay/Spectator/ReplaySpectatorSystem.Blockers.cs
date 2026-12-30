@@ -34,12 +34,12 @@ public sealed partial class ReplaySpectatorSystem
         args.Cancelled = true;
     }
 
-    private void OnAttempt(EntityUid uid, ReplaySpectatorComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, ReplaySpectatorComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }
 
-    private void OnUpdateCanMove(EntityUid uid, ReplaySpectatorComponent component, CancellableEntityEventArgs args)
+    private void OnUpdateCanMove(EntityUid uid, ReplaySpectatorComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }

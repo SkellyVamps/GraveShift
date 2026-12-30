@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Trigger;
 using Robust.Shared.Timing;

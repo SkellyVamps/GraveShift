@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Alert;
@@ -25,11 +27,13 @@ namespace Content.Shared.Mobs.Systems;
 
 public sealed partial class MobThresholdSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly WoundSystem _wound = default!; // Shitmed Change
-    [Dependency] private readonly SharedBodySystem _body = default!; // Shitmed Change
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private HealthSeveritySystem _severity = default!;
+    [Dependency] private WoundSystem _wound = default!; // Shitmed Change
+    [Dependency] private SharedBodySystem _body = default!; // Shitmed Change
+    [Dependency] private INetManager _net = default!;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<MobThresholdsComponent, ComponentGetState>(OnGetState);
@@ -37,8 +41,6 @@ public sealed partial class MobThresholdSystem : EntitySystem
 
         SubscribeLocalEvent<MobThresholdsComponent, ComponentShutdown>(MobThresholdShutdown);
         SubscribeLocalEvent<MobThresholdsComponent, ComponentStartup>(MobThresholdStartup);
-        SubscribeLocalEvent<MobThresholdsComponent, DamageChangedEvent>(OnDamaged);
-        SubscribeLocalEvent<MobThresholdsComponent, UpdateMobStateEvent>(OnUpdateMobState);
         SubscribeLocalEvent<MobThresholdsComponent, MobStateChangedEvent>(OnThresholdsMobState);
         SubscribeLocalEvent<MobThresholdsComponent, WoundableIntegrityChangedOnBodyEvent>(OnWoundableDamage); // Shitmed Change
     }
@@ -52,7 +54,6 @@ public sealed partial class MobThresholdSystem : EntitySystem
         }
         args.State = new MobThresholdsComponentState(thresholds,
             component.TriggersAlerts,
-            component.CurrentThresholdState,
             component.StateAlertDict,
             component.ShowOverlays,
             component.AllowRevives);
@@ -64,7 +65,6 @@ public sealed partial class MobThresholdSystem : EntitySystem
             return;
         component.Thresholds = new SortedDictionary<FixedPoint2, MobState>(state.UnsortedThresholds);
         component.TriggersAlerts = state.TriggersAlerts;
-        component.CurrentThresholdState = state.CurrentThresholdState;
         component.AllowRevives = state.AllowRevives;
     }
 
@@ -293,11 +293,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
         Dictionary<TargetBodyPart, DamageSpecifier> entWoundablesDamage = new();
 
         // If the receiver is a simplemob, we don't care about any of this. Just grab the damage and go.
-        if (TryComp<BodyComponent>(target2, out var body)
+        if (TryComp<SurgicalBodyComponent>(target2, out var body) // GraveShift
             && body.BodyType == BodyType.Complex)
         {
             // However if they are valid for woundmed, we first check if the sender is also valid for it to build a dict.
-            if (TryComp<BodyComponent>(target1, out var oldBody)
+            if (TryComp<SurgicalBodyComponent>(target1, out var oldBody) // GraveShift
                 && oldBody.BodyType == BodyType.Complex
                 && _body.TryGetRootPart(target1, out var parentRootPart))
             {
@@ -378,6 +378,58 @@ public sealed partial class MobThresholdSystem : EntitySystem
         Dirty(uid, component);
         VerifyThresholds(uid, component);
     }
+
+    /// <summary>
+    /// Goobstation: Gets normalized damage progress towards the next threshold for <paramref name="targetMobState"/>,
+    /// like <see cref="HealthSeveritySystem.GetDamagePercent"/>, but measured on vital-part damage
+    /// (see <see cref="CheckVitalDamage"/>), which is what mob thresholds are checked against here.
+    /// </summary>
+    /// <param name="target">The entity to check.</param>
+    /// <param name="targetMobState">The state whose threshold band is measured.</param>
+    /// <param name="mobState">MobState component owned by the target.</param>
+    /// <param name="thresholds">Threshold component owned by the target.</param>
+    /// <param name="damageable">Damageable component owned by the target.</param>
+    /// <param name="failurePercent">Returned if the state or required thresholds are unavailable.</param>
+    /// <param name="severityWithinBand">Whether progress starts at the target state's threshold instead of zero.</param>
+    /// <returns>Progress from 0 to 1, or <paramref name="failurePercent"/> if unavailable.</returns>
+    public float GetVitalDamagePercent(
+        EntityUid target,
+        MobState targetMobState,
+        MobStateComponent? mobState = null,
+        MobThresholdsComponent? thresholds = null,
+        DamageableComponent? damageable = null,
+        float failurePercent = 0f,
+        bool severityWithinBand = true)
+    {
+        if (targetMobState == MobState.Invalid)
+            return failurePercent;
+
+        if (!Resolve(target, ref mobState, ref thresholds, ref damageable, false))
+            return failurePercent;
+
+        if (!_mobStateSystem.HasState(target, targetMobState, mobState))
+            return failurePercent;
+
+        if (mobState.CurrentState != targetMobState)
+            return mobState.CurrentState < targetMobState ? 0f : 1f;
+
+        if (!TryGetNextState(target, targetMobState, out var nextState, thresholds))
+            return failurePercent;
+
+        if (!TryGetThresholdForState(target, nextState.Value, out var nextThreshold, thresholds))
+            return failurePercent;
+
+        var bandStart = FixedPoint2.Zero;
+        if (severityWithinBand && TryGetThresholdForState(target, targetMobState, out var targetThreshold, thresholds))
+            bandStart = targetThreshold.Value;
+
+        var band = nextThreshold.Value - bandStart;
+        if (band <= FixedPoint2.Zero)
+            return failurePercent;
+
+        var ratio = ((CheckVitalDamage(target, damageable) - bandStart) / band).Float();
+        return Math.Clamp(ratio, 0f, 1f);
+    }
     #endregion
 
     #region Private Implementation
@@ -402,19 +454,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
         MobThresholdsComponent? thresholds = null,
         EntityUid? origin = null)
     {
-        if (!Resolve(target, ref mobState, ref thresholds) ||
-            mobState.CurrentState == newState)
-        {
+        if (!Resolve(target, ref mobState, ref thresholds) || mobState.CurrentState == newState)
             return;
-        }
 
         if (mobState.CurrentState != MobState.Dead || thresholds.AllowRevives)
-        {
-            thresholds.CurrentThresholdState = newState;
-            Dirty(target, thresholds);
-        }
-
-        _mobStateSystem.UpdateMobState(target, mobState, origin);
+            _mobStateSystem.ChangeMobState(target, newState, mobState, origin);
     }
 
     private void UpdateAlerts(EntityUid target, MobState currentMobState, MobThresholdsComponent? threshold = null,
@@ -452,17 +496,10 @@ public sealed partial class MobThresholdSystem : EntitySystem
                 return;
             }
 
-            if (TryGetNextState(target, currentMobState, out var nextState, threshold) &&
-                TryGetPercentageForState(target, nextState.Value, CheckVitalDamage(target, damageable), out var percentage)) // Goobstation
-            {
-                percentage = FixedPoint2.Clamp(percentage.Value, 0, 1);
-
-                severity = (short) MathF.Round(
-                    MathHelper.Lerp(
-                        _alerts.GetMinSeverity(currentAlert),
-                        _alerts.GetMaxSeverity(currentAlert),
-                        percentage.Value.Float()));
-            }
+            // Goobstation: official's severity formula (HealthSeveritySystem), measured on vital-part damage.
+            severity = (short)(_severity.PercentageToSeverity(
+                GetVitalDamagePercent(target, currentMobState, thresholds: threshold, damageable: damageable),
+                _alerts.GetSeverityRange(currentAlert)) + _alerts.GetMinSeverity(currentAlert));
             _alerts.ShowAlert(target, currentAlert, severity);
         }
         else
@@ -471,17 +508,18 @@ public sealed partial class MobThresholdSystem : EntitySystem
         }
     }
 
-    private void OnDamaged(EntityUid target, MobThresholdsComponent thresholds, DamageChangedEvent args)
+    [SubscribeLocalEvent]
+    private void OnDamaged(Entity<MobThresholdsComponent> ent, ref DamageChangedEvent args)
     {
-        if (!TryComp<MobStateComponent>(target, out var mobState))
+        if (!TryComp<MobStateComponent>(ent, out var mobState))
             return;
 
-        CheckThresholds(target, mobState, thresholds, args.Damageable, args.Origin);
+        CheckThresholds(ent, mobState, ent.Comp, args.Damageable, args.Origin);
 
         if (_net.IsServer)
-            RaiseNetworkEvent(new MobThresholdChecked(GetNetEntity(target)), target);
+            RaiseNetworkEvent(new MobThresholdChecked(GetNetEntity(ent.Owner)), ent.Owner);
 
-        UpdateAlerts(target, mobState.CurrentState, thresholds, args.Damageable);
+        UpdateAlerts(ent, mobState.CurrentState, ent.Comp, args.Damageable);
     }
 
     // Shitmed Change Start
@@ -510,18 +548,6 @@ public sealed partial class MobThresholdSystem : EntitySystem
     {
         if (component.TriggersAlerts)
             _alerts.ClearAlertCategory(target, component.HealthAlertCategory);
-    }
-
-    private void OnUpdateMobState(EntityUid target, MobThresholdsComponent component, ref UpdateMobStateEvent args)
-    {
-        if (!component.AllowRevives && component.CurrentThresholdState == MobState.Dead)
-        {
-            args.State = MobState.Dead;
-        }
-        else if (component.CurrentThresholdState != MobState.Invalid)
-        {
-            args.State = component.CurrentThresholdState;
-        }
     }
 
     // Shitmed Change Start

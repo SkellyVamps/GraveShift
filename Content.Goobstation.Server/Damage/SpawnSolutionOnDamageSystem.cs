@@ -29,6 +29,6 @@ public sealed partial class SpawnSolutionOnDamageSystem : EntitySystem
         if (ent.Comp.Solution == "unknown")
             return;
 
-        Spawn(ent.Comp.Solution, Transform(ent).Coordinates);
+        SpawnAttachedTo(ent.Comp.Solution, Transform(ent).Coordinates);
     }
 }

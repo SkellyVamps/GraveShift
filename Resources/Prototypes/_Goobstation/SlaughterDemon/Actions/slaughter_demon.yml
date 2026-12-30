@@ -7,10 +7,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/SlaughterDemon/abilities.rsi
-      state: crawl
     useDelay: 4
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/SlaughterDemon/abilities.rsi
+      state: crawl
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:BloodCrawlEvent
 
@@ -22,9 +24,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    icon:
-      sprite: _Goobstation/SlaughterDemon/abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/SlaughterDemon/abilities.rsi
       state: whisper
+      map: ["enum.ActionVisuals.Icon"]
   - type: EntityTargetAction
     canTargetSelf: true
     event: !type:TelepathyWhisperEvent

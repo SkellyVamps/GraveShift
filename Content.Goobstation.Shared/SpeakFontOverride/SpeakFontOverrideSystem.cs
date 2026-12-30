@@ -54,6 +54,6 @@ public sealed partial class SpeakFontOverrideSystem : EntitySystem
             return;
 
         var player = _playerManager.LocalSession.AttachedEntity;
-        _popupSystem.PopupClient(comp.Enabled ? Loc.GetString("speakfontoverride-enabled") : Loc.GetString("speakfontoverride-disabled"), ent, player.Value);
+        _popupSystem.PopupEntity(comp.Enabled ? Loc.GetString("speakfontoverride-enabled") : Loc.GetString("speakfontoverride-disabled"), ent, player.Value);
     }
 }

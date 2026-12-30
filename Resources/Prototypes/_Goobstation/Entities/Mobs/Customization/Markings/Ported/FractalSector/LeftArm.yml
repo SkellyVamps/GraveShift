@@ -3,8 +3,7 @@
 - type: marking
   id: AurelianVoxArmMarkingsLeft
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi
@@ -13,8 +12,7 @@
 - type: marking
   id: AurelianVoxRoboticArmLeft
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi
@@ -23,8 +21,7 @@
 - type: marking
   id: DwarfArmHair
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Dwarf]
+  groupWhitelist: [Dwarf]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_Impstation/Mobs/Customization/markingsbundle1.rsi
     state: dwarfarmhair

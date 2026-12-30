@@ -1,3 +1,5 @@
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using System.Linq;
 using Content.Server._White.GameTicking.Rules.Components;
 using Content.Server.Antag;
@@ -26,6 +28,9 @@ using Content.Server.Audio; // Goobstation - Play music on announcement
 using Content.Shared.Audio; // Goobstation - Play music on announcement
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules;
+using Content.Shared.RoundEnd;
 
 namespace Content.Server._White.GameTicking.Rules;
 
@@ -33,7 +38,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
 {
     private static readonly EntProtoId XenomorphSpawnerProto = "SpawnPointGhostXenomorph";
 
-    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] private readonly ServerGameTicker _gameTicker = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
@@ -76,7 +81,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
     private void OnXenomorphInit(EntityUid uid, XenomorphComponent component, ComponentInit args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var xenomorphsRule, out _))
+        while (query.MoveNext(out var xenomorphsRule, out _, out _))
         {
             xenomorphsRule.Xenomorphs.Add(uid);
         }
@@ -92,7 +97,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
             return;
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var xenomorphsRule, out _))
+        while (query.MoveNext(out _, out var xenomorphsRule, out _, out _))
         {
             if (!xenomorphsRule.Xenomorphs.Contains(uid))
                 continue;
@@ -114,7 +119,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
     )
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out _, out var xenomorphsRule, out _))
+        while (query.MoveNext(out _, out var xenomorphsRule, out _, out _))
         {
             if (xenomorphsRule.Xenomorphs.Remove(uid))
                 xenomorphsRule.Xenomorphs.Add(args.EvolvedInto);
@@ -129,7 +134,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
         var correctStation = false;
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out var uid, out _, out var xenomorphs, out _))
+        while (query.MoveNext(out var uid, out var xenomorphs, out _, out _))
         {
             foreach (var grid in GetStationGrids())
             {
@@ -138,7 +143,7 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
 
                 xenomorphs.WinType = WinType.CrewMinor;
                 xenomorphs.WinConditions.Add(WinCondition.NukeExplodedOnStation);
-                ForceEndSelf(uid);
+                ForceEndSelf((uid, null));
                 correctStation = true;
             }
         }
@@ -153,10 +158,10 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
             return;
 
         var query = QueryActiveRules();
-        while (query.MoveNext(out var uid, out _, out var xenomorphs, out _))
+        while (query.MoveNext(out var uid, out var xenomorphs, out _, out _))
         {
             OnRoundEnd(xenomorphs);
-            ForceEndSelf(uid);
+            ForceEndSelf((uid, null));
         }
     }
 
@@ -192,13 +197,10 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
         }
     }
 
-    protected override void AppendRoundEndText(
-        EntityUid uid,
-        XenomorphsRuleComponent component,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent args
-        )
+    protected override void AppendRoundEndText(Entity<XenomorphsRuleComponent> rule, ref RoundEndTextAppendEvent args)
     {
+        var uid = rule.Owner;
+        var component = rule.Comp;
         var winText = Loc.GetString($"xenomorphs-{component.WinType.ToString().ToLower()}");
         args.AddLine(winText);
 
@@ -209,16 +211,11 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
         }
     }
 
-    protected override void Started(
-        EntityUid uid,
-        XenomorphsRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args
-    )
+    protected override void Started(Entity<XenomorphsRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
-        component.NextCheck = _timing.CurTime + component.CheckDelay;
+        rule.Comp1.NextCheck = _timing.CurTime + rule.Comp1.CheckDelay;
     }
 
     protected override void ActiveTick(
@@ -284,14 +281,14 @@ public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponen
 
             component.WinType = WinType.CrewMajor;
             component.WinConditions.Add(WinCondition.AllReproduceXenoDead);
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
         }
 
         if (xenomorphs.Count / (float) (xenomorphs.Count + GetHumans(stationGrids, true).Count) >= 1)
         {
             component.WinType = WinType.XenoMajor;
             component.WinConditions.Add(WinCondition.AllCrewDead);
-            ForceEndSelf(uid, gameRule);
+            ForceEndSelf((uid, gameRule));
             _roundEnd.EndRound();
             return;
         }

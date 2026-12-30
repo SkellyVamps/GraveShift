@@ -1,0 +1,3 @@
+Markings that a species may choose but that aren't drawn on it. LooksRecord says how to renew this file.
+This is what happens today and probably not what anybody wants: the species has no such layer.
+The name is the marking that was tried, the number says how many go to the same places.

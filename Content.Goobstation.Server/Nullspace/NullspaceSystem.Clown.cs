@@ -184,7 +184,7 @@ public sealed partial class NullspaceSystem
         var spawn = cell + new Vector2(0.5f, 0.5f);
         StreamChunks((ent.Owner, ent.Comp1, ent.Comp2, Comp<MapGridComponent>(ent)), maze, true, cell);
 
-        var clown = Spawn(ClownPrototype, new EntityCoordinates(ent.Owner, spawn));
+        var clown = SpawnAttachedTo(ClownPrototype, new EntityCoordinates(ent.Owner, spawn));
         ent.Comp1.Clown = clown;
         ent.Comp1.ClownCheckPosition = spawn;
         ent.Comp1.ClownCheckAt = _timing.CurTime + StuckInterval;

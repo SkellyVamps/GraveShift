@@ -63,6 +63,6 @@ public sealed partial class ModCloakModuleSystem : EntitySystem
             return;
 
         _modSuit.SetModuleActive(suit, (module, moduleComp), false);
-        _popup.PopupClient(Loc.GetString("modsuit-cloak-broken"), ent, ent, PopupType.SmallCaution);
+        _popup.PopupEntity(Loc.GetString("modsuit-cloak-broken"), ent, ent, PopupType.SmallCaution);
     }
 }

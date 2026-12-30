@@ -9,10 +9,10 @@ using Robust.Shared.Timing;
 namespace Content.Client.Replay.UI.Loading;
 
 [Virtual]
-public class LoadingScreen<TResult> : State
+public partial class LoadingScreen<TResult> : State
 {
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
 
     public event Action<TResult?, Exception?>? OnJobFinished;
     private LoadingScreenControl _screen = default!;
@@ -40,7 +40,7 @@ public class LoadingScreen<TResult> : State
 
     protected override void Shutdown()
     {
-        _screen.Dispose();
+        _screen.Orphan();
     }
 
     public void UpdateProgress(float value, float maxValue, string header, string subtext = "")

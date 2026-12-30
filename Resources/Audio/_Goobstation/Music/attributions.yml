@@ -27,7 +27,7 @@
 
 - files: ["cowboy_western_background.ogg"]
   license: "CC-BY-4.0"
-  copyright: "Original music by SOULFULJAMTRACKS"
+  copyright: "Original music by SOULFULJAMTRACKS. Converted to mono for GraveShift."
   source: "https://pixabay.com/music/traditional-country-cowboy-western-background-247644/"
 
 - files: ["Colonial_Marines_The_Final_Battle.ogg"]
@@ -57,5 +57,16 @@
 
 - files: ["future_perception.ogg"]
   license: "CC-BY-SA-3.0"
-  copyright: "Created by Merct"
+  copyright: "Created by Merct. Converted to mono for GraveShift."
   source: "https://github.com/BeeStation/BeeStation-Hornet/commit/951fab19dc228507b299a132c33e0d1c41f6a655"
+
+# GraveShift: mono copies for the (positional) jukebox; the stereo originals stay for global music.
+- files: ["Colonial_Marines_The_Final_Battle_mono.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Original music by @Bobik-music. Converted to mono for GraveShift from Colonial_Marines_The_Final_Battle.ogg."
+  source: "https://www.youtube.com/watch?v=tLfHbai7yzc"
+
+- files: ["one_against_all_mono.ogg"]
+  license: "CC-BY-3.0"
+  copyright: "Created by mrjajkes. Converted to mono for GraveShift from /Audio/_Goobstation/StationEvents/one_against_all.ogg."
+  source: "https://discord.com/channels/1202734573247795300/1327397242633457747/1473056199380570142"

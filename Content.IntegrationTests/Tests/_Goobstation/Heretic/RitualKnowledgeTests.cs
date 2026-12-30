@@ -70,7 +70,7 @@ public sealed class RitualKnowledgeTests
                 if (entProto.Abstract)
                     continue;
 
-                if (entProto.TryGetComponent<TagComponent>(out var tags, compFactory))
+                if (entProto.TryComp<TagComponent>(out var tags, compFactory))
                 {
                     usedTags.UnionWith(tags.Tags.Select(t => t.Id));
                 }

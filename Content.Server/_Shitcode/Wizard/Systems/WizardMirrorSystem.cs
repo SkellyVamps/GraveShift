@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
+using Content.Shared.Chat.Prototypes; // GraveShift
 using Content.Goobstation.Shared.SlaughterDemon;
-using Content.Server.Guardian;
 using Content.Server.Humanoid;
 using Content.Server.Mind;
 using Content.Server.Polymorph.Components;
@@ -10,6 +11,7 @@ using Content.Server.Popups;
 using Content.Shared._Goobstation.Wizard.BindSoul;
 using Content.Shared._Goobstation.Wizard.MagicMirror;
 using Content.Shared._Shitmed.Humanoid.Events;
+using Content.Shared.Guardian.Components; // GraveShift
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.IdentityManagement;
@@ -24,12 +26,12 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
 {
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly GrammarSystem _grammar = default!;
     [Dependency] private readonly PolymorphSystem _polymorph = default!;
     [Dependency] private readonly MetaDataSystem _meta = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -62,8 +64,12 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
         HumanoidCharacterProfile profile,
         HumanoidAppearanceComponent humanoid)
     {
-        var age = humanoid.Age;
-        if (humanoid.Species != profile.Species && component.AllowedSpecies.Contains(profile.Species) &&
+        // GraveShift - before humanoid changes
+        if (!_humanoid.TryGetTraits(target, out var traits))
+            return;
+
+        var (age, oldSex, oldVoice) = (traits.Age, traits.Sex, traits.EmoteVoice);
+        if (traits.Species != profile.Species && component.AllowedSpecies.Contains(profile.Species) &&
             _proto.TryIndex(profile.Species, out var speciesProto))
         {
             if (HasComp<GuardianHostComponent>(target))
@@ -108,6 +114,7 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
             {
                 RemCompDeferred<PolymorphedEntityComponent>(newUid.Value);
                 humanoid = EnsureComp<HumanoidAppearanceComponent>(newUid.Value);
+                _characterVoice.Copy(target, newUid.Value); // GraveShift - before target changes
                 target = newUid.Value;
                 _humanoid.SetSpecies(target, profile.Species, false, humanoid);
             }
@@ -115,69 +122,17 @@ public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
 
         _meta.SetEntityName(target, profile.Name);
         _humanoid.SetSex(target, profile.Sex, false, humanoid);
-        humanoid.EyeColor = profile.Appearance.EyeColor;
+        _humanoid.SetEmoteVoice(target, profile.Sex == oldSex ? oldVoice : (ProtoId<EmoteSoundsPrototype>?) null, false, humanoid); // GraveShift - a new sex has its usual voice
 
-        _humanoid.SetSkinColor(target, profile.Appearance.SkinColor, false, false);
+        // GraveShift - eyes, skin, hair and markings
+        _humanoid.LoadLooksInAnyColor(target, profile, humanoid);
+        _humanoid.SetAgeGenderSex(target, age, profile.Gender);
 
-        humanoid.MarkingSet.Clear();
-
-        // Add markings that doesn't need coloring. We store them until we add all other markings that doesn't need it.
-        var markingFColored = new Dictionary<Marking, MarkingPrototype>();
-        foreach (var marking in profile.Appearance.Markings)
-        {
-            if (!_markingManager.TryGetMarking(marking, out var prototype))
-                continue;
-
-            if (!prototype.ForcedColoring)
-            {
-                _humanoid.AddMarking(target, marking.MarkingId, marking.MarkingColors, false);
-            }
-            else
-            {
-                markingFColored.Add(marking, prototype);
-            }
-        }
-
-        // Don't limit hair color but still apply the restrictions to them
-        var hairColor = profile.Appearance.HairColor;
-        var facialHairColor = profile.Appearance.FacialHairColor;
-
-        if (_markingManager.Markings.TryGetValue(profile.Appearance.HairStyleId, out var hairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, hairPrototype, _proto))
-        {
-            _humanoid.AddMarking(target, profile.Appearance.HairStyleId, hairColor, false);
-        }
-
-        if (_markingManager.Markings.TryGetValue(profile.Appearance.FacialHairStyleId, out var facialHairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, facialHairPrototype, _proto))
-        {
-            _humanoid.AddMarking(target, profile.Appearance.FacialHairStyleId, facialHairColor, false);
-        }
-
-        // Finally adding marking with forced colors
-        foreach (var (marking, prototype) in markingFColored)
-        {
-            var markingColors = MarkingColoring.GetMarkingLayerColors(
-                prototype,
-                profile.Appearance.SkinColor,
-                profile.Appearance.EyeColor,
-                humanoid.MarkingSet
-            );
-            _humanoid.AddMarking(target, marking.MarkingId, markingColors, false);
-        }
-
-        humanoid.MarkingSet.EnsureSpecies(profile.Species, profile.Appearance.SkinColor, _markingManager, _proto);
-
-        humanoid.MarkingSet.EnsureDefault(humanoid.SkinColor, humanoid.EyeColor, _markingManager);
-
-        humanoid.Gender = profile.Gender;
         if (TryComp<GrammarComponent>(target, out var grammar))
             _grammar.SetGender((target, grammar), profile.Gender);
         var identity = Identity.Entity(target, EntityManager);
         if (TryComp(identity, out GrammarComponent? identityGrammar))
             _grammar.SetGender((identity, identityGrammar), profile.Gender);
-
-        humanoid.Age = age;
 
         if (_mind.TryGetMind(target, out var mind, out _) && TryComp(mind, out SoulBoundComponent? soulBound))
         {

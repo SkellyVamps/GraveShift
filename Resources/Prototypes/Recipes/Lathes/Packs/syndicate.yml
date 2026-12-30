@@ -6,3 +6,11 @@
   recipes:
   - MagazinePistolCaselessRifle
   - MagazineBoxAntiMateriel
+  # GraveShift - official's shotgun magazines on the emagged autolathe (your choice, 2026-12-20).
+  - MagazineShotgun
+  - MagazineShotgunBeanbag
+  - MagazineShotgunEmpty
+  - MagazineShotgunIncendiary
+  - MagazineShotgunSlug
+  - MagazineShotgunUranium
+  - MagazineShotgunTranquilizer

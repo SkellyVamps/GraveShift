@@ -1,0 +1,236 @@
+How the client draws the markings of the kind HeadSide. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== nobody may choose it, shown on Human, starts with skin: over HeadSide _Impstation/Mobs/Customization/Vox/headside.rsi, colours 1 2 3
+SideQuills: quills1, quills2, quills3
+VoxStreamers: streamers1, streamers2, streamers3
+
+== on Arachnid Unsexed, starts with skin: over HeadSide Mobs/Customization/Arachnid/chelicerae.rsi, colours 1
+ArachnidCheliceraeDownwards: downwards
+ArachnidCheliceraeInwards: inwards
+
+== on Arachnid Unsexed, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Arachnid/headside.rsi, colours 1
+ArachnidCheliceraeBig: big
+ArachnidCheliceraeLongjaw: longjaw
+ArachnidCheliceraeSolifugid: solifugid
+
+== on Arachnid Unsexed, starts with skin: over HeadSide _Impstation/Mobs/Customization/Arachnid/headside.rsi, colours 1
+ArachnidCheliceraeSmall: small
+
+== on Arachnid Unsexed, starts with skin: over Snout _Impstation/Mobs/Customization/Arachnid/snout.rsi, colours 1
+WhipSpiderMouth: whipspidermouth
+
+== on Chitinid Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi, colours 1
+WFMeridianFluffInsectFemaleTertiary: insect_female_tertiary
+WFMeridianFluffInsectMaleTertiary: insect_male_tertiary
+
+== on Chitinid Male, starts with white: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi, colours 1
+WFMeridianFluffWhiteFly: white_fly
+
+== on Chitinid Male, starts with white: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi, colours 1 2
+WFMeridianFluffSnowDualColor: snow_dual_color_primary, snow_dual_color_secondary
+
+== on Diona Male, starts with #AAC176FF eyes: over HeadSide Mobs/Customization/diona.rsi, colours 1 2
+DionaSproutHeadSide: sprout_leaf, sprout_eyes
+
+== on Diona Male, starts with skin #5F7039FF eyes: over HeadSide Mobs/Customization/diona.rsi, colours 1 2 3
+DionaSpinnerHeadSide: spinner_branches, spinner_leaves, spinner_eyes
+
+== on Diona Male, starts with skin: over Head _Impstation/Mobs/Customization/Diona/head.rsi, colours 1
+MycenaHead: mycena
+ShelfHead: shelf
+
+== on Diona Male, starts with skin: over Head _Impstation/Mobs/Customization/Diona/head.rsi, shader unshaded, colours 1
+JackHead: jack
+MycenaHeadGlow: mycena
+
+== on Diona Male, starts with skin: over HeadSide _Impstation/Mobs/Customization/Diona/headtop.rsi, colours 1
+DionaMoonBloom: moonbloom
+
+== on Harpy Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi, colours 1
+WFMeridianFluffHarpyFluff: harpy_fluff
+
+== on Human Male, starts with #303030FF: over HeadSide Mobs/Customization/earrings.rsi, colours 1
+EarringsStudLeft: stud_l
+EarringsStudRight: stud_r
+
+== on Human Male, starts with #9DF4FAFF: over HeadSide Mobs/Customization/earrings.rsi, colours 1
+EarringsHeavyLeft: heavy_l
+EarringsHeavyRight: heavy_r
+
+== on Human Male, starts with #9DF4FAFF: over HeadSide Mobs/Customization/earrings.rsi, colours 1 2
+EarringsCrystalBasicLeft: crystal_tone_1_l, crystal_tone_2_l
+EarringsCrystalBasicRight: crystal_tone_1_r, crystal_tone_2_r
+EarringsCrystalLongLeft: crystal_long_tone_1_l, crystal_long_tone_2_l
+EarringsCrystalLongRight: crystal_long_tone_1_r, crystal_long_tone_2_r
+EarringsDropColoredLeft: drop_colored_tone_1_l, drop_colored_tone_2_l
+EarringsDropColoredRight: drop_colored_tone_1_r, drop_colored_tone_2_r
+EarringsGemstoneLongLeft: gemstone_long_tone_1_l, gemstone_long_tone_2_l
+EarringsGemstoneLongRight: gemstone_long_tone_1_r, gemstone_long_tone_2_r
+
+== on Human Male, starts with #F3D052FF: over HeadSide Mobs/Customization/earrings.rsi, colours 1
+EarringsBangleLeft: bangle_l
+EarringsBangleRight: bangle_r
+EarringsCrossBasicLeft: cross_l
+EarringsCrossBasicRight: cross_r
+EarringsCrossSaintPeterLeft: cross_saint_peter_l
+EarringsCrossSaintPeterRight: cross_saint_peter_r
+EarringsDropBasicLeft: drop_l
+EarringsDropBasicRight: drop_r
+EarringsHoopBasicLeft: hoop_l
+EarringsHoopBasicRight: hoop_r
+EarringsHoopMiniLeft: hoop_mini_l
+EarringsHoopMiniRight: hoop_mini_r
+
+== on Human Male, starts with #F3D052FF: over HeadSide Mobs/Customization/earrings.rsi, colours 1 2
+EarringsDangleBasicLeft: dangle_tone_1_l, dangle_tone_2_l
+EarringsDangleBasicRight: dangle_tone_1_r, dangle_tone_2_r
+EarringsDangleLongLeft: dangle_long_tone_1_l, dangle_long_tone_2_l
+EarringsDangleLongRight: dangle_long_tone_1_r, dangle_long_tone_2_r
+EarringsDropLongLeft: drop_long_tone_1_l, drop_long_tone_2_l
+EarringsDropLongRight: drop_long_tone_1_r, drop_long_tone_2_r
+EarringsGemstoneBasicLeft: gemstone_tone_1_l, gemstone_tone_2_l
+EarringsGemstoneBasicRight: gemstone_tone_1_r, gemstone_tone_2_r
+
+== on Human Male, starts with #F3D052FF: over HeadSide Mobs/Customization/earrings.rsi, colours 1 2 3
+EarringsGemstoneDoubleLeft: gemstone_double_tone_1_l, gemstone_double_tone_2_l, gemstone_double_tone_3_l
+EarringsGemstoneDoubleRight: gemstone_double_tone_1_r, gemstone_double_tone_2_r, gemstone_double_tone_3_r
+
+== on Human Male, starts with #F4F4F4FF: over HeadSide Mobs/Customization/earrings.rsi, colours 1
+EarringsCrescentLeft: crescent_l
+EarringsCrescentRight: crescent_r
+EarringsEightLeft: eight_l
+EarringsEightRight: eight_r
+
+== on Human Male, starts with #FFC833FF: over HeadSide _Impstation/Mobs/Customization/Humanoid/headtop.rsi, colours 1 2
+HeadEarrings: earrings1, earrings2
+HeadEarringsDrop: earringsdrop1, earringsdrop2
+HeadEarringsWeights: earringsweights1, earringsweights2
+
+== on Human Male, starts with skin, always has #99633DFF: over HeadSide _EinsteinEngines/Mobs/Customization/pointy_ears.rsi, colours 1
+PointyEarsLarge: pointy_ears_large
+PointyEarsSlanted: pointy_ears_slanted
+PointyEarsSmall: pointy_ears_small
+PointyEarsStandard: pointy_ears_standard
+PointyEarsTall: pointy_ears_tall
+PointyEarsThin: pointy_ears_thin
+PointyEarsUpwards: pointy_ears_upwards
+PointyEarsWide: pointy_ears_wide
+
+== on Human Male, starts with white: over Head _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/synthetic.rsi, colours 1
+SyntheticAntennaLeft: synthetic_antenna_left
+SyntheticAntennaRight: synthetic_antenna_right
+
+== on Hydrakin Unsexed, starts with hair: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/frills.rsi, colours 1
+WFMeridianFrillsRamatanFluffy: ramatan_fluffy_secondary
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerHead: hydrakin_head_enforcer
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticHead: hydrakin_head_mystic
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelHead: hydrakin_head_rebel
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalHead: hydrakin_head_tribal
+
+== on Hydrakin Unsexed, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/frills.rsi, colours 1
+WFMeridianFrillsHorns: horns
+WFMeridianFrillsNeckFrills: neck_frills
+WFMeridianFrillsRamatan: ramatan_primary
+WFMeridianFrillsRamatanSharp: ramatan_sharp_primary
+WFMeridianFrillsSplit: split
+
+== on Moth Male, starts with skin, always has skin: over HeadSide _Impstation/Mobs/Customization/Moth/headside.rsi, colours 1
+PlateBlunt: blunt
+PlateDaisy: daisy
+PlateHeart: heart
+PlateHorn: horn
+PlateSmallSpike: smallspike
+
+== on Moth Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Moth/face.rsi, colours 1
+FluffyCheeks: fluffy-cheeks
+
+== on Moth Male, starts with white: over HeadSide _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi, colours 1
+WFMeridianFluffDeathshead: deathshead
+WFMeridianFluffFirewatch: firewatch
+WFMeridianFluffJungle: jungle
+WFMeridianFluffMoonFly: moon_fly
+WFMeridianFluffOakWorm: oak_worm
+WFMeridianFluffThick: thick
+WFMeridianFluffWitchWing: witch_wing
+
+== on Oni Male, starts with skin, always has skin: over HeadSide _EinsteinEngines/Mobs/Customization/pointy_ears.rsi, colours 1
+PointyEarsNone: pointy_ears_none
+
+== on Reptilian Male, starts with skin: over HeadSide Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardFrillsAquatic: frills_aquatic
+LizardFrillsAxolotl: frills_axolotl
+LizardFrillsBig: frills_big
+LizardFrillsDivinity: frills_divinity
+LizardFrillsNeckfull: frills_neckfull
+LizardFrillsShort: frills_short
+LizardFrillsSimple: frills_simple
+LizardHornsFloppyKoboldEars: horns_floppy_kobold_ears
+
+== on Reptilian Male, starts with skin: over HeadSide Mobs/Customization/reptilian_parts.rsi, colours 1 2
+LizardFrillsHood: frills_hood_primary, frills_hood_secondary
+
+== on Reptilian Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1
+CheekSpikesHead: cheek-spikes
+
+== on Reptilian Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2
+FeathersHeadSide: feathers-back-head, feathers-back-head-tassels
+
+== on Reptilian Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2 3 4 5 6 7
+BigCollarlHead: big-collar, big-collar-inside1, big-collar-inside2, big-collar-inside3, big-collar-inside4, big-collar-inside5, big-collar-inside6
+
+== on Reptilian Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Floofstation/Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardFloofNeckfull: floof_neckfull
+
+== on Reptilian Male, starts with skin: over HeadSide _Impstation/Mobs/Customization/Reptilian/headside.rsi, colours 1
+BurqaSolidLizard: burqa
+HijabFashionableLizard: hijabchic
+HijabSimpleLizard: hijabsimple
+LizardKoboldEarsMid: koboldearsmid
+LizardKoboldEarsTall: koboldearstall
+NiqabLizard: niqab
+TichelFashionableLizard: tichelfashionable
+TichelSimpleLizard: tichelsimple
+
+== on Reptilian Male, starts with skin: over HeadSide _White/Mobs/Customization/reptilian_parts.rsi, colours 1 2
+LizardHeadCobraHood: cobra_hood_with_ears, cobra_hood_with_ears_overlay
+
+== on Resomi Unsexed, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi, colours 1
+ResomiHeadFluff: head_fluff
+ResomiHeadFluffShort: head_fluff_short
+ResomiLowerEars: lower_ear
+ResomiUpperEars: upper_ear
+ResomiUpperEarsShort: resomi_ears_short
+
+== on Resomi Unsexed, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi, colours 1 2
+ResomiUpperEarsAlternate: upper_ear_alternate, upper_ear_alternate_earring
+
+== on Rodentia Male, starts with skin: over HeadSide _DV/Mobs/Customization/Rodentia/cheek_markings.rsi, colours 1
+RodentiaCheeksFluff: fluff
+RodentiaCheeksFluffAlt: fluff_alt
+RodentiaCheeksRound: cheeks
+
+== on Rodentia Male, starts with skin: over HeadSide _DV/Mobs/Customization/Rodentia/cheek_markings.rsi, colours 1 2
+RodentiaCheeksFluffAltCounter: fluff_alt, fluff_alt_overlay
+RodentiaCheeksFluffCounter: fluff, fluff_overlay
+RodentiaCheeksRoundCounter: cheeks, cheeks_overlay
+
+== on Synth Male, starts with skin: over HeadSide _Afterlight/Mobs/Customization/Synth/headside.rsi, colours 1
+SynthCompositeHood: composite_hood
+SynthCompositeHoodLight: composite_hood_light
+SynthSolarFans: solar_fans
+
+== on Vox Unsexed, starts with skin: over FacialHair _Impstation/Mobs/Customization/Vox/facialhair.rsi, colours 1
+LargeWattle: largewattle
+SmallWattle: smallwattle
+
+== on Vox Unsexed, starts with skin: over Hair _Impstation/Mobs/Customization/Vox/hair.rsi, colours 1
+LargeComb: largecomb

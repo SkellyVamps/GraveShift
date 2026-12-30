@@ -1,0 +1,311 @@
+The looks of BananaMen. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_m, #D8D4DCFF
+Chest: _Goobstation/Mobs/Species/BananaMen/parts.rsi chest_m, #D8D4DCFF
+Head: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_m, #D8D4DCFF
+Snout: empty
+Eyes: Mobs/Customization/eyes.rsi eyes, #1EC864FF
+RArm: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_arm, #D8D4DCFF
+LArm: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_arm, #D8D4DCFF
+RLeg: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
+LLeg: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
+RFoot: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
+LHand: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_hand, #D8D4DCFF
+RHand: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_hand, #D8D4DCFF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+Tail: empty
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+Special: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_f, #D8D4DCFF
+~ Chest: _Goobstation/Mobs/Species/BananaMen/parts.rsi chest_f, #D8D4DCFF
+~ Head: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_f, #D8D4DCFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking HumanFacialHair3oclock - kind FacialHair, over FacialHair (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+no difference
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_f, #D8D4DCFF
+
+== severed with the groin: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the groin: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
+
+== severed with the groin: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the groin: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+
+== severed with the head: HeadBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_f, #D8D4DCFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi groin_m, #D8D4DCFF
+
+== severed with the groin: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the groin: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
+
+== severed with the groin: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the groin: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+~ Eyes: empty
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+
+== severed with the head: HeadBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi head_m, #D8D4DCFF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+~ LHand: empty
+
+== severed with the left arm: LeftArmBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_arm, #D8D4DCFF
+
+== severed with the left arm: LeftHandBananamen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_hand, #D8D4DCFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandBananamen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_hand, #D8D4DCFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+
+== severed with the left leg: LeftLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_leg, #D8D4DCFF
+
+== severed with the left leg: LeftFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi l_foot, #D8D4DCFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+~ RHand: empty
+
+== severed with the right arm: RightArmBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_arm, #D8D4DCFF
+
+== severed with the right arm: RightHandBananamen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_hand, #D8D4DCFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandBananamen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_hand, #D8D4DCFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+~ RFoot: empty
+
+== severed with the right leg: RightLegBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_leg, #D8D4DCFF
+
+== severed with the right leg: RightFootBananaMen
+limb: _Goobstation/Mobs/Species/BananaMen/parts.rsi r_foot, #D8D4DCFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
+no difference
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
+no difference

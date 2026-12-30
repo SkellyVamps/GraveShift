@@ -24,7 +24,7 @@ public sealed class ShopVendorSystem : SharedShopVendorSystem
             var dirty = false;
             if (comp.Ejecting is {} ejecting && now > comp.NextEject)
             {
-                Spawn(ejecting, xform.Coordinates);
+                SpawnAttachedTo(ejecting, xform.Coordinates);
                 comp.Ejecting = null;
                 dirty = true;
             }

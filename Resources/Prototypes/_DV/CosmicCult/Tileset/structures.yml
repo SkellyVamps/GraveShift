@@ -17,7 +17,6 @@
     thrusterType: Angular # These are overpowered thruster-shuttle-console-hybrids that require no power grid. As such, they cannot be anchored or meaningfully taken outside of their intended use.
     requireSpace: false
     thrust: 4000
-    machinePartThrust: Manipulator
   - type: ShuttleConsole
   - type: ActivatableUI
     key: enum.ShuttleConsoleUiKey.Key
@@ -449,4 +448,7 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: cosmictable
-    base: state_
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ cosmictable ]
+      base: state_

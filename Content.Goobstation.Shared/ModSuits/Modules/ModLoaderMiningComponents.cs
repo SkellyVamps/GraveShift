@@ -23,7 +23,7 @@ public sealed partial class ModAshCoatComponent : Component
     public List<string> KeepTilePrefixes = new();
 
     [DataField]
-    public List<ProtoId<WeatherPrototype>> AccretionWeather = new();
+    public List<EntProtoId<WeatherStatusEffectComponent>> AccretionWeather = new();
 
     [DataField]
     public TimeSpan WeatherInterval = TimeSpan.FromSeconds(2);

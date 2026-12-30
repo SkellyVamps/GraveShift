@@ -1,0 +1,603 @@
+How the client draws the markings of the kind Head. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Arachnid Unsexed, starts with #FF0000FF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingThreeEyesHead: three_eyes_head
+
+== on Arachnid Unsexed, starts with skin: over Eyes _Impstation/Mobs/Customization/Arachnid/eyes.rsi, colours 1 2 3 4
+ArachnidEyesJumper: jumper1, jumper2, jumper3, jumper4
+ArachnidEyesRound: round1, round2, round3, round4
+SpiderEyesMulti: multi1, multi2, multi3, multi4
+
+== on Arachnid Unsexed, starts with skin: over Eyes _Impstation/Mobs/Customization/Arachnid/eyes.rsi, shader unshaded, colours 1
+SpiderGlowEyes: glow
+
+== on Arachnid Unsexed, starts with skin: over Eyes _Impstation/Mobs/Customization/Arachnid/eyes.rsi, shader unshaded, colours 1 2 3 4
+ArachnidEyesJumperGlowing: jumper1, jumper2, jumper3, jumper4
+ArachnidEyesRoundGlowing: round1, round2, round3, round4
+
+== on Arachnid Unsexed, starts with skin: over Head _Impstation/Mobs/Customization/Arachnid/head.rsi, colours 1 2
+ArachnidHeadSegments: segments1, segments2
+
+== on Chitinid Male, starts with #CCCCCCFF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingInsectAntennaeHead: insect_antennae_head
+
+== on Chitinid Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingScolipedeHead: scolipede_head
+
+== on Chitinid Male, starts with skin: over Head _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi, colours 1
+ChitinidHeadCharred: charred_head
+ChitinidHeadRadiant: radiant_head
+ChitinidHeadSpotted: spotted_head
+ChitinidHeadStripes: stripes_head
+ChitinidHeadToxic: toxic_head
+
+== on Chitinid Male, starts with skin: over HeadTop _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi, colours 1 2
+SingleAntenna: singleantennaprimary, singleantennasecondary
+
+== on Diona Male, starts with #2A54A8FF #4B6B20FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaLotusHead: lotus_flower, lotus_leaves
+
+== on Diona Male, starts with #458C26FF white: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaGarlandHead: garland_leaves, garland_flowers
+
+== on Diona Male, starts with #4D2F11FF #264D12FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaVinelHead: vinel_vines, vinel_leaves
+DionaVinesHead: vines_vines, vines_leaves
+
+== on Diona Male, starts with #649C2CFF: over Head Mobs/Customization/diona.rsi, colours 1
+DionaFicusHead: ficus
+
+== on Diona Male, starts with #6C852DFF: over Head Mobs/Customization/diona.rsi, colours 1
+DionaPalmHead: palm
+
+== on Diona Male, starts with #81994EFF: over Head Mobs/Customization/diona.rsi, colours 1
+DionaLaurelHead: laurel
+
+== on Diona Male, starts with #99794DFF #8B81CCFF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaFlowersHead: flowers_head_vine, flowers_head_flowers
+
+== on Diona Male, starts with #A64292FF #4B6B20FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaBloomHead: bloom_flower, bloom_leaves
+
+== on Diona Male, starts with #A69724FF #4B6B20FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaKingHead: king_flower, king_leaves
+
+== on Diona Male, starts with #B3273CFF #4B6B20FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaRoseHead: rose_flower, rose_leaves
+
+== on Diona Male, starts with #B51C3DFF #8A9A68FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaRoseyHead: rosey_flowers, rosey_leaves
+
+== on Diona Male, starts with #F0D79EFF: over Head Mobs/Customization/diona.rsi, colours 1
+DionaBracketHead: bracket
+
+== on Diona Male, starts with skin #5F7039FF: over Head Mobs/Customization/diona.rsi, colours 1 2
+DionaBrushHead: brush_branches, brush_leaves
+
+== on Diona Male, starts with skin #8A9A68FF #82D7F6FF #E7F682FF: over Head Mobs/Customization/diona.rsi, colours 1 2 3 4
+DionaCornflowerHead: cornflower_branches, cornflower_leaves, cornflower_petals, cornflower_pollen
+
+== on Diona Male, starts with skin: over Head Mobs/Customization/diona.rsi, colours 1
+DionaOakHead: oak
+DionaRootHead: root
+
+== on Diona Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Floofstation/_Impstation/Mobs/Customization/animatedmarkings.rsi, colours 1
+DionaPollenDust: dionapollendust
+
+== on Diona Male, starts with skin: over Head _Impstation/Mobs/Customization/Diona/head.rsi, shader unshaded, colours 1
+DionaBigFirefly: bigfirefly
+
+== on Diona Male, starts with white #BFE477FF skin: over Head Mobs/Customization/diona.rsi, colours 1 2 3
+DionaWildflowerHead: wildflower_flowers, wildflower_leaves, wildflower_branches
+
+== on Diona Male, starts with white: over Head Mobs/Customization/diona.rsi, colours 1
+DionaThornsHead: thorns_head
+
+== on Feroxi Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingOrcaHead: orca_head
+WFMeridianMarkingSharkHead: shark_head
+
+== on Feroxi Male, starts with skin: over Head _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiHeadStripesTiger: feroxi-head-stripes-tiger
+FeroxiHeadStripesTigerAlt: feroxi-head-stripes-tiger-alt
+
+== on Harpy Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingCorvidHead: corvid_head
+WFMeridianMarkingHawkHead: hawk_head
+
+== on Human Male, starts with #000000FF, always has #000000FF: over Head _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/head.rsi, colours 1
+Shadow: shadow
+
+== on Human Male, starts with #664228FF: over Head Mobs/Customization/scars.rsi, colours 1
+ScarEyeLeft: scar_eye_left
+ScarEyeRight: scar_eye_right
+ScarFace1: scar_face_1
+ScarFace2: scar_face_2
+ScarNeck: scar_neck
+
+== on Human Male, starts with #664228FF: over Head _Impstation/Mobs/Customization/Humanoid/head.rsi, colours 1 2
+HeadHeavyTattoos: heavy1, heavy2
+
+== on Human Male, starts with #E1369BFF: over Eyes Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeLeft: tattoo_eye_l
+TattooEyeRight: tattoo_eye_r
+
+== on Human Male, starts with #E1369BFF: over Eyes Mobs/Customization/tattoos.rsi, shader unshaded, colours 1
+TattooEyeLeftGlowy: tattoo_eye_l
+TattooEyeRightGlowy: tattoo_eye_r
+
+== on Human Male, starts with #FF0000FF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingLargeEyesHead: large_eyes_head
+WFMeridianMarkingScleraHead: sclera_head
+
+== on Human Male, starts with #FF0033FF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingClownLipsHead: clown_lips_head
+
+== on Human Male, starts with #FFE5D6FF, always has #FFE5D6FF: over Head _Impstation/Mobs/Customization/Humanoid/head.rsi, colours 1
+VitiligoHeadJaw: vitiligojaw
+VitiligoHeadL: vitiligoleft
+VitiligoHeadR: vitiligoright
+
+== on Human Male, starts with #FFFF00FF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingClownCrossHead: clown_cross_head
+
+== on Human Male, starts with skin, always has #99633DFF: over Head _Impstation/Mobs/Customization/Dwarf/head.rsi, shader unshaded, colours 1
+DwarfBearCheeks: bearcheeks
+DwarfHeadGlow: glow
+
+== on Human Male, starts with skin, always has #99633DFF: over HeadTop _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Human/headtop.rsi, colours 1
+PrettyFly: fly
+
+== on Human Male, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/augments/headaugs.rsi, colours 1
+Beholder: beholder
+Malstrem: malstrem
+
+== on Human Male, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi, colours 1
+BlinkingEyeBoth: blinking_eye_both
+BlinkingEyeLeft: blinking_eye_l
+BlinkingEyeRight: blinking_eye_r
+
+== on Human Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooSkull: tattoo_skull
+HumanTattooSkullFace: tattoo_skull_face
+
+== on Human Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi, colours 1
+ScarEyeLeftSmall: scar_eye_left_small
+ScarEyeRightSmall: scar_eye_right_small
+
+== on Human Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/shared.rsi, colours 1
+FacepaintEyebrowsHead: facepaint_eyebrows
+
+== on Human Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Generic/scars.rsi, colours 1
+HeadScarLeft: scar-head-l
+HeadScarRight: scar-head-r
+
+== on Human Male, starts with skin: over Head _Impstation/Mobs/Customization/Humanoid/head.rsi, colours 1
+EyebrowsBig: eyebrowsthick
+EyebrowsBigger: eyebrowsultra
+EyebrowsUnibrow: eyebrowsunibrow
+HeadTwisting: twisting
+HeadTwistingFlipped: twistingflipped
+HumanoidEyebags: eyebags
+SmileScars: smile
+
+== on Human Male, starts with white, always has white: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/human.rsi, colours 1
+FacepaintClown: facepaint_clown
+FacepaintClownMinimal: facepaint_clown_minimal
+FacepaintClownSad: facepaint_clown_sad
+FacepaintClownSerious: facepaint_clown_serious
+FacepaintClownSmug: facepaint_clown_smug
+FacepaintMime: facepaint_mime
+FacepaintMimeBlush: facepaint_mime_blush
+FacepaintMimeOdd: facepaint_mime_odd
+FacepaintMimeSad: facepaint_mime_sad
+FacepaintMimeSerious: facepaint_mime_serious
+FacepaintWhite: facepaint_white
+
+== on Human Male, starts with white: over Eyes _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/synthetic.rsi, colours 1
+SyntheticScreen: synthetic_screen
+
+== on Hydrakin Unsexed, starts with #CCCCCCFF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingMonsterMouthHead: monster_mouth_head
+WFMeridianMarkingMonsterMouthWhiteEyeCompatibleHead: monster_mouth_white_eye_compatible_head
+
+== on Hydrakin Unsexed, starts with #FF0000FF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingDrakeEyesHead: drake_eyes_head
+
+== on Hydrakin Unsexed, starts with eyes: over Head _Obelisk/Mobs/Customization/hydrakin_parts.rsi, colours 1
+HydrakinEyesDefault: eyes_default
+
+== on Hydrakin Unsexed, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingGuilmonMarkHead: guilmon_mark_head
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraSeerMarking: hydra_seer_marking
+
+== on Hydrakin Unsexed, starts with skin: over Head _Obelisk/Mobs/Customization/hydrakin_parts.rsi, colours 1
+HydrakinEyesHex: eyes_hex
+HydrakinEyesOmega: eyes_omega
+HydrakinEyesQuad: eyes_quad
+HydrakinEyesRing: eyes_ring
+HydrakinEyesSaint: eyes_saint
+
+== on Hydrakin Unsexed, starts with white: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingLightbearerHead: lightbearer_head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_alt1.rsi, colours 1
+CyberLimbsMarkingBishopHeadAlt1: head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi, colours 1
+CyberLimbsMarkingBishopHeadAlt: head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_monitor.rsi, colours 1 2
+CyberLimbsMarkingBishopHead: head, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_alt1.rsi, colours 1 2 3
+CyberLimbsMarkingHesphiastosHeadAlt: head-1, head-2, head-3
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_monitor.rsi, colours 1 2
+CyberLimbsMarkingHesphiastosHead: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_alt1.rsi, colours 1 2
+CyberLimbsMarkingShellguardHeadAlt: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_monitor.rsi, colours 1 2
+CyberLimbsMarkingShellguardHead: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_alt1.rsi, colours 1
+CyberLimbsMarkingWardtakahashiHeadAlt1: head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi, colours 1
+CyberLimbsMarkingWardtakahashiHeadAlt: head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_monitor.rsi, colours 1
+CyberLimbsMarkingWardtakahashiHead: head
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_alt1.rsi, colours 1 2
+CyberLimbsMarkingXionHeadAlt: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_monitor.rsi, colours 1 2
+CyberLimbsMarkingXionHead: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi, colours 1 2
+CyberLimbsMarkingZenghuHead: head-1, head-2
+
+== on IPC Unsexed, starts with skin: over Head _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCHeadDefault: head_m
+
+== on IPC Unsexed, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi, colours 1
+AndroidDefaultHead: head_f
+
+== on IPC Unsexed, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi, colours 1
+IPSHead: ips_head
+PawsitronsHead: pawsitrons_head
+SGMHead: sgmipc_head
+SteampunkHead: staripc_head
+
+== on IPC Unsexed, starts with white: over Head _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_alt1.rsi, colours 1
+CyberLimbsMarkingMorpheusHeadAlt: head
+
+== on IPC Unsexed, starts with white: over Head _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi, colours 1
+CyberLimbsMarkingMorpheusHead: head
+
+== on IPC Unsexed, starts with white: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_heads.rsi, colours 1
+AndroidHeadFemaleSynt: synt_f
+
+== on Moth Male, starts with #7FA954FF: over Head _Impstation/Mobs/Customization/Moth/head.rsi, colours 1
+HeadChimeraMoth: chimera
+
+== on Moth Male, starts with #E1369BFF: over Eyes _Impstation/Mobs/Customization/Moth/eyes.rsi, colours 1
+HeterochromiaMoth: heterochromia
+
+== on Moth Male, starts with eyes: over Eyes _Impstation/Mobs/Customization/Moth/eyes.rsi, colours 1
+MothBiggerEyes: bigger
+
+== on Moth Male, starts with skin: over Head Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothHeadCharred: charred_head
+MothHeadDeathhead: deathhead_head
+MothHeadFan: fan_head
+MothHeadFirewatch: firewatch_head
+MothHeadGothic: gothic_head
+MothHeadJungle: jungle_head
+MothHeadMoonfly: moonfly_head
+MothHeadOakworm: oakworm_head
+MothHeadPointy: pointy_head
+MothHeadRagged: ragged_head
+MothHeadRoyal: royal_head
+MothHeadWhitefly: whitefly_head
+MothHeadWitchwing: witchwing_head
+
+== on Moth Male, starts with skin: over Head _Impstation/Mobs/Customization/Moth/head.rsi, colours 1
+BadmoltMoth: badmolt
+EyebagsMoth: eyebags
+HeadTwistingMoth: twisting
+MothBurnLeft: burnleft
+MothBurnRight: burnright
+MothFaceClaw: claw
+MothSlashLeft: slashleft
+MothSlashRight: slashright
+
+== on Moth Male, starts with skin: over Head _Impstation/Mobs/Customization/Moth/head.rsi, shader unshaded, colours 1
+MothHeadGlow: glow
+
+== on Moth Male, starts with skin: over HeadSide _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi, colours 1
+MothEmoTuft: emotuft
+MothHeadTuft: headtuft
+MothTinyTuft: tinytuft
+MothTuftBangs: tuftbangs
+MothVerticalTuft: verticaltuft
+
+== on Oni Male, starts with #000000FF: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi, colours 1
+OniWarpaintJaw: warpaint-jaw
+
+== on Oni Male, starts with white: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi, colours 1
+OniWarpaintDome: skulldome
+OniWarpaintSkull: warpaint-skull
+
+== on Plasmaman Unsexed, starts with skin: over Eyes _EinsteinEngines/Mobs/Customization/plasmaman.rsi, colours 1
+PlasmamanEyesAnalytical: analytical
+PlasmamanEyesAngry: angry
+PlasmamanEyesBig: big
+PlasmamanEyesCompound: compound
+PlasmamanEyesCyclop: cyclop
+PlasmamanEyesCylon: cylon
+PlasmamanEyesExecutor: executor
+PlasmamanEyesNose: nose
+PlasmamanEyesSubordinate: subordinate
+
+== on Reptilian Male, starts with #808080FF: over Eyes _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/reptilian_parts.rsi, colours 1 2 3
+LizardHeadLEDVisor: head_ledvisor_primary, head_ledvisor_secondary, head_ledvisor_tertiary
+
+== on Reptilian Male, starts with skin: over Eyes _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi, colours 1
+ReptilianLineEyes: lineeyes
+
+== on Reptilian Male, starts with skin: over Eyes _White/Mobs/Customization/snouts.rsi, colours 1
+LizardHeadGuilmon: guilmon
+
+== on Reptilian Male, starts with skin: over Head Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardHeadTiger: head_tiger
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2
+RaptorHead: raptor-head, raptor-feathers
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2 3
+AnkylosaurusHead: ankylosaurus-head, ankylosaurus-head-eyes, ankylosaurus-head-spikes
+TRexHead: t-rex-head, t-rex-head-eyes, t-rex-head-teeth
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2 3 4
+PachycephalosaurusHead: pachycephalosaurus-head, pachycephalosaurus-head-spikes, pachycephalosaurus-head-snout, pachycephalosaurus-head-spikes-snout
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2 3 4 5
+SnakeHead: snake-hood, snake-hood-inside, snake-snout, snake-snout-belly, snake-snout-teeth
+TriceratopsHead: triceratops-head, triceratops-head-beak, triceratops-head-horn, triceratops-head-horns, triceratops-head-spikes
+
+== on Reptilian Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi, colours 1 2 3 4 5 6
+AxolotlHead: axolotl-head-himera, axolotl-head-himera-r, axolotl-antennas-himera-ins-l, axolotl-antennas-himera-ins-r, axolotl-antennas-himera-l, axolotl-antennas-himera-r
+
+== on Reptilian Male, starts with skin: over Head _Impstation/Mobs/Customization/Reptilian/head.rsi, colours 1
+BadMoltHead: badmolt
+ScarSlash: snoutscar
+ScarTalons: talonscar
+
+== on Reptilian Male, starts with skin: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/shared.rsi, colours 1
+FacepaintLipstickSnout: facepaint_lipstick_snout
+
+== on Reptilian Male, starts with white, always has white: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi, colours 1
+FacepaintClownMinimalReptilian: facepaint_clown_minimal
+FacepaintClownReptilian: facepaint_clown
+FacepaintClownSadReptilian: facepaint_clown_sad
+FacepaintClownSeriousReptilian: facepaint_clown_serious
+FacepaintClownSmugReptilian: facepaint_clown_smug
+FacepaintMimeBlushReptilian: facepaint_mime_blush
+FacepaintMimeOddReptilian: facepaint_mime_odd
+FacepaintMimeReptilian: facepaint_mime
+FacepaintMimeSadReptilian: facepaint_mime_sad
+FacepaintWhiteReptilian: facepaint_white
+
+== on Resomi Unsexed, starts with eyes: over Eyes _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_eyes.rsi, colours 1
+ResomiTattooEyeLeft: eye_left
+ResomiTattooEyeRight: eye_right
+
+== on Resomi Unsexed, starts with skin: over Head _Floofstation/Mobs/Customization/resomi_parts.rsi, colours 1
+ResomiFluffHead: fluff_head
+ResomiFluffHeadUp: fluff_head_up
+
+== on Resomi Unsexed, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_head_markings.rsi, colours 1
+ResomiForehead: forehead
+ResomiHeadCoat: head_coat
+ResomiHeadStripes: head_stripes
+ResomiHeadWar: head_war
+
+== on Rodentia Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingOtieHead: otie_head
+WFMeridianMarkingOtieSpotHead: otie_spot_head
+WFMeridianMarkingOtterHead: otter_head
+WFMeridianMarkingOtterHeadHead: otter_head_head
+WFMeridianMarkingPossumHead: possum_head
+WFMeridianMarkingRaccoonHead: raccoon_head
+WFMeridianMarkingRaccoonSpotHead: raccoon_spot_head
+WFMeridianMarkingRatSpotHead: rat_spot_head
+WFMeridianMarkingRedPandaHead: red_panda_head
+WFMeridianMarkingRedPandaHeadHead: red_panda_head_head
+WFMeridianMarkingSkunkHead: skunk_head
+
+== on Rodentia Male, starts with skin: over Head _DV/Mobs/Species/Rodentia/parts.rsi, colours 1
+RodentiaHeadBasic: head_m
+
+== on Rodentia Male, starts with skin: over Head _DV/Mobs/Species/Rodentia/parts.rsi, colours 1; over Head _DV/Mobs/Customization/Rodentia/head_markings.rsi, colours 2
+RodentiaHeadBlaze: head_m, blaze
+RodentiaHeadRound: head_m, round
+
+== on Rodentia Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingBackStripeHead: back_stripe_head
+WFMeridianMarkingEarsHead: ears_head
+
+== on Rodentia Male, starts with skin: over HeadTop _DV/Mobs/Customization/Rodentia/cheek_markings.rsi, colours 1
+RodentiaCheeksWhiskers: whiskers
+
+== on Shadow Male, starts with skin: over Eyes _EinsteinEngines/Mobs/Customization/Shadow/lesser_eyes.rsi, colours 1
+LesserShadowlingEyes: lesser_eyes
+
+== on SlimePerson Male, starts with #F8F8F8FF: over Head _Impstation/Mobs/Customization/SlimePerson/head.rsi, colours 1
+SlimeBonehead: bone
+
+== on SlimePerson Male, starts with eyes: over Eyes _Impstation/Mobs/Customization/SlimePerson/eyes.rsi, colours 1
+SlimeEyesCyclops: cyclops
+SlimeEyesDroopy: droopy
+
+== on SlimePerson Male, starts with eyes: over Eyes _Impstation/Mobs/Customization/SlimePerson/eyes.rsi, shader unshaded, colours 1
+SlimeEyeglow: glow
+SlimeEyesCyclopsGlowing: cyclopsglow
+SlimeEyesDroopyGlowing: droopyglow
+
+== on SlimePerson Male, starts with skin, always has skin: over Head _Impstation/Mobs/Customization/SlimePerson/head.rsi, colours 1
+SlimeNose: nose
+
+== on SlimePerson Male, starts with skin: over Head _Impstation/Mobs/Customization/SlimePerson/head.rsi, colours 1
+SlimeBrain: brain
+SlimeMouth: mouth
+
+== on Synth Male, starts with skin: over Head _Afterlight/Mobs/Customization/Synth/head.rsi, colours 1
+SynthJawComposite: jaw_composite
+
+== on Synth Male, starts with skin: over Head _Afterlight/Mobs/Customization/Synth/head.rsi, colours 1 2 3
+SynthVisor: visor, visor_frame, visor_plate
+SynthVisorStarCross: visor, visor_frame, visor_plate_star_cross
+
+== on Synth Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi, colours 1
+SynthHeadCore: core
+SynthHeadFracture: fracture
+SynthHeadStreak: streak
+
+== on Tajaran Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingPantherHead: panther_head
+WFMeridianMarkingSabresuneHead: sabresune_head
+WFMeridianMarkingTajaranHead: tajaran_head
+WFMeridianMarkingTigerSpotHead: tiger_spot_head
+WFMeridianMarkingTigerStripeHead: tiger_stripe_head
+
+== on Tajaran Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_head.rsi, colours 1
+TajaranEyeStripesHead: eye_stripes_head
+TajaranManeHead: mane_head
+TajaranPatch2: patch_2
+TajaranRaccoon-head: raccoon-head
+TajaranStarHead: star_head
+TajaranTigerFace: tiger_face
+TajaranTigerHead: tiger_head
+
+== on Tajaran Male, starts with skin: over Head _Goobstation/Mobs/Customization/Tajaran/head.rsi, colours 1
+TajaranHeadMuzzle: muzzle
+TajaranHeadMuzzleLarge: muzzle_large
+TajaranHeadNose: nose
+TajaranHeadPatches: patch
+TajaranHeadPoints: points
+TajaranHeadTiger: tiger_face
+TajaranHeadTigerAlt: tiger_head
+
+== on Vox Unsexed, starts with #4C3366FF: over Head Mobs/Customization/vox_scars.rsi, colours 1
+VoxScarEyeLeft: vox_scar_eye_left
+VoxScarEyeLeftSmall: vox_scar_eye_left_small
+VoxScarEyeRight: vox_scar_eye_right
+VoxScarEyeRightSmall: vox_scar_eye_right_small
+VoxScarFace1: vox_scar_face_1
+VoxScarFace2: vox_scar_face_2
+VoxScarNeck: vox_scar_neck
+
+== on Vox Unsexed, starts with #4C3366FF: over Head Mobs/Customization/vox_tattoos.rsi, colours 1
+TattooVoxArrowHead: tattoo_arrow_head
+TattooVoxNightlingHead: tattoo_nightling_head
+VoxCheek: cheekblush
+VoxVisage: visage
+VoxVisageL: visage_l
+VoxVisageR: visage_r
+
+== on Vox Unsexed, starts with #BC7D3EFF: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxBeak: beak
+AurelianVoxCrest: crest
+
+== on Vox Unsexed, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxNeckMarkings: neck_markings
+AurelianVoxRoboticHead: robotic_head
+
+== on Vox Unsexed, starts with skin: over Head _Impstation/Mobs/Customization/Vox/head.rsi, colours 1
+VoxCheeks: cheeks
+VoxEarhole: earhole
+VoxNeckband: neckband
+VoxScarBlasted: scarblasted
+
+== on Vox Unsexed, starts with skin: over Head _Impstation/Mobs/Customization/Vox/head.rsi, colours 1 2 3
+VoxHeadGradient: gradient1, gradient2, gradient3
+
+== on Vox Unsexed, starts with white: over Head _Impstation/Mobs/Customization/Vox/head.rsi, colours 1
+ScarsVoxBigslashLeftHead: bigslashleft
+ScarsVoxBigslashRightHead: bigslashright
+ScarsVoxRoadrashLeftHead: roadrashleft
+ScarsVoxRoadrashRightHead: roadrashright
+ScarsVoxSlashLeftHead: slashleft
+ScarsVoxSlashRightHead: slashright
+
+== on Vulpkanin Male, starts with #CCCCCCFF: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingPilotHead: pilot_head
+WFMeridianMarkingPilotJawHead: pilot_jaw_head
+
+== on Vulpkanin Male, starts with #E1369BFF: over Eyes Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeVulpkaninRight: tattoo_eye_vulpkanin_r
+
+== on Vulpkanin Male, starts with #E1369BFF: over Eyes _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/tattoos.rsi, colours 1
+TattooEyeVulpkaninLeft: tattoo_eye_vulpkanin_l
+
+== on Vulpkanin Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingCorgiHead: corgi_head
+WFMeridianMarkingDalmatianHead: dalmatian_head
+WFMeridianMarkingDogSpotHead: dog_spot_head
+WFMeridianMarkingEeveeHead: eevee_head
+WFMeridianMarkingFennecHead: fennec_head
+WFMeridianMarkingFoxHead: fox_head
+WFMeridianMarkingHarlequinReversedHead: harlequin_reversed_head
+WFMeridianMarkingHyenaHead: hyena_head
+WFMeridianMarkingHyenaSideHead: hyena_side_head
+WFMeridianMarkingShepherdSpotHead: shepherd_spot_head
+WFMeridianMarkingWolfHead: wolf_head
+WFMeridianMarkingWolfSpotHead: wolf_spot_head
+
+== on Vulpkanin Male, starts with skin: over Head _DV/Mobs/Customization/Vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1
+VulpHeadSlash: slash
+VulpHeadTiger: tiger_head
+VulpHeadTigerFace: tiger_face
+
+== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/head_markings.rsi, shader DisplacedDraw, colours 1
+VulpHeadSkunk: skunk
+
+== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi, colours 1
+VulpHeadBlaze: blaze
+VulpHeadMask: mask
+VulpPatch: patch
+VulpSlash: slash
+VulpStripes1: stripes_1
+VulpStripes2: stripes_2
+VulpVulpine: vulpine
+
+== on Vulpkanin Male, starts with skin: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingSplotchesHead: splotches_head
+WFMeridianMarkingSplotchesSwappedHead: splotches_swapped_head
+
+== on Vulpkanin Male, starts with white, always has white: over Snout _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/vulpkanin.rsi, shader DisplacedDraw, colours 1
+FacepaintClownMinimalVulpkanin: facepaint_clown_minimal
+FacepaintClownSadVulpkanin: facepaint_clown_sad
+FacepaintClownSmugVulpkanin: facepaint_clown_smug
+FacepaintClownVulpkanin: facepaint_clown
+FacepaintMimeOddVulpkanin: facepaint_mime_odd
+FacepaintMimeSadVulpkanin: facepaint_mime_sad
+FacepaintMimeSeriousVulpkanin: facepaint_mime_serious
+FacepaintMimeVulpkanin: facepaint_mime
+FacepaintWhiteVulpkanin: facepaint_white
+
+== on Vulpkanin Male, starts with white: over Head Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpHead: gauze_vulp_head
+
+== on Yowie Male, starts with hair: over Head _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi, colours 1
+WFMeridianMarkingSlothHeadHead: sloth_head_head
+
+== on Yowie Male, starts with white: over Head _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
+YowieFurHead: yowie_fur_head

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Components;
@@ -13,9 +14,8 @@ namespace Content.Server._Shitmed.Body.Systems
 {
     public sealed class EyesSystem : EntitySystem
     {
-        [Dependency] private readonly IEntityManager _entityManager = default!;
         [Dependency] private readonly BlindableSystem _blindableSystem = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] private readonly ServerSurgicalBodySystem _bodySystem = default!;
 
         public override void Initialize()
         {
@@ -49,17 +49,17 @@ namespace Content.Server._Shitmed.Body.Systems
         private void OnOrganIntegrityChanged(EntityUid uid, EyesComponent component, OrganIntegrityChangedEvent args)
         {
             if (args.NewIntegrity <= 0
-                || !TryComp(uid, out OrganComponent? organ)
+                || !TryComp(uid, out SurgicalOrganComponent? organ)
                 || !organ.Body.HasValue
                 || !TryComp(organ.Body.Value, out BlindableComponent? blindable)
                 || organ.OrganIntegrity <= 0
                 || organ.IntegrityCap <= 0)
                 return;
 
-            
+
             // Omu: The expected input is scaled as a number between 12 and 3,
             // such that "blindness" occurs at 25% eye integrity.
-            
+
             var blindnessSeverity = (int) ((organ.IntegrityCap - organ.OrganIntegrity) / (organ.IntegrityCap / 12)); // Omu
             _blindableSystem.SetEyeDamage((organ.Body.Value, blindable), blindnessSeverity); // Omu
         }
@@ -89,7 +89,8 @@ namespace Content.Server._Shitmed.Body.Systems
         private void OnEyesRemoved(EntityUid uid, EyesComponent component, EntGotRemovedFromContainerMessage args)
         {
             if (TerminatingOrDeleted(uid)
-                || !TryComp(args.Entity, out OrganComponent? organ)
+                || _bodySystem.GetParentPartOrNull(uid) != null // GraveShift - they are still in their head, which comes off
+                || !TryComp(args.Entity, out SurgicalOrganComponent? organ)
                 || !organ.Body.HasValue
                 || !TryComp(organ.Body.Value, out BlindableComponent? blindable))
                 return;

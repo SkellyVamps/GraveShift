@@ -53,7 +53,7 @@ public abstract class SharedMonumentSystem : EntitySystem
         if (!TryComp(ent, out TransformComponent? xform))
             return;
 
-        var monument = Spawn(ent.Comp.Prototype, xform.Coordinates);
+        var monument = SpawnAttachedTo(ent.Comp.Prototype, xform.Coordinates);
         var evt = new CosmicCultAssociateRuleEvent(ent, monument);
         RaiseLocalEvent(ref evt);
     }
@@ -109,7 +109,7 @@ public abstract class SharedMonumentSystem : EntitySystem
 
         if (ent.Comp.CurrentGlyph is { } curGlyph) _glyph.EraseGlyph(curGlyph);
 
-        var glyphEnt = Spawn(proto.Entity, _map.ToCenterCoordinates(xform.GridUid.Value, targetIndices, grid));
+        var glyphEnt = SpawnAttachedTo(proto.Entity, _map.ToCenterCoordinates(xform.GridUid.Value, targetIndices, grid));
         var glyphComp = AddComp<MonumentGlyphComponent>(glyphEnt);
         glyphComp.Monument = ent;
         ent.Comp.CurrentGlyph = glyphEnt;
@@ -131,7 +131,7 @@ public abstract class SharedMonumentSystem : EntitySystem
         if (!_prototype.TryIndex(args.InfluenceProtoId, out var proto) || !TryComp<ActivatableUIComponent>(ent, out var uiComp) || !TryComp<CosmicCultComponent>(args.Actor, out var cultComp))
             return;
 
-        if (cultComp.EntropyBudget < proto.Cost || cultComp.OwnedInfluences.Contains(proto) || args.Actor == null)
+        if (cultComp.EntropyBudget < proto.Cost || cultComp.OwnedInfluences.Contains(proto))
             return;
 
         cultComp.OwnedInfluences.Add(proto);

@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared._Shitmed.Body;
@@ -8,14 +10,13 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Server.Ghost;
 
 public sealed partial class GhostSystem
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // GraveShift
 
 
     private static readonly ProtoId<DamageTypePrototype> IonDamageType = "Ion";
@@ -35,8 +36,9 @@ public sealed partial class GhostSystem
     private TargetBodyPart? GoobGetShitmedSuicideTarget(EntityUid playerEntity)
     {
         if (TryComp<BodyComponent>(playerEntity, out var body)
-            && body.BodyType == BodyType.Complex
-            && body.RootContainer.ContainedEntities.FirstOrNull() is { } root)
+            && TryComp<SurgicalBodyComponent>(playerEntity, out var surgicalBody) // GraveShift
+            && surgicalBody.BodyType == BodyType.Complex
+            && _body.GetRootPartOrNull((playerEntity, body)) != null) // GraveShift
             return TargetBodyPart.All;
         return null;
     }

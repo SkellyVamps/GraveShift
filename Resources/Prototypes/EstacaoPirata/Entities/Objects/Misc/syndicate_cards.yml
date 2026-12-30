@@ -755,32 +755,9 @@
     damage:
       types:
         Slash: 6
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      injector:
-        maxVol: 7
-        reagents:
-        - ReagentId: Tirizene
-          Quantity: 3
-        - ReagentId: Bananadine
-          Quantity: 1.5
-        - ReagentId: Honk
-          Quantity: 0.5
-        - ReagentId: Laughter
-          Quantity: 2
-  - type: SolutionRegeneration
-    solution: injector
-    duration: 0.25
-    generated:
-      reagents:
-      - ReagentId: Tirizene
-        Quantity: 3
-      - ReagentId: Bananadine
-        Quantity: 1.5
-      - ReagentId: Honk
-        Quantity: 0.5
-      - ReagentId: Laughter
-        Quantity: 2
+    - SolutionJokerCardSyndicate
   - type: SolutionInjectWhileEmbedded
     transferAmount: 7
     updateInterval: 0.1

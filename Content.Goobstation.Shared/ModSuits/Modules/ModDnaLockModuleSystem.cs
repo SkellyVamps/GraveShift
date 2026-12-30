@@ -26,20 +26,20 @@ public sealed partial class ModDnaLockModuleSystem : EntitySystem
             ent.Comp.LockedDna = null;
             Dirty(ent);
             _audio.PlayPredicted(ent.Comp.Sound, args.User, args.User);
-            _popup.PopupClient(Loc.GetString("modsuit-dna-unlocked"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("modsuit-dna-unlocked"), args.User, args.User);
             return;
         }
 
         if (GetDna(args.User) is not { } dna)
         {
-            _popup.PopupClient(Loc.GetString("modsuit-dna-none"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("modsuit-dna-none"), args.User, args.User);
             return;
         }
 
         ent.Comp.LockedDna = dna;
         Dirty(ent);
         _audio.PlayPredicted(ent.Comp.Sound, args.User, args.User);
-        _popup.PopupClient(Loc.GetString("modsuit-dna-locked"), args.User, args.User);
+        _popup.PopupEntity(Loc.GetString("modsuit-dna-locked"), args.User, args.User);
     }
 
     private string? GetDna(EntityUid user)

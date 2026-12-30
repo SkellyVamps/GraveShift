@@ -45,6 +45,7 @@ public sealed partial class PainSystem : EntitySystem
     [Dependency] private readonly WoundSystem _wound = default!;
     [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
     [Dependency] private readonly TraumaSystem _trauma = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     private bool _screamsEnabled = false;
     private float _screamChance = 0.20f;
@@ -179,9 +180,7 @@ public sealed partial class PainSystem : EntitySystem
         switch (args.NewMobState)
         {
             case MobState.Critical:
-                var sex = Sex.Unsexed;
-                if (TryComp<HumanoidAppearanceComponent>(args.Target, out var humanoid))
-                    sex = humanoid.Sex;
+                var sex = _humanoid.GetSex(args.Target); // GraveShift
 
                 PlayPainSoundWithCleanup(args.Target, nerveSys, nerveSys.CritWhimpers[sex], AudioParams.Default.WithVolume(-12f));
                 nerveSys.NextCritScream = _timing.CurTime + _random.Next(nerveSys.CritScreamsIntervalMin, nerveSys.CritScreamsIntervalMax);

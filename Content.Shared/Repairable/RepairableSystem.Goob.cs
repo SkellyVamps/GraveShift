@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
@@ -21,7 +23,7 @@ public sealed partial class RepairableSystem
     private bool UsesPartRepair(Entity<RepairableComponent> ent)
     {
         return ent.Comp.Damage != null
-            && TryComp<BodyComponent>(ent, out var body)
+            && TryComp<SurgicalBodyComponent>(ent, out var body) // GraveShift
             && body.BodyType == BodyType.Complex;
     }
 
@@ -81,11 +83,10 @@ public sealed partial class RepairableSystem
                 FixedPoint2 modifiedBleedStopAbility = 0;
                 healedBleedWound = _wounds.TryHealBleedingWounds(targetedWoundable, repairHealing.BloodlossModifier, out modifiedBleedStopAbility, woundableComp);
                 if (healedBleedWound)
-                    _popup.PopupPredicted(modifiedBleedStopAbility > 0
+                    _popup.PopupEntity(modifiedBleedStopAbility > 0
                             ? Loc.GetString("rebell-medical-item-stop-bleeding-fully")
                             : Loc.GetString("rebell-medical-item-stop-bleeding-partially"),
-                        ent,
-                        user);
+                        ent);
             }
 
             var damageChanged = _damageableSystem.ChangeDamage(targetedWoundable, ent.Comp.Damage, true, false, origin: user);

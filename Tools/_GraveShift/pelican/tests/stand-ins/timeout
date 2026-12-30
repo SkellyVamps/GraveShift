@@ -1,0 +1,6 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# TIME_LIMIT=1: the time limit for a program of PostgreSQL is one second.
+printf '%s ' "$@" >>"$TEST/timeouts"; echo >>"$TEST/timeouts"
+if [[ $TIME_LIMIT && $1 == --foreground ]]; then exec /usr/bin/timeout --foreground -k 1 "$TIME_LIMIT" "${@:5}"; fi
+exec /usr/bin/timeout "$@"

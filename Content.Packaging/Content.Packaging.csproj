@@ -13,6 +13,8 @@
   <ItemGroup>
     <PackageReference Include="AsmResolver" />
     <PackageReference Include="AsmResolver.DotNet" />
+    <!-- Direct reference so that the patched version in Directory.Packages.props is used. -->
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />

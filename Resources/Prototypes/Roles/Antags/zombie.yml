@@ -6,6 +6,10 @@
   antagonist: true
   setPreference: true
   objective: roles-antag-initial-infected-objective
+  tags:
+  - OnStation
+  - Roundstart
+  - Midround # Breakout event
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 1h
@@ -15,6 +19,43 @@
     - IPC
     - Plasmaman
   guides: [ Zombies ]
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: InitialInfected
+  prefRoles: [ InitialInfected ]
+  roundstartJobBlacklist: # Goobstation
+  - Chaplain
+  blacklist:
+    components:
+    - CommandStaff # Goobstation
+    - ZombieImmune
+    - AntagImmune
+  briefing:
+    text: zombie-patientzero-role-greeting
+    color: Plum
+    sound: "/Audio/Ambience/Antag/zombie_start.ogg"
+  components:
+  - type: PendingZombie
+  - type: ZombifyOnDeath
+  - type: IncurableZombie
+  - type: InitialInfected
+  mindRoles:
+  - MindRoleInitialInfected
+
+# The ZombieOutbreak event. The chaplain is kept out by BibleUser.
+- type: antagSpecifier
+  parent: InitialInfected
+  id: InitialInfectedOutbreak
+  blacklist:
+    components:
+    - BibleUser
+    - ZombieImmune
+    - AntagImmune
+  components:
+  - type: PendingZombie #less time to prepare than normal
+    minInitialInfectedGrace: 300
+    maxInitialInfectedGrace: 450
 
 - type: antag
   id: Zombie
@@ -29,3 +70,6 @@
     - IPC
     - Plasmaman
   guides: [ Zombies ]
+  tags:
+  - OnStation
+  - Converted

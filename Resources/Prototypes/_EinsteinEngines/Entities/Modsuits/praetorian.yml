@@ -238,8 +238,10 @@
   parent: SuitStorageBase
   suffix: Praetorian Modsuit
   components:
-    - type: StorageFill
-      contents:
-        - id: OxygenTankFilled
-        - id: ClothingModsuitPraetorianFilled
-        - id: ClothingMaskBreath
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: OxygenTankFilled
+          - id: ClothingModsuitPraetorianFilled
+          - id: ClothingMaskBreath

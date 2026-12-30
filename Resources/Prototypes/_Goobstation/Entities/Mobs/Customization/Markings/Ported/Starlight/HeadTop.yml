@@ -3,8 +3,7 @@
 - type: marking
   id: MothAntennaeBushyAlt
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Moth/moth_antennae.rsi
     state: bushyalt
@@ -12,8 +11,7 @@
 - type: marking
   id: MothAntennaeEnlarged
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Moth/moth_antennae.rsi
     state: enlarged
@@ -21,8 +19,7 @@
 - type: marking
   id: SlimeEarsBunks
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: bunks
@@ -30,8 +27,7 @@
 - type: marking
   id: SlimeEarsCarblunkle
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: carblunkle
@@ -39,8 +35,7 @@
 - type: marking
   id: SlimeEarsHoppers
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: hoppers
@@ -48,8 +43,7 @@
 - type: marking
   id: SlimeEarsStalks
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: stalks
@@ -57,8 +51,7 @@
 - type: marking
   id: SlimeEarsStalksSmall
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: stalks_small
@@ -66,8 +59,7 @@
 - type: marking
   id: SlimeEarsThorns
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [SlimePerson]
+  groupWhitelist: [Slime]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Afterlight/Mobs/Customization/SlimePerson/ears.rsi
     state: thorns
@@ -75,8 +67,7 @@
 - type: marking
   id: VulpEarPossum
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vulpkanin/ear_markings.rsi
     state: possum

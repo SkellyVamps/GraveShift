@@ -7,7 +7,6 @@ using Content.Shared.FixedPoint;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Polymorph;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -45,11 +44,11 @@ public sealed partial class HereticActionComponent : Component
 }
 [Serializable, NetSerializable] public sealed partial class HereticMansusLinkDoAfter : SimpleDoAfterEvent
 {
-    [NonSerialized] public EntityUid Target;
+    [NonSerialized] public EntityUid LinkTarget;
 
     public HereticMansusLinkDoAfter(EntityUid target)
     {
-        Target = target;
+        LinkTarget = target;
     }
 }
 
@@ -77,8 +76,11 @@ public sealed partial class StarGazeDoAfterEvent : DoAfterEvent
 /// <summary>
 ///     Raised whenever we need to check for a magic item before casting a spell that requires one to be worn.
 /// </summary>
-public sealed partial class CheckMagicItemEvent : HandledEntityEventArgs, IInventoryRelayEvent
+public sealed partial class CheckMagicItemEvent : EntityEventArgs, IHandleableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public SlotFlags TargetSlots => SlotFlags.WITHOUT_POCKET;
 }
 

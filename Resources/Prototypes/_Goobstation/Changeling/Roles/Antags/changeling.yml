@@ -15,3 +15,29 @@
     - IPC
     - Plasmaman
   guides: [ Changelings ]
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Changeling
+  prefRoles:
+  - Changeling
+  roundstartJobBlacklist: # GOOBSTATION
+  - Chaplain
+  chaosScore: 200
+  blacklist:
+    components:
+    - CommandStaff
+  mindRoles:
+  - MindRoleChangeling
+
+# For Dual Antag Gamemodes
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: CalmChangeling
+  prefRoles:
+  - Changeling
+  blacklist:
+    components:
+    - CommandStaff
+  mindRoles:
+  - MindRoleTraitor

@@ -18,8 +18,9 @@
   - tasks:
     - !type:HTNPrimitiveTask
       preconditions:
-      - !type:HungryPrecondition
-        minHungerState: Peckish
+      - !type:BaseSatiationPrecondition # Goob - HungryPrecondition replaced upstream (#34166)
+        satiationType: Hunger
+        below: Peckish
       operator: !type:UtilityOperator
         proto: NearbyGnawableCorpse
 

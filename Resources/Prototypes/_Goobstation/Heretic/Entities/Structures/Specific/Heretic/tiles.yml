@@ -81,9 +81,8 @@
   - type: TileEntityEffect
     effects:
     - !type:VoidCurse
-    - !type:GenericStatusEffect
-      key: PressureImmunity
-      component: PressureImmunity
+    - !type:ModifyStatusEffect
+      effectProto: GraveShiftStatusEffectPressureImmunity
       conditions:
       - !type:HasComponentCondition
         checkMind: true
@@ -182,9 +181,9 @@
   components:
   - type: TimedDespawn
     lifetime: 30
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: Tag
     tags:
-    - Wall
     - WideSwingIgnore
   - type: Physics
     bodyType: Static

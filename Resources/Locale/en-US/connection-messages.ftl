@@ -43,7 +43,7 @@ ban-banned-permanent = This ban will only be removed via appeal.
 ban-banned-permanent-appeal = This ban will only be removed via appeal. You can appeal at {$link}
 ban-expires = This ban is for {$duration} minutes and will expire at {$time} UTC.
 ban-banned-1 = You, or another user of this computer or connection, are banned from playing here.
-ban-banned-2 = You were banned by: "{$adminName}"
+# GraveShift: "ban-banned-2" named the admin and is gone
 ban-banned-3 = The ban reason is: "{$reason}"
 ban-banned-4 = Attempts to circumvent this ban such as creating a new account will be logged.
 
@@ -56,6 +56,7 @@ panic-bunker-account-reason-overall = Your overall playtime on the server must b
 whitelist-playtime = You do not have enough playtime to join this server. You need at least {$minutes} minutes of playtime to join this server.
 whitelist-player-count = This server is currently not accepting players. Please try again later.
 whitelist-notes = You currently have too many admin notes to join this server. You can check your notes by typing /adminremarks in chat.
+whitelist-not-whitelisted = You have been kicked from this server because you are not whitelisted.
 whitelist-manual = You are not whitelisted on this server.
 whitelist-blacklisted = You are blacklisted from this server.
 whitelist-always-deny = You are not allowed to join this server.

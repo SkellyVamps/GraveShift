@@ -13,10 +13,12 @@ marking-VulpEar = Vulpkanin
 
 marking-VulpEarFade-vulp = Vulpkanin ears (base)
 marking-VulpEarFade-vulp-fade = Vulpkanin ears (fade)
+marking-VulpEarFade-vulp-inner = Vulpkanin ears (inner)
 marking-VulpEarFade = Vulpkanin (fade)
 
 marking-VulpEarSharp-vulp = Vulpkanin ears (base)
 marking-VulpEarSharp-vulp-sharp = Vulpkanin ears (sharp)
+marking-VulpEarSharp-vulp-inner = Vulpkanin ears (inner)
 marking-VulpEarSharp = Vulpkanin (sharp)
 
 marking-VulpEarJackal-jackal = Jackal ears (base)
@@ -35,7 +37,8 @@ marking-VulpEarFennec-fennec = Fennec ears (base)
 marking-VulpEarFennec-fennec-inner = Fennec ears (inner)
 marking-VulpEarFennec = Vulpkanin Fennec
 
-marking-VulpEarFox-fox = Fox ears
+marking-VulpEarFox-fox = Fox ears (base)
+marking-VulpEarFox-fox-inner = Fox ears (inner)
 marking-VulpEarFox = Vulpkanin Fox
 
 marking-VulpEarOtie-otie = Otie ears (base)
@@ -46,10 +49,12 @@ marking-VulpEarTajaran-msai = Tajaran ears (base)
 marking-VulpEarTajaran-msai-inner = Tajaran ears (inner)
 marking-VulpEarTajaran = Vulpkanin Tajaran
 
-marking-VulpEarShock-shock = Shock ears
+marking-VulpEarShock-shock = Shock ears (base)
+marking-VulpEarShock-shock-inner = Shock ears (inner)
 marking-VulpEarShock = Vulpkanin Shock
 
-marking-VulpEarCoyote-coyote = Coyote ears
+marking-VulpEarCoyote-coyote = Coyote ears (base)
+marking-VulpEarCoyote-coyote-inner = Coyote ears (inner)
 marking-VulpEarCoyote = Vulpkanin Coyote
 
 marking-VulpEarDalmatian-dalmatian = Dalmatian ears
@@ -72,15 +77,13 @@ marking-VulpSnoutFade-muzzle_fade = Muzzle
 marking-VulpSnoutFade-nose = Nose
 marking-VulpSnoutFade = Vulpkanin Muzzle (fade)
 
-marking-VulpSnoutNose-nose = Nose
+marking-VulpSnoutNose-snout-nose = Nose
 marking-VulpSnoutNose = Vulpkanin Nose
 
 marking-VulpSnoutMask-mask = Mask
-marking-VulpSnoutMask-nose = Nose
 marking-VulpSnoutMask = Vulpkanin Mask
 
-marking-VulpSnoutVulpine-vulpine = Vulpine (base)
-marking-VulpSnoutVulpine-vulpine-lines = Vulpine (lines)
+marking-VulpSnoutVulpine-vulpine = Vulpine
 marking-VulpSnoutVulpine = Vulpkanin Vulpine
 
 marking-VulpSnoutSwift-vulpine-lines = Swift

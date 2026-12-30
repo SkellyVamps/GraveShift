@@ -2,7 +2,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Funkystation.Clothing.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // GraveShift: raise the state event
 public sealed partial class GoggleShaderComponent : Component
 {
     [DataField, AutoNetworkedField]

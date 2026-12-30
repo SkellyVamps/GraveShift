@@ -1,7 +1,7 @@
 <!--
 SPDX-License-Identifier: MIT
 -->
-<!-- basically all of this has been changed by goobstation to a new UI, See PR #4780-->
+<!-- GraveShift: Goob PR #4780 ported an early version of upstream #34052; now follows upstream #34052 -->
 <BoxContainer xmlns="https://spacestation14.io"
     HorizontalExpand="True">
     <PanelContainer HorizontalExpand="True">

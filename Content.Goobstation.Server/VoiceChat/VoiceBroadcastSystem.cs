@@ -14,6 +14,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.VoiceChat;
 

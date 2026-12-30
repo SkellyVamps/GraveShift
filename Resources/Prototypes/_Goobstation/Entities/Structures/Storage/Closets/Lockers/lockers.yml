@@ -3,8 +3,11 @@
 - type: entity
   id: LockerBlueshieldOfficer
   name: blueshield officer locker
-  parent: LockerBaseSecure
+  parent: LockerBase # GraveShift - official merged LockerBaseSecure into LockerBase
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Structures/Storage/closet.rsi
@@ -18,8 +21,11 @@
 - type: entity
   id: LockerNanorep
   name: nanotrasen representative locker
-  parent: LockerBaseSecure
+  parent: LockerBase # GraveShift - official merged LockerBaseSecure into LockerBase
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Structures/Storage/closet.rsi

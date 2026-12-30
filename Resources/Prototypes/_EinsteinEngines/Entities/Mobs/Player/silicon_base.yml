@@ -3,7 +3,7 @@
 - type: entity
   save: false
   id: PlayerSiliconHumanoidBase
-  parent: [BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable]
+  parent: [ InitialBodyIPC, BaseMob, MobDamageable, MobCombat, MobAtmosExposed, MobFlammable ] # GraveShift
   abstract: true
   components:
     - type: VoiceChatEffect # Goobstation - Voice chat
@@ -69,9 +69,7 @@
         1: 0.45
         0: 0.00
     - type: Temperature
-      currentTemperature: 310.15 # Goob note: 310K is the standard operating temperature of a home circuit breaker
-      specificHeat: 42
-      atmosTemperatureTransferEfficiency: 0.05
+      thermalConductivity: 75 # GraveShift - half the default. Keeps the insulation of the old atmosTemperatureTransferEfficiency: 0.05
     - type: TemperatureDamage # Goob?
       heatDamageThreshold: 450 # Another goob edit: Wanted to do 363.15 for le realism, but reptiles have 400K limit which is ????
       coldDamageThreshold: 260
@@ -106,6 +104,7 @@
       noRot: true
       drawdepth: Mobs
       layers:
+        - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
         - map: ["enum.HumanoidVisualLayers.Chest"]
         - map: ["enum.HumanoidVisualLayers.Groin"]
         - map: ["enum.HumanoidVisualLayers.Head"]
@@ -145,6 +144,7 @@
         - map: ["belt"]
         - map: ["neck"]
         - map: ["back"]
+        - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
         - map: [ "enum.HumanoidVisualLayers.Face" ]
         - map: ["enum.HumanoidVisualLayers.FacialHair"]
         - map: ["enum.HumanoidVisualLayers.HeadSide"]
@@ -160,10 +160,12 @@
           sprite: "Effects/creampie.rsi"
           state: "creampie_human"
           visible: false
+        - map: [ "enum.HumanoidVisualLayers.Wings" ] # GraveShift
     - type: CanEnterCryostorage # Goobstation
     - type: StatusIcon # Goobstation
       bounds: -0.5,-0.5,0.5,0.5
     - type: HasJobIcons # Goobstation
+    - type: JobStatus # GraveShift - upstream job icons now come from JobStatus (#37038)
     #- type: Bloodstream This is left commented out because it's not necessary for a robot, but you may want it.
     #  damageBleedModifiers: BloodlossIPC
     #  bloodReferenceSolution:
@@ -251,9 +253,8 @@
     - type: SSDIndicator
     - type: CanEscapeInventory
     - type: HumanoidAppearance
-      species: IPC
     - type: Body
-      prototype: IPC
+    - type: SurgicalBody # GraveShift
       requiredLegs: 2
     - type: Ensnareable
       sprite: Objects/Misc/ensnare.rsi
@@ -261,7 +262,7 @@
       speechSounds: Pai
       allowedEmotes: ['SyndieBorgLaugh'] # Goob
     - type: Vocal
-      wilhelm: "/Audio/_EinsteinEngines/Voice/IPC/wilhelm.ogg"
+      specialScream: "/Audio/_EinsteinEngines/Voice/IPC/wilhelm.ogg"
       sounds:
         Male: UnisexIPC
         Female: UnisexIPC
@@ -305,24 +306,12 @@
         - Piercing
         - Heat
         - Shock
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-        - Stun
-        - KnockedDown
-        - SlowedDown
-        - Stutter
-        - SeeingRainbows
-        - Electrocution
-        # - Drunk
-        - SlurredSpeech
-        - PressureImmunity
-        - Muted
-        # - ForcedSleep
-        - TemporaryBlindness
-        - Pacified
-        # - PsionicsDisabled
-        # - PsionicallyInsulated
-        - Flashed # Goobstation
+        - StatusEffectKnockdown
+        - GraveShiftStatusEffectStutter
+        - GraveShiftStatusEffectElectrocution
+        - GraveShiftStatusEffectPacified
     - type: Blindable
     - type: FireVisuals
       alternateState: Standing

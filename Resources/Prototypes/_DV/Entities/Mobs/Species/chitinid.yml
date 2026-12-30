@@ -1,19 +1,27 @@
 - type: entity
   save: false
   name: Urist McAnt
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyChitinid, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobChitinid
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Chitinid
-    hideLayersOnEquip:
-    - HeadTop
     #undergarmentTop:
     #undergarmentBottom: todo marty bottom needs adjusting
-  - type: Hunger
-    baseDecayRate: 0.0467 #needs to eat more to survive
-  - type: Thirst
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: GoobChitinidHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: UnpoweredFlashlight
   - type: PointLight
     enabled: false
@@ -26,7 +34,7 @@
     sprite: _DV/Mobs/Species/Chitinid/parts.rsi
     state: full
   - type: Body
-    prototype: Chitinid
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological
@@ -44,7 +52,6 @@
   - type: TypingIndicator
     proto: chitinid
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
@@ -59,8 +66,7 @@
       Female: UnisexChitinid
       Unsexed: UnisexChitinid
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+    specificHeat: 3286 # GraveShift - was 46 on the old scale (42 = a human, now 3000)
   - type : TemperatureDamage # Ants hate the cold
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -79,11 +85,13 @@
     noRot: true
     drawdepth: Mobs
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.RArm" ]
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
@@ -108,6 +116,7 @@
       - map: [ "belt" ]
       - map: [ "id" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "neck" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ] #in the utopian future we should probably have a wings enum inserted here so everyhting doesn't break
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
@@ -157,9 +166,8 @@
     subtleState: moth
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyChitinid, BaseSpeciesDummy ] # GraveShift
   id: MobChitinidDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Chitinid

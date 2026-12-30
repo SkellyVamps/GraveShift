@@ -15,15 +15,14 @@
     maxFillLevels: 1
     changeColor: false
     emptySpriteName: advcombatpen_empty
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 40
-        reagents:
-        - ReagentId: Ichor
-          Quantity: 35
-        - ReagentId: TranexamicAcid
-          Quantity: 5
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 40
+      reagents:
+      - ReagentId: Ichor
+        Quantity: 35
+      - ReagentId: TranexamicAcid
+        Quantity: 5
   - type: StaticPrice
     price: 500
   - type: Tag

@@ -1,0 +1,222 @@
+How the client draws the markings of the kind LeftLeg. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Arachnid Unsexed, starts with eyes: over LLeg Mobs/Customization/Arachnid/legs.rsi, colours 1
+ArachnidLLegStripes: stripes_left
+
+== on Arachnid Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingChitinLLeg: chitin_l_leg
+
+== on Arachnid Unsexed, starts with skin: over LLeg _Impstation/Mobs/Customization/Arachnid/lleg.rsi, colours 1 2
+ArachnidLLegSegments: segments1, segments2
+
+== on Chitinid Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBeeLLeg: bee_l_leg
+
+== on Chitinid Male, starts with skin: over LLeg _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi, colours 1
+ChitinidLLegCharred: charred_l_leg
+ChitinidLLegRadiant: radiant_l_leg
+ChitinidLLegSpotted: spotted_l_leg
+ChitinidLLegStripes: stripes_l_leg
+ChitinidLLegToxic: toxic_l_leg
+
+== on Chitinid Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingWhiteflyGrayscaleLLeg: whitefly_grayscale_l_leg
+
+== on Dwarf Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_Impstation/Mobs/Customization/markingsbundle1.rsi, colours 1
+DwarfLegHair: dwarfleghair
+
+== on Felinid Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingPantherLLeg: panther_l_leg
+
+== on Human Male, starts with #112222FF: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTattooInfinityLLeg: tattoo_infinity_l_leg
+WFMeridianMarkingTattooTigerLLeg: tattoo_tiger_l_leg
+
+== on Human Male, starts with #664228FF: over LLeg Mobs/Customization/tattoos.rsi, colours 1
+TattooCampbellLeftLeg: tattoo_campbell_l_leg
+TattooSilverburghLeftLeg: tattoo_silverburgh_l_leg
+
+== on Human Male, starts with #664228FF: over LLeg _Impstation/Mobs/Customization/Humanoid/lleg.rsi, colours 1
+LegDollJointsTattooLeft: doll
+
+== on Human Male, starts with #664228FF: over LLeg _Impstation/Mobs/Customization/Humanoid/lleg.rsi, colours 1 2
+LegHeavyTattoosLeft: heavy1, heavy2
+
+== on Human Male, starts with #E4E4E4FF: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_Impstation/Mobs/Customization/scars.rsi, colours 1
+LegProstheticLeft: leg_l_prosthetic
+
+== on Human Male, starts with #FFE5D6FF, always has #FFE5D6FF: over LLeg _Impstation/Mobs/Customization/Humanoid/lleg.rsi, colours 1
+VitiligoLegL: vitiligo
+
+== on Human Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBandsAndStripesAltLLeg: bands_and_stripes_alt_l_leg
+WFMeridianMarkingUpperLimbLLeg: upper_limb_l_leg
+
+== on Human Male, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi, colours 1 2
+CyberLimbsMarkingBishopLLeg: l_leg-primary, l_leg-secondary
+
+== on Human Male, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_main.rsi, colours 1 2
+CyberLimbsMarkingHesphiastosLLeg: l_leg-1, l_leg-2
+
+== on Human Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanTattooSkeletlegL: tattoo_skelet_leg_l
+
+== on Human Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/Generic/scars.rsi, colours 1
+LegScarLeft: scar-leg-l
+
+== on Human Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/human_body_hair.rsi, colours 1
+BodyHairLeftLeg: hair_left_leg
+
+== on Human Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingAnkletLLeg: anklet_l_leg
+WFMeridianMarkingBandsAndStripesLLeg: bands_and_stripes_l_leg
+
+== on Human Male, starts with skin: over LLeg _Impstation/Mobs/Customization/Humanoid/lleg.rsi, colours 1
+LegTwistingLeft: twisting
+
+== on Human Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/morpheus.rsi, colours 1
+CyberlimbLLegMorpheus: l_leg
+
+== on Human Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/nanotrasen.rsi, colours 1
+CyberlimbLLegNanotrasen: l_leg
+
+== on Human Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/xion.rsi, colours 1
+CyberlimbLLegXion: l_leg
+
+== on Human Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Cyberlimbs/zenghu.rsi, colours 1
+CyberlimbLLegZenghu: l_leg
+
+== on Human Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBurntOffGrayscaleLLeg: burnt_off_grayscale_l_leg
+WFMeridianMarkingGothicGrayscaleLLeg: gothic_grayscale_l_leg
+
+== on Hydrakin Unsexed, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingGuilmonMarkLLeg: guilmon_mark_l_leg
+
+== on IPC Unsexed, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_main.rsi, colours 1 2
+CyberLimbsMarkingShellguardLLeg: l_leg-1, l_leg-2
+
+== on IPC Unsexed, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi, colours 1
+CyberLimbsMarkingWardtakahashiLLeg: l_leg
+
+== on IPC Unsexed, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_main.rsi, colours 1 2
+CyberLimbsMarkingXionLLeg: l_leg-1, l_leg-2
+
+== on IPC Unsexed, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi, colours 1 2
+CyberLimbsMarkingZenghuLLeg: l_leg-1, l_leg-2
+
+== on IPC Unsexed, starts with skin: over LLeg _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCLLegDefault: l_leg
+
+== on IPC Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi, colours 1
+AndroidDefaultLLeg: l_leg
+
+== on IPC Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi, colours 1
+BS2LLeg: bs2ipc_l_leg
+BSHLLeg: bshipc_l_leg
+HI2LLeg: hi2ipc_l_leg
+IPCLLeg: ipc_l_leg
+IPSLLeg: ips_l_leg
+PawsitronsLLeg: pawsitrons_l_leg
+SGMLLeg: sgmipc_l_leg
+SteampunkLLeg: staripc_l_leg
+WTMLLeg: wtmipc_l_leg
+XM2LLeg: xm2ipc_l_leg
+ZHPLLeg: zhpipc_l_leg
+
+== on IPC Unsexed, starts with white: over LLeg _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi, colours 1
+CyberLimbsMarkingMorpheusLLeg: l_leg
+
+== on IPC Unsexed, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidScrapLegLeft: l_leg_scrap
+AndroidSyntLegLeft: l_leg_synt
+
+== on Reptilian Male, starts with skin: over LLeg Mobs/Customization/reptilian_parts.rsi, colours 1
+LizardLLegTiger: l_leg_tiger
+
+== on Reptilian Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi, colours 1
+ReptilianTattoSkeletLegL: tatto_skelet_leg_l
+
+== on Reptilian Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingColorBandsLLeg: color_bands_l_leg
+
+== on Resomi Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi, colours 1
+ResomiLLegCoat: l_leg_coat
+ResomiLLegFade: l_leg_fade
+ResomiLLegStripes: l_leg_stripes
+
+== on Rodentia Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingRaccoonLLeg: raccoon_l_leg
+WFMeridianMarkingRatSpotLLeg: rat_spot_l_leg
+WFMeridianMarkingRedPandaLLeg: red_panda_l_leg
+WFMeridianMarkingSkunkLLeg: skunk_l_leg
+
+== on Rodentia Male, starts with skin: over LLeg _DV/Mobs/Species/Rodentia/parts.rsi, colours 1
+RodentiaLegLeftBasic: l_leg
+
+== on Rodentia Male, starts with skin: over LLeg _DV/Mobs/Species/Rodentia/parts.rsi, colours 1; over LLeg _DV/Mobs/Customization/Rodentia/body_markings.rsi, colours 2
+RodentiaLegLeftCountershade: l_leg, countershade_lleg
+
+== on Rodentia Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingLegBandLLeg: leg_band_l_leg
+WFMeridianMarkingSplotchesLLeg: splotches_l_leg
+
+== on Rodentia Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingLoversGrayscaleLLeg: lovers_grayscale_l_leg
+WFMeridianMarkingRaggedGrayscaleLLeg: ragged_grayscale_l_leg
+WFMeridianMarkingReddishGrayscaleLLeg: reddish_grayscale_l_leg
+
+== on SlimePerson Male, starts with #F8F8F8FF: over LLeg _Impstation/Mobs/Customization/SlimePerson/lleg.rsi, colours 1
+SlimeBonelegleft: bone
+
+== on SlimePerson Male, starts with skin: over LLeg Mobs/Customization/slime_parts.rsi, colours 1
+SlimeGradientLeftLeg: gradient_l_leg
+
+== on Tajaran Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBovineLLeg: bovine_l_leg
+
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over LLeg Mobs/Customization/vox_parts.rsi, colours 1
+VoxLLegScales: l_leg
+
+== on Vox Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxRoboticLegLeft: robotic_leg_left
+
+== on Vox Unsexed, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi, colours 1
+VoxFeatheredLegLeft: leftlegfeathered
+
+== on Vox Unsexed, starts with skin: over LLeg _Impstation/Mobs/Customization/Vox/lleg.rsi, colours 1
+FeatheredLegL: feathered
+VoxLegGradientLLeg: gradient
+VoxLegsStripesLLeg: stripes
+
+== on Vulpkanin Male, starts with #E5E3D1FF: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsCrestLegLeft: crest-leg-l
+VulpPointsFadeLegLeft: points_fade-leg-l
+VulpPointsSharpLegLeft: points_sharp-leg-l
+
+== on Vulpkanin Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingDalmatianLLeg: dalmatian_l_leg
+WFMeridianMarkingFennecLLeg: fennec_l_leg
+WFMeridianMarkingFoxLLeg: fox_l_leg
+WFMeridianMarkingHuskyLLeg: husky_l_leg
+WFMeridianMarkingHyenaLLeg: hyena_l_leg
+WFMeridianMarkingSabresuneLLeg: sabresune_l_leg
+WFMeridianMarkingShepherdLLeg: shepherd_l_leg
+WFMeridianMarkingWolfSpotLLeg: wolf_spot_l_leg
+
+== on Vulpkanin Male, starts with skin: over LLeg _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
+VulpPointsCrestLegs: points_crest-legs
+VulpPointsFadeLegs: points_fade-legs
+VulpPointsSharpLegs: points_sharp-legs
+
+== on Vulpkanin Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
+VulpPointsCrestLegL: points_crest-legsL
+VulpPointsFadeLegL: points_fade-legsL
+VulpPointsSharpLegL: points_sharp-legsL
+
+== on Vulpkanin Male, starts with white: over LLeg Mobs/Customization/gauze.rsi, colours 1
+GauzeVulpUpperLegLeft: gauze_vulp_upperleg_l
+
+== on Yowie Male, starts with white: over LLeg _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
+YowieFurLegLeft: yowie_fur_leg_left

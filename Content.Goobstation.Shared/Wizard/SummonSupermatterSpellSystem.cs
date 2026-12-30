@@ -30,7 +30,7 @@ public sealed partial class SummonSupermatterSpellSystem : EntitySystem
         var mapCoords = _transform.GetMapCoordinates(ev.Performer);
         if (!_map.TryFindGridAt(mapCoords, out var gridUid, out var grid))
         {
-            _popup.PopupClient(Loc.GetString("spell-fail-no-grid"), ev.Performer, ev.Performer, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("spell-fail-no-grid"), ev.Performer, ev.Performer, PopupType.Medium);
             return;
         }
 

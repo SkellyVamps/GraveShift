@@ -3,6 +3,10 @@
 namespace Content.Goobstation.Common.MartialArts;
 
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class BaseRiposteCheckEvent : HandledEntityEventArgs;
+public abstract partial class BaseRiposteCheckEvent : EntityEventArgs, IHandleableEvent
+{
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+}
 
 public sealed partial class CanDoCQCEvent : BaseRiposteCheckEvent;

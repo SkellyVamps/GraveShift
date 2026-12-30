@@ -19,13 +19,9 @@
         Quantity: 10
   # Goob edit start
   - type: Edible
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 15
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 15
+    - SolutionBodyPart
   # Goob edit end
 
 # organic torsos have higher health

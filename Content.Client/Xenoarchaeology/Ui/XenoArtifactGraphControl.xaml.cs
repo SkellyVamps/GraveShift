@@ -15,7 +15,7 @@ namespace Content.Client.Xenoarchaeology.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class XenoArtifactGraphControl : BoxContainer
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private readonly XenoArtifactSystem _artifactSystem;
 
@@ -149,7 +149,7 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
                     }
 
                     // render circle and text with node id inside
-                    handle.DrawCircle(pos, NodeRadius, Color.ToSrgb(color), false);
+                    handle.DrawCircle(pos, NodeRadius, color, false);
 
                     var text = _artifactSystem.GetNodeId(node);
                     var dimensions = handle.GetDimensions(_font, text, 1);
@@ -205,4 +205,3 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
         return (NodeDiameter * num) + MinXSpacing * (num - 1);
     }
 }
-

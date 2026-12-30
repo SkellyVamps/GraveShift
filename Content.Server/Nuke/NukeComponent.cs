@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.EntitySystems;
+using Content.Shared.Audio;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion;
 using Content.Shared.Nuke;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.Nuke
 {
@@ -88,6 +89,7 @@ namespace Content.Server.Nuke
         public SoundSpecifier DisarmSound = new SoundPathSpecifier("/Audio/Misc/notice2.ogg");
 
         [DataField("armMusic")]
+        [AllowStereo]
         public SoundSpecifier ArmMusic = new SoundCollectionSpecifier("NukeMusic");
 
         // These datafields here are duplicates of those in explosive component. But I'm hesitant to use explosive
@@ -99,31 +101,27 @@ namespace Content.Server.Nuke
         ///     The explosion prototype. This determines the damage types, the tile-break chance, and some visual
         ///     information (e.g., the light that the explosion gives off).
         /// </summary>
-        [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("explosionType", required: true)]
-        public ProtoId<ExplosionPrototype> ExplosionType = default!;
+        [DataField(required: true)]
+        public ProtoId<ExplosionPrototype> ExplosionType;
 
         /// <summary>
         ///     The maximum intensity the explosion can have on a single time. This limits the maximum damage and tile
         ///     break chance the explosion can achieve at any given location.
         /// </summary>
-        [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("maxIntensity")]
+        [DataField]
         public float MaxIntensity = 100;
 
         /// <summary>
         ///     How quickly the intensity drops off as you move away from the epicenter.
         /// </summary>
-        [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("intensitySlope")]
+        [DataField]
         public float IntensitySlope = 5;
 
         /// <summary>
         ///     The total intensity of this explosion. The radius of the explosion scales like the cube root of this
         ///     number (see <see cref="ExplosionSystem.RadiusToIntensity"/>).
         /// </summary>
-        [ViewVariables(VVAccess.ReadWrite)]
-        [DataField("totalIntensity")]
+        [DataField]
         public float TotalIntensity = 100000;
 
         /// <summary>
@@ -202,9 +200,11 @@ namespace Content.Server.Nuke
 
         // Goobstation start
         [DataField("honkopsArmMusic")]
+        [AllowStereo] // GraveShift: global music, same as ArmMusic
         public SoundSpecifier HonkopsArmMusic = new SoundCollectionSpecifier("HonkopsNukeMusic");
 
         [DataField("loneopArmMusic")]
+        [AllowStereo] // GraveShift: global music, same as ArmMusic
         public SoundSpecifier LoneopArmMusic = new SoundCollectionSpecifier("LoneopNukeMusic");
         // Goobstation end
     }

@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Shared.NTR;
 using Content.Goobstation.Shared.NTR.Events;
 using Content.Server._Goobstation.Wizard.Store;
 using Content.Server.Actions;
 using Content.Server.Administration.Logs;
+using Content.Shared.Mindshield;
 using Content.Server.Stack;
 using Content.Server.Store.Components;
 using Content.Shared._Goobstation.Wizard.Refund; // Goob
@@ -15,6 +17,7 @@ using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.ManifestListings;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
+using Content.Shared.NPC.Systems;
 using Content.Shared.PDA.Ringer;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
@@ -28,15 +31,17 @@ namespace Content.Server.Store.Systems;
 
 public sealed partial class StoreSystem
 {
-    [Dependency] private readonly IAdminLogManager _admin = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly ActionUpgradeSystem _actionUpgrade = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private IAdminLogManager _admin = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private ActionUpgradeSystem _actionUpgrade = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private MindShieldSystem _mindShield = default!;
 
     private void InitializeUi()
     {
@@ -205,7 +210,7 @@ public sealed partial class StoreSystem
         //spawn entity
         if (listing.ProductEntity != null)
         {
-            var product = Spawn(listing.ProductEntity, Transform(buyer).Coordinates);
+            var product = SpawnAttachedTo(listing.ProductEntity, Transform(buyer).Coordinates);
             _hands.PickupOrDrop(buyer, product);
 
             RaiseLocalEvent(product, new ItemPurchasedEvent(buyer));
@@ -281,6 +286,18 @@ public sealed partial class StoreSystem
                 return;
             }
 
+            // Make sure any upgrades further in the chain have the correct action entity to upgrade.
+            if (listing.ProductUpgradeId != null)
+            {
+                foreach (var nextUpgrade in component.FullListingsCatalog)
+                {
+                    if (listing.ProductUpgradeId == nextUpgrade.ID && nextUpgrade.ProductActionEntity == null)
+                    {
+                        nextUpgrade.ProductActionEntity = upgradeActionId;
+                    }
+                }
+            }
+
             listing.ProductActionEntity = upgradeActionId;
 
             if (upgradeActionId != null)
@@ -315,10 +332,17 @@ public sealed partial class StoreSystem
         listing.PurchaseCostHistory.Add(listing.Cost.ToDictionary());
         // Goob edit end
 
-        //log dat shit.
+        var logImpact = LogImpact.Low;
+        var logExtraInfo = "";
+        if (GetExtraLogInfo((uid, component), buyer, out var extraInfo, out var extraLogImpact))
+        {
+            logImpact = extraLogImpact.Value;
+            logExtraInfo = extraInfo;
+        }
+
         _admin.Add(LogType.StorePurchase,
-            LogImpact.Low,
-            $"{ToPrettyString(buyer):player} purchased listing \"{ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto)}\" from {ToPrettyString(uid)}");
+            logImpact,
+            $"{ToPrettyString(buyer):player} purchased listing \"{ListingLocalisationHelpers.GetLocalisedNameOrEntityName(listing, _proto)}\" from {ToPrettyString(uid)}{logExtraInfo}.");
 
         listing.PurchaseAmount++; //track how many times something has been purchased
         _audio.PlayGlobal(component.BuySuccessSound, msg.Actor); //cha-ching! // Goob edit
@@ -381,8 +405,52 @@ public sealed partial class StoreSystem
             amountRemaining -= value * amountToSpawn;
         }
 
+        var logImpact = LogImpact.Low;
+        var logExtraInfo = "";
+
+        if (component.AccountOwner != null && _mind.TryGetMind(buyer, out var buyerMind, out _) && component.AccountOwner != buyerMind)
+        {
+            logImpact = LogImpact.Medium;
+            logExtraInfo += $" belonging to {ToPrettyString(component.AccountOwner):player}";
+        }
+
+        if (GetExtraLogInfo((uid, component), buyer, out var extraInfo, out var extraLogImpact))
+        {
+            logExtraInfo += extraInfo;
+            logImpact = extraLogImpact.Value;
+        }
+
+        _admin.Add(LogType.StoreWithdrawal,
+            logImpact,
+            $"{ToPrettyString(buyer):player} withdrew {msg.Amount} {msg.Currency} from {ToPrettyString(uid)}{logExtraInfo}.");
+
         component.Balance[msg.Currency] -= msg.Amount;
         UpdateUserInterface(buyer, uid, component);
+    }
+
+    private bool GetExtraLogInfo(Entity<StoreComponent> ent,
+        EntityUid buyer,
+        [NotNullWhen(true)] out string? logExtraInfo,
+        [NotNullWhen(true)] out LogImpact? logImpact)
+    {
+        logExtraInfo = null;
+        logImpact = null;
+        if (ent.Comp.ExpectedFaction?.Count > 0 && !_npcFaction.IsMemberOfAny(buyer, ent.Comp.ExpectedFaction))
+        {
+            logImpact = LogImpact.High;
+            logExtraInfo = ", but was not from an expected faction";
+
+            _mindShield.GetMindshieldStatus(buyer, out var isMindshielded, out _);
+            if (isMindshielded)
+            {
+                logImpact = LogImpact.Extreme;
+                logExtraInfo += " while also possessing a mindshield";
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     private void OnRequestRefund(EntityUid uid, StoreComponent component, StoreRequestRefundMessage args)

@@ -49,7 +49,7 @@ public sealed partial class DragonSystem
         var xform = Transform(uid);
         for (int i = 0; i < component.CarpAmount; i++)
         {
-            var ent = Spawn(component.CarpProtoId, xform.Coordinates);
+            var ent = SpawnAttachedTo(component.CarpProtoId, xform.Coordinates);
 
             // Update their look to match the leader.
             if (TryComp<RandomSpriteComponent>(uid, out var randomSprite))

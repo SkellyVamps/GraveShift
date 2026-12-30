@@ -1,0 +1,48 @@
+How the client draws the markings of the kind UndergarmentTop. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Human Female, starts with white: over UndergarmentTop _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/undergarmenttop.rsi, colours 1
+UndershirtDefaultF: undershirtf
+UndershirtRolledF: rolledundershirtf
+
+== on Human Male, starts with skin, always has #99633DFF: over UndergarmentTop _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/undershirt.rsi, colours 1
+RMCUndershirtClassic: c_classic
+RMCUndershirtRolled: t_rolled_undershirt
+RMCUndershirtRolledSleeveless: t_rolled_undershirt_sleeveless
+RMCUndershirtSleeveless: t_undershirt_sleeveless
+
+== on Human Male, starts with white: over UndergarmentTop Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentTopBinder: binder
+UndergarmentTopBra: classic
+UndergarmentTopSportsbra: sports
+UndergarmentTopTanktop: tanktop
+
+== on Human Male, starts with white: over UndergarmentTop Mobs/Customization/undershirt.rsi, colours 1
+UndershirtBinder: binder
+UndershirtBraClassic: classic
+UndershirtBraSports: sports
+UndershirtBraStrapless: strapless
+UndershirtDefault: undershirt
+UndershirtGrossSleeveless: gross_sleeveless
+UndershirtNanotrasen: nanotrasen
+UndershirtRolled: rolled_undershirt
+UndershirtRolledSleeveless: rolled_undershirt_sleeveless
+UndershirtSleeveless: sleeveless
+
+== on Rodentia Male, starts with white: over UndergarmentTop _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentTopBinderRodentia: binder_rodentia
+UndergarmentTopBraRodentia: classic_rodentia
+UndergarmentTopSportsbraRodentia: sports_rodentia
+UndergarmentTopTanktopRodentia: tanktop_rodentia
+
+== on Vox Unsexed, starts with white: over UndergarmentTop Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentTopBinderVox: binder_vox
+UndergarmentTopBraVox: classic_vox
+UndergarmentTopSportsbraVox: sports_vox
+UndergarmentTopTanktopVox: tanktop_vox
+
+== on Vulpkanin Male, starts with white: over UndergarmentTop _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/undergarments.rsi, colours 1
+UndergarmentTopBinderVulpkanin: binder_vulpkanin
+UndergarmentTopBraVulpkanin: classic_vulpkanin
+UndergarmentTopSportsbraVulpkanin: sports_vulpkanin
+UndergarmentTopTanktopVulpkanin: tanktop_vulpkanin

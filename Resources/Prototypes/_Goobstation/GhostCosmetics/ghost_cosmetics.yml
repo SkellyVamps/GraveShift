@@ -45,7 +45,7 @@
   name: ghost-cosmetic-wizard-hat
   category: Hat
   sprite:
-    sprite: Clothing/Head/Hats/wizardhat.rsi
+    sprite: Clothing/Head/Hats/wizard_blue.rsi
     state: equipped-HELMET
 
 - type: ghostCosmetic

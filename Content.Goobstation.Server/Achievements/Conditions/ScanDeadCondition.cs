@@ -1,4 +1,4 @@
-using Content.Server.Medical;
+using Content.Server.Medical.HealthAnalyzer; // GraveShift - analyzer system moved
 using Content.Shared.Item;
 using Content.Shared.MedicalScanner;
 using Content.Shared.Mobs.Systems;
@@ -15,7 +15,7 @@ public sealed partial class ScanDeadConditionSystem : AchievementConditionSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ItemComponent, HealthAnalyzerDoAfterEvent>(OnScanned, after: [typeof(HealthAnalyzerSystem)]);
+        SubscribeLocalEvent<ItemComponent, HealthAnalyzerDoAfterEvent>(OnScanned, after: [typeof(ServerHealthAnalyzerSystem)]);
     }
 
     private void OnScanned(Entity<ItemComponent> ent, ref HealthAnalyzerDoAfterEvent args)

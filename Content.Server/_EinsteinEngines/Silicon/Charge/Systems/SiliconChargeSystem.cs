@@ -21,9 +21,10 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Alert;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Power.Components;
 using Content.Shared.Temperature.Components;
+using Content.Server._GraveShift.Silicon; // GraveShift
+using Content.Shared.Power; // GraveShift
 // Begin TheDen - IPC Dynamic Power draw
 using Content.Shared.Movement.Components;
 using Robust.Shared.Physics.Components;
@@ -43,10 +44,16 @@ public sealed class SiliconChargeSystem : EntitySystem
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly BatterySystem _battery = default!; // Goobstation - Energycrit
 
+    // GraveShift start
+    private static readonly TimeSpan DrainRateUpdateInterval = TimeSpan.FromSeconds(1);
+    private const float DrainRateTolerance = 0.005f;
+    // GraveShift end
+
     public override void Initialize()
     {
         base.Initialize();
 
+        SubscribeLocalEvent<SiliconDrainedBatteryComponent, RefreshChargeRateEvent>(OnDrainRefreshChargeRate); // GraveShift
         SubscribeLocalEvent<SiliconComponent, ComponentStartup>(OnSiliconStartup);
     }
 
@@ -143,14 +150,64 @@ public sealed class SiliconChargeSystem : EntitySystem
             drainRate += Math.Clamp(drainRateFinalAddi, drainRate * -0.9f, batteryComp.MaxCharge / 240);
 
             // Drain the battery.
-            _battery.TryUseCharge(batteryEnt.Value, frameTime * drainRate); // Goobstation - Use BatterySystem instead of PowerCellSystem
+            // GraveShift start - a steady rate, so that the battery is not networked every tick.
+            // An NPC is only handled once per update time and keeps its single small drain.
+            if (siliconComp.EntityType.Equals(SiliconType.Npc))
+                _battery.TryUseCharge(batteryEnt.Value, frameTime * drainRate); // Goobstation - Use BatterySystem instead of PowerCellSystem
+            else
+                ClaimDrain(batteryEnt.Value, drainRate);
+            // GraveShift end
 
             // Figure out the current state of the Silicon.
-            var chargePercent = (short) MathF.Round(batteryComp.LastCharge / batteryComp.MaxCharge * 10f);
+            var chargePercent = (short) MathF.Round(_battery.GetChargeLevel(batteryEnt.Value) * 10f); // GraveShift - current charge
 
             UpdateChargeState(silicon, chargePercent, siliconComp);
         }
+
+        ReleaseDrains(); // GraveShift
     }
+
+    // GraveShift start
+    private void OnDrainRefreshChargeRate(Entity<SiliconDrainedBatteryComponent> ent, ref RefreshChargeRateEvent args)
+    {
+        args.NewChargeRate -= ent.Comp.DrainRate;
+    }
+
+    /// <summary>
+    ///     Drains the battery at this rate for as long as it is claimed again in every tick.
+    /// </summary>
+    private void ClaimDrain(EntityUid battery, float drainRate)
+    {
+        var drained = EnsureComp<SiliconDrainedBatteryComponent>(battery);
+        drained.LastClaimed = _timing.CurTick;
+
+        // A fresh component has no rate yet and is due at once.
+        if (_timing.CurTime < drained.NextRateUpdate
+            || MathHelper.CloseToPercent(drained.DrainRate, drainRate, DrainRateTolerance))
+            return;
+
+        drained.DrainRate = drainRate;
+        drained.NextRateUpdate = _timing.CurTime + DrainRateUpdateInterval;
+        _battery.RefreshChargeRate(battery);
+    }
+
+    /// <summary>
+    ///     Ends the drain on every battery that no silicon used in this tick.
+    /// </summary>
+    private void ReleaseDrains()
+    {
+        var query = EntityQueryEnumerator<SiliconDrainedBatteryComponent>();
+        while (query.MoveNext(out var uid, out var drained))
+        {
+            if (drained.LastClaimed == _timing.CurTick)
+                continue;
+
+            drained.DrainRate = 0f;
+            _battery.RefreshChargeRate(uid);
+            RemComp<SiliconDrainedBatteryComponent>(uid);
+        }
+    }
+    // GraveShift end
 
     /// <summary>
     ///     Checks if anything needs to be updated, and updates it.
@@ -183,10 +240,10 @@ public sealed class SiliconChargeSystem : EntitySystem
         var upperThreshHalf = thermalComp.NormalBodyTemperature + thermalComp.ThermalRegulationTemperatureThreshold * 0.5f;
 
         // Check if the silicon is in a hot environment.
-        if (temperComp.CurrentTemperature > upperThreshHalf)
+        if (temperComp.Temperature > upperThreshHalf)
         {
             // Divide the current temp by the max comfortable temp capped to 4, then add that to the multiplier.
-            var hotTempMulti = Math.Min(temperComp.CurrentTemperature / upperThreshHalf, 4);
+            var hotTempMulti = Math.Min(temperComp.Temperature / upperThreshHalf, 4);
 
             // If the silicon is hot enough, it has a chance to catch fire.
 
@@ -196,13 +253,13 @@ public sealed class SiliconChargeSystem : EntitySystem
 
             siliconComp.OverheatAccumulator -= 5;
 
-            if (!EntityManager.TryGetComponent<FlammableComponent>(silicon, out var flamComp)
+            if (!TryComp<FlammableComponent>(silicon, out var flamComp)
                 || flamComp is { OnFire: true }
-                || !(temperComp.CurrentTemperature > damageComp.HeatDamageThreshold))
+                || !(temperComp.Temperature > damageComp.HeatDamageThreshold))
                 return hotTempMulti;
 
             _popup.PopupEntity(Loc.GetString("silicon-overheating"), silicon, silicon, PopupType.MediumCaution);
-            if (!_random.Prob(Math.Clamp(temperComp.CurrentTemperature / (upperThresh * 5), 0.001f, 0.9f)))
+            if (!_random.Prob(Math.Clamp(temperComp.Temperature / (upperThresh * 5), 0.001f, 0.9f)))
                 return hotTempMulti;
 
             // Goobstation: Replaced by KillOnOverheatSystem
@@ -212,8 +269,8 @@ public sealed class SiliconChargeSystem : EntitySystem
         }
 
         // Check if the silicon is in a cold environment.
-        if (temperComp.CurrentTemperature < thermalComp.NormalBodyTemperature)
-            return 0.5f + temperComp.CurrentTemperature / thermalComp.NormalBodyTemperature * 0.5f;
+        if (temperComp.Temperature < thermalComp.NormalBodyTemperature)
+            return 0.5f + temperComp.Temperature / thermalComp.NormalBodyTemperature * 0.5f;
 
         return 0;
     }

@@ -2,13 +2,16 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Client.Administration.Managers;
 using Content.Client.Examine;
 using Content.Client.Hands.Systems;
 using Content.Client.Strip;
-using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Hands.Controls;
 using Content.Client.Verbs.UI;
+using Content.Shared.CCVar;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Contraband;
 using Content.Shared._EstacaoPirata.Cards.Card;
 using Content.Shared._EstacaoPirata.Cards.Hand;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -26,24 +29,53 @@ using Robust.Client.GameObjects;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Configuration;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 using static Content.Client.Inventory.ClientInventorySystem;
 using static Robust.Client.UserInterface.Control;
 
 namespace Content.Client.Inventory
 {
     [UsedImplicitly]
-    public sealed class StrippableBoundUserInterface : BoundUserInterface
+    public sealed partial class StrippableBoundUserInterface : BoundUserInterface
     {
-        [Dependency] private readonly IPlayerManager _player = default!;
-        [Dependency] private readonly IUserInterfaceManager _ui = default!;
+        [Dependency] private IPlayerManager _player = default!;
+        [Dependency] private IUserInterfaceManager _ui = default!;
+        [Dependency] private IClientAdminManager _admin = default!;
+        [Dependency] private IPrototypeManager _proto = default!;
+        [Dependency] private IConfigurationManager _cvar = default!;
 
         private readonly ExamineSystem _examine;
         private readonly HandsSystem _hands;
         private readonly InventorySystem _inv;
         private readonly SharedCuffableSystem _cuffable;
         private readonly StrippableSystem _strippable;
+        private readonly ContrabandSystem _contraband;
+
+        // Is the BUI in admin view? If in admin view, has custom UI elements to help admins see things
+        // (E.g contraband status icon, is the item chameleon etc...)
+        private bool _isAdminView;
+
+        #region Admin overlay vars
+
+        private readonly ResPath _chameleonClothingTexturePath =
+            new("/Textures/Interface/Default/Slots/ContrabandOverlay/camo.png");
+
+        private readonly Color _chameleonColor = new(147, 112, 219);
+
+        private readonly string _hasContrabandTexturePathBeginning =
+            "/Textures/Interface/Default/Slots/ContrabandOverlay/has_contra";
+
+        private readonly string _hasContrabandTexturePathEnding = ".png";
+        private readonly int _hasContrabandMaximumValue = 9;
+
+        private readonly ResPath _contrabandTexturePath =
+            new("/Textures/Interface/Default/Slots/ContrabandOverlay/contra.png");
+
+        #endregion
 
         [ViewVariables]
         private const int ButtonSeparation = 4;
@@ -76,8 +108,11 @@ namespace Content.Client.Inventory
             _inv = EntMan.System<InventorySystem>();
             _cuffable = EntMan.System<SharedCuffableSystem>();
             _strippable = EntMan.System<StrippableSystem>();
+            _contraband = EntMan.System<ContrabandSystem>();
 
-            _virtualHiddenEntity = EntMan.SpawnEntity(HiddenPocketEntityId, MapCoordinates.Nullspace);
+            _virtualHiddenEntity = EntMan.Spawn(HiddenPocketEntityId, MapCoordinates.Nullspace);
+
+            _isAdminView = _cvar.GetCVar(CCVars.AdminStripMenuOverlayDefault);
         }
 
         protected override void Open()
@@ -86,7 +121,8 @@ namespace Content.Client.Inventory
 
             _strippingMenu = this.CreateWindowCenteredLeft<StrippingMenu>();
             _strippingMenu.OnDirty += UpdateMenu;
-            _strippingMenu.Title = Loc.GetString("strippable-bound-user-interface-stripping-menu-title", ("ownerName", Identity.Name(Owner, EntMan)));
+            _strippingMenu.Title = Loc.GetString("strippable-bound-user-interface-stripping-menu-title",
+                ("ownerName", Identity.Name(Owner, EntMan)));
         }
 
         protected override void Dispose(bool disposing)
@@ -159,12 +195,31 @@ namespace Content.Client.Inventory
                 var button = new Button()
                 {
                     Text = Loc.GetString("strippable-bound-user-interface-stripping-menu-ensnare-button"),
-                    StyleClasses = { StyleClass.ButtonOpenRight }
                 };
 
                 button.OnPressed += (_) => SendPredictedMessage(new StrippingEnsnareButtonPressed());
 
-                _strippingMenu.SnareContainer.AddChild(button);
+                _strippingMenu.ButtonContainer.AddChild(button);
+            }
+
+            if (_admin.IsAdmin())
+            {
+                var adminButton = new Button()
+                {
+                    Text = Loc.GetString("strippable-bound-user-interface-stripping-menu-admin-button"),
+                    ToggleMode = true,
+                    Pressed = _isAdminView,
+                    ToolTip = Loc.GetString("strippable-bound-user-interface-stripping-menu-admin-button-tooltip")
+                };
+
+                adminButton.OnToggled += args =>
+                {
+                    _isAdminView = !_isAdminView;
+                    args.Button.Pressed = _isAdminView;
+                    UpdateMenu();
+                };
+
+                _strippingMenu.ButtonContainer.AddChild(adminButton);
             }
 
             // TODO fix layout container measuring (its broken atm).
@@ -178,10 +233,13 @@ namespace Content.Client.Inventory
             // +20 horizontally and vertically from the ContentsContainer margin
             // +16 vertically from the BoxContainer margin
             // +27 vertically from the window header
-            var horizontalMenuSize = Math.Max(200, Math.Max(_handCount, _inventoryDimensions.X + 1) * (SlotControl.DefaultButtonSize + ButtonSeparation) + 20);
-            var verticalMenuSize = Math.Max(200, (_inventoryDimensions.Y + (_handCount > 0 ? 2 : 1)) * (SlotControl.DefaultButtonSize + ButtonSeparation) + 53);
-            if (snare?.IsEnsnared == true)
-                verticalMenuSize += 20;
+            var horizontalMenuSize = Math.Max(200,
+                Math.Max(_handCount, _inventoryDimensions.X + 1) * (SlotControl.DefaultButtonSize + ButtonSeparation) +
+                20);
+            var verticalMenuSize = Math.Max(200,
+                (_inventoryDimensions.Y + (_handCount > 0 ? 2 : 1)) *
+                (SlotControl.DefaultButtonSize + ButtonSeparation) + 53);
+            verticalMenuSize += 25 * _strippingMenu.ButtonContainer.Children.Count();
             _strippingMenu.SetSize = new Vector2(horizontalMenuSize, verticalMenuSize);
         }
 
@@ -198,13 +256,16 @@ namespace Content.Client.Inventory
                 if (_cuffable.TryGetAllCuffs(Owner, out var cuffs) && cuffs.Contains(virt.BlockingEntity))
                     button.BlockedRect.MouseFilter = MouseFilterMode.Ignore;
             }
+
+            _strippingMenu!.HandsContainer.AddChild(button);
+
             //Goobstation: Cards are always hidden. NO CHEATING FOR U.
             var isCard = EntMan.HasComponent<CardComponent>(heldEntity) ||
                          EntMan.HasComponent<CardHandComponent>(heldEntity);
             UpdateEntityIcon(button, isCard ? _virtualHiddenEntity : heldEntity);
-            
-            _strippingMenu!.HandsContainer.AddChild(button);
-            LayoutContainer.SetPosition(button, new Vector2i(_handCount, 0) * (SlotControl.DefaultButtonSize + ButtonSeparation));
+
+            LayoutContainer.SetPosition(button,
+                new Vector2i(_handCount, 0) * (SlotControl.DefaultButtonSize + ButtonSeparation));
             _handCount++;
         }
 
@@ -265,7 +326,8 @@ namespace Content.Client.Inventory
 
             UpdateEntityIcon(button, entity);
 
-            LayoutContainer.SetPosition(button, slotDef.StrippingWindowPos * (SlotControl.DefaultButtonSize + ButtonSeparation));
+            LayoutContainer.SetPosition(button,
+                slotDef.StrippingWindowPos * (SlotControl.DefaultButtonSize + ButtonSeparation));
             if (slotDef.StrippingWindowPos.X > _inventoryDimensions.X)
                 _inventoryDimensions = new Vector2i(slotDef.StrippingWindowPos.X, _inventoryDimensions.Y);
             if (slotDef.StrippingWindowPos.Y > _inventoryDimensions.Y)
@@ -293,6 +355,39 @@ namespace Content.Client.Inventory
                 return;
 
             button.SetEntity(viewEnt);
+
+            if (_admin.IsAdmin() && _isAdminView)
+            {
+                // overlay for chameleon clothing
+                if (EntMan.HasComponent<ChameleonClothingComponent>(entity))
+                {
+                    button.AddAdminOverlay(_chameleonClothingTexturePath, _chameleonColor);
+                }
+
+                // if the item has contraband, add a blue dotted outline (under the main contraband overlay if there is one)
+                if (_contraband.ContainerHasContraband(entity.Value, Owner, out var contraList))
+                {
+                    // Get the color of the "most important" contraband using O(n) shenanigans
+                    var hasContraColor = contraList
+                        .Select(x => _proto.Index(x))
+                        .MaxBy(x => x.Priority)!
+                        .Color;
+
+                    var path = new ResPath(_hasContrabandTexturePathBeginning +
+                                           Math.Min(_hasContrabandMaximumValue, contraList.Count) +
+                                           _hasContrabandTexturePathEnding);
+
+                    button.AddAdminOverlay(path, hasContraColor);
+                }
+
+                // overlay for items that are themselves contraband
+                if (_contraband.IsContraband(entity.Value, Owner, out var contraProtoId))
+                {
+                    button.AddAdminOverlay(_contrabandTexturePath, _proto.Index(contraProtoId).Color);
+                }
+
+                // more overlays can be added if needed...
+            }
         }
     }
 }

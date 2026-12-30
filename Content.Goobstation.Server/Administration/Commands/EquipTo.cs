@@ -17,6 +17,7 @@ public sealed class EquipTo : LocalizedCommands
 {
 
     public const string CommandName = "equipto";
+    private static readonly ProtoId<InventoryTemplatePrototype> HumanTemplate = "human";
     public override string Command => CommandName;
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
@@ -47,7 +48,7 @@ public sealed class EquipTo : LocalizedCommands
         }
         else if (prototypeManager.TryIndex(args[1], out var prototype))
         {
-            item = entityManager.SpawnEntity(prototype.ID, entityManager.GetComponent<TransformComponent>(target).Coordinates);
+            item = entityManager.SpawnAttachedTo(prototype.ID, entityManager.GetComponent<TransformComponent>(target).Coordinates);
         }
         else
         {
@@ -133,11 +134,10 @@ public sealed class EquipTo : LocalizedCommands
         var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
 
         if (args.Length != 4
-            || !prototypeManager.TryIndex<InventoryTemplatePrototype>("human", out var inventoryTemplate))
+            || !prototypeManager.TryIndex(HumanTemplate, out var inventoryTemplate))
             return CompletionResult.Empty;
 
         var options = inventoryTemplate.Slots.Select(c => c.Name).OrderBy(c => c).ToArray();
         return CompletionResult.FromHintOptions(options, Loc.GetString("cmd-equipto-hint"));
     }
 }
-

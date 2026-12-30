@@ -30,3 +30,6 @@ tabletop-checkers-board-name = Checkers
 
 ## Battlemap
 tabletop-battlemap-board-name = Battlemap
+
+# Goobstation
+tabletop-hologram-limit-reached = The board refuses to hold any more holograms.

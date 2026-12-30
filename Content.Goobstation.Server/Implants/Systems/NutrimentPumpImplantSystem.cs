@@ -11,8 +11,7 @@ namespace Content.Goobstation.Server.Implants.Systems;
 
 public sealed partial class NutrimentPumpImplantSystem : EntitySystem
 {
-    [Dependency] private HungerSystem _hunger = default!;
-    [Dependency] private ThirstSystem _thirst = default!;
+    [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
     [Dependency] private IGameTiming _gameTiming = default!;
 
     public override void Update(float frameTime)
@@ -30,11 +29,11 @@ public sealed partial class NutrimentPumpImplantSystem : EntitySystem
                 if (pumpImplant.NextExecutionTime > _gameTiming.CurTime)
                     continue;
 
-                if (TryComp<HungerComponent>(uid, out var hungerComponent))
-                    _hunger.ModifyHunger(uid, pumpImplant.FoodRate, hungerComponent);
-
-                if (TryComp<ThirstComponent>(uid, out var thirstComponent))
-                    _thirst.ModifyThirst(uid, thirstComponent, pumpImplant.DrinkRate); // why the fuck is the order of arguments different for ModifyThirst????
+                if (TryComp<SatiationComponent>(uid, out var satiation))
+                {
+                    _satiation.ModifyValue((uid, satiation), SatiationSystem.Hunger, pumpImplant.FoodRate);
+                    _satiation.ModifyValue((uid, satiation), SatiationSystem.Thirst, pumpImplant.DrinkRate);
+                }
 
                 pumpImplant.NextExecutionTime = _gameTiming.CurTime + pumpImplant.ExecutionInterval;
             }

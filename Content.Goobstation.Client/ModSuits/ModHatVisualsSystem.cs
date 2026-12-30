@@ -17,7 +17,7 @@ public sealed partial class ModHatVisualsSystem : EntitySystem
     [SubscribeLocalEvent(after: [typeof(ClientClothingSystem), typeof(ModSuitVisualizerSystem), typeof(ToggleableVisualsSystem)])]
     private void OnGetEquipmentVisuals(Entity<ModHatHolderComponent> ent, ref GetEquipmentVisualsEvent args)
     {
-        if (_itemSlots.GetItemOrNull(ent, ent.Comp.SlotId) is not { } hat)
+        if (_itemSlots.GetItemOrNull(ent.Owner, ent.Comp.SlotId) is not { } hat)
             return;
 
         var hatEv = new GetEquipmentVisualsEvent(args.Equipee, args.Slot);

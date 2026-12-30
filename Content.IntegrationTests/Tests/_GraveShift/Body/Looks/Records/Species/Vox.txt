@@ -1,0 +1,496 @@
+The looks of Vox. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Unsexed, bare
+TailBehind: empty
+Groin: Mobs/Species/Vox/parts.rsi groin_m, #644386FF
+Chest: Mobs/Species/Vox/parts.rsi chest_m, #644386FF
+Head: Mobs/Species/Vox/parts.rsi head, #644386FF
+Snout: empty
+VoxBeak-beak: Mobs/Customization/vox_parts.rsi beak, #937E3DFF
+Eyes: Mobs/Species/Vox/parts.rsi eyes, #1EC864FF
+RArm: Mobs/Species/Vox/parts.rsi r_arm, #644386FF
+VoxRArmScales-r_arm: Mobs/Customization/vox_parts.rsi r_arm, #937E3DFF
+LArm: Mobs/Species/Vox/parts.rsi l_arm, #644386FF
+VoxLArmScales-l_arm: Mobs/Customization/vox_parts.rsi l_arm, #937E3DFF
+RLeg: Mobs/Species/Vox/parts.rsi r_leg, #644386FF
+VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+LLeg: Mobs/Species/Vox/parts.rsi l_leg, #644386FF
+VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: Mobs/Species/Vox/parts.rsi l_foot, #644386FF
+VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+RFoot: Mobs/Species/Vox/parts.rsi r_foot, #644386FF
+VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+LHand: Mobs/Species/Vox/parts.rsi l_hand, #644386FF
+VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+RHand: Mobs/Species/Vox/parts.rsi r_hand, #644386FF
+VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+belt: empty
+TailBehindBackpack: empty
+back: empty
+TailOversuit: empty
+Face: empty
+neck: empty
+suitstorage: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+Tail: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Unsexed, jumpsuit, shoes, gloves and backpack (compared with: Unsexed, bare)
++ jumpsuit-0-displacement: Mobs/Species/Vox/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: Mobs/Species/Vox/displacement.rsi hand, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET-vox, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET-vox [over shoes-0]
++ back-0-displacement: Mobs/Species/Vox/displacement.rsi back, bends back-0 [over back]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK, shader DisplacedDraw [over back-0-displacement]
+
+== marking AurelianVoxArmMarkingsLeft - kind LeftArm, over LArm (compared with: Unsexed, bare)
++ AurelianVoxArmMarkingsLeft-arm_markings_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_left, #AA1111FF [over VoxLArmScales-l_arm]
+
+== marking AurelianVoxArmMarkingsRight - kind RightArm, over RArm (compared with: Unsexed, bare)
++ AurelianVoxArmMarkingsRight-arm_markings_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_right, #AA1111FF [over VoxRArmScales-r_arm]
+
+== marking AurelianVoxBeak - kind Head, over Snout (compared with: Unsexed, bare)
++ AurelianVoxBeak-beak: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi beak, #AA1111FF [over VoxBeak-beak]
+
+== marking AurelianVoxHairLongQuills - kind Hair, over Hair (compared with: Unsexed, bare)
++ AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF [over Hair]
+
+== marking AurelianVoxRoboticChest - kind Chest, over Chest (compared with: Unsexed, bare)
++ AurelianVoxRoboticChest-robotic_chest: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_chest, #AA1111FF [over Chest]
+
+== marking AurelianVoxRoboticHandLeft - kind LeftHand, over LHand (compared with: Unsexed, bare)
++ AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF [over VoxLHandScales-l_hand]
+
+== marking AurelianVoxRoboticHandRight - kind RightHand, over RHand (compared with: Unsexed, bare)
++ AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF [over VoxRHandScales-r_hand]
+
+== marking AurelianVoxRoboticLegLeft - kind LeftLeg, over LLeg (compared with: Unsexed, bare)
++ AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF [over VoxLLegScales-l_leg]
+
+== marking AurelianVoxRoboticLegRight - kind RightLeg, over RLeg (compared with: Unsexed, bare)
++ AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF [over VoxRLegScales-r_leg]
+
+== marking AurelianVoxScutesLegsLeft - kind LeftFoot, linked colours, over LFoot, over LLeg, several pictures (compared with: Unsexed, bare)
++ AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF [over VoxLLegScales-l_leg]
++ AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF [over VoxLFootScales-l_foot]
++ AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF [over AurelianVoxScutesLegsLeft-scutes_foot_left]
+
+== marking AurelianVoxScutesLegsRight - kind RightFoot, linked colours, over RFoot, over RLeg, several pictures (compared with: Unsexed, bare)
++ AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF [over VoxRLegScales-r_leg]
++ AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF [over VoxRFootScales-r_foot]
++ AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF [over AurelianVoxScutesLegsRight-scutes_foot_right]
+
+== marking BeardPadovana - kind FacialHair, over FacialHair (compared with: Unsexed, bare)
++ BeardPadovana-padovana: _Impstation/Mobs/Customization/Vox/facialhair.rsi padovana, #1E64C8FF [over FacialHair]
+
+== marking BonemaskBeak - kind Snout, over Head (compared with: Unsexed, bare)
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over Head]
+- VoxBeak-beak: Mobs/Customization/vox_parts.rsi beak, #937E3DFF
+
+== marking LargeComb - kind HeadSide, over Hair (compared with: Unsexed, bare)
++ LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF [over Hair]
+
+== marking TailAvian1 - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures (compared with: Unsexed, bare)
++ TailAvian1-m_tail_avian1_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_primary, #AA1111FF [over TailBehind]
++ TailAvian1-m_tail_avian1_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_secondary, #11AA11FF [over TailAvian1-m_tail_avian1_BEHIND_primary]
++ TailAvian1-m_tail_avian1_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_primary, #AA1111FF [over TailOversuit]
++ TailAvian1-m_tail_avian1_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_secondary, #11AA11FF [over TailAvian1-m_tail_avian1_FRONT_primary]
+
+== marking TattooEyeshadowVoxLarge - forced colours, kind Overlay, over Eyes (compared with: Unsexed, bare)
++ TattooEyeshadowVoxLarge-eyeshadow_large: Mobs/Customization/vox_tattoos.rsi eyeshadow_large, #644386FF [over Eyes]
+
+== marking UndergarmentBottomBoxersVox - kind UndergarmentBottom, over UndergarmentBottom (compared with: Unsexed, bare)
++ UndergarmentBottomBoxersVox-boxers_vox: Mobs/Customization/undergarments.rsi boxers_vox, #AA1111FF [over UndergarmentBottom]
+
+== marking UndergarmentTopBinderVox - kind UndergarmentTop, over UndergarmentTop (compared with: Unsexed, bare)
++ UndergarmentTopBinderVox-binder_vox: Mobs/Customization/undergarments.rsi binder_vox, #AA1111FF [over UndergarmentTop]
+
+== marking VoxBeakCoverStripe - kind SnoutCover, over Snout (compared with: Unsexed, bare)
++ VoxBeakCoverStripe-beakcover_stripe: Mobs/Customization/vox_tattoos.rsi beakcover_stripe, #AA1111FF [over VoxBeak-beak]
+
+== marking WFMeridianTailVoxTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags (compared with: Unsexed, bare)
++ WFMeridianTailVoxTail-vox_tail_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail_BEHIND, #AA1111FF [over TailBehind]
++ WFMeridianTailVoxTail-vox_tail: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail, #AA1111FF [over Tail]
+
+== wagging WFMeridianTailVoxTail (compared with: marking WFMeridianTailVoxTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags)
+- WFMeridianTailVoxTail-vox_tail_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail_BEHIND, #AA1111FF
++ WFMeridianTailVoxTailAnimated-vox_tail_wag_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail_wag_BEHIND, #AA1111FF [over TailBehind]
+- WFMeridianTailVoxTail-vox_tail: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail, #AA1111FF
++ WFMeridianTailVoxTailAnimated-vox_tail_wag: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/tails.rsi vox_tail_wag, #AA1111FF [over Tail]
+
+== dressed up: one marking of each category (compared with: Unsexed, bare)
++ TailAvian1-m_tail_avian1_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_primary, #AA1111FF [over TailBehind]
++ TailAvian1-m_tail_avian1_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_secondary, #11AA11FF [over TailAvian1-m_tail_avian1_BEHIND_primary]
++ AurelianVoxRoboticChest-robotic_chest: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_chest, #AA1111FF [over Chest]
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over Head]
+- VoxBeak-beak: Mobs/Customization/vox_parts.rsi beak, #937E3DFF
++ VoxBeakCoverStripe-beakcover_stripe: Mobs/Customization/vox_tattoos.rsi beakcover_stripe, #AA1111FF [over Snout]
++ AurelianVoxBeak-beak: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi beak, #AA1111FF [over VoxBeakCoverStripe-beakcover_stripe]
++ TattooEyeshadowVoxLarge-eyeshadow_large: Mobs/Customization/vox_tattoos.rsi eyeshadow_large, #644386FF [over Eyes]
++ AurelianVoxArmMarkingsRight-arm_markings_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_right, #AA1111FF [over VoxRArmScales-r_arm]
++ AurelianVoxArmMarkingsLeft-arm_markings_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_left, #AA1111FF [over VoxLArmScales-l_arm]
++ AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF [over VoxRLegScales-r_leg]
++ AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF [over AurelianVoxRoboticLegRight-robotic_leg_right]
++ AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF [over VoxLLegScales-l_leg]
++ AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF [over AurelianVoxRoboticLegLeft-robotic_leg_left]
++ UndergarmentBottomBoxersVox-boxers_vox: Mobs/Customization/undergarments.rsi boxers_vox, #AA1111FF [over UndergarmentBottom]
++ UndergarmentTopBinderVox-binder_vox: Mobs/Customization/undergarments.rsi binder_vox, #AA1111FF [over UndergarmentTop]
++ AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF [over VoxLFootScales-l_foot]
++ AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF [over AurelianVoxScutesLegsLeft-scutes_foot_left]
++ AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF [over VoxRFootScales-r_foot]
++ AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF [over AurelianVoxScutesLegsRight-scutes_foot_right]
++ AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF [over VoxLHandScales-l_hand]
++ AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF [over VoxRHandScales-r_hand]
++ TailAvian1-m_tail_avian1_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_primary, #AA1111FF [over TailOversuit]
++ TailAvian1-m_tail_avian1_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_secondary, #11AA11FF [over TailAvian1-m_tail_avian1_FRONT_primary]
++ BeardPadovana-padovana: _Impstation/Mobs/Customization/Vox/facialhair.rsi padovana, #1E64C8FF [over FacialHair]
++ AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF [over Hair]
++ LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF [over AurelianVoxHairLongQuills-vox_longquills]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- TattooEyeshadowVoxLarge-eyeshadow_large: Mobs/Customization/vox_tattoos.rsi eyeshadow_large, #644386FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF
+- LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET-vox [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF
+- LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET-vox [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK-vox [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-vox [over outerClothing]
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+- TailAvian1-m_tail_avian1_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_primary, #AA1111FF
+- TailAvian1-m_tail_avian1_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_BEHIND_secondary, #11AA11FF
+~ Groin: empty
+~ RLeg: empty
+- VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+- AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF
+- AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF
+~ LLeg: empty
+- VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+- AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF
+- AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF
+~ LFoot: empty
+- VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+- AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+- AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+~ RFoot: empty
+- VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+- AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+- AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+- TailAvian1-m_tail_avian1_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_primary, #AA1111FF
+- TailAvian1-m_tail_avian1_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_secondary, #11AA11FF
+
+== severed with the groin: GroinVox
+limb: Mobs/Species/Vox/parts.rsi groin_m, #644386FF
+TailAvian1-m_tail_avian1_BEHIND_primary: colours not compared
+TailAvian1-m_tail_avian1_BEHIND_secondary: colours not compared
+TailAvian1-m_tail_avian1_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_primary, #AA1111FF
+TailAvian1-m_tail_avian1_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_avian1_FRONT_secondary, #11AA11FF
+
+== severed with the groin: RightLegVox
+limb: Mobs/Species/Vox/parts.rsi r_leg, #644386FF
+AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF
+VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+
+== severed with the groin: RightFootVox
+limb: Mobs/Species/Vox/parts.rsi r_foot, #644386FF
+AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+AurelianVoxScutesLegsRight-scutes_legs_right: colours not compared
+VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+
+== severed with the groin: LeftLegVox
+limb: Mobs/Species/Vox/parts.rsi l_leg, #644386FF
+AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF
+VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+
+== severed with the groin: LeftFootVox
+limb: Mobs/Species/Vox/parts.rsi l_foot, #644386FF
+AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+AurelianVoxScutesLegsLeft-scutes_legs_left: colours not compared
+VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+- VoxBeakCoverStripe-beakcover_stripe: Mobs/Customization/vox_tattoos.rsi beakcover_stripe, #AA1111FF
+- AurelianVoxBeak-beak: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi beak, #AA1111FF
+~ Eyes: empty
+- BeardPadovana-padovana: _Impstation/Mobs/Customization/Vox/facialhair.rsi padovana, #1E64C8FF
+- AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF
+- LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF
+
+== severed with the head: HeadVox
+limb: Mobs/Species/Vox/parts.rsi head, #644386FF
+AurelianVoxBeak-beak: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi beak, #AA1111FF
+AurelianVoxHairLongQuills-vox_longquills: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_hairs.rsi vox_longquills, #C8641EFF
+BeardPadovana-padovana: _Impstation/Mobs/Customization/Vox/facialhair.rsi padovana, #1E64C8FF
+BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+LargeComb-largecomb: _Impstation/Mobs/Customization/Vox/hair.rsi largecomb, #AA1111FF
+VoxBeakCoverStripe-beakcover_stripe: Mobs/Customization/vox_tattoos.rsi beakcover_stripe, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- VoxLArmScales-l_arm: Mobs/Customization/vox_parts.rsi l_arm, #937E3DFF
+- AurelianVoxArmMarkingsLeft-arm_markings_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_left, #AA1111FF
+~ LHand: empty
+- VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+- AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF
+
+== severed with the left arm: LeftArmVox
+limb: Mobs/Species/Vox/parts.rsi l_arm, #644386FF
+AurelianVoxArmMarkingsLeft-arm_markings_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_left, #AA1111FF
+VoxLArmScales-l_arm: Mobs/Customization/vox_parts.rsi l_arm, #937E3DFF
+
+== severed with the left arm: LeftHandVox
+limb: Mobs/Species/Vox/parts.rsi l_hand, #644386FF
+AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF
+VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+- AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF
+~ LFoot: empty
+- VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+- AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+- AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+
+== severed with the left foot: LeftFootVox
+limb: Mobs/Species/Vox/parts.rsi l_foot, #644386FF
+AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+AurelianVoxScutesLegsLeft-scutes_legs_left: colours not compared
+VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+- AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF
+
+== severed with the left hand: LeftHandVox
+limb: Mobs/Species/Vox/parts.rsi l_hand, #644386FF
+AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF
+VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+- AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF
+- AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF
+~ LFoot: empty
+- VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+- AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+- AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+
+== severed with the left leg: LeftLegVox
+limb: Mobs/Species/Vox/parts.rsi l_leg, #644386FF
+AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF
+VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+
+== severed with the left leg: LeftFootVox
+limb: Mobs/Species/Vox/parts.rsi l_foot, #644386FF
+AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+AurelianVoxScutesLegsLeft-scutes_legs_left: colours not compared
+VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- VoxRArmScales-r_arm: Mobs/Customization/vox_parts.rsi r_arm, #937E3DFF
+- AurelianVoxArmMarkingsRight-arm_markings_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_right, #AA1111FF
+~ RHand: empty
+- VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+- AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF
+
+== severed with the right arm: RightArmVox
+limb: Mobs/Species/Vox/parts.rsi r_arm, #644386FF
+AurelianVoxArmMarkingsRight-arm_markings_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_right, #AA1111FF
+VoxRArmScales-r_arm: Mobs/Customization/vox_parts.rsi r_arm, #937E3DFF
+
+== severed with the right arm: RightHandVox
+limb: Mobs/Species/Vox/parts.rsi r_hand, #644386FF
+AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF
+VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+- AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF
+~ RFoot: empty
+- VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+- AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+- AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+
+== severed with the right foot: RightFootVox
+limb: Mobs/Species/Vox/parts.rsi r_foot, #644386FF
+AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+AurelianVoxScutesLegsRight-scutes_legs_right: colours not compared
+VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+- AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF
+
+== severed with the right hand: RightHandVox
+limb: Mobs/Species/Vox/parts.rsi r_hand, #644386FF
+AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF
+VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+- AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF
+- AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF
+~ RFoot: empty
+- VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+- AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+- AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+
+== severed with the right leg: RightLegVox
+limb: Mobs/Species/Vox/parts.rsi r_leg, #644386FF
+AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF
+VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+
+== severed with the right leg: RightFootVox
+limb: Mobs/Species/Vox/parts.rsi r_foot, #644386FF
+AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+AurelianVoxScutesLegsRight-scutes_legs_right: colours not compared
+VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- VoxLArmScales-l_arm: Mobs/Customization/vox_parts.rsi l_arm, #937E3DFF
+- AurelianVoxArmMarkingsLeft-arm_markings_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_left, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- VoxLHandScales-l_hand: Mobs/Customization/vox_parts.rsi l_hand, #937E3DFF
+- AurelianVoxRoboticHandLeft-robotic_hand_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_left, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- VoxLLegScales-l_leg: Mobs/Customization/vox_parts.rsi l_leg, #937E3DFF
+- AurelianVoxRoboticLegLeft-robotic_leg_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_left, #AA1111FF
+- AurelianVoxScutesLegsLeft-scutes_legs_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_left, #11AA11FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- VoxLFootScales-l_foot: Mobs/Customization/vox_parts.rsi l_foot, #937E3DFF
+- AurelianVoxScutesLegsLeft-scutes_foot_left: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_left, #11AA11FF
+- AurelianVoxScutesLegsLeft-r_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi r_foot_behind, #1111AAFF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- VoxRArmScales-r_arm: Mobs/Customization/vox_parts.rsi r_arm, #937E3DFF
+- AurelianVoxArmMarkingsRight-arm_markings_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi arm_markings_right, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- VoxRHandScales-r_hand: Mobs/Customization/vox_parts.rsi r_hand, #937E3DFF
+- AurelianVoxRoboticHandRight-robotic_hand_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_hand_right, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- VoxRLegScales-r_leg: Mobs/Customization/vox_parts.rsi r_leg, #937E3DFF
+- AurelianVoxRoboticLegRight-robotic_leg_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi robotic_leg_right, #AA1111FF
+- AurelianVoxScutesLegsRight-scutes_legs_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_legs_right, #11AA11FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- VoxRFootScales-r_foot: Mobs/Customization/vox_parts.rsi r_foot, #937E3DFF
+- AurelianVoxScutesLegsRight-scutes_foot_right: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi scutes_foot_right, #11AA11FF
+- AurelianVoxScutesLegsRight-l_foot_behind: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi l_foot_behind, #1111AAFF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging WFMeridianTailVoxTail (compared with: marking WFMeridianTailVoxTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Unsexed, bare, for players who don't want to see nudity (compared with: Unsexed, bare)
++ UndergarmentBottomBoxersVox-boxers_vox: Mobs/Customization/undergarments.rsi boxers_vox [over UndergarmentBottom]
++ UndergarmentTopTanktopVox-tanktop_vox: Mobs/Customization/undergarments.rsi tanktop_vox [over UndergarmentTop]

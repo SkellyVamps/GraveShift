@@ -175,6 +175,8 @@
   - type: Battery
     maxCharge: 600
     startingCharge: 0
+  - type: StaticPrice
+    price: 102 # GraveShift: about what printing one costs
 
 - type: entity
   name: EG-4 Equalizer
@@ -431,7 +433,7 @@
     - Sidearm
     - WeaponEnergyGunLawbringer
   - type: StealTarget
-    stealGroup: WeaponEnergyGunLawbringer
+    stealGroup: [ WeaponEnergyGunLawbringer ]
   - type: RestrictById
     restrictMelee: true
     restrictRanged: true

@@ -21,8 +21,7 @@
 - type: marking
   id: YowieFurHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -35,8 +34,7 @@
 - type: marking
   id: YowieFurChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -49,8 +47,7 @@
 - type: marking
   id: YowieFurGroin
   bodyPart: Groin
-  markingCategory: Groin
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -63,8 +60,7 @@
 - type: marking
   id: YowieFurArmRight
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -77,8 +73,7 @@
 - type: marking
   id: YowieFurArmLeft
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -91,8 +86,7 @@
 - type: marking
   id: YowieFurLegRight
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -105,8 +99,7 @@
 - type: marking
   id: YowieFurLegLeft
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -119,8 +112,7 @@
 - type: marking
   id: YowieFurFeetRight
   bodyPart: RFoot
-  markingCategory: RightFoot
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -133,8 +125,7 @@
 - type: marking
   id: YowieFurFeetLeft
   bodyPart: LFoot
-  markingCategory: LeftFoot
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:

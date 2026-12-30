@@ -9,19 +9,13 @@ namespace Content.Goobstation.Server.NPC.HTN.PrimitiveTasks.Operators;
 
 public sealed partial class PlaySoundEffectOperator : HTNOperator
 {
-    private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     [DataField(required: true)]
     public SoundSpecifier Sound = default!;
 
     [DataField]
     public ProtoId<AudioPresetPrototype>? Effect;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _audio = sysManager.GetEntitySystem<SharedAudioSystem>();
-    }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
     {

@@ -51,6 +51,8 @@ voice-route-telephone = Phone
 voice-route-holopad = Holopad
 voice-route-camera = Camera
 voice-route-broadcast = Broadcast
+# GraveShift
+voice-route-call = Call
 voice-speaker-self = You
 voice-self-blocked = Can't speak
 

@@ -3,6 +3,7 @@
 using Content.Server.NodeContainer;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.Power.Components;
+using Content.Server.Power.Events;
 using Content.Server.Power.Nodes;
 using Content.Server.Power.NodeGroups;
 using Content.Server.StationEvents.Components;
@@ -24,9 +25,9 @@ namespace Content.Server.Power.EntitySystems;
 [UsedImplicitly]
 internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitoringConsoleSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly SharedMapSystem _sharedMapSystem = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
+    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] private SharedMapSystem _sharedMapSystem = default!;
+    [Dependency] private SharedBatterySystem _battery = default!;
 
     // Note: this data does not need to be saved
     private Dictionary<EntityUid, Dictionary<Vector2i, PowerCableChunk>> _gridPowerCableChunks = new();
@@ -155,7 +156,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
     public void OnCableAnchorStateChanged(EntityUid uid, CableComponent component, CableAnchorStateChangedEvent args)
     {
-        var xform = args.Transform;
+        var xform = args.Cable.Comp;
 
         if (xform.GridUid == null || !TryComp<MapGridComponent>(xform.GridUid, out var grid))
             return;
@@ -242,7 +243,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
     private void OnPowerGridCheckStarted(ref GameRuleStartedEvent ev)
     {
-        if (!TryComp<PowerGridCheckRuleComponent>(ev.RuleEntity, out var rule))
+        if (!TryComp<PowerGridCheckRuleComponent>(ev.Rule, out var rule))
             return;
 
         var query = AllEntityQuery<PowerMonitoringConsoleComponent, TransformComponent>();
@@ -258,7 +259,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
     private void OnPowerGridCheckEnded(ref GameRuleEndedEvent ev)
     {
-        if (!TryComp<PowerGridCheckRuleComponent>(ev.RuleEntity, out var rule))
+        if (!TryComp<PowerGridCheckRuleComponent>(ev.Rule, out var rule))
             return;
 
         var query = AllEntityQuery<PowerMonitoringConsoleComponent, TransformComponent>();
@@ -348,7 +349,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         while (powerMonitoringDeviceQuery.MoveNext(out var ent, out var device, out var xform))
         {
             // Ignore joint, non-master entities
-            if (device.IsCollectionMasterOrChild && !device.IsCollectionMaster)
+            if (device.IsCollectionMasterOrChild && !device.IsCollectionMaster(ent))
                 continue;
 
             if (xform.Anchored == false || xform.GridUid != gridUid)
@@ -483,7 +484,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         }
 
         // Master devices add the power values from all entities they represent (if applicable)
-        if (device.IsCollectionMasterOrChild && device.IsCollectionMaster)
+        if (device.IsCollectionMasterOrChild && device.IsCollectionMaster(uid))
         {
             foreach ((var child, var childDevice) in device.ChildDevices)
             {
@@ -491,7 +492,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
                     continue;
 
                 // Safeguard to prevent infinite loops
-                if (childDevice.IsCollectionMaster && childDevice.ChildDevices.ContainsKey(uid))
+                if (childDevice.IsCollectionMaster(child) && childDevice.ChildDevices.ContainsKey(uid))
                     continue;
 
                 var childResult = GetPowerStats(child, childDevice);
@@ -511,11 +512,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         if (!TryComp<BatteryComponent>(uid, out var battery))
             return null;
 
-        var effectiveMax = battery.MaxCharge;
-        if (effectiveMax == 0)
-            effectiveMax = 1;
-
-        return _battery.GetCharge((uid, battery)) / effectiveMax;
+        return _battery.GetChargeLevel((uid, battery));
     }
 
     private void GetSourcesForNode(EntityUid uid, Node node, out List<PowerMonitoringConsoleEntry> sources)
@@ -536,23 +533,23 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             if (uid == ent)
                 continue;
 
-            currentSupply += powerSupplier.CurrentSupply;
+            currentSupply += powerSupplier.Comp.CurrentSupply;
 
             if (TryComp<PowerMonitoringDeviceComponent>(ent, out var entDevice))
             {
                 // Combine entities represented by an master into a single entry
-                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster)
+                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster(ent))
                     ent = entDevice.CollectionMaster;
 
                 if (indexedSources.TryGetValue(ent, out var entry))
                 {
-                    entry.PowerValue += powerSupplier.CurrentSupply;
+                    entry.PowerValue += powerSupplier.Comp.CurrentSupply;
                     indexedSources[ent] = entry;
 
                     continue;
                 }
 
-                indexedSources.Add(ent, new PowerMonitoringConsoleEntry(GetNetEntity(ent), entDevice.Group, powerSupplier.CurrentSupply, GetBatteryLevel(ent)));
+                indexedSources.Add(ent, new PowerMonitoringConsoleEntry(GetNetEntity(ent), entDevice.Group, powerSupplier.Comp.CurrentSupply, GetBatteryLevel(ent)));
             }
         }
 
@@ -571,7 +568,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             if (TryComp<PowerMonitoringDeviceComponent>(ent, out var entDevice))
             {
                 // Combine entities represented by an master into a single entry
-                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster)
+                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster(ent))
                     ent = entDevice.CollectionMaster;
 
                 if (indexedSources.TryGetValue(ent, out var entry))
@@ -591,7 +588,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         // Get the total demand for the network
         foreach (var powerConsumer in netQ.Consumers)
         {
-            currentDemand += powerConsumer.ReceivedPower;
+            currentDemand += powerConsumer.Comp.ReceivedPower;
         }
 
         foreach (var batteryCharger in netQ.Chargers)
@@ -614,7 +611,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         var powerUsage = battery.CurrentReceiving;
 
-        if (TryComp<PowerMonitoringDeviceComponent>(uid, out var device) && device.IsCollectionMaster)
+        if (TryComp<PowerMonitoringDeviceComponent>(uid, out var device) && device.IsCollectionMaster(uid))
         {
             foreach ((var child, var _) in device.ChildDevices)
             {
@@ -650,23 +647,23 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             if (uid == ent)
                 continue;
 
-            currentDemand += powerConsumer.ReceivedPower;
+            currentDemand += powerConsumer.Comp.ReceivedPower;
 
             if (TryComp<PowerMonitoringDeviceComponent>(ent, out var entDevice))
             {
                 // Combine entities represented by an master into a single entry
-                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster)
+                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster(ent))
                     ent = entDevice.CollectionMaster;
 
                 if (indexedLoads.TryGetValue(ent, out var entry))
                 {
-                    entry.PowerValue += powerConsumer.ReceivedPower;
+                    entry.PowerValue += powerConsumer.Comp.ReceivedPower;
                     indexedLoads[ent] = entry;
 
                     continue;
                 }
 
-                indexedLoads.Add(ent, new PowerMonitoringConsoleEntry(GetNetEntity(ent), entDevice.Group, powerConsumer.ReceivedPower, GetBatteryLevel(ent)));
+                indexedLoads.Add(ent, new PowerMonitoringConsoleEntry(GetNetEntity(ent), entDevice.Group, powerConsumer.Comp.ReceivedPower, GetBatteryLevel(ent)));
             }
         }
 
@@ -685,7 +682,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             if (TryComp<PowerMonitoringDeviceComponent>(ent, out var entDevice))
             {
                 // Combine entities represented by an master into a single entry
-                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster)
+                if (entDevice.IsCollectionMasterOrChild && !entDevice.IsCollectionMaster(ent))
                     ent = entDevice.CollectionMaster;
 
                 if (indexedLoads.TryGetValue(ent, out var entry))
@@ -715,7 +712,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         else if (TryComp<PowerSupplierComponent>(uid, out var entSupplier))
             supplying = entSupplier.CurrentSupply;
 
-        if (TryComp<PowerMonitoringDeviceComponent>(uid, out var device) && device.IsCollectionMaster)
+        if (TryComp<PowerMonitoringDeviceComponent>(uid, out var device) && device.IsCollectionMaster(uid))
         {
             foreach ((var child, var _) in device.ChildDevices)
             {
@@ -784,7 +781,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         }
 
         // Check to see if the device has a valid existing master
-        if (!device.IsCollectionMaster &&
+        if (!device.IsCollectionMaster(uid) &&
             device.CollectionMaster.IsValid() &&
             TryComp<NodeContainerComponent>(device.CollectionMaster, out var masterNodeContainer) &&
             DevicesHaveMatchingNodes(nodeContainer, masterNodeContainer))
@@ -975,7 +972,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
             if (entDevice.IsCollectionMasterOrChild)
             {
-                if (!entDevice.IsCollectionMaster)
+                if (!entDevice.IsCollectionMaster(ent))
                 {
                     if (!TerminatingOrDeleted(entDevice.CollectionMaster)) // Goob - Fix (deleted collection master)
                         metaData.CollectionMaster = GetNetEntity(entDevice.CollectionMaster);

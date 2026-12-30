@@ -106,8 +106,7 @@
       highPressureMultiplier: 0.07
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.01
-      coolingCoefficient: 0.01
+      coefficient: 0.01
     - type: IdentityBlocker
     - type: IngestionBlocker
       blockSmokeIngestion: True
@@ -171,8 +170,7 @@
       highPressureMultiplier: 0.04
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.01
-      coolingCoefficient: 0.01
+      coefficient: 0.01
 
 - type: entity
   parent: [ ClothingModsuitGauntletsStandard, BaseSyndicateContraband ]
@@ -336,8 +334,7 @@
       highPressureMultiplier: 0.07
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.001
-      coolingCoefficient: 0.001
+      coefficient: 0.001
     - type: IdentityBlocker
     - type: IngestionBlocker
       blockSmokeIngestion: True
@@ -401,8 +398,7 @@
       highPressureMultiplier: 0.015
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.001
-      coolingCoefficient: 0.001
+      coefficient: 0.001
 
 - type: entity
   parent: [ ClothingModsuitGauntletsStandard, BaseSyndicateContraband ]

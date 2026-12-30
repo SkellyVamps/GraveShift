@@ -25,7 +25,7 @@ using Content.Server.Mind;
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
 using Content.Server.Speech;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Server.Stunnable;
 using Content.Server.Temperature.Components;
 using Content.Server.Zombies;
@@ -46,7 +46,6 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Speech;
-using Content.Shared.Speech.Components;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Zombies;
 using Robust.Server.Containers;
@@ -79,7 +78,7 @@ public sealed partial class DevilSystem : EntitySystem
     [Dependency] private CondemnedSystem _condemned = default!;
     [Dependency] private MobStateSystem _state = default!;
     [Dependency] private JitteringSystem _jittering = default!;
-    [Dependency] private BodySystem _body = default!;
+    [Dependency] private ServerSurgicalBodySystem _body = default!;
     [Dependency] private ContainerSystem _container = default!;
 
     private static readonly Regex WhitespaceAndNonWordRegex = new(@"[\s\W]+", RegexOptions.Compiled);
@@ -106,8 +105,7 @@ public sealed partial class DevilSystem : EntitySystem
     {
         // Remove human components.
         RemComp<CombatModeComponent>(devil);
-        RemComp<HungerComponent>(devil);
-        RemComp<ThirstComponent>(devil);
+        RemComp<SatiationComponent>(devil); // Goob - Hunger/Thirst were merged into Satiation upstream (#34166)
         RemComp<TemperatureComponent>(devil);
         RemComp<TemperatureSpeedComponent>(devil);
         RemComp<CondemnedComponent>(devil);

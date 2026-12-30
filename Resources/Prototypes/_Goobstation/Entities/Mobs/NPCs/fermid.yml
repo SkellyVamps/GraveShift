@@ -3,13 +3,12 @@
 - type: entity
   name: fermid
   id: MobFermidBase
-  parent: [ SimpleSpaceMobBase, MobCombat ]
+  parent: [ InitialBodySpaceSpider, SimpleSpaceMobBase, MobCombat ] # GraveShift
   abstract: true
   description: Extremely hostile asteroid-dwelling bugs. Best to avoid them wherever possible.
   components:
   - type: VentCrawler # goobstation - Ventcrawl
   - type: Body # Shitmed Change
-    prototype: SpaceSpider
   - type: SurgeryTarget # Shitmed
   - type: UserInterface # Shitmed
     interfaces:
@@ -37,8 +36,17 @@
   - type: NpcFactionMember
     factions:
       - SimpleHostile
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
     - id: FoodMeatSpider
       amount: 2
   - type: Bloodstream
@@ -69,12 +77,9 @@
       types:
         Piercing: 3
         Poison: 3
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        reagents:
-        - ReagentId: SulfuricAcid
-          Quantity: 80
+    - SolutionMeleeFermid
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 2

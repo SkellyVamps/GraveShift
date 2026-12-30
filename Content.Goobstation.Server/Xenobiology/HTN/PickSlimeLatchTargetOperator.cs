@@ -17,12 +17,12 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 public sealed partial class PickSlimeLatchTargetOperator : HTNOperator
 {
     [Dependency] private IEntityManager _ent = default!;
-    private NpcFactionSystem _factions = default!;
-    private MobStateSystem _mobSystem = default!;
-    private GoobHungerSystem _hunger = default!;
-    private PathfindingSystem _pathfinding = default!;
-    private SlimeLatchSystem _latch = default!;
-    private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private NpcFactionSystem _factions = default!;
+    [Dependency] private MobStateSystem _mobSystem = default!;
+    [Dependency] private GoobHungerSystem _hunger = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
+    [Dependency] private SlimeLatchSystem _latch = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
     private EntityQuery<BeingLatchedComponent> _latchedQuery = default!;
     private EntityQuery<SlimeDamageOvertimeComponent> _dotQuery = default!;
@@ -44,15 +44,9 @@ public sealed partial class PickSlimeLatchTargetOperator : HTNOperator
     [DataField]
     public string PathfindKey = NPCBlackboard.PathfindKey;
 
-    public override void Initialize(IEntitySystemManager sysManager)
+    public override void Initialize(IDependencyCollection deps) // GraveShift - HTN operators use IDependencyCollection
     {
-        base.Initialize(sysManager);
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _mobSystem = sysManager.GetEntitySystem<MobStateSystem>();
-        _factions = sysManager.GetEntitySystem<NpcFactionSystem>();
-        _hunger = sysManager.GetEntitySystem<GoobHungerSystem>();
-        _latch = sysManager.GetEntitySystem<SlimeLatchSystem>();
-        _whitelist = sysManager.GetEntitySystem<EntityWhitelistSystem>();
+        base.Initialize(deps);
 
         _latchedQuery = _ent.GetEntityQuery<BeingLatchedComponent>();
         _dotQuery = _ent.GetEntityQuery<SlimeDamageOvertimeComponent>();
@@ -68,7 +62,7 @@ public sealed partial class PickSlimeLatchTargetOperator : HTNOperator
         if (!blackboard.TryGetValue<float>(RangeKey, out var range, _ent)
         || !_slimeQuery.TryComp(owner, out var slimeComp)
         || !_growthQuery.TryComp(owner, out var growthComp)
-        || growthComp.IsFirstStage && _hunger.IsHungerAboveState(owner, HungerThreshold.Peckish) // babies only latch when very hungry
+        || growthComp.IsFirstStage && _hunger.IsHungerAboveState(owner, "Peckish") // babies only latch when very hungry
         || _latch.IsLatched((owner, slimeComp)))
             return (false, null);
 

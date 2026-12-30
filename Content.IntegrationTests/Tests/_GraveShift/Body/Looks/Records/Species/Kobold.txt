@@ -1,0 +1,290 @@
+The looks of Kobold. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+DamageStateVisualLayers.Base: a picture and colour by chance
+outline: Mobs/Animals/Ancestors/kobold.rsi outline
+horns: a picture and colour by chance
+Handcuffs: empty
+ears: empty
+id: empty
+mask: empty
+head: empty
+Special: empty
+Head: Mobs/Animals/kobold.rsi head_m, #7F55AAFF
+Chest: Mobs/Animals/kobold.rsi chest_m, #7F55AAFF
+Groin: Mobs/Animals/kobold.rsi groin_m, #7F55AAFF
+Tail: Mobs/Animals/kobold.rsi tail, #7F55AAFF
+Eyes: Mobs/Animals/kobold.rsi eyes, #1EC864FF
+HeadTop: Mobs/Customization/reptilian_parts.rsi horns_short
+LArm: Mobs/Animals/kobold.rsi l_arm, #7F55AAFF
+RArm: Mobs/Animals/kobold.rsi r_arm, #7F55AAFF
+LHand: Mobs/Animals/kobold.rsi l_hand, #7F55AAFF
+RHand: Mobs/Animals/kobold.rsi r_hand, #7F55AAFF
+LLeg: Mobs/Animals/kobold.rsi l_leg, #7F55AAFF
+RLeg: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
+LFoot: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
+RFoot: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
+CreamPiedVisualLayer.Key: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Head: Mobs/Animals/kobold.rsi head_f, #7F55AAFF
+~ Chest: Mobs/Animals/kobold.rsi chest_f, #7F55AAFF
+~ Groin: Mobs/Animals/kobold.rsi groin_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over FireVisualLayers.Fire]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over jumpsuit-0]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over FireVisualLayers.Fire]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over jumpsuit-0]
+
+== marking LizardHornsArgali - kind HeadTop, over HeadTop, several pictures (compared with: Male, bare)
++ LizardHornsArgali-horns_argali_l: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_l, #AA1111FF [over HeadTop]
++ LizardHornsArgali-horns_argali_r: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_r, #11AA11FF [over LizardHornsArgali-horns_argali_l]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ LizardHornsArgali-horns_argali_l: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_l, #AA1111FF [over HeadTop]
++ LizardHornsArgali-horns_argali_r: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_r, #11AA11FF [over LizardHornsArgali-horns_argali_l]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+no difference
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-monkey [over FireVisualLayers.Fire]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ Tail: empty
+~ LLeg: empty
+~ RLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinKobold
+limb: Mobs/Animals/kobold.rsi groin_f, #7F55AAFF
+
+== severed with the groin: RightLegKobold
+limb: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootKobold
+limb: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegKobold
+limb: Mobs/Animals/kobold.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootKobold
+limb: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+~ HeadTop: empty
+
+== severed with the head: HeadKobold
+limb: Mobs/Animals/kobold.rsi head_f, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ Tail: empty
+~ LLeg: empty
+~ RLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+
+== severed with the groin: GroinKobold
+limb: Mobs/Animals/kobold.rsi groin_m, #7F55AAFF
+
+== severed with the groin: RightLegKobold
+limb: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootKobold
+limb: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegKobold
+limb: Mobs/Animals/kobold.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootKobold
+limb: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+~ Eyes: empty
+~ HeadTop: empty
+- LizardHornsArgali-horns_argali_l: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_l, #AA1111FF
+- LizardHornsArgali-horns_argali_r: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_r, #11AA11FF
+
+== severed with the head: HeadKobold
+limb: Mobs/Animals/kobold.rsi head_m, #7F55AAFF
+LizardHornsArgali-horns_argali_l: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_l, #AA1111FF
+LizardHornsArgali-horns_argali_r: _White/Mobs/Customization/reptilian_parts.rsi horns_argali_r, #11AA11FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+~ LHand: empty
+
+== severed with the left arm: LeftArmKobold
+limb: Mobs/Animals/kobold.rsi l_arm, #7F55AAFF
+
+== severed with the left arm: LeftHandKobold
+limb: Mobs/Animals/kobold.rsi l_hand, #7F55AAFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootKobold
+limb: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandKobold
+limb: Mobs/Animals/kobold.rsi l_hand, #7F55AAFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+
+== severed with the left leg: LeftLegKobold
+limb: Mobs/Animals/kobold.rsi l_leg, #7F55AAFF
+
+== severed with the left leg: LeftFootKobold
+limb: Mobs/Animals/kobold.rsi l_foot, #7F55AAFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+~ RHand: empty
+
+== severed with the right arm: RightArmKobold
+limb: Mobs/Animals/kobold.rsi r_arm, #7F55AAFF
+
+== severed with the right arm: RightHandKobold
+limb: Mobs/Animals/kobold.rsi r_hand, #7F55AAFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootKobold
+limb: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandKobold
+limb: Mobs/Animals/kobold.rsi r_hand, #7F55AAFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+~ RFoot: empty
+
+== severed with the right leg: RightLegKobold
+limb: Mobs/Animals/kobold.rsi r_leg, #7F55AAFF
+
+== severed with the right leg: RightFootKobold
+limb: Mobs/Animals/kobold.rsi r_foot, #7F55AAFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+- DamageStateVisualLayers.Base: a picture and colour by chance
+- horns: a picture and colour by chance
+- outline: Mobs/Animals/Ancestors/kobold.rsi outline
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
+no difference
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
+no difference
+
+== can't be worn or attached
+ClothingHandsGlovesColorBlack
+ClothingShoesColorBlack

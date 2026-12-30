@@ -1,0 +1,10 @@
+- files: ["empty.ogg", "empty_beep.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from tgstation, modified by Carrionamita"
+  source: "https://github.com/tgstation/tgstation/commit/436ba869ebcd0b60b63973fb7562f447ee655205/"
+
+# Goobstation - credit carried over from the removed sources.json (official deleted this sound, Goob still uses it)
+- files: ["lmg_empty.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/217aa33a41e891e144ceec710fbe1877df747adb/sound/weapons/empty.ogg"

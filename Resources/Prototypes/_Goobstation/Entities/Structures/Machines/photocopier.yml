@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   id: Photocopier
   name: photocopier
   description: Copies a painting onto a blank canvas of the same size. Insert both, then switch it on.

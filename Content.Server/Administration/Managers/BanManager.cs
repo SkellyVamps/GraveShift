@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._GraveShift.Connection; // GraveShift
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -28,19 +29,19 @@ namespace Content.Server.Administration.Managers;
 
 public sealed partial class BanManager : IBanManager, IPostInjectInit
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly ServerDbEntryManager _entryManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ILocalizationManager _localizationManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntitySystemManager _systems = default!;
-    [Dependency] private readonly ITaskManager _taskManager = default!;
-    [Dependency] private readonly UserDbDataManager _userDbData = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private ILocalizationManager _localizationManager = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private INetManager _netManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IEntitySystemManager _systems = default!;
+    [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private UserDbDataManager _userDbData = default!;
+    [Dependency] private AppealCodeManager _appealCodes = default!; // GraveShift
 
     private ISawmill _sawmill = default!;
 
@@ -123,11 +124,17 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     }
 
     #region Server Bans
+    // GraveShift: the work is done in CreateServerBanAsync, which also returns the ban.
     public async void CreateServerBan(CreateServerBanInfo banInfo)
+    {
+        await CreateServerBanAsync(banInfo);
+    }
+
+    public async Task<BanDef> CreateServerBanAsync(CreateServerBanInfo banInfo) // GraveShift
     {
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Server, null);
 
-        await _db.AddBanAsync(banDef);
+        var savedBan = await _db.AddBanAsync(banDef); // GraveShift
 
         if (_cfg.GetCVar(CCVars.ServerBanResetLastReadRules))
         {
@@ -172,6 +179,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         _chat.SendAdminAlert(logMessage);
 
         KickMatchingConnectedPlayers(banDef, "newly placed ban");
+        return savedBan; // GraveShift
     }
 
     private NoteSeverity GetSeverityForServerBan(CreateBanInfo banInfo, CVarDef<string> defaultCVar)
@@ -218,6 +226,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     private void KickForBanDef(ICommonSession player, BanDef def)
     {
         var message = def.FormatBanMessage(_cfg, _localizationManager);
+        message = _appealCodes.AddHint(message, player.AuthType); // GraveShift: how to appeal on Discord
         player.Channel.Disconnect(message);
     }
 
@@ -225,7 +234,13 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     #region Role Bans
 
+    // GraveShift: the work is done in CreateRoleBanAsync, which also returns the ban.
     public async void CreateRoleBan(CreateRoleBanInfo banInfo)
+    {
+        await CreateRoleBanAsync(banInfo);
+    }
+
+    public async Task<BanDef> CreateRoleBanAsync(CreateRoleBanInfo banInfo) // GraveShift
     {
         ImmutableArray<BanRoleDef> roleDefs =
         [
@@ -238,7 +253,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Role, roleDefs);
 
-        await AddRoleBan(banDef);
+        var savedBan = await AddRoleBan(banDef); // GraveShift
 
         var length = expires == null
             ? Loc.GetString("cmd-roleban-inf")
@@ -260,6 +275,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
             if (_playerManager.TryGetSessionById(userId, out var session))
                 SendRoleBans(session);
         }
+
+        return savedBan; // GraveShift
     }
 
     private async Task<(BanDef Ban, DateTimeOffset? Expires)> CreateBanDef(
@@ -279,7 +296,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         {
             roundIds = [..banInfo.RoundIds];
         }
-        else if (_systems.TryGetEntitySystem<GameTicker>(out var ticker) && ticker.RoundId != 0)
+        else if (_systems.TryGetEntitySystem<ServerGameTicker>(out var ticker) && ticker.RoundId != 0)
         {
             roundIds = [ticker.RoundId];
         }
@@ -347,7 +364,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         throw new ArgumentException($"Unknown prototype kind for role bans: {typeof(T)}");
     }
 
-    private async Task AddRoleBan(BanDef banDef)
+    private async Task<BanDef> AddRoleBan(BanDef banDef) // GraveShift: returns the ban with its number
     {
         banDef = await _db.AddBanAsync(banDef);
 
@@ -359,6 +376,8 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
                 cachedBans.Add(banDef);
             }
         }
+
+        return banDef; // GraveShift
     }
 
     public async Task<string> PardonRoleBan(int banId, NetUserId? unbanningAdmin, DateTimeOffset unbanTime)

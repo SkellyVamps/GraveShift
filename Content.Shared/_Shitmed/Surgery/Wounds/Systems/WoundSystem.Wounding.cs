@@ -25,8 +25,8 @@ public sealed partial class WoundSystem
     {
         SubscribeLocalEvent<WoundableComponent, ComponentInit>(OnWoundableInit);
         SubscribeLocalEvent<WoundableComponent, MapInitEvent>(OnWoundableMapInit);
-        SubscribeLocalEvent<WoundableComponent, EntInsertedIntoContainerMessage>(OnWoundableInserted);
-        SubscribeLocalEvent<WoundableComponent, EntRemovedFromContainerMessage>(OnWoundableRemoved);
+        // GraveShift: the body system links and unlinks the wounds of limbs itself
+        SubscribeLocalEvent<WoundComponent, ComponentStartup>(OnWoundStartup);
         SubscribeLocalEvent<WoundComponent, EntGotInsertedIntoContainerMessage>(OnWoundInserted);
         SubscribeLocalEvent<WoundComponent, EntGotRemovedFromContainerMessage>(OnWoundRemoved);
         SubscribeLocalEvent<WoundableComponent, AttemptEntityContentsGibEvent>(OnWoundableContentsGibAttempt);
@@ -65,6 +65,20 @@ public sealed partial class WoundSystem
         Dirty(uid, comp);
     }
 
+    // GraveShift: the limb of a wound isn't saved with the map. Without it a loaded wound logs an error at the next damage.
+    private void OnWoundStartup(Entity<WoundComponent> wound, ref ComponentStartup args)
+    {
+        if (_net.IsClient || wound.Comp.HoldingWoundable != EntityUid.Invalid)
+            return;
+
+        var parent = Transform(wound).ParentUid;
+        if (!TryComp(parent, out WoundableComponent? woundable) || woundable.Wounds?.Contains(wound) != true)
+            return;
+
+        wound.Comp.HoldingWoundable = parent;
+        Dirty(wound);
+    }
+
     private void OnWoundInserted(EntityUid uid, WoundComponent comp, EntGotInsertedIntoContainerMessage args)
     {
         if (comp.HoldingWoundable == EntityUid.Invalid)
@@ -101,31 +115,7 @@ public sealed partial class WoundSystem
 
         wound.HoldingWoundable = EntityUid.Invalid;
 
-        PredictedQueueDel(woundEntity);
-    }
-
-    private void OnWoundableInserted(EntityUid parentEntity, WoundableComponent parentWoundable, EntInsertedIntoContainerMessage args)
-    {
-        if (!TryComp<WoundableComponent>(args.Entity, out var childWoundable))
-            return;
-
-        InternalAddWoundableToParent(parentEntity, args.Entity, parentWoundable, childWoundable);
-
-        if (TryComp<BodyPartComponent>(parentEntity, out var bodyPart)
-            && bodyPart.Body is { } body)
-            _trauma.UpdateBodyBoneAlert(body);
-    }
-
-    private void OnWoundableRemoved(EntityUid parentEntity, WoundableComponent parentWoundable, EntRemovedFromContainerMessage args)
-    {
-        if (!TryComp<WoundableComponent>(args.Entity, out var childWoundable))
-            return;
-
-        InternalRemoveWoundableFromParent(parentEntity, args.Entity, parentWoundable, childWoundable);
-
-        if (TryComp<BodyPartComponent>(parentEntity, out var bodyPart)
-            && bodyPart.Body is { } body)
-            _trauma.UpdateBodyBoneAlert(body);
+        QueueDel(woundEntity);
     }
 
     private void OnWoundableContentsGibAttempt(EntityUid uid, WoundableComponent comp, ref AttemptEntityContentsGibEvent args)

@@ -7,14 +7,14 @@ namespace Content.Goobstation.Shared.Augments;
 public sealed class AugmentSystem : EntitySystem
 {
     private EntityQuery<InstalledAugmentsComponent> _installedQuery;
-    private EntityQuery<OrganComponent> _organQuery;
+    private EntityQuery<SurgicalOrganComponent> _organQuery;
 
     public override void Initialize()
     {
         base.Initialize();
 
         _installedQuery = GetEntityQuery<InstalledAugmentsComponent>();
-        _organQuery = GetEntityQuery<OrganComponent>();
+        _organQuery = GetEntityQuery<SurgicalOrganComponent>();
 
         SubscribeLocalEvent<AugmentComponent, OrganAddedToBodyEvent>(OnOrganOrganAddedToBody);
         SubscribeLocalEvent<AugmentComponent, OrganRemovedFromBodyEvent>(OnOrganOrganRemovedFromBody);
@@ -25,6 +25,7 @@ public sealed class AugmentSystem : EntitySystem
     {
         var installed = EnsureComp<InstalledAugmentsComponent>(args.Body);
         installed.InstalledAugments.Add(GetNetEntity(augment));
+        Dirty(args.Body, installed); // GraveShift
     }
 
     private void OnOrganOrganRemovedFromBody(Entity<AugmentComponent> augment, ref OrganRemovedFromBodyEvent args)
@@ -35,6 +36,8 @@ public sealed class AugmentSystem : EntitySystem
         installed.InstalledAugments.Remove(GetNetEntity(augment));
         if (installed.InstalledAugments.Count == 0)
             RemComp<InstalledAugmentsComponent>(args.OldBody);
+        else // GraveShift
+            Dirty(args.OldBody, installed);
     }
 
     private void OnAccessibleOverride(Entity<InstalledAugmentsComponent> ent, ref AccessibleOverrideEvent args)
@@ -71,8 +74,8 @@ public sealed class AugmentSystem : EntitySystem
     {
         foreach (var netEnt in ent.Comp.InstalledAugments)
         {
-            var aug = GetEntity(netEnt);
-            RaiseLocalEvent(aug, ref ev);
+            if (TryGetEntity(netEnt, out var aug)) // GraveShift - the client can get the list before the augment
+                RaiseLocalEvent(aug.Value, ref ev);
         }
     }
 

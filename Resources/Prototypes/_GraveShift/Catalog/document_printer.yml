@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: CrateGenericSteel
+  id: GraveShiftCrateServiceDocumentPrinter
+  name: document printer crate
+  description: A flat-packed document printer and a stack of paper to feed it. Signatures not included.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: GraveShiftDocumentPrinterFlatpack
+        - id: SheetPaper
+
+- type: cargoProduct
+  id: GraveShiftServiceDocumentPrinter
+  icon:
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: acquisition_form
+  product: GraveShiftCrateServiceDocumentPrinter
+  cost: 1500
+  category: cargoproduct-category-name-service
+  group: market

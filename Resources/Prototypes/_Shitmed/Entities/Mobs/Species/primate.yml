@@ -2,7 +2,7 @@
 
 - type: entity
   save: false
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyMonkey, BaseSpeciesDummy ] # GraveShift
   id: MobMonkeyDummy
   categories: [ HideSpawnMenu ]
   description: A dummy monkey meant to be used in character setup.
@@ -12,9 +12,8 @@
     state: full
   - type: Appearance
   - type: HumanoidAppearance
-    species: Monkey
   - type: Body
-    prototype: Monkey
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface
     interfaces:
@@ -23,7 +22,7 @@
 
 - type: entity
   save: false
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyKobold, BaseSpeciesDummy ] # GraveShift
   id: MobKoboldDummy
   categories: [ HideSpawnMenu ]
   description: A dummy kobold meant to be used in character setup.
@@ -33,9 +32,8 @@
     state: full
   - type: Appearance
   - type: HumanoidAppearance
-    species: Kobold
   - type: Body
-    prototype: Kobold
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: UserInterface
     interfaces:

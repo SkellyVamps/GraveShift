@@ -6,14 +6,12 @@
   id: SyringePax
   components:
   - type: Label
-    currentLabel: reagent-name-pax
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Pax
-          Quantity: 15
+    localizedLabel: reagent-name-pax
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Pax
+        Quantity: 15
 
 # Yes, yes we are.
 - type: entity
@@ -22,14 +20,12 @@
   id: SyringePoisonCentcomm
   components:
   - type: Label
-    currentLabel: reagent-name-amatoxin
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Amatoxin
-          Quantity: 15
+    localizedLabel: reagent-name-amatoxin
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Amatoxin
+        Quantity: 15
 
 - type: entity
   suffix: fent
@@ -39,14 +35,12 @@
   id: SyringePoisonFentUsed
   components:
   - type: Label
-    currentLabel: fentanyl
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Fentanyl
-          Quantity: 7
+    localizedLabel: graveshift-label-fentanyl
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Fentanyl
+        Quantity: 7
 
 - type: entity
   suffix: fent
@@ -56,14 +50,12 @@
   id: SyringePoisonFent
   components:
   - type: Label
-    currentLabel: fentanyl
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Fentanyl
-          Quantity: 15
+    localizedLabel: graveshift-label-fentanyl
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Fentanyl
+        Quantity: 15
 
 - type: entity
   parent: PrefilledSyringe
@@ -73,16 +65,14 @@
   suffix: lethal injection
   components:
   - type: Label
-    currentLabel: Lethal Injection
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Cyanide
-          Quantity: 10
-        - ReagentId: Amatoxin
-          Quantity: 5
+    localizedLabel: graveshift-label-lethal-injection
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Cyanide
+        Quantity: 10
+      - ReagentId: Amatoxin
+        Quantity: 5
 
 - type: entity
   name: pill
@@ -95,14 +85,13 @@
   - type: Sprite
     state: pill18
   - type: Label
-    currentLabel: tramadol 7.5u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Tramadol
-          Quantity: 7.5 # Half OD
+    localizedLabel: graveshift-label-tramadol-7-5u
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Tramadol
+        Quantity: 7.5 # Half OD
 
 - type: entity
   name: pill canister
@@ -111,11 +100,13 @@
   suffix: Tramadol 7.5u, 15
   components:
   - type: Label
-    currentLabel: tramadol 7.5u
-  - type: StorageFill
-    contents:
-    - id: PillTramadol
-      amount: 15
+    localizedLabel: graveshift-label-tramadol-7-5u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillTramadol
+          amount: 15
 
 - type: entity
   name: pill
@@ -128,14 +119,13 @@
   - type: Sprite
     state: pill19
   - type: Label
-    currentLabel: oxycodone 5u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Oxycodone
-          Quantity: 5
+    localizedLabel: graveshift-label-oxycodone-5u
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Oxycodone
+        Quantity: 5
 
 - type: entity
   name: pill canister
@@ -144,11 +134,13 @@
   suffix: Oxycodone 5u, 15
   components:
   - type: Label
-    currentLabel: oxycodone 5u
-  - type: StorageFill
-    contents:
-    - id: PillOxycodone
-      amount: 15
+    localizedLabel: graveshift-label-oxycodone-5u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillOxycodone
+          amount: 15
 
 - type: entity
   name: pill
@@ -161,14 +153,13 @@
   - type: Sprite
     state: pill1
   - type: Label
-    currentLabel: Ibuprofen 10u
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Ibuprofen
-          Quantity: 10
+    localizedLabel: graveshift-label-ibuprofen-10u
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Ibuprofen
+        Quantity: 10
 
 - type: entity
   name: pill canister
@@ -177,11 +168,13 @@
   suffix: Ibuprofen 10u, 15
   components:
   - type: Label
-    currentLabel: Ibuprofen 10u
-  - type: StorageFill
-    contents:
-    - id: PillIbuprofen
-      amount: 15
+    localizedLabel: graveshift-label-ibuprofen-10u
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillIbuprofen
+          amount: 15
 
 - type: entity
   parent: PrefilledSyringe
@@ -191,14 +184,12 @@
   suffix: Tramadol 15u
   components:
   - type: Label
-    currentLabel: Tramadol
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Tramadol
-          Quantity: 15
+    localizedLabel: graveshift-label-tramadol
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Tramadol
+        Quantity: 15
 
 - type: entity
   parent: PrefilledSyringe
@@ -208,14 +199,12 @@
   suffix: Oxycodone 15u
   components:
   - type: Label
-    currentLabel: Oxycodone
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Oxycodone
-          Quantity: 15
+    localizedLabel: graveshift-label-oxycodone
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Oxycodone
+        Quantity: 15
 
 - type: entity
   parent: PrefilledSyringe
@@ -225,14 +214,12 @@
   suffix: Ibuprofen 15u
   components:
   - type: Label
-    currentLabel: Ibuprofen
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Ibuprofen
-          Quantity: 15
+    localizedLabel: graveshift-label-ibuprofen
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Ibuprofen
+        Quantity: 15
 
 - type: entity
   parent: PrefilledSyringe
@@ -242,14 +229,12 @@
   suffix: heroin 15u
   components:
   - type: Label
-    currentLabel: Heroin
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Heroin
-          Quantity: 15
+    localizedLabel: graveshift-label-heroin
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Heroin
+        Quantity: 15
 
 - type: entity
   suffix: microplastics
@@ -258,11 +243,9 @@
   description: Humanity used to macrodose themselves with this. Now its just a medicine for vox.
   components:
   - type: Label
-    currentLabel: reagent-name-microplastics
-  - type: SolutionContainerManager
-    solutions:
-      injector:
-        maxVol: 15
-        reagents:
-        - ReagentId: Microplastics
-          Quantity: 15
+    localizedLabel: reagent-name-microplastics
+  - type: Solution # GraveShift - new solution format (BaseSyringe now uses the official injector solution)
+    solution:
+      reagents:
+      - ReagentId: Microplastics
+        Quantity: 15

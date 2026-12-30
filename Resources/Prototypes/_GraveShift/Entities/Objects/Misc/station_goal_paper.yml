@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: Paper
+  id: PaperStationGoal
+  name: station goal directive
+  description: A long-term project order from Central Command. The status strip along its footer keeps itself up to date.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationGoalPaper

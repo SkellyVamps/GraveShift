@@ -146,7 +146,7 @@
       multiplierOnExisting: 0.5
     - !type:Ignite
     - !type:AdjustTemperature
-      amount: 7500 # thermal energy, not temperature!
+      amount: 75000 # GraveShift - 10 times Goob's 7500, for official's heavier bodies. thermal energy, not temperature!
   - type: Construction
     graph: CrusherUpgradeLavaCrystalConstructionGraph
     node: crystal
@@ -172,7 +172,7 @@
   - type: WeaponUpgradeEffects
     effects:
     - !type:AdjustTemperature
-      amount: -7500 # thermal energy, not temperature! That's not that great actually, but it slows down the target after enough hits
+      amount: -75000 # GraveShift - 10 times Goob's -7500, for official's heavier bodies. thermal energy, not temperature! That's not that great actually, but it slows down the target after enough hits
   - type: Construction
     graph: CrusherUpgradeIceCrystalConstructionGraph
     node: crystal

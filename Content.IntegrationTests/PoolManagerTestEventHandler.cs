@@ -6,7 +6,9 @@ namespace Content.IntegrationTests;
 public sealed class PoolManagerTestEventHandler
 {
     // This value is completely arbitrary.
-    private static TimeSpan MaximumTotalTestingTimeLimit => TimeSpan.FromMinutes(20);
+    // GraveShift - same 20 minute default; slower machines can raise it with GRAVESHIFT_TEST_TIME_LIMIT_MINUTES.
+    private static TimeSpan MaximumTotalTestingTimeLimit => TimeSpan.FromMinutes(
+        int.TryParse(Environment.GetEnvironmentVariable("GRAVESHIFT_TEST_TIME_LIMIT_MINUTES"), out var minutes) && minutes > 0 ? minutes : 20);
     private static TimeSpan HardStopTimeLimit => MaximumTotalTestingTimeLimit.Add(TimeSpan.FromMinutes(1));
 
     [OneTimeSetUp]
@@ -27,6 +29,8 @@ public sealed class PoolManagerTestEventHandler
             var deathReport = PoolManager.DeathReport();
             Environment.FailFast($"Tests took way too ;\n Death Report:\n{deathReport}");
         });
+
+        Assert.That(StartupErrorsTest.IsMinimalStartupSmokeFailed, Is.False);
     }
 
     [OneTimeTearDown]

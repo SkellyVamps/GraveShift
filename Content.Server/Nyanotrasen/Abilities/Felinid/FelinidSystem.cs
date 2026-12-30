@@ -2,8 +2,7 @@
 
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
-using Content.Shared.Audio;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Throwing;
 using Content.Shared.Item;
 using Content.Shared.Inventory;
@@ -11,12 +10,14 @@ using Content.Shared.Hands;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Nutrition.Prototypes;
 using Content.Server.Body.Components;
-using Content.Server.Chemistry.Containers.EntitySystems;
+using Content.Server.Chemistry.EntitySystems;
 using Content.Server.Medical;
 using Content.Server.Nutrition.Components;
 using Content.Server.Popups;
 using Content.Shared.Body.Components;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Prototypes;
@@ -29,20 +30,20 @@ public sealed partial class FelinidSystem : EntitySystem
 {
 
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly HungerSystem _hungerSystem = default!;
+    [Dependency] private readonly SatiationSystem _satiationSystem = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
+    private static readonly SatiationValue OverfedAbove = "Okay"; // Goob - above Okay is Overfed
     [Dependency] private readonly VomitSystem _vomitSystem = default!;
     [Dependency] private readonly SolutionContainerSystem _solutionSystem = default!;
     [Dependency] private readonly IRobustRandom _robustRandom = default!;
     [Dependency] private readonly PopupSystem _popupSystem = default!;
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedChargesSystem _sharedChargesSystem = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<FelinidComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<FelinidComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FelinidComponent, HairballActionEvent>(OnHairball);
         SubscribeLocalEvent<FelinidComponent, EatMouseActionEvent>(OnEatMouse);
         SubscribeLocalEvent<FelinidComponent, DidEquipHandEvent>(OnEquipped);
@@ -62,19 +63,20 @@ public sealed partial class FelinidSystem : EntitySystem
         }
         RemQueue.Clear();
 
-        foreach (var (hairballComp, catComp) in EntityQuery<CoughingUpHairballComponent, FelinidComponent>())
+        var query = EntityQueryEnumerator<CoughingUpHairballComponent, FelinidComponent>();
+        while (query.MoveNext(out var uid, out var hairballComp, out var catComp))
         {
             hairballComp.Accumulator += frameTime;
             if (hairballComp.Accumulator < hairballComp.CoughUpTime.TotalSeconds)
                 continue;
 
             hairballComp.Accumulator = 0;
-            SpawnHairball(hairballComp.Owner, catComp);
-            RemQueue.Enqueue(hairballComp.Owner);
+            SpawnHairball(uid, catComp);
+            RemQueue.Enqueue(uid);
         }
     }
 
-    private void OnInit(EntityUid uid, FelinidComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, FelinidComponent component, MapInitEvent args)
     {
         if (component.HairballAction != null)
             return;
@@ -107,7 +109,7 @@ public sealed partial class FelinidSystem : EntitySystem
     private void OnHairball(EntityUid uid, FelinidComponent component, HairballActionEvent args)
     {
         if (_inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-        EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+        TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
         blocker.Enabled)
         {
             _popupSystem.PopupEntity(Loc.GetString("hairball-mask", ("mask", maskUid)), uid, uid);
@@ -115,7 +117,7 @@ public sealed partial class FelinidSystem : EntitySystem
         }
 
         _popupSystem.PopupEntity(Loc.GetString("hairball-cough", ("name", Identity.Entity(uid, EntityManager))), uid);
-        _audio.PlayPvs("/Audio/Nyanotrasen/Effects/Species/hairball.ogg", uid, AudioHelpers.WithVariation(0.15f));
+        _audio.PlayPvs(new ResolvedPathSpecifier("/Audio/Nyanotrasen/Effects/Species/hairball.ogg"), uid, AudioParams.Default.WithVariation(0.15f));
 
         EnsureComp<CoughingUpHairballComponent>(uid);
         args.Handled = true;
@@ -126,17 +128,17 @@ public sealed partial class FelinidSystem : EntitySystem
         if (component.EatActionTarget == null)
             return;
 
-        if (!TryComp<HungerComponent>(uid, out var hunger))
+        if (!TryComp<SatiationComponent>(uid, out var hunger) || !hunger.Has(SatiationSystem.Hunger))
             return;
 
-        if (hunger.CurrentThreshold == Shared.Nutrition.Components.HungerThreshold.Overfed)
+        if (_satiationSystem.IsValueInRange((uid, hunger), SatiationSystem.Hunger, above: OverfedAbove)) // i.e. Overfed
         {
             _popupSystem.PopupEntity(Loc.GetString("ingestion-other-cannot-ingest-any-more"), uid, uid, Shared.Popups.PopupType.SmallCaution);
             return;
         }
 
         if (_inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-        EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+        TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
         blocker.Enabled)
         {
             _popupSystem.PopupEntity(Loc.GetString("hairball-mask", ("mask", maskUid)), uid, uid, Shared.Popups.PopupType.SmallCaution);
@@ -151,9 +153,9 @@ public sealed partial class FelinidSystem : EntitySystem
         Del(component.EatActionTarget.Value);
         component.EatActionTarget = null;
 
-        _audio.PlayPvs("/Audio/_DV/Items/eatfood.ogg", uid, AudioHelpers.WithVariation(0.15f));
+        _audio.PlayPvs(new ResolvedPathSpecifier("/Audio/_DV/Items/eatfood.ogg"), uid, AudioParams.Default.WithVariation(0.15f));
 
-        _hungerSystem.ModifyHunger(uid, 50f, hunger);
+        _satiationSystem.ModifyValue((uid, hunger), SatiationSystem.Hunger, 50f);
 
         if (component.EatAction != null)
             _actionsSystem.RemoveAction(uid, component.EatAction.Value);
@@ -161,7 +163,7 @@ public sealed partial class FelinidSystem : EntitySystem
 
     private void SpawnHairball(EntityUid uid, FelinidComponent component)
     {
-        var hairball = EntityManager.SpawnEntity(component.HairballPrototype, Transform(uid).Coordinates);
+        var hairball = SpawnAttachedTo(component.HairballPrototype, Transform(uid).Coordinates);
         var hairballComp = Comp<HairballComponent>(hairball);
 
         if (TryComp<BloodstreamComponent>(uid, out var bloodstream) && bloodstream.BloodSolution.HasValue)
@@ -176,7 +178,7 @@ public sealed partial class FelinidSystem : EntitySystem
     }
     private void OnHairballHit(EntityUid uid, HairballComponent component, ThrowDoHitEvent args)
     {
-        if (HasComp<FelinidComponent>(args.Target) || !HasComp<StatusEffectsComponent>(args.Target))
+        if (HasComp<FelinidComponent>(args.Target) || !HasComp<StatusEffectReceiverComponent>(args.Target))
             return;
         if (_robustRandom.Prob(0.2f))
             _vomitSystem.Vomit(args.Target);
@@ -184,7 +186,7 @@ public sealed partial class FelinidSystem : EntitySystem
 
     private void OnHairballPickupAttempt(EntityUid uid, HairballComponent component, GettingPickedUpAttemptEvent args)
     {
-        if (HasComp<FelinidComponent>(args.User) || !HasComp<StatusEffectsComponent>(args.User))
+        if (HasComp<FelinidComponent>(args.User) || !HasComp<StatusEffectReceiverComponent>(args.User))
             return;
 
         if (_robustRandom.Prob(0.2f))

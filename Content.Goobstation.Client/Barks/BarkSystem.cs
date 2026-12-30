@@ -47,10 +47,12 @@ public sealed partial class BarkSystem : EntitySystem
     private void OnPlayBark(PlayBarkEvent ev)
     {
         var sourceEntity = GetEntity(ev.SourceUid);
+        // GraveShift start - the bark the server names, which is not the speaker's own while they are disguised
         if (!TryComp<SpeechSynthesisComponent>(sourceEntity, out var comp)
-            || comp.VoicePrototypeId is null
-            || !_prototypeManager.TryIndex<BarkPrototype>(comp.VoicePrototypeId, out var proto))
+            || (ev.Voice ?? comp.VoicePrototypeId?.Id) is not { } voice
+            || !_prototypeManager.TryIndex<BarkPrototype>(voice, out var proto))
             return;
+        // GraveShift end
 
         PlayBark(sourceEntity, ev.Message, ev.Whisper, proto);
     }

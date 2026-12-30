@@ -121,7 +121,7 @@
       children:
       - id: CrateEmergencyInflatablewall
       - id: CrateEmergencyInflatablewall
-      - id: CrateEmergencyInternalsLarge
+      - id: CrateEmergencyEVA
       - id: CrateEmergencyO2Kit
 
 - type: entity
@@ -156,9 +156,9 @@
       Mess: -150
   - type: GameDirectorRequiresStaff
     departments:
-    - Civilian
+    - Service # GraveShift - official split Service out of Civilian (#45511)
   - type: DepartmentDropPodRule
-    department: Civilian
+    department: Service # GraveShift - official split Service out of Civilian (#45511)
     targetJobs:
     - Janitor
     channel: Service
@@ -166,8 +166,8 @@
     supplies: department-drop-pod-supplies-janitorial
     contents: !type:AllSelector
       children:
-      - id: CrateServiceJanitorialSupplies
-      - id: CrateServiceReplacementLights
+      - id: CrateJanitorialSupplies
+      - id: CrateJanitorialReplacementLights
 
 - type: entity
   parent: BaseDepartmentDropPod
@@ -179,9 +179,9 @@
       Thirst: -100
   - type: GameDirectorRequiresStaff
     departments:
-    - Civilian
+    - Service # GraveShift - official split Service out of Civilian (#45511)
   - type: DepartmentDropPodRule
-    department: Civilian
+    department: Service # GraveShift - official split Service out of Civilian (#45511)
     targetJobs:
     - Chef
     - Bartender
@@ -192,7 +192,7 @@
       children:
       - id: CrateFoodPizza
       - id: CrateFoodSoftdrinks
-      - id: CrateFoodBarSupply
+      - id: CrateServiceBarSupply
 
 - type: entity
   parent: BaseGameRule

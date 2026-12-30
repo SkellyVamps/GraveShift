@@ -1,0 +1,445 @@
+The looks of Harpy. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _DV/Mobs/Species/Harpy/parts.rsi groin_m, #99633DFF
+Chest: _DV/Mobs/Species/Harpy/parts.rsi chest_m, #99633DFF
+HarpyChestDefault-upper: _DV/Mobs/Customization/Harpy/harpy_chest.rsi upper, #964B00FF
+HarpyChestDefault-lower: _DV/Mobs/Customization/Harpy/harpy_chest.rsi lower, #964B00FF
+Head: _DV/Mobs/Species/Harpy/parts.rsi head_m, #99633DFF
+HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #964B00FF
+Snout: empty
+Eyes: Mobs/Customization/eyes.rsi eyes, #1EC864FF
+LArm: _DV/Mobs/Species/Harpy/parts.rsi l_arm, #99633DFF
+RLeg: _DV/Mobs/Species/Harpy/parts.rsi r_leg, #99633DFF
+LLeg: _DV/Mobs/Species/Harpy/parts.rsi l_leg, #99633DFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+underpants: empty
+undershirt: empty
+socks: empty
+jumpsuit: empty
+LFoot: _DV/Mobs/Species/Harpy/parts.rsi l_foot, #99633DFF
+RFoot: _DV/Mobs/Species/Harpy/parts.rsi r_foot, #99633DFF
+LHand: _DV/Mobs/Species/Harpy/parts.rsi l_hand, #99633DFF
+RHand: _DV/Mobs/Species/Harpy/parts.rsi r_hand, #99633DFF
+Handcuffs: empty
+id: empty
+gloves: empty
+ears: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+neck: empty
+back: empty
+TailOversuit: empty
+Face: empty
+FacialHair: empty
+HeadSide: empty
+Tail: empty
+HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #964B00FF
+pocket1: empty
+pocket2: empty
+clownedon: empty
+RArm: _DV/Mobs/Species/Harpy/parts.rsi r_arm, #99633DFF
+HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #964B00FF
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+head: empty
+singingLayer: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _DV/Mobs/Species/Harpy/parts.rsi groin_f, #99633DFF
+~ Chest: _DV/Mobs/Species/Harpy/parts.rsi chest_f, #99633DFF
+~ Head: _DV/Mobs/Species/Harpy/parts.rsi head_f, #99633DFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: _DV/Mobs/Species/Harpy/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: _DV/Mobs/Species/Harpy/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
+~ HarpyChestDefault-upper: _DV/Mobs/Customization/Harpy/harpy_chest.rsi upper, #C8641EFF
+~ HarpyChestDefault-lower: _DV/Mobs/Customization/Harpy/harpy_chest.rsi lower, #C8641EFF
+~ HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #C8641EFF
+~ HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #C8641EFF
+~ HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #C8641EFF
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking ArfelharpyTopWingsBubber - kind Tail, over Tail (compared with: Male, bare)
+- HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #964B00FF
++ ArfelharpyTopWingsBubber-m_wings_arfelharpy_top_front: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_arfelharpy_top_front, #AA1111FF [over Tail]
+
+== marking BonemaskBeak - kind Snout, over Head (compared with: Male, bare)
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over HarpyEarsDefault-harpy_ears_default]
+
+== marking EarsHawk - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #964B00FF
++ EarsHawk-m_ears_hawk_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_FRONT_primary, #AA1111FF [over HeadTop]
++ EarsHawk-m_ears_hawk_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_ADJ_primary, #AA1111FF [over EarsHawk-m_ears_hawk_FRONT_primary]
+
+== marking GauzeBlindfold - kind Overlay, over Eyes (compared with: Male, bare)
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over Eyes]
+
+== marking HarpyChestDefault - kind Chest, over Chest, several pictures (compared with: Male, bare)
+~ HarpyChestDefault-upper: _DV/Mobs/Customization/Harpy/harpy_chest.rsi upper, #AA1111FF
+~ HarpyChestDefault-lower: _DV/Mobs/Customization/Harpy/harpy_chest.rsi lower, #11AA11FF
+
+== marking HarpyColorableAsymagicalZetawing - kind Wings, over RArm, several pictures (compared with: Male, bare)
++ HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer1, #AA1111FF [over HarpyWingDefaultHuescale-huescale_harpy]
++ HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer2: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer2, #11AA11FF [over HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1]
+
+== marking HarpyFeetDefault - kind Legs, over RFoot, several pictures (compared with: Male, bare)
++ HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF [over RFoot]
++ HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF [over HarpyFeetDefault-feet]
+
+== marking HarpyLegsDefault - kind Legs, over LLeg (compared with: Male, bare)
++ HarpyLegsDefault-thighs: _DV/Mobs/Customization/Harpy/harpy_legs.rsi thighs, #AA1111FF [over LLeg]
+
+== marking HumanFacialHair3oclock - kind FacialHair, over FacialHair (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
+
+== marking PointyEarsLarge - forced colours, kind HeadSide, over HeadSide (compared with: Male, bare)
++ PointyEarsLarge-pointy_ears_large: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_large, #99633DFF [over HeadSide]
+
+== marking SnoutBigBeak - kind Snout, over Snout (compared with: Male, bare)
++ SnoutBigBeak-snout_bigbeak_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bigbeak_primary, #AA1111FF [over Snout]
+
+== marking TattooEyeLeftGlowy - kind Head, over Eyes, shader unshaded (compared with: Male, bare)
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
+
+== marking UndershirtBinder - kind UndergarmentTop, over UndergarmentTop (compared with: Male, bare)
++ UndershirtBinder-binder: Mobs/Customization/undershirt.rsi binder, #AA1111FF [over UndergarmentTop]
+
+== marking UnderwearBriefs - kind UndergarmentBottom, over UndergarmentBottom (compared with: Male, bare)
++ UnderwearBriefs-briefs: Mobs/Customization/underwear.rsi briefs, #AA1111FF [over UndergarmentBottom]
+
+== marking WFMeridianMarkingCorvidRLeg - kind RightLeg, over RLeg (compared with: Male, bare)
++ WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF [over RLeg]
+
+== marking WFMeridianMarkingHarpyClawsLFoot - kind LeftFoot, over LFoot (compared with: Male, bare)
++ WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF [over LFoot]
+
+== dressed up: one marking of each category (compared with: Male, bare)
+~ HarpyChestDefault-upper: _DV/Mobs/Customization/Harpy/harpy_chest.rsi upper, #AA1111FF
+~ HarpyChestDefault-lower: _DV/Mobs/Customization/Harpy/harpy_chest.rsi lower, #11AA11FF
+- HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #964B00FF
++ BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF [over Head]
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
++ GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF [over TattooEyeLeftGlowy-tattoo_eye_l]
++ WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF [over RLeg]
++ UnderwearBriefs-briefs: Mobs/Customization/underwear.rsi briefs, #AA1111FF [over UndergarmentBottom]
++ UndershirtBinder-binder: Mobs/Customization/undershirt.rsi binder, #AA1111FF [over UndergarmentTop]
++ WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF [over LFoot]
++ HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF [over RFoot]
++ HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF [over HarpyFeetDefault-feet]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
++ PointyEarsLarge-pointy_ears_large: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_large, #99633DFF [over HeadSide]
+- HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #964B00FF
++ ArfelharpyTopWingsBubber-m_wings_arfelharpy_top_front: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_arfelharpy_top_front, #AA1111FF [over Tail]
+~ HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #C8641EFF
++ HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer1, #AA1111FF [over HarpyWingDefaultHuescale-huescale_harpy]
++ HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer2: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer2, #11AA11FF [over HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
++ EarsHawk-m_ears_hawk_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_FRONT_primary, #AA1111FF [over HeadTop]
++ EarsHawk-m_ears_hawk_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_ADJ_primary, #AA1111FF [over EarsHawk-m_ears_hawk_FRONT_primary]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- GauzeBlindfold-gauze_blindfold: Mobs/Customization/gauze.rsi gauze_blindfold, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-harpy [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #964B00FF
+
+== severed with the groin: GroinHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi groin_f, #99633DFF
+HarpyTailPhoenix-phoenix_tail: _DV/Mobs/Customization/Harpy/harpy_tails.rsi phoenix_tail, #964B00FF
+
+== severed with the groin: RightLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_leg, #99633DFF
+
+== severed with the groin: RightFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_foot, #99633DFF
+
+== severed with the groin: LeftLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_leg, #99633DFF
+
+== severed with the groin: LeftFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_foot, #99633DFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+- HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #964B00FF
+~ Eyes: empty
+
+== severed with the head: HeadHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi head_f, #99633DFF
+HarpyEarsDefault-harpy_ears_default: _DV/Mobs/Customization/Harpy/harpy_ears.rsi harpy_ears_default, #964B00FF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF
+~ LLeg: empty
+~ LFoot: empty
+- WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+~ RFoot: empty
+- HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+- HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+- ArfelharpyTopWingsBubber-m_wings_arfelharpy_top_front: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_arfelharpy_top_front, #AA1111FF
+
+== severed with the groin: GroinHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi groin_m, #99633DFF
+ArfelharpyTopWingsBubber-m_wings_arfelharpy_top_front: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_arfelharpy_top_front, #AA1111FF
+
+== severed with the groin: RightLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_leg, #99633DFF
+WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF
+
+== severed with the groin: RightFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_foot, #99633DFF
+HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== severed with the groin: LeftLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_leg, #99633DFF
+
+== severed with the groin: LeftFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_foot, #99633DFF
+WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+~ Eyes: empty
+- TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- PointyEarsLarge-pointy_ears_large: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_large, #99633DFF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- EarsHawk-m_ears_hawk_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_FRONT_primary, #AA1111FF
+- EarsHawk-m_ears_hawk_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_ADJ_primary, #AA1111FF
+
+== severed with the head: HeadHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi head_m, #99633DFF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+BonemaskBeak-beakBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi beakBonemask-marking-head, #AA1111FF
+EarsHawk-m_ears_hawk_ADJ_primary: colours not compared
+EarsHawk-m_ears_hawk_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_hawk_FRONT_primary, #AA1111FF
+HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+PointyEarsLarge-pointy_ears_large: _EinsteinEngines/Mobs/Customization/pointy_ears.rsi pointy_ears_large, #99633DFF
+TattooEyeLeftGlowy-tattoo_eye_l: colours not compared
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+~ LHand: empty
+
+== severed with the left arm: LeftArmHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_arm, #99633DFF
+
+== severed with the left arm: LeftHandHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_hand, #99633DFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== severed with the left foot: LeftFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_foot, #99633DFF
+WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_hand, #99633DFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+- WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== severed with the left leg: LeftLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_leg, #99633DFF
+
+== severed with the left leg: LeftFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi l_foot, #99633DFF
+WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+~ RArm: empty
+- HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #C8641EFF
+- HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer1, #AA1111FF
+- HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer2: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer2, #11AA11FF
+
+== severed with the right arm: RightArmHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_arm, #99633DFF
+HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer1, #AA1111FF
+HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer2: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer2, #11AA11FF
+HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #C8641EFF
+
+== severed with the right arm: RightHandHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_hand, #99633DFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+- HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== severed with the right foot: RightFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_foot, #99633DFF
+HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_hand, #99633DFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF
+~ RFoot: empty
+- HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+- HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== severed with the right leg: RightLegHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_leg, #99633DFF
+WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF
+
+== severed with the right leg: RightFootHarpy
+limb: _DV/Mobs/Species/Harpy/parts.rsi r_foot, #99633DFF
+HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- WFMeridianMarkingHarpyClawsLFoot-harpy_claws_l_foot: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi harpy_claws_l_foot, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- HarpyWingDefaultHuescale-huescale_harpy: _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi huescale_harpy, #C8641EFF
+- HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer1: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer1, #AA1111FF
+- HarpyColorableAsymagicalZetawing-asymagical_c_zetawing_layer2: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi asymagical_c_zetawing_layer2, #11AA11FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- WFMeridianMarkingCorvidRLeg-corvid_r_leg: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi corvid_r_leg, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- HarpyFeetDefault-feet: _DV/Mobs/Customization/Harpy/harpy_legs.rsi feet, #AA1111FF
+- HarpyFeetDefault-talons: _DV/Mobs/Customization/Harpy/harpy_legs.rsi talons, #11AA11FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.8 x 0.8 (hitbox 0.28, zoom 1), usual 0.8 x 0.8 (hitbox 0.28, zoom 1), largest 1.2 x 1.2 (hitbox 0.42, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== can't be worn or attached
+ClothingShoesColorBlack

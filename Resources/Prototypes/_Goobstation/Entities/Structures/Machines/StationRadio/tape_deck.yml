@@ -1,7 +1,7 @@
 - type: entity
   id: TapeDeck
   name: tape deck
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   description: An old school tape deck, ready to play the newest podcast made by the crew.
   components:
   - type: Transform

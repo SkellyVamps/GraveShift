@@ -3,6 +3,7 @@
 - type: entity
   save: false
   parent:
+  - InitialBodyHuman # GraveShift
   - BaseMob
   - MobDamageable
   - MobPolymorphable
@@ -19,6 +20,7 @@
     - map: [ "enum.HumanoidVisualLayers.Head" ]
     - map: [ "enum.HumanoidVisualLayers.Snout" ]
     - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
     - map: [ "enum.HumanoidVisualLayers.RArm" ]
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
@@ -63,6 +65,7 @@
       sprite: "Effects/creampie.rsi"
       state: "creampie_human"
       visible: false
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # GraveShift
 #  - type: DamageVisuals
 #    thresholds: [ 10, 20, 30, 50, 70, 100 ]
 #    targetLayers:
@@ -87,11 +90,11 @@
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5
   - type: HasJobIcons # Goobstation
+  - type: JobStatus # GraveShift - upstream job icons now come from JobStatus (#37038)
   - type: RotationVisuals
     defaultRotation: 90
     horizontalRotation: 90
   - type: HumanoidAppearance
-    species: Human
   - type: Wagging # Goob
   - type: TypingIndicator
   - type: SlowOnDamage
@@ -130,22 +133,14 @@
       methods: [Touch]
       effects:
       - !type:WashCreamPie
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Electrocution
-    - RatvarianLanguage
-    - PressureImmunity
-    - Muted
-    - TemporaryBlindness
-    - Pacified
-    - Flashed
-    - RadiationProtection
-    - Vulgarity # Goobstation - add Profanol
-    - Brainrotted # Goobstation - skibidi rizz ohio update
-    - Adrenaline
-    - Dementia # Goobstation - Amnestic spray!
+    - GraveShiftStatusEffectElectrocution
+    - GraveShiftStatusEffectPacified
+    - GraveShiftStatusEffectVulgarity # Goobstation - add Profanol
+    - GraveShiftStatusEffectDementia # Goobstation - Amnestic spray!
   - type: Body
-    prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Identity
   - type: IdExaminable
@@ -277,6 +272,7 @@
         Blunt: 0.50 #per second, scales with pressure and other constants.
         Heat: 0.1
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
+    intervalHaltOnDamageTaken: 5s # GraveShift - as official
     splitBehavior: SplitEnsureAllDamagedAndOrganic # Goob
     allowedStates:
      - Alive
@@ -289,9 +285,7 @@
   - type: Fingerprint
   - type: Blindable
   # Other
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
@@ -316,7 +310,6 @@
     thermalRegulationTemperatureThreshold: 2
   - type: Perishable
   - type: Butcherable
-    butcheringType: Spike # TODO human.
     spawned:
       - id: FoodMeat
         amount: 5
@@ -351,7 +344,7 @@
 - type: entity
   save: false
   id: BaseSpeciesDummy
-  parent: InventoryBase
+  parent: [ InitialBodyHuman, InventoryBase ] # GraveShift
   abstract: true
   components:
   - type: Hands
@@ -394,6 +387,7 @@
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # GraveShift
     - map: [ "belt" ] #Goobedit - Belts over outerwear
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.TailOversuit" ]
@@ -409,11 +403,12 @@
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # GraveShift
+    - map: [ "enum.HumanoidVisualLayers.Wings" ] # GraveShift
   - type: Appearance
   - type: HumanoidAppearance
-    species: Human
   - type: Body
-    prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Absorbable # Goobstation - changelings
   - type: UserInterface

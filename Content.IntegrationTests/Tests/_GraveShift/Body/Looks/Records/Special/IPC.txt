@@ -1,0 +1,23 @@
+What changes in the looks of a dressed up IPC. LooksRecord says how to renew this file.
+Only what is seen. The usual look is in the file of the species.
+
+== hulk with laser eyes
++ whole sprite: scale 1.25 x 1.25 [over unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear]
+
+== limbs with a colour and a shader of their own, as a second skin gives
+no difference
+
+== another colour of skin and eyes
+no difference
+
+== zombie
+has no blood, was not tried
+
+== clone
+can't be cloned
+
+== limbs without that colour and shader again
+no difference
+
+== no hulk any more, an own tail and horns were not looked at
+no difference

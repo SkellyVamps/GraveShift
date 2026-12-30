@@ -21,7 +21,7 @@
     program: 52
   - type: SwappableInstrument
     instrumentList:
-      "Daw": { 0: 0 }
+      swappable-instrument-style-daw: { 0: 0 }
   - type: UserInterface
     interfaces:
       enum.InstrumentUiKey.Key:
@@ -175,12 +175,11 @@
 - type: entity
   save: false
   name: Urist McPositronic
-  parent: MobHumanDummy
+  parent: [ InitialBodyIPC, MobHumanDummy ] # GraveShift
   id: MobIPCDummy
   categories: [ HideSpawnMenu ] # Goobstation
   description: A dummy IPC meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: IPC
   - type: Inventory
     templateId: ipc

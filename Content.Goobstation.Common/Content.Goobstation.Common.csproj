@@ -10,6 +10,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <Import Project="../MSBuild/Content.props" />
 
     <ItemGroup>
+        <!-- Direct reference so that the patched version in Directory.Packages.props is used. -->
+        <PackageReference Include="YamlDotNet" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\Content.Common\Content.Common.csproj" />
         <ProjectReference Include="..\Content.ModuleManager\Content.ModuleManager.csproj" />
     </ItemGroup>

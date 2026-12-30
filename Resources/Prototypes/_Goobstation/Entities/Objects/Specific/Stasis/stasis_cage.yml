@@ -33,7 +33,7 @@
         - MachineLayer
   - type: EntityStorage
     capacity: 1
-    airtight: false
+    # GraveShift - it lets air through: it has no ContainerAir
     openOnMove: false
   - type: ResistLocker
   - type: PlaceableSurface

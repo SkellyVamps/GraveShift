@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# GraveShift: official's file with our own job lists.
+# Official's in-between parents and its AntagImmune blacklist are left out: only the antags that had it list it.
+
+# Jobs that can never be an antag of any kind.
+- type: antagSpecifier
+  abstract: true
+  id: BaseAntagSpecifier
+  jobBlacklist:
+  # Command
+  - Captain
+  - BlueshieldOfficer
+  - NanotrasenCareerTrainer
+  - NanotrasenRepresentative
+  # Security
+  - Brigmedic
+  - Detective
+  - SecurityCadet
+  - SecurityClown
+  - SecurityOfficer
+  - Warden
+  # Silicons
+  - Borg
+  - StationAi
+  # Learner roles
+  - MedicalIntern
+  - ResearchAssistant
+  - TechnicalAssistant
+  - Visitor
+  # Central Command and visitors from outside the station
+  - CBURN
+  - CentralCommandOfficial
+  - Conquest
+  - DeathSquad
+  - Diplomat
+  - ERTChaplain
+  - ERTEngineer
+  - ERTJanitor
+  - ERTLeader
+  - ERTMedical
+  - ERTSecurity
+  - GovernmentMan
+  - HecuOperative
+  - Inspector
+  - NavyCaptain
+  - NavyOfficer
+  - NavyOfficerUndercover
+  - OuterCommander
+  - SpecialOperationsOfficer
+  # Other
+  - TramDriver
+
+# The parent of nearly every antag that players are picked for. The Corporate Agent and the gang leader use
+# BaseAntagSpecifier instead, since heads of staff can be one: all six of them and the Quartermaster.
+# Not abstract: code reads the list to know which jobs earn the bonus for never being an antag.
+- type: antagSpecifier
+  parent: BaseAntagSpecifier
+  id: RestrictedAntag
+  jobBlacklist:
+  - ChiefEngineer
+  - ChiefMedicalOfficer
+  - HeadOfPersonnel
+  - HeadOfSecurity
+  - Quartermaster
+  - ResearchDirector

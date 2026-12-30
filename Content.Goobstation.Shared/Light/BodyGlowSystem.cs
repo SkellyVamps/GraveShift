@@ -8,6 +8,7 @@ namespace Content.Goobstation.Shared.Light
     {
         [Dependency] private InventorySystem _inventory = default!;
         [Dependency] private SharedPointLightSystem _lights = default!;
+        [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
         public override void Initialize()
         {
@@ -52,8 +53,8 @@ namespace Content.Goobstation.Shared.Light
             var factor = Math.Clamp(1f - reduction, 0f, 1f);
             ent.Comp.Factor = factor;
 
-            if (TryComp<HumanoidAppearanceComponent>(ent, out var humanoid))
-                _lights.SetColor(ent, humanoid.SkinColor, light);
+            if (_humanoid.TryGetColors(ent, out var skin, out _)) // GraveShift
+                _lights.SetColor(ent, skin, light);
 
             if (factor <= 0f)
             {

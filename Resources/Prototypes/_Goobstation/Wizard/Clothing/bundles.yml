@@ -7,17 +7,19 @@
   components:
   - type: Tag
     tags: [] # ignore "WhitelistChameleon" tag
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterWizardClownReal
-      - id: ClothingHeadHatClownReal
-      - id: ClownPDA
-      - id: ClothingMaskClown
-      - id: ClothingShoesClown
-      - id: ClothingMaskSexyClown
-      - id: ClothingMaskClownBanana
-      - id: ClothingUniformJumpsuitClown
-      - id: ClothingShoesBling
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterWizardClownReal
+        - id: ClothingShoesClown
+        - id: ClothingUniformJumpsuitClown
+        - id: ClothingShoesBling
+        - id: ClothingHeadHatClownReal
+        - id: ClownPDA
+        - id: ClothingMaskClown
+        - id: ClothingMaskSexyClown
+        - id: ClothingMaskClownBanana
 
 - type: entity
   parent: ClothingBackpackMime
@@ -26,18 +28,20 @@
   components:
   - type: Tag
     tags: [] # ignore "WhitelistChameleon" tag
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterWizardMimeReal
-      - id: ClothingHeadHatMimeReal
-      - id: MimePDA
-      - id: ClothingBeltSuspendersBlack
-      - id: ClothingBeltSuspendersRed
-      - id: ClothingUniformJumpsuitMime
-      - id: ClothingMaskMime
-      - id: ClothingMaskSadMime
-      - id: ClothingMaskScaredMime
-      - id: ClothingMaskSexyMime
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterWizardMimeReal
+        - id: ClothingBeltSuspendersBlack
+        - id: ClothingBeltSuspendersRed
+        - id: ClothingUniformJumpsuitMime
+        - id: ClothingHeadHatMimeReal
+        - id: MimePDA
+        - id: ClothingMaskMime
+        - id: ClothingMaskSadMime
+        - id: ClothingMaskScaredMime
+        - id: ClothingMaskSexyMime
 
 - type: entity
   parent: ClothingBackpack
@@ -46,13 +50,15 @@
   components:
   - type: Tag
     tags: [] # ignore "WhitelistChameleon" tag
-  - type: StorageFill
-    contents:
-      - id: ClothingOuterOblivionEnforcer
-      - id: ClothingMaskGasOblivionEnforcer
-      - id: ClothingUniformJumpsuitColorWhite
-      - id: ClothingShoesColorWhite
-      - id: ClothingHandsGlovesColorYellow
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterOblivionEnforcer
+        - id: ClothingUniformJumpsuitColorWhite
+        - id: ClothingShoesColorWhite
+        - id: ClothingMaskGasOblivionEnforcer
+        - id: ClothingHandsGlovesColorYellow
 
 - type: entity
   parent: ToolboxMechanical
@@ -70,12 +76,14 @@
   id: ToolboxTiderFilled
   suffix: Wizard Tider Bundle
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingUniformJumpsuitAncient
-      - id: ClothingMaskGas
-      - id: ClothingHandsGlovesColorYellow
-      - id: ClothingNeckMantle
-      - id: ClothingOuterWinterColorGray
-      - id: ClothingShoesColorBlack
-      - id: PassengerPDA
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterWinterColorGray
+        - id: ClothingUniformJumpsuitAncient
+        - id: ClothingShoesColorBlack
+        - id: ClothingMaskGas
+        - id: ClothingHandsGlovesColorYellow
+        - id: ClothingNeckMantle
+        - id: PassengerPDA

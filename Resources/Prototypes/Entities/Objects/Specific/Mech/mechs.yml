@@ -1,17 +1,43 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  abstract: true
+  # Goobstation - not parented to official's StructureHealthMachineMassive (400 health); Goob mechs keep their own Damageable/Destructible below
   id: BaseMech
   save: false
-  abstract: true
   components:
+  - type: VoiceContainerAcoustics # GraveShift - voice acoustics
+    penalty: 0.5
   - type: MobMover
   - type: Mech
-    pilotBlacklist: # Goobstation Change
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Mecha/critdestr.ogg
+    baseState: base
+    openState: open
+    brokenState: broken
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: base
+  - type: Vehicle
+    canAttack: true
+    transferDamage: false # Goobstation - mechToPilotDamageMultiplier of the Mech instead
+    entrySuccessSound: !type:SoundPathSpecifier
+      path: /Audio/Mecha/nominal.ogg
+    operatorBlacklist: # Goobstation Change
       components:
       - Zombie
       - ZombieBlob
-  - type: MechAir
+  - type: ContainerVehicle
+    containerId: "mech-pilot-slot"
+  - type: ContainerVehicleEntry
+  - type: ContainerAir
+    airVolume: 70
+    air:
+      volume: 70
+    airtight: false
   - type: AirFilter
     # everything except oxygen and nitrogen
     gases:
@@ -57,6 +83,8 @@
     interfaces:
       enum.MechUiKey.Key:
         type: MechBoundUserInterface
+      enum.MechUiKey.EquipmentRadial:
+        type: MechEquipmentRadialBoundUserInterface
   - type: MeleeWeapon
     canWideSwing: false
     hidden: true
@@ -64,7 +92,7 @@
     damage:
       types:
         Blunt: 25 #thwack
-        Structural: 20
+        Structural: 9
     soundHit:
       collection: MetalThud
   - type: Puller
@@ -84,11 +112,15 @@
   - type: GravityAffected
   - type: Clickable
   - type: WiresPanel
+  - type: ActionGrant
+    actions:
+    - ActionMechCycleEquipment
+    - ActionMechOpenUI
+    - ActionMechEject
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.45
         density: 1000
         mask:
@@ -100,8 +132,19 @@
     containers:
       mech-pilot-slot: !type:ContainerSlot
       mech-equipment-container: !type:Container
-      mech-battery-slot: !type:ContainerSlot
       paper_label: !type:ContainerSlot # Goobstation
+  - type: PowerCellSlot
+    cellSlotId: mech-battery-slot
+    fitsInCharger: true
+  - type: PowerCellDraw
+    drawRate: 1 # GraveShift - half of official's
+    enabled: false
+  - type: ItemSlots
+    slots:
+      mech-battery-slot:
+        name: power-cell-slot-component-slot-name-default
+        disableEject: true
+        swap: false
   - type: Damageable
     damageContainer: Silicon # Goobstation
     damageModifierSet: LightArmor # Goobstation
@@ -111,10 +154,9 @@
   - type: GuideHelp
     guides:
     - Robotics
-  - type: Destructible
+  - type: Destructible # GraveShift - the damage it breaks at comes from the MechBreaksAt parents
     thresholds:
-    - trigger:
-        !type:DamageTrigger
+    - trigger: !type:DamageTrigger
         damage: 1000 # Goobstation
       behaviors:
       - !type:PlaySoundBehavior
@@ -162,29 +204,25 @@
   # Goobstation Change End
 
 - type: entity
+  parent: [ BaseMech, IndustrialMech, MechBreaksAt250, BaseCargoContraband ] # Goobstation
   id: MechRipley
-  parent: [ BaseMech, IndustrialMech, BaseCargoContraband ] # Goobstation
   name: Ripley APLU
   description: Versatile and lightly armored, the Ripley is useful for almost any heavy work scenario. The "APLU" stands for Autonomous Power Loading Unit.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: ripley
+    sprite: Objects/Specific/Mech/Mechs/ripley.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: ripley
-    openState: ripley-open
-    brokenState: ripley-broken
     mechToPilotDamageMultiplier: 0.75
-    pilotWhitelist:
+  - type: Vehicle
+    operatorWhitelist:
       components:
-        - HumanoidAppearance
+      - HumanoidAppearance
+  - type: VehicleHandBlocker
+    blockedHands: 2
+    needsAllHands: false # Goobstation - one hand, or something stuck to it, keeps nobody out
   - type: MeleeWeapon
     hidden: true
     attackRate: 1
@@ -207,18 +245,13 @@
       - PowerCellHigh
 
 - type: entity
-  parent: [ BaseMech, SpecialMech, BaseCivilianContraband ] # Goobstation
+  parent: [ BaseMech, SpecialMech, MechBreaksAt250, BaseServiceContraband ] # Goobstation; GraveShift: clowns are in Service
   id: MechHonker
   name: H.O.N.K.
-  description: "Produced by \"Tyranny of Honk, INC\", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!"
+  description: Produced by "Tyranny of Honk, INC", this exosuit is designed as heavy clown-support. Used to spread the fun and joy of life. HONK!
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: honker
+    sprite: Objects/Specific/Mech/Mechs/honker.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepClown
@@ -228,14 +261,18 @@
     baseWalkSpeed: 2
     baseSprintSpeed: 2.5 #Goobedit
   - type: Mech
-    baseState: honker
-    openState: honker-open
-    brokenState: honker-broken
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/sadtrombone.ogg
     mechToPilotDamageMultiplier: 0.5
-    airtight: true # Goobstation - Space Honk is real.
-    pilotWhitelist:
+  - type: Vehicle
+    operatorWhitelist:
       components:
       - HumanoidAppearance
+  - type: VehicleHandBlocker
+    blockedHands: 2
+    needsAllHands: false # Goobstation - one hand, or something stuck to it, keeps nobody out
+  - type: ContainerAir
+    airtight: true # Goobstation - Space Honk is real.
 
 - type: entity
   parent: MechHonker
@@ -248,38 +285,35 @@
       - PowerCellHigh
 
 - type: entity
-  parent: [ BaseMech, SmallMech ] # Goobstation
+  parent: [ BaseMech, SmallMech, MechBreaksAt250 ] # Goobstation
   id: MechHamtr
   name: HAMTR
-  description: "An experimental mech which uses a brain–computer interface to connect directly to a hamsters brain."
+  description: An experimental mech which uses a brain–computer interface to connect directly to a hamsters brain.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: hamtr
+    sprite: Objects/Specific/Mech/Mechs/hamtr.rsi
   - type: FootstepModifier
     footstepSoundCollection:
       path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: Mech
-    baseState: hamtr
-    openState: hamtr-open
-    brokenState: hamtr-broken
     mechToPilotDamageMultiplier: 0.2
     maxEquipmentAmount: 2
-    airtight: true
-    pilotWhitelist:
+  - type: Vehicle
+    requiresHands: false
+    operatorWhitelist:
       tags:
       - Hamster
+  - type: VehicleHandBlocker # Goobstation - some of its pilots have hands
+    blockedHands: 2
+    needsAllHands: false
+  - type: ContainerAir
+    airtight: true
   - type: MeleeWeapon
     hidden: true
     attackRate: 0.8
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.4
     baseSprintSpeed: 2.4 #Goobedit
@@ -297,23 +331,17 @@
 # Vim!!!!!!!
 
 - type: entity
-  parent: BaseMech
+  parent: [ BaseMech, MechBreaksAt250 ] # Goobstation
   id: MechVim
   name: Vim
   description: A miniature exosuit from Nanotrasen, developed to let the irreplaceable station pets live a little longer.
   components:
   - type: Sprite
-    drawdepth: Mobs
-    noRot: true
-    sprite: Objects/Specific/Mech/mecha.rsi
-    layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
-      state: vim
+    sprite: Objects/Specific/Mech/Mechs/vim.rsi
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
-          !type:PhysShapeCircle
+        shape: !type:PhysShapeCircle
           radius: 0.15
         density: 80
         mask:
@@ -326,31 +354,34 @@
       params:
         volume: -10
   - type: Mech
-    baseState: vim
-    openState: vim-open
-    brokenState: vim-broken
     maxEquipmentAmount: 0
     # keep mouse safe
     mechToPilotDamageMultiplier: 0.1
-    airtight: true
-    pilotWhitelist:
+  - type: Vehicle
+    requiresHands: false
+    operatorWhitelist:
       tags:
       - VimPilot
+  - type: VehicleHandBlocker # Goobstation - some of its pilots have hands
+    blockedHands: 2
+    needsAllHands: false
+  - type: ContainerAir
+    airtight: true
   - type: MeleeWeapon
     hidden: true
     attackRate: 0.8
     damage:
       types:
         Blunt: 10 #thwack
-        Structural: 2
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.25
     baseSprintSpeed: 2.25 #Goobedit
   - type: Access
     tags:
     - Maintenance
+  - type: PointLight
+    radius: 2
   # TOOD: buzz / chime actions
-  # TODO: builtin flashlight
 
 - type: entity
   parent: MechVim

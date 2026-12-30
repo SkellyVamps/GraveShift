@@ -42,9 +42,9 @@ public sealed partial class RaiseEventAction : InteractionAction
         var ev = deps.Serialization.CreateCopy(EventData, notNullableOverride: true);
         deps.EntMan.EventBus.RaiseLocalEvent(OnUser ? args.User : args.Target, ev, Broadcast);
 
-        if (ev is HandledEntityEventArgs handled)
+        if (ev is IHandleableEvent handled)
             return handled.Handled;
-        if (ev is CancellableEntityEventArgs cancellable)
+        if (ev is ICancellableEvent cancellable)
             return !cancellable.Cancelled;
 
         return true;

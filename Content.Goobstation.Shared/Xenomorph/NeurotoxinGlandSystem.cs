@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using Content.Shared._White.Xenomorphs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -42,7 +43,7 @@ public sealed partial class NeurotoxinGlandSystem : EntitySystem
 
         ent.Comp.Active = !ent.Comp.Active;
         Dirty(ent);
-        _popup.PopupPredicted(Loc.GetString(ent.Comp.Active ? "neurotoxin-gland-activated" : "neurotoxin-gland-deactivated"), args.Performer, args.Performer);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.Active ? "neurotoxin-gland-activated" : "neurotoxin-gland-deactivated"), args.Performer);
         args.Handled = true;
     }
 }

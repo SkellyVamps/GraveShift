@@ -14,7 +14,14 @@ public sealed class RMCDiscordAccount
     [Key]
     public ulong Id { get; set; }
 
-    public RMCLinkedAccount LinkedAccount { get; set; } = default!;
+    // GraveShift start - several game accounts for each person, and data removal
+    public List<RMCLinkedAccount> LinkedAccounts { get; set; } = default!;
+
+    /// <summary>
+    /// Somebody asked to have the data of this Discord account removed, but a ban was in the way. Always UTC.
+    /// </summary>
+    public DateTime? EraseRequestedAt { get; set; }
+    // GraveShift end
     public List<RMCLinkedAccountLogs> LinkedAccountLogs { get; set; } = default!;
 }
 
@@ -29,6 +36,35 @@ public sealed class RMCLinkedAccount
     public ulong DiscordId { get; set; }
 
     public RMCDiscordAccount Discord { get; set; } = default!;
+
+    // GraveShift start - who linked it and what it counts for. Dates are always UTC.
+    /// <summary>
+    /// The account that counts for the person. There can be only one for each Discord account.
+    /// </summary>
+    public bool IsMain { get; set; }
+
+    /// <summary>
+    /// Null for old links whose date is not known.
+    /// </summary>
+    public DateTime? LinkedAt { get; set; }
+
+    /// <summary>
+    /// The staff member who made the link, or null if the player did. A plain column without a foreign key.
+    /// </summary>
+    public Guid? LinkedBy { get; set; }
+
+    public string? Reason { get; set; }
+
+    /// <summary>
+    /// When the owner of the game account agreed in the game that this Discord account may use their staff rights.
+    /// </summary>
+    public DateTime? RightsConfirmedAt { get; set; }
+
+    /// <summary>
+    /// Whether the owner of the game account has read in the game who they are linked to. Old links count as read.
+    /// </summary>
+    public bool OwnerTold { get; set; }
+    // GraveShift end
 }
 
 [Table("rmc_patron_tiers")]
@@ -84,6 +120,22 @@ public sealed class RMCPatron
     public string? GhostMask { get; set; }
     public string? OocIcon { get; set; }
     // Goob end
+    // GraveShift start - perks that the Discord bot gave because of a role. Dates are always UTC.
+    /// <summary>
+    /// Whether the bot gave the level. False: somebody gave it by hand, and the bot never touches it.
+    /// </summary>
+    public bool FromDiscord { get; set; }
+
+    /// <summary>
+    /// Since when the person has no role for this level any more, or only one for a lower level. Null while all is right.
+    /// </summary>
+    public DateTime? RoleLostAt { get; set; }
+
+    /// <summary>
+    /// When the bot ended the perks. The row stays with everything they chose, but counts nowhere in the game. Null while they last.
+    /// </summary>
+    public DateTime? EndedAt { get; set; }
+    // GraveShift end
     public RMCPatronLobbyMessage? LobbyMessage { get; set; } = default!;
     public RMCPatronRoundEndNTShoutout? RoundEndNTShoutout { get; set; } = default!;
 }
@@ -120,6 +172,39 @@ public sealed class RMCLinkedAccountLogs
     public RMCDiscordAccount Discord { get; set; } = default!;
 
     public DateTime At { get; set; }
+
+    // GraveShift start - how the link was made and how it ended. Account columns have no foreign keys.
+    /// <summary>
+    /// The staff member who made the link, or null if the player did.
+    /// </summary>
+    public Guid? AddedBy { get; set; }
+
+    /// <summary>
+    /// Why staff made it.
+    /// </summary>
+    public string? Reason { get; set; }
+
+    /// <summary>
+    /// Null while the link lasts. Always UTC.
+    /// </summary>
+    public DateTime? UnlinkedAt { get; set; }
+
+    /// <summary>
+    /// The account of whoever ended it in the game, or null if the player did it from Discord. <see cref="Guid.Empty"/> if the link
+    /// ended before all this was written down: then nobody knows who it was, and <see cref="UnlinkedAt"/> is only a stand-in.
+    /// </summary>
+    public Guid? UnlinkedBy { get; set; }
+
+    /// <summary>
+    /// Why staff ended it.
+    /// </summary>
+    public string? UnlinkReason { get; set; }
+
+    /// <summary>
+    /// Whether it is the main account, or was at the end.
+    /// </summary>
+    public bool WasMain { get; set; }
+    // GraveShift end
 }
 
 [Table(("rmc_patron_lobby_messages"))]

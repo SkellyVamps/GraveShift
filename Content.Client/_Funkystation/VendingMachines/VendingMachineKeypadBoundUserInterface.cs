@@ -2,6 +2,7 @@ using Content.Client._Funkystation.VendingMachines.UI;
 using Content.Client.VendingMachines;
 using Content.Shared.Access.Systems;
 using Content.Shared.VendingMachines;
+using Content.Shared.VendingMachines.Components;
 using JetBrains.Annotations;
 using Robust.Client.Player;
 using Robust.Client.UserInterface;
@@ -35,7 +36,7 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
 
     public void Refresh()
     {
-        var enabled = EntMan.TryGetComponent(Owner, out VendingMachineComponent? bendy) && !bendy.Ejecting;
+        var enabled = EntMan.TryGetComponent(Owner, out VendingMachineEjectComponent? eject) && !eject.Ejecting;
 
         var system = EntMan.System<VendingMachineSystem>();
         _cachedInventory = system.GetAllInventory(Owner);
@@ -45,7 +46,7 @@ public sealed class VendingMachineKeypadBoundUserInterface(EntityUid owner, Enum
 
     public void UpdateAmounts()
     {
-        var enabled = EntMan.TryGetComponent(Owner, out VendingMachineComponent? bendy) && !bendy.Ejecting;
+        var enabled = EntMan.TryGetComponent(Owner, out VendingMachineEjectComponent? eject) && !eject.Ejecting;
 
         var system = EntMan.System<VendingMachineSystem>();
         _cachedInventory = system.GetAllInventory(Owner);

@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorphAdult
+  parent: [ InitialBodyXenomorphDrone, BaseMobXenomorphAdult ] # GraveShift
   id: BaseMobXenomorphDrone
   name: xenomorph drone
   description: A specialized individual designed to build and maintain a hive. Less aggressive than other xenomorph forms, but still deadly when approached.
@@ -29,7 +29,7 @@
   - type: VentCrawler
   - type: Cuffable
   - type: Body
-    prototype: XenomorphDrone
+  - type: SurgicalBody # GraveShift
   # - type: GuideHelp
   #   guides:
   #   - XenomorphDrone

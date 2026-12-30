@@ -12,13 +12,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Singularity.EntitySystems;
 
-public sealed class SingularityGeneratorSystem : SharedSingularityGeneratorSystem
+public sealed partial class SingularityGeneratorSystem : SharedSingularityGeneratorSystem
 {
     #region Dependencies
-    [Dependency] private readonly IViewVariablesManager _vvm = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IViewVariablesManager _vvm = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private PhysicsSystem _physics = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityQuery<ContainmentFieldComponent> _containmentFieldQuery = default!;
     #endregion Dependencies
 
     public override void Initialize()
@@ -57,7 +58,7 @@ public sealed class SingularityGeneratorSystem : SharedSingularityGeneratorSyste
 
         // Other particle entities from the same wave could trigger additional teslas to spawn, so we must block the generator
         comp.Inert = true;
-        Spawn(comp.SpawnPrototype, Transform(uid).Coordinates);
+        SpawnAttachedTo(comp.SpawnPrototype, Transform(uid).Coordinates);
 
         // Goobstation - since it's reusable also trigger failsafe to avoid unintentional tesla spam
         comp.NextFailsafe = _timing.CurTime + comp.FailsafeCooldown;
@@ -178,13 +179,12 @@ public sealed class SingularityGeneratorSystem : SharedSingularityGeneratorSyste
 
         var ray = new CollisionRay(worldPosition, dirRad.ToVec(), component.CollisionMask);
         var rayCastResults = _physics.IntersectRay(transform.MapID, ray, component.FailsafeDistance, generator, false);
-        var genQuery = GetEntityQuery<ContainmentFieldComponent>();
 
         RayCastResults? closestResult = null;
 
         foreach (var result in rayCastResults)
         {
-            if (!genQuery.HasComponent(result.HitEntity))
+            if (!_containmentFieldQuery.HasComponent(result.HitEntity))
                 continue;
 
             closestResult = result;

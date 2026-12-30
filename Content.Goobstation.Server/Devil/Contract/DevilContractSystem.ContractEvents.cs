@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Linq;
 using Content.Goobstation.Shared.Devil;
 using Content.Server.Body.Components;
 using Content.Shared._Shitmed.Body.Events;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Robust.Shared.Random;
@@ -85,6 +87,12 @@ public sealed partial class DevilContractSystem
 
         if (eligibleOrgans.Count <= 0)
             return;
+
+        // GraveShift start - ears and appendix are only taken when nothing else is left, or the clause would cost nothing
+        var worthTaking = eligibleOrgans.Where(o => !HasComp<InertOrganComponent>(o.Id)).ToList();
+        if (worthTaking.Count > 0)
+            eligibleOrgans = worthTaking;
+        // GraveShift end
 
         var pick = _random.Pick(eligibleOrgans);
 

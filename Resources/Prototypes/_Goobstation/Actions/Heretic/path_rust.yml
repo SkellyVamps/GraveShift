@@ -11,9 +11,11 @@
     checkCanInteract: false
     useDelay: 8
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: construction
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     repeat: true
@@ -37,9 +39,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/Items/welder.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: aggressive_spread
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticAggressiveSpread
   - type: HereticAction
@@ -64,9 +68,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/_Goobstation/Wizard/smoke.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: entropic_plume
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticEntropicPlume
   - type: HereticAction
@@ -85,9 +91,11 @@
     checkCanInteract: false
     useDelay: 45
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: rust_charge
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 0
     checkCanAccess: false
@@ -109,9 +117,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/Items/welder.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: rust_wave
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 0
     checkCanAccess: false

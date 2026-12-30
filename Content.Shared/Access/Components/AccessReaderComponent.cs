@@ -40,7 +40,7 @@ public sealed partial class AccessReaderComponent : Component
     /// An unmodified copy of the original list of the access groups that grant access to this reader.
     /// </summary>
     /// <remarks>
-    /// If null, the access lists of this entity have not been modified yet.
+    /// If null, entity isn't intialized yet.
     /// </remarks>
     [DataField]
     public List<HashSet<ProtoId<AccessLevelPrototype>>>? AccessListsOriginal = null;
@@ -155,4 +155,11 @@ public sealed class AccessReaderConfigurationChangedEvent : EntityEventArgs;
 /// <summary>
 /// Raised before the settings on the access reader are changed. Can be cancelled.
 /// </summary>
-public sealed class AccessReaderConfigurationAttemptEvent : CancellableEntityEventArgs;
+public sealed class AccessReaderConfigurationAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}

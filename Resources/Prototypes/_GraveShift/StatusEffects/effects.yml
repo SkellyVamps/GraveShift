@@ -1,0 +1,240 @@
+# Timed effects that give their target components while they last (see TimedComponentsStatusEffectSystem).
+# Only entities with StatusEffectReceiver can get them. Rejuvenation removes them and godmode blocks them.
+
+- type: entity
+  parent: StatusEffectBase
+  id: GraveShiftStatusEffectBase
+  abstract: true
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - StatusEffectReceiver
+  - type: RejuvenateRemovedStatusEffect
+  - type: TimedComponentsStatusEffect
+
+# Shakes the target. SharedJitteringSystem.DoJitter sets how strongly.
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectJitter
+  name: jittering
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: Jittering
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectStasis
+  name: stasis
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: InsideStasis
+  - type: StatusEffectAlert
+    alert: Stasis
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectBlurryVision
+  name: blurry vision
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: BlurryVision
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectCentered
+  name: tile-locked movement
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: TileMovement
+  - type: StatusEffectAlert
+    alert: Centered
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectMansusGraspAffected
+  name: mansus grasp
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: MansusGraspAffected
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectRealignment
+  name: realignment
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: Realignment
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectBlockProtectiveBladeShoot
+  name: protective blade delay
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: BlockProtectiveBladeShoot
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectDragonPower
+  name: dragon power
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: DragonPowerBuff
+  - type: StatusEffectAlert
+    alert: DragonPower
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectLossOfSurprise
+  name: loss of surprise
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: NinjutsuLossOfSurprise
+  - type: StatusEffectAlert
+    alert: LossOfSurprise
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectDemonsBlood
+  name: demon's blood
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: DemonsBlood
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectDemonsKiss
+  name: demon's kiss
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: DemonsKiss
+
+# Anything can get it, unlike StatusEffectPressureImmunity, which needs a mob state.
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectPressureImmunity
+  name: pressure immunity
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: PressureImmunity
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnSpiderEggs
+  name: spider eggs
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnSpiderEggs
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnSlimes
+  name: slimes
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnSlimes
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnEmp
+  name: electromagnetic pulse
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnEmp
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnSmoke
+  name: smoke
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnSmoke
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnGravityWell
+  name: gravity well
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnGravityWell
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectSpawnFlash
+  name: flash
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: SpawnFlash
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectExpelGas
+  name: gas expulsion
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: ExpelGas
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectScrambleDna
+  name: DNA scramble
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: ScrambleDnaEffect
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectScrambleLocation
+  name: location scramble
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: ScrambleLocationEffect
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectActivateArtifact
+  name: artifact activation
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: ActivateArtifactEffect
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectEntropicDegen
+  name: entropic degeneration
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: CosmicEntropyDebuff
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectEntropicDegenNonCultist
+  name: entropic degeneration
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: CosmicEntropyNonCultist

@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
-using Content.Shared.DisplacementMap;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
-using Content.Shared.Inventory;
-using Robust.Shared.Enums;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -13,27 +9,15 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Humanoid;
 
+// GraveShift start - species, sex, gender, age and voice are in HumanoidProfileComponent, colours, pictures and markings on the organs
+// (VisualOrganComponent, VisualOrganMarkingsComponent), and what clothes hide in HideableHumanoidLayersComponent.
+// Everybody reads and changes them with the functions of SharedHumanoidAppearanceSystem.
+// GraveShift end
 [NetworkedComponent, RegisterComponent, AutoGenerateComponentState(true)]
 public sealed partial class HumanoidAppearanceComponent : Component
 {
-    public MarkingSet ClientOldMarkings = new();
-
-    [DataField, AutoNetworkedField]
-    public MarkingSet MarkingSet = new();
-
-    [DataField]
-    public Dictionary<HumanoidVisualLayers, HumanoidSpeciesSpriteLayer> BaseLayers = new();
-
     [DataField, AutoNetworkedField]
     public HashSet<HumanoidVisualLayers> PermanentlyHidden = new();
-
-    // Couldn't these be somewhere else?
-
-    [DataField, AutoNetworkedField]
-    public Gender Gender;
-
-    [DataField, AutoNetworkedField]
-    public int Age = 18;
 
     [DataField] // Goob Station - Barks
     public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
@@ -48,73 +32,13 @@ public sealed partial class HumanoidAppearanceComponent : Component
     public Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo> CustomBaseLayers = new();
 
     /// <summary>
-    ///     Current species. Dictates things like base body sprites,
-    ///     base humanoid to spawn, etc.
-    /// </summary>
-    [DataField(required: true), AutoNetworkedField]
-    public ProtoId<SpeciesPrototype> Species { get; set; }
-
-    /// <summary>
     ///     The initial profile and base layers to apply to this humanoid.
     /// </summary>
     [DataField]
     public ProtoId<HumanoidProfilePrototype>? Initial { get; private set; }
 
     /// <summary>
-    ///     Skin color of this humanoid.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Color SkinColor { get; set; } = Color.FromHex("#C0967F");
-
-    /// <summary>
-    ///     A map of the visual layers currently hidden to the equipment
-    ///     slots that are currently hiding them. This will affect the base
-    ///     sprite on this humanoid layer, and any markings that sit above it.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Dictionary<HumanoidVisualLayers, SlotFlags> HiddenLayers = new();
-
-    [DataField, AutoNetworkedField]
-    public Sex Sex = Sex.Male;
-
-    [DataField, AutoNetworkedField]
-    public Color EyeColor = Color.Brown;
-
-    /// <summary>
-    ///     Hair color of this humanoid. Used to avoid looping through all markings
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Color? CachedHairColor;
-
-    /// <summary>
-    ///     Facial Hair color of this humanoid. Used to avoid looping through all markings
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Color? CachedFacialHairColor;
-
-    /// <summary>
-    ///     Which layers of this humanoid that should be hidden on equipping a corresponding item..
-    /// </summary>
-    [DataField]
-    public HashSet<HumanoidVisualLayers> HideLayersOnEquip = [HumanoidVisualLayers.Hair];
-
-    /// <summary>
-    ///     Which markings the humanoid defaults to when nudity is toggled off.
-    /// </summary>
-    [DataField]
-    public ProtoId<MarkingPrototype>? UndergarmentTop = new ProtoId<MarkingPrototype>("UndergarmentTopTanktop");
-
-    [DataField]
-    public ProtoId<MarkingPrototype>? UndergarmentBottom = new ProtoId<MarkingPrototype>("UndergarmentBottomBoxers");
-
-    /// <summary>
-    ///     The displacement maps that will be applied to specific layers of the humanoid.
-    /// </summary>
-    [DataField]
-    public Dictionary<HumanoidVisualLayers, DisplacementData> MarkingsDisplacement = new();
-
-    /// <summary>
-    ///     Shitmed Change: Used to prevent early additions of BodyPartAppearanceComp with incorrect data from Urists.
+    ///     Shitmed Change: Whether the character's own looks were loaded. Limbs don't copy the looks before that.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool ProfileLoaded;
@@ -132,6 +56,12 @@ public sealed partial class HumanoidAppearanceComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public float Width = 1f;
+
+    /// <summary>
+    ///     GraveShift - How much each part of the hitbox was multiplied for height and width so far, on the server only.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<string, float> HitboxFactors = new();
 
     // end Goobstation: port EE height/width sliders
 }

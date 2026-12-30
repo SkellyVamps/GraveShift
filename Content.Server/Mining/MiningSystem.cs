@@ -13,10 +13,9 @@ namespace Content.Server.Mining;
 /// <summary>
 /// This handles creating ores when the entity is destroyed.
 /// </summary>
-public sealed class MiningSystem : EntitySystem
+public sealed partial class MiningSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -31,7 +30,7 @@ public sealed class MiningSystem : EntitySystem
         if (component.CurrentOre == null)
             return;
 
-        var proto = _proto.Index<OrePrototype>(component.CurrentOre);
+        var proto = ProtoMan.Index<OrePrototype>(component.CurrentOre);
 
         if (proto.OreEntity == null)
             return;
@@ -41,7 +40,7 @@ public sealed class MiningSystem : EntitySystem
         var toSpawn = (int) _random.NextFloat((float) proto.MinOreYield * modifier, (float) (proto.MaxOreYield+1) * modifier); // Goobstation - Apply fortune
         for (var i = 0; i < toSpawn; i++)
         {
-            Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
+            SpawnAttachedTo(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
         }
     }
 
@@ -50,6 +49,6 @@ public sealed class MiningSystem : EntitySystem
         if (component.CurrentOre != null || component.OreRarityPrototypeId == null || !_random.Prob(component.OreChance))
             return;
 
-        component.CurrentOre = _proto.Index<WeightedRandomOrePrototype>(component.OreRarityPrototypeId).Pick(_random);
+        component.CurrentOre = ProtoMan.Index<WeightedRandomOrePrototype>(component.OreRarityPrototypeId).Pick(_random);
     }
 }

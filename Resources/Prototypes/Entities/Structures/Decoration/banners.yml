@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
+  parent: [ BaseStructureDynamic, StructureHealthFurnitureStrong ]
   id: BannerBase
-  parent: BaseStructureDynamic
   name: base banner
   description: It's the concept of a banner, you shouldn't be seeing this.
   abstract: true
@@ -30,14 +30,16 @@
   - type: InteractionOutline
   - type: Damageable
     damageContainer: StructuralInorganic
+    damageModifierSet: DurathreadMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 100
+        damage: 80
       behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/poster_broken.ogg
 
 - type: entity
   id: BannerNanotrasen
@@ -50,7 +52,7 @@
     state: banner
   - type: Construction # Frontier
     graph: BannersGraph # Frontier
-    node: BannerNanotrasenNode # Frontier    
+    node: BannerNanotrasenNode # Frontier
 
 - type: entity
   id: BannerCargo
@@ -63,7 +65,7 @@
     state: banner_cargo
   - type: Construction # Frontier
     graph: BannersGraph # Frontier
-    node: BannerCargoNode # Frontier    
+    node: BannerCargoNode # Frontier
 
 - type: entity
   id: BannerEngineering
@@ -194,4 +196,3 @@
   - type: Construction # Frontier
     graph: BannersGraph # Frontier
     node: BannerGreenNode # Frontier
-

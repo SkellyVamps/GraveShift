@@ -55,3 +55,71 @@
   parent: SyndicateOperativeGearBaseSuit
   equipment:
     outerClothing: ClothingOuterHardsuitCybersunDreadnought
+
+# Operatives of the Dual Antag Gamemodes
+- type: antagSpecifier
+  abstract: true
+  parent: RestrictedAntag
+  id: BaseCalmopsSpecifier
+  unequipOldGear: true
+  components:
+  - type: NukeOperative
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+
+- type: antagSpecifier
+  parent: BaseCalmopsSpecifier
+  id: CalmopsCommander
+  prefRoles:
+  - NukeopsCommander
+  fallbackRoles:
+  - Nukeops
+  - NukeopsMedic
+  spawnerPrototype: SpawnPointNukeopsCommander
+  startingGear: SyndicateCommanderGearFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateElite
+    nameFormat: name-format-nukie-commander
+  mindRoles:
+  - MindRoleNukeopsCommander
+
+- type: antagSpecifier
+  parent: BaseCalmopsSpecifier
+  id: CalmopsMedic
+  prefRoles:
+  - NukeopsMedic
+  fallbackRoles:
+  - Nukeops
+  - NukeopsCommander
+  spawnerPrototype: SpawnPointNukeopsMedic
+  startingGear: SyndicateOperativeMedicFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateElite
+    nameFormat: name-format-nukie-agent
+  - type: SurgerySpeedModifier # shitmed
+    speedModifier: 2
+  mindRoles:
+  - MindRoleNukeopsMedic
+
+- type: antagSpecifier
+  parent: BaseCalmopsSpecifier
+  id: CalmopsOperative
+  prefRoles:
+  - Nukeops
+  fallbackRoles:
+  - NukeopsCommander
+  - NukeopsMedic
+  spawnerPrototype: SpawnPointNukeopsOperative
+  startingGear: SyndicateOperativeGearFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateElite
+    nameFormat: name-format-nukie-operator
+  mindRoles:
+  - MindRoleNukeops

@@ -4,8 +4,8 @@
   name: mimana peel
   suffix: Stealthy
   components:
-  - type: Stealth
-    maxVisibility: 1
-  - type: StealthOnMove
-    passiveVisibilityRate: -0.5
-    movementVisibilityRate: 0.6
+  - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
+    data:
+      maxVisibility: 1
+      passiveVisibilityRate: -0.5
+      movementVisibilityRate: 0.6

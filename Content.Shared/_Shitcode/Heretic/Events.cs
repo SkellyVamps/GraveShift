@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Heretic;
 
 [ByRefEvent]
-public record struct GetBodyOrganOverrideEvent<T>(Entity<T, OrganComponent>? Organ) where T : IComponent;
+public record struct GetBodyOrganOverrideEvent<T>(Entity<T, SurgicalOrganComponent>? Organ) where T : IComponent;
 
 [ByRefEvent]
 public record struct ImmuneToPoisonDamageEvent(bool Immune = false);

@@ -1,0 +1,8 @@
+The looks of Cyborg. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== as it is made, without a character's looks
+BorgVisualLayers.Body = movement: Mobs/Silicon/Chassis/robot.rsi robot
+BorgVisualLayers.Light: empty
+BorgVisualLayers.LightStatus = light: empty
+StunVisualLayers.StamCrit: empty

@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Goobstation satiation prototypes.
+# Hunger/Thirst components were merged into Satiation upstream (#34166); these hold the Goob-specific
+# baseDecayRate/thresholds/startingHunger values that used to live on the per-entity Hunger/Thirst components.
+# Remember baseChangeRate is negative for decay (old baseDecayRate was positive).
+
+## Hunger
+
+- type: satiation
+  id: GoobNoDecayHunger
+  parent: NormalSatiationHunger
+  baseChangeRate: 0
+
+- type: satiation
+  id: GoobSimpleMobNoDecayHunger
+  parent: SimpleMobBaseHunger
+  baseChangeRate: 0
+
+- type: satiation
+  id: GoobDionaHunger
+  parent: NormalSatiationHunger
+  baseChangeRate: -0.0083333 # GraveShift: official base rate, 2 times lower than base
+
+- type: satiation
+  id: GoobChitinidHunger
+  parent: NormalSatiationHunger
+  baseChangeRate: -0.0187 # needs to eat more to survive (GraveShift: rescaled to official's base rate)
+
+- type: satiation
+  id: GoobRodentiaHunger
+  parent: NormalSatiationHunger
+  baseChangeRate: -0.0216667 # GraveShift: official base rate, 30% faster than base
+
+- type: satiation
+  id: GoobSynthHunger
+  parent: NormalSatiationHunger
+  baseChangeRate: -0.008 # GraveShift: rescaled to official's base rate
+
+- type: satiation
+  id: GoobRegalRatHunger
+  parent: NormalSatiationHunger
+  maximumValue: 400
+  thresholds:
+    Overfed: 400
+    Okay: 250
+    Peckish: 125
+    Starving: 50
+    Dead: 0
+
+- type: satiation
+  id: GoobCarpHunger
+  parent: MouseHunger # same thresholds (35/25/15/10)
+  baseChangeRate: -0.04
+  startingValueMinimum: 25
+  startingValueMaximum: 25
+
+- type: satiation
+  id: GoobMouseHunger
+  parent: MouseHunger
+  baseChangeRate: -0.04 # Goob change (upstream -0.5)
+  startingValueMinimum: 15 # was startingHunger: 15
+  startingValueMaximum: 15
+
+- type: satiation
+  id: GoobSlimeHunger
+  parent: SimpleMobBaseHunger
+  baseChangeRate: -0.5
+  maximumValue: 150
+  thresholds:
+    Overfed: 150
+    Okay: 75
+    Peckish: 25 # Baby Slimes will begin hunting here, Adult Slimes will target their tamers here.
+    Starving: 10
+    Dead: 0
+  startingValueMinimum: 40 # was startingHunger: 40
+  startingValueMaximum: 40
+  changeModifiers:
+    Okay: 1.5
+    Peckish: 0.4
+    Starving: 0.2
+    Dead: 0.1
+
+## Thirst
+
+- type: satiation
+  id: GoobNoDecayThirst
+  parent: NormalSatiationThirst
+  baseChangeRate: 0
+
+- type: satiation
+  id: GoobSimpleMobNoDecayThirst
+  parent: SimpleMobBaseThirst
+  baseChangeRate: 0
+
+- type: satiation
+  id: GoobDionaThirst
+  parent: NormalSatiationThirst
+  baseChangeRate: -0.05 # GraveShift: official base rate, 2 times lower than base
+
+- type: satiation
+  id: GoobFeroxiThirst
+  parent: NormalSatiationThirst
+  baseChangeRate: -0.2 # GraveShift: official base rate, 2 times more than base
+
+- type: satiation
+  id: GoobCarpThirst
+  parent: MouseThirst # same thresholds (35/25/15/10) and rate (0.04)
+  startingValueMinimum: 25
+  startingValueMaximum: 25

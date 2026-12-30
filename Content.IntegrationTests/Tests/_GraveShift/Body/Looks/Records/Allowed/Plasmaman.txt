@@ -1,0 +1,20 @@
+What a character of Plasmaman may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Unsexed
+[Head] 11 allowed, all fit at once, limit none
+  PlasmamanEyesAnalytical PlasmamanEyesAngry PlasmamanEyesBig PlasmamanEyesCompound PlasmamanEyesCyclop
+  PlasmamanEyesCylon PlasmamanEyesExecutor PlasmamanEyesNose PlasmamanEyesSubordinate TattooEyeLeft TattooEyeRight
+[Wings] 1 allowed, all fit at once, limit none
+  WingsSkeleton^

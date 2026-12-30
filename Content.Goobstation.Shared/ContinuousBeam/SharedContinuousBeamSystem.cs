@@ -147,7 +147,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
         foreach (var (ammo, _) in args.Ammo)
         {
             if (ammo is { } ammoEnt && !_container.IsEntityInContainer(ammoEnt))
-                PredictedDel(ammoEnt);
+                Del(ammoEnt);
         }
 
         var from = Transforms.ToMapCoordinates(args.FromCoordinates);

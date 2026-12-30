@@ -8,7 +8,7 @@ namespace Content.Goobstation.Server.StationEvents.Metric;
 
 public sealed partial class PowerMetricSystem : ChaosMetricSystem<PowerMetricComponent>
 {
-    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ServerGameTicker _gameTicker = default!;
 
     private static readonly Gauge ApcsTotal = Metrics.CreateGauge(
         "game_director_metric_power_apcs_total",

@@ -1,5 +1,4 @@
-using Content.Server.Medical;
-using Content.Server.Medical.Components;
+using Content.Shared.Medical.HealthAnalyzer; // GraveShift - analyzer moved to Shared
 using Content.Shared._Shitmed.Analyzer;
 using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared.Buckle.Components;
@@ -16,7 +15,7 @@ public sealed partial class BodyScannerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BodyScannerComponent, NewLinkEvent>(OnNewLink);
-        SubscribeLocalEvent<BodyScannerComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<BodyScannerComponent, SinkPortDisconnectedEvent>(OnPortDisconnected);
 
         SubscribeLocalEvent<OperatingTableComponent, StrappedEvent>(OnStrapped);
         SubscribeLocalEvent<OperatingTableComponent, UnstrappedEvent>(OnUnstrapped);
@@ -30,7 +29,7 @@ public sealed partial class BodyScannerSystem : EntitySystem
     private void OnUnstrapped(Entity<OperatingTableComponent> ent, ref UnstrappedEvent args)
     {
         if (ent.Comp.LinkedScanner is { } linkedScanner && TryComp(linkedScanner, out HealthAnalyzerComponent? analyzer))
-            _healthAnalyzer.StopAnalyzingEntity((linkedScanner, analyzer), args.Buckle);
+            _healthAnalyzer.StopAnalyzingEntity((linkedScanner, analyzer));
     }
 
     private void OnNewLink(Entity<BodyScannerComponent> ent, ref NewLinkEvent args)
@@ -44,7 +43,7 @@ public sealed partial class BodyScannerSystem : EntitySystem
             Dirty(args.Source, tableComp);
         }
     }
-    private void OnPortDisconnected(Entity<BodyScannerComponent> ent, ref PortDisconnectedEvent args)
+    private void OnPortDisconnected(Entity<BodyScannerComponent> ent, ref SinkPortDisconnectedEvent args)
     {
         if (args.Port != ent.Comp.OperatingTablePort)
             return;
@@ -59,6 +58,6 @@ public sealed partial class BodyScannerSystem : EntitySystem
         Dirty(ent);
 
         if (TryComp(ent, out HealthAnalyzerComponent? analyzer) && analyzer.ScannedEntity != null)
-            _healthAnalyzer.StopAnalyzingEntity((ent, analyzer), analyzer.ScannedEntity.Value);
+            _healthAnalyzer.StopAnalyzingEntity((ent, analyzer));
     }
 }

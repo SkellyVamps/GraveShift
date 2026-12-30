@@ -45,6 +45,9 @@ using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Station.Systems;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Goobstation.Server.MisandryBox.Thunderdome;
 
@@ -120,7 +123,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         if (!_ticker.StartGameRule(RulePrototype, out var ruleEntity))
             return;
 
-        _ruleEntity = ruleEntity;
+        _ruleEntity = ruleEntity.Value.Owner;
     }
 
     private void OnRoundEnding(RoundRestartCleanupEvent ev)
@@ -271,7 +274,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         {
             var marker = EnsureComp<ThunderdomeOriginalBodyComponent>(body);
             if (mindComp.UserId is { } ownerId)
-                marker.Owner = ownerId;
+                marker.OwnerId = ownerId;
 
         }
 
@@ -393,7 +396,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         if (args.NewMobState is MobState.Dead or MobState.Invalid || args.OldMobState == MobState.Alive)
             return;
 
-        if (!_playerManager.TryGetSessionById(ent.Comp.Owner, out var session)
+        if (!_playerManager.TryGetSessionById(ent.Comp.OwnerId, out var session)
             || session.AttachedEntity is not { Valid: true })
             return;
 
@@ -477,7 +480,7 @@ public sealed partial class ThunderdomeRuleSystem : EntitySystem
         var query = EntityQueryEnumerator<ThunderdomeOriginalBodyComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if (comp.Owner == args.Player.UserId)
+            if (comp.OwnerId == args.Player.UserId)
             {
                 RemComp<ThunderdomeOriginalBodyComponent>(uid);
                 break;

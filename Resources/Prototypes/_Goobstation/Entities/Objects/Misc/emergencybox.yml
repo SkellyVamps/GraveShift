@@ -188,8 +188,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
-
+    localizedLabel: reagent-name-nitrogen
 - type: entity
   parent: BoxSurvivalSlots
   id: BoxSurvivalSlotsEngineering
@@ -238,7 +237,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel: reagent-name-nitrogen
   - type: Sprite
     state: box_extend
 
@@ -290,7 +289,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel: reagent-name-nitrogen
   - type: Sprite
     state: box_sec
 
@@ -342,7 +341,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel: reagent-name-nitrogen
   - type: Sprite
     state: box_med
 
@@ -399,8 +398,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
-
+    localizedLabel: reagent-name-nitrogen
 - type: entity
   parent: BoxSurvivalSlots
   id: BoxSurvivalSlotsSyndicate
@@ -449,7 +447,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel: reagent-name-nitrogen
   - type: Sprite
     state: box_syndie
 
@@ -519,9 +517,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-nitrogen
-
-
+    localizedLabel: reagent-name-nitrogen
 ## EE PLASMAMEN
 
 - type: entity
@@ -546,8 +542,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
-
+    localizedLabel: reagent-name-plasma
 - type: entity
   parent: BoxSurvivalSlotsEngineering
   id: BoxSurvivalSlotsEngineeringPlasma
@@ -570,7 +565,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
+    localizedLabel: reagent-name-plasma
   - type: Sprite
     state: box_extend
 
@@ -596,7 +591,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
+    localizedLabel: reagent-name-plasma
   - type: Sprite
     state: box_sec
 
@@ -622,7 +617,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
+    localizedLabel: reagent-name-plasma
   - type: Sprite
     state: box_med
 
@@ -648,8 +643,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
-
+    localizedLabel: reagent-name-plasma
 - type: entity
   parent: BoxSurvivalSlotsSyndicate
   id: BoxSurvivalSlotsSyndicatePlasma
@@ -672,7 +666,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
+    localizedLabel: reagent-name-plasma
   - type: Sprite
     state: box_syndie
 
@@ -698,8 +692,7 @@
       spacepen:
       - SpaceMedipen
   - type: Label
-    currentLabel: reagent-name-plasma
-
+    localizedLabel: reagent-name-plasma
 - type: entity
   parent: BoxSurvivalSlots
   id: BoxSurvivalSlotsSilicon

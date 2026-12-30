@@ -1,0 +1,20 @@
+What a character of Abductor may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
+#000000 becomes #FFF2CCFF
+#FFFFFF becomes #FFF2CCFF
+#808080 becomes #FFF2CCFF
+#FF0000 becomes #331500FF
+#00FF00 becomes #72401CFF
+#0000FF becomes #331500FF
+#7F55AA becomes #B27E59FF
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[FacialHair] 58 would be worn, but none is offered
+[Hair] 731 would be worn, but none is offered
+
+== Female: the same as Male

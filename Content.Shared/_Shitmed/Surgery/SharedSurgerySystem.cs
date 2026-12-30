@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -62,6 +64,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
     [Dependency] private readonly PainSystem _pain = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
     [Dependency] protected readonly StatusEffectsSystem Status = default!;
 
     private EntityQuery<BodyComponent> _bodyQuery;
@@ -189,7 +192,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             if (_stackQuery.HasComp(tool))
                 _stack.ReduceCount(tool, 1);
             else
-                PredictedQueueDel(tool);
+                QueueDel(tool);
         }
 
         RefreshUI(ent);
@@ -323,7 +326,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                     && !organs.Any(organ => HasComp<OrganReattachedComponent>(organ.Id))))
                     args.Cancelled = true;
                 // Start of DeltaV Additions - Checks if any organ has the removable component set to true, hiding it from the surgery UI
-                if (!organs.Any(organ => !TryComp<OrganComponent>(organ.Id, out var organComp)
+                if (!organs.Any(organ => !TryComp<SurgicalOrganComponent>(organ.Id, out var organComp)
                     || organComp.Removable))
                     args.Cancelled = true;
                 // End of DeltaV Additions
@@ -335,7 +338,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnBodyConditionValid(Entity<SurgeryBodyConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (_bodyQuery.CompOrNull(args.Body)?.Prototype is { } bodyId)
+        if (CompOrNull<SurgicalBodyComponent>(args.Body)?.Layout is { } bodyId) // GraveShift
             args.Cancelled |= ent.Comp.Accepted.Contains(bodyId) == ent.Comp.Inverse;
     }
 
@@ -419,11 +422,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnMarkingPresentValid(Entity<SurgeryMarkingConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
-        var hasMarking = TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            && bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
-            && markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString));
+        var hasMarking = _humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList) // GraveShift
+            && markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString));
 
         if ((!ent.Comp.Inverse && hasMarking) || (ent.Comp.Inverse && !hasMarking))
             args.Cancelled = true;
@@ -502,7 +502,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                 return true;
         }
 
-        _popup.PopupClient(Loc.GetString("surgery-error-laying"), user, user);
+        _popup.PopupEntity(Loc.GetString("surgery-error-laying"), user, user);
         return false;
     }
 
@@ -529,7 +529,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         _allSurgeries.Clear();
         foreach (var entity in _prototypes.EnumeratePrototypes<EntityPrototype>())
-            if (entity.HasComponent<SurgeryComponent>())
+            if (entity.HasComp<SurgeryComponent>(_compFactory))
                 _allSurgeries.Add(new EntProtoId(entity.ID));
     }
 }

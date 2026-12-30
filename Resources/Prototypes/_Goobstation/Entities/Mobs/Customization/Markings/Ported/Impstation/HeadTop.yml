@@ -3,8 +3,7 @@
 - type: marking
   id: DionaSunflower
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Diona]
+  groupWhitelist: [Diona]
   coloring:
     default:
       type:
@@ -22,9 +21,7 @@
 - type: marking
   id: DionaSunflowerEyesUnshaded
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Diona]
-  shader: unshaded
+  groupWhitelist: [Diona]
   coloring:
     default:
       type:
@@ -32,3 +29,4 @@
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Diona/head.rsi
     state: sunflower_eyes
+    shader: unshaded

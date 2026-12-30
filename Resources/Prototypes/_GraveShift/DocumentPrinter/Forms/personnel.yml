@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Personnel forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-personnel.ftl.
+
+- type: printedForm
+  id: PerHiring
+  category: Personnel
+  number: 1
+  name: graveshift-form-per-hiring-name
+  description: graveshift-form-per-hiring-desc
+  content: graveshift-form-per-hiring-content
+
+- type: printedForm
+  id: PerAccessChange
+  category: Personnel
+  number: 2
+  name: graveshift-form-per-access-change-name
+  description: graveshift-form-per-access-change-desc
+  content: graveshift-form-per-access-change-content
+
+- type: printedForm
+  id: PerDismissal
+  category: Personnel
+  number: 3
+  name: graveshift-form-per-dismissal-name
+  description: graveshift-form-per-dismissal-desc
+  content: graveshift-form-per-dismissal-content
+
+- type: printedForm
+  id: PerReplacementId
+  category: Personnel
+  number: 4
+  name: graveshift-form-per-replacement-id-name
+  description: graveshift-form-per-replacement-id-desc
+  content: graveshift-form-per-replacement-id-content
+
+- type: printedForm
+  id: PerClockOut
+  category: Personnel
+  number: 5
+  name: graveshift-form-per-clock-out-name
+  description: graveshift-form-per-clock-out-desc
+  content: graveshift-form-per-clock-out-content

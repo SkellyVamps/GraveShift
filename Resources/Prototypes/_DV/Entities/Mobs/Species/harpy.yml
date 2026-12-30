@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McHarpy
-  parent: BaseMobHuman
+  parent: [ InitialBodyHarpy, BaseMobHuman ] # GraveShift
   id: MobHarpyBase
   abstract: true
   components:
@@ -14,17 +14,17 @@
     program: 52
   - type: SwappableInstrument
     instrumentList:
-      "Voice": {52: 0}
-      "Trumpet": {56: 0}
-      "Electric": {27: 0}
-      "Bass": {33: 0}
-      "Rock": {29: 0}
-      "Acoustic": {24: 0}
-      "Flute": {73: 0}
-      "Sax": {66: 0}
-      "Piano": {1: 0}
-      "Church Organ": {19: 0}
-      "Violin": {41: 0}
+      swappable-instrument-style-voice: {52: 0}
+      swappable-instrument-style-trumpet: {56: 0}
+      swappable-instrument-style-electric: {27: 0}
+      swappable-instrument-style-bass: {33: 0}
+      swappable-instrument-style-rock: {29: 0}
+      swappable-instrument-style-acoustic: {24: 0}
+      swappable-instrument-style-flute: {73: 0}
+      swappable-instrument-style-sax: {66: 0}
+      swappable-instrument-style-piano: {1: 0}
+      swappable-instrument-style-church-organ: {19: 0}
+      swappable-instrument-style-violin: {41: 0}
   - type: UserInterface
     interfaces:
       enum.InstrumentUiKey.Key:
@@ -47,11 +47,13 @@
   - type: Sprite
     # scale: 0.9, 0.9 # Goobstation: port EE height/width sliders
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
@@ -78,6 +80,7 @@
       - map: [ "belt" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.Face" ]
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -100,7 +103,6 @@
         state: singing_music_notes
         visible: false
   - type: HumanoidAppearance
-    species: Harpy
     #undergarmentTop:
     #undergarmentBottom: todo marty bottom needs adjusting
   - type: Fixtures
@@ -116,7 +118,6 @@
         layer:
         - MobLayer
   - type: Body
-    prototype: Harpy
   - type: Damageable
     damageModifierSet: Harpy
   - type: MeleeWeapon
@@ -184,13 +185,12 @@
 - type: entity
   save: false
   name: Urist McHands
-  parent: MobHumanDummy
+  parent: [ InitialBodyHarpy, MobHumanDummy ] # GraveShift
   id: MobHarpyDummy
   categories: [ HideSpawnMenu ]
   description: A dummy Harpy meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Harpy
   - type: Inventory
     speciesId: harpy
     templateId: digitigrade # Einstein Engines
@@ -209,6 +209,7 @@
   - type: Sprite
     # scale: 0.9, 0.9 # Goobstation: port EE height/width sliders
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -233,6 +234,7 @@
       - map: [ "belt" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.Face" ]
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]

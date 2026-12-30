@@ -1,0 +1,66 @@
+What changes in the looks of a dressed up Shadowkin. LooksRecord says how to renew this file.
+Only what is seen. The usual look is in the file of the species.
+
+== hulk with laser eyes
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #4EDB53FF
+~ Eyes: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi eyes, #910C17FF
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #4EDB53FF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #4EDB53FF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #4EDB53FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #4EDB53FF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #4EDB53FF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #4EDB53FF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #4EDB53FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #4EDB53FF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #4EDB53FF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #4EDB53FF
++ whole sprite: scale 1.25 x 1.25 [over unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear]
+
+== limbs with a colour and a shader of their own, as a second skin gives
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #C8641EFF, shader unshaded
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #C8641EFF, shader unshaded
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #C8641EFF, shader unshaded
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #C8641EFF, shader unshaded
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #C8641EFF, shader unshaded
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #C8641EFF, shader unshaded
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #C8641EFF, shader unshaded
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #C8641EFF, shader unshaded
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #C8641EFF, shader unshaded
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #C8641EFF, shader unshaded
+
+== another colour of skin and eyes
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #1E64C8FF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #1E64C8FF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #1E64C8FF
+~ Eyes: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi eyes, #C8641EFF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #1E64C8FF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #1E64C8FF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #1E64C8FF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #1E64C8FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #1E64C8FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #1E64C8FF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #1E64C8FF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #1E64C8FF
+
+== zombie, only limbs and eyes
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #728249FF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #728249FF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #728249FF
+~ Eyes: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi eyes, #F4213DFF
+~ RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #728249FF
+~ LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #728249FF
+~ RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #728249FF
+~ LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #728249FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #728249FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #728249FF
+~ LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #728249FF
+~ RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #728249FF
+
+== clone
+no difference
+
+== limbs without that colour and shader again
+no difference
+
+== no hulk any more, an own tail and horns were not looked at
+no difference

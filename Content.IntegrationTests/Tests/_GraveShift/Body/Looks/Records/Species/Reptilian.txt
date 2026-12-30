@@ -1,0 +1,541 @@
+The looks of Reptilian. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: Mobs/Species/Reptilian/parts.rsi groin_m, #7F55AAFF
+Chest: Mobs/Species/Reptilian/parts.rsi chest_m, #7F55AAFF
+Head: Mobs/Species/Reptilian/parts.rsi head_m, #7F55AAFF
+Snout: empty
+LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
+Eyes: Mobs/Customization/eyes.rsi eyes, #1EC864FF
+RArm: Mobs/Species/Reptilian/parts.rsi r_arm, #7F55AAFF
+LArm: Mobs/Species/Reptilian/parts.rsi l_arm, #7F55AAFF
+RLeg: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+LLeg: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+RFoot: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+LHand: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
+RHand: Mobs/Species/Reptilian/parts.rsi r_hand, #7F55AAFF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+Tail: empty
+LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+Special: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: Mobs/Species/Reptilian/parts.rsi groin_f, #7F55AAFF
+~ Chest: Mobs/Species/Reptilian/parts.rsi chest_f, #7F55AAFF
+~ Head: Mobs/Species/Reptilian/parts.rsi head_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: _White/Mobs/Species/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0-displacement: _White/Mobs/Species/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _White/Mobs/Species/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: _White/Mobs/Species/displacement.rsi jumpsuit-female, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0-displacement: _White/Mobs/Species/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _White/Mobs/Species/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ArmDollJointsTattooLeft - kind LeftArm, over LArm (compared with: Male, bare)
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
+
+== marking ArmDollJointsTattooRight - kind RightArm, over RArm (compared with: Male, bare)
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
+
+== marking BadMoltChest - kind Chest, over Chest (compared with: Male, bare)
++ BadMoltChest-badmolt: _Impstation/Mobs/Customization/Reptilian/chest.rsi badmolt, #AA1111FF [over Chest]
+
+== marking BigCollarlHead - kind HeadSide, over HeadSide, several pictures (compared with: Male, bare)
++ BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF [over HeadSide]
++ BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF [over BigCollarlHead-big-collar]
++ BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF [over BigCollarlHead-big-collar-inside1]
++ BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF [over BigCollarlHead-big-collar-inside2]
++ BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF [over BigCollarlHead-big-collar-inside3]
++ BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF [over BigCollarlHead-big-collar-inside4]
++ BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF [over BigCollarlHead-big-collar-inside5]
+
+== marking BonemaskFlat - kind Snout, over Head (compared with: Male, bare)
++ BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF [over Head]
+- LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
+
+== marking CoyoteWingsDragon - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures (compared with: Male, bare)
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_A, #1111AAFF [over TailBehind]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_B, #AAAA11FF [over CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_A, #1111AAFF [over TailOversuit]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_B, #AAAA11FF [over CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A]
+- LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+- LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
+
+== marking CyberLimbsMarkingBishopLFoot - kind LeftFoot, over LFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
+
+== marking CyberLimbsMarkingBishopLHand - kind LeftHand, over LHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
+
+== marking CyberLimbsMarkingBishopLLeg - kind LeftLeg, over LLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
+
+== marking CyberLimbsMarkingBishopRFoot - kind RightFoot, over RFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
+
+== marking CyberLimbsMarkingBishopRHand - kind RightHand, over RHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
+
+== marking CyberLimbsMarkingBishopRLeg - kind RightLeg, over RLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
+
+== marking DragonHorns - kind HeadTop, over HeadTop (compared with: Male, bare)
++ DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF [over HeadTop]
+
+== marking FaceBindi - kind Face, over Face (compared with: Male, bare)
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF [over Face]
+
+== marking FacepaintClownMinimalReptilian - forced colours, kind Head, over Snout (compared with: Male, bare)
++ FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal [over LizardSnoutRound-snout_round]
+
+== marking GauzeLefteyePad - kind Overlay, over Eyes (compared with: Male, bare)
++ GauzeLefteyePad-gauze_lefteye_1: Mobs/Customization/gauze.rsi gauze_lefteye_1, #AA1111FF [over Eyes]
+
+== marking TailSegmentedTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags (compared with: Male, bare)
++ TailSegmentedTail-m_tail_segmentedtail_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_primary, #AA1111FF [over TailBehind]
++ TailSegmentedTail-m_tail_segmentedtail_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_secondary, #11AA11FF [over TailSegmentedTail-m_tail_segmentedtail_BEHIND_primary]
++ TailSegmentedTail-m_tail_segmentedtail_BEHIND_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_tertiary, #1111AAFF [over TailSegmentedTail-m_tail_segmentedtail_BEHIND_secondary]
+- LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+- LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
++ TailSegmentedTail-m_tail_segmentedtail_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_primary, #AA1111FF [over Tail]
++ TailSegmentedTail-m_tail_segmentedtail_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_secondary, #11AA11FF [over TailSegmentedTail-m_tail_segmentedtail_FRONT_primary]
++ TailSegmentedTail-m_tail_segmentedtail_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_tertiary, #1111AAFF [over TailSegmentedTail-m_tail_segmentedtail_FRONT_secondary]
+
+== marking TattooEyeLeftGlowy - kind Head, over Eyes, shader unshaded (compared with: Male, bare)
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
+
+== marking UndergarmentBottomBoxersReptilian - kind UndergarmentBottom, over UndergarmentBottom (compared with: Male, bare)
++ UndergarmentBottomBoxersReptilian-boxers_reptilian: Mobs/Customization/undergarments.rsi boxers_reptilian, #AA1111FF [over UndergarmentBottom]
+
+== marking UndergarmentTopBinder - kind UndergarmentTop, over UndergarmentTop (compared with: Male, bare)
++ UndergarmentTopBinder-binder: Mobs/Customization/undergarments.rsi binder, #AA1111FF [over UndergarmentTop]
+
+== wagging TailSegmentedTail (compared with: marking TailSegmentedTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags)
+- TailSegmentedTail-m_tail_segmentedtail_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_primary, #AA1111FF
+- TailSegmentedTail-m_tail_segmentedtail_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_secondary, #11AA11FF
+- TailSegmentedTail-m_tail_segmentedtail_BEHIND_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_BEHIND_tertiary, #1111AAFF
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_BEHIND_primary, #AA1111FF [over TailBehind]
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_BEHIND_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_BEHIND_secondary, #11AA11FF [over TailSegmentedTailWag-m_waggingtail_segmentedtail_BEHIND_primary]
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_BEHIND_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_BEHIND_tertiary, #1111AAFF [over TailSegmentedTailWag-m_waggingtail_segmentedtail_BEHIND_secondary]
+- TailSegmentedTail-m_tail_segmentedtail_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_primary, #AA1111FF
+- TailSegmentedTail-m_tail_segmentedtail_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_secondary, #11AA11FF
+- TailSegmentedTail-m_tail_segmentedtail_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_segmentedtail_FRONT_tertiary, #1111AAFF
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_FRONT_primary, #AA1111FF [over Tail]
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_FRONT_secondary, #11AA11FF [over TailSegmentedTailWag-m_waggingtail_segmentedtail_FRONT_primary]
++ TailSegmentedTailWag-m_waggingtail_segmentedtail_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_segmentedtail_FRONT_tertiary, #1111AAFF [over TailSegmentedTailWag-m_waggingtail_segmentedtail_FRONT_secondary]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_A, #1111AAFF [over TailBehind]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_B, #AAAA11FF [over CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A]
++ BadMoltChest-badmolt: _Impstation/Mobs/Customization/Reptilian/chest.rsi badmolt, #AA1111FF [over Chest]
++ BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF [over Head]
+- LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
++ FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal [over Snout]
++ GauzeLefteyePad-gauze_lefteye_1: Mobs/Customization/gauze.rsi gauze_lefteye_1, #AA1111FF [over Eyes]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
++ UndergarmentBottomBoxersReptilian-boxers_reptilian: Mobs/Customization/undergarments.rsi boxers_reptilian, #AA1111FF [over UndergarmentBottom]
++ UndergarmentTopBinder-binder: Mobs/Customization/undergarments.rsi binder, #AA1111FF [over UndergarmentTop]
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
++ FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF [over Face]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_A, #1111AAFF [over TailOversuit]
++ CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_B, #AAAA11FF [over CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A]
++ BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF [over HeadSide]
++ BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF [over BigCollarlHead-big-collar]
++ BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF [over BigCollarlHead-big-collar-inside1]
++ BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF [over BigCollarlHead-big-collar-inside2]
++ BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF [over BigCollarlHead-big-collar-inside3]
++ BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF [over BigCollarlHead-big-collar-inside4]
++ BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF [over BigCollarlHead-big-collar-inside5]
++ DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF [over HeadTop]
+- LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+- LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- GauzeLefteyePad-gauze_lefteye_1: Mobs/Customization/gauze.rsi gauze_lefteye_1, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
+- BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
+- BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
+- BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
+- BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF
+- BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF
+- BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF
+- BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET-reptilian [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
+- BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
+- BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
+- BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
+- BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF
+- BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF
+- BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF
+- BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
+- FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK-reptilian [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING-reptilian [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+- LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
+
+== severed with the groin: GroinReptilian
+limb: Mobs/Species/Reptilian/parts.rsi groin_f, #7F55AAFF
+LizardTailSmooth-tail_smooth_primary: Mobs/Customization/reptilian_parts.rsi tail_smooth_primary, #7F55AAFF
+LizardTailSmooth-tail_smooth_secondary: Mobs/Customization/reptilian_parts.rsi tail_smooth_secondary, #7F55AAFF
+
+== severed with the groin: RightLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+
+== severed with the groin: RightFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+
+== severed with the groin: LeftLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
+
+== severed with the groin: LeftFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+- LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
+~ Eyes: empty
+
+== severed with the head: HeadReptilian
+limb: Mobs/Species/Reptilian/parts.rsi head_f, #7F55AAFF
+LizardSnoutRound-snout_round: Mobs/Customization/reptilian_parts.rsi snout_round, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+- CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_A, #1111AAFF
+- CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_BEHIND_B, #AAAA11FF
+~ Groin: empty
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+- CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_A, #1111AAFF
+- CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_B, #AAAA11FF
+
+== severed with the groin: GroinReptilian
+limb: Mobs/Species/Reptilian/parts.rsi groin_m, #7F55AAFF
+CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_A: colours not compared
+CoyoteWingsDragon-m_insect_wings_dragon_alt_BEHIND_B: colours not compared
+CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_A: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_A, #1111AAFF
+CoyoteWingsDragon-m_insect_wings_dragon_alt_FRONT_B: _Goobstation/Mobs/Customization/Ported/LoneStar/_CS/wingbatcha.rsi m_insect_wings_dragon_alt_FRONT_B, #AAAA11FF
+
+== severed with the groin: RightLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the groin: RightFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the groin: LeftLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the groin: LeftFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF
+- FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
+~ Eyes: empty
+- FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
+- BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
+- BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
+- BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
+- BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF
+- BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF
+- BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF
+- BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF
+- DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF
+
+== severed with the head: HeadReptilian
+limb: Mobs/Species/Reptilian/parts.rsi head_m, #7F55AAFF
+BigCollarlHead-big-collar-inside1: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside1, #11AA11FF
+BigCollarlHead-big-collar-inside2: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside2, #1111AAFF
+BigCollarlHead-big-collar-inside3: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside3, #AAAA11FF
+BigCollarlHead-big-collar-inside4: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside4, #AA11AAFF
+BigCollarlHead-big-collar-inside5: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside5, #11AAAAFF
+BigCollarlHead-big-collar-inside6: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar-inside6, #777777FF
+BigCollarlHead-big-collar: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi big-collar, #AA1111FF
+BonemaskFlat-FlatBonemask-marking-head: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/bonemask.rsi FlatBonemask-marking-head, #AA1111FF
+DragonHorns-dragon-horns: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/Reptilian/head.rsi dragon-horns, #AA1111FF
+FaceBindi-bindi: Mobs/Customization/face.rsi bindi, #AA1111FF
+FacepaintClownMinimalReptilian-facepaint_clown_minimal: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/reptilian.rsi facepaint_clown_minimal
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left arm: LeftArmReptilian
+limb: Mobs/Species/Reptilian/parts.rsi l_arm, #7F55AAFF
+ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+
+== severed with the left arm: LeftHandReptilian
+limb: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left foot: LeftFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left hand: LeftHandReptilian
+limb: Mobs/Species/Reptilian/parts.rsi l_hand, #7F55AAFF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left leg: LeftLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_leg_digi, #7F55AAFF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the left leg: LeftFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi l_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right arm: RightArmReptilian
+limb: Mobs/Species/Reptilian/parts.rsi r_arm, #7F55AAFF
+ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+
+== severed with the right arm: RightHandReptilian
+limb: Mobs/Species/Reptilian/parts.rsi r_hand, #7F55AAFF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right foot: RightFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right hand: RightHandReptilian
+limb: Mobs/Species/Reptilian/parts.rsi r_hand, #7F55AAFF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right leg: RightLegReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_leg_digi, #7F55AAFF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the right leg: RightFootReptilian
+limb: _White/Mobs/Species/Reptilian/parts.rsi r_foot_digi, #7F55AAFF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging TailSegmentedTail (compared with: marking TailSegmentedTail - kind Tail, linked colours, over Tail, over TailBehind, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxersReptilian-boxers_reptilian: Mobs/Customization/undergarments.rsi boxers_reptilian [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxersReptilian-boxers_reptilian: Mobs/Customization/undergarments.rsi boxers_reptilian [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

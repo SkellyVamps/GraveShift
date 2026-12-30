@@ -33,9 +33,6 @@ public sealed partial class RevenantShockwaveComponent : Component
     [ViewVariables]
     public ProtoId<TagPrototype> WindowTag = "Window";
 
-    [ViewVariables]
-    public ProtoId<TagPrototype> WallTag = "Wall";
-
     /// <summary>
     /// Damage dealt to windows and walls
     /// </summary>

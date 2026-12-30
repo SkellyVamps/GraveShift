@@ -10,6 +10,7 @@ using Robust.Server.Player;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Content.Shared.Ghost.Components;
 
 namespace Content.IntegrationTests.Tests.Goobstation.MisandryBox;
 
@@ -160,7 +161,7 @@ public sealed class TemporaryMindTests
             InLobby = true,
         });
 
-        var ticker = pair.Server.System<GameTicker>();
+        var ticker = pair.Server.System<ServerGameTicker>();
         await pair.Server.WaitPost(() =>
         {
             ticker.ToggleReadyAll(true);
@@ -194,13 +195,13 @@ public sealed class TemporaryMindTests
             mindSys.TryGetMind(player, out var origMindId, out _);
             ctx.OrigMindId = origMindId;
 
-            ctx.OriginalBody = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            ctx.OriginalBody = entMan.Spawn(null, MapCoordinates.Nullspace);
             entMan.EnsureComponent<MindContainerComponent>(ctx.OriginalBody);
             mindSys.SetGhostOnShutdown(ctx.OriginalBody, false);
             mindSys.TransferTo(ctx.OrigMindId, ctx.OriginalBody);
             playerMan.SetAttachedEntity(player, ctx.OriginalBody);
 
-            ctx.NewBody = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            ctx.NewBody = entMan.Spawn(null, MapCoordinates.Nullspace);
             entMan.EnsureComponent<MindContainerComponent>(ctx.NewBody);
         });
 

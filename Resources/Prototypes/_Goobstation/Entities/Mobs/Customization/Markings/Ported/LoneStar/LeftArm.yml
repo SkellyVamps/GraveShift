@@ -3,8 +3,7 @@
 - type: marking
   id: ResomiLArmCoat
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi
     state: l_arm_coat
@@ -12,8 +11,7 @@
 - type: marking
   id: ResomiLShoulderFade
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Resomi]
+  groupWhitelist: [Resomi]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_arm_markings.rsi
     state: l_shoulder_fade

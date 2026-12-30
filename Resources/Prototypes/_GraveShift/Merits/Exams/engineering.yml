@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Engineering exam, for the Chief Engineer.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Engineering
+  name: Engineering exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: eng-ce-telecomms
+    question: "Telecommunications has developed a fault. What does the Chief Engineer's procedure say about it?"
+    right: "The Chief Engineer must diagnose the fault and repair it"
+    wrong:
+    - "It is left to the Research Director to repair"
+    - "It waits until a Station Engineer reports it in writing"
+    - "The Chief Engineer may leave it off to save station power"
+
+  - id: eng-ce-integrity
+    question: "Which of the station's systems is the Chief Engineer responsible for keeping intact, on pain of termination?"
+    right: "Engines, power supply and atmospherics"
+    wrong:
+    - "Engines and power only; atmospherics answers to the Captain"
+    - "Atmospherics only; engines answer to the Station Engineers"
+    - "Power supply, cargo shuttle and the research servers"
+
+  - id: eng-ce-condemned
+    question: "A section is too badly damaged to repair in a reasonable time and you declare it Condemned. What must follow?"
+    right: "Engineering blocks it off and it is announced from the communications console"
+    wrong:
+    - "Engineering removes its floor and the Captain is told at shift end"
+    - "Security seals it and only the Security department is told"
+    - "Engineering leaves it open and puts a warning on the department radio"
+
+  - id: eng-vox-room
+    question: "An Atmospheric Technician wants to build a small room with a special atmosphere for a Vox crew member. What do they need first?"
+    right: "Express permission from the Chief Engineer"
+    wrong:
+    - "A signed form from the Chief Medical Officer"
+    - "Nothing, since it is part of their normal duties"
+    - "A vote of approval from the Engineering department"
+
+  - id: eng-large-project
+    question: "The station is undamaged and an engineer wants to start a large personal building project. What applies?"
+    right: "It needs approval from the Captain or Chief Engineer and must not starve other departments"
+    wrong:
+    - "It needs no approval as long as nothing on the station is damaged"
+    - "It needs approval from the Quartermaster, who supplies the materials"
+    - "It is forbidden until the evacuation shuttle has been called"
+
+  - id: eng-extra-engines
+    question: "An engineer wants to build a second engine early in the shift. When is that allowed?"
+    right: "Once at least one engine is set up correctly and powering the station"
+    wrong:
+    - "As soon as the station batteries have been charged once"
+    - "Only after atmospherics has been fully set up and checked"
+    - "At any time, provided it is built away from the first engine"
+
+  - id: eng-engine-checks
+    question: "How often must each running engine be checked for safety and fuel?"
+    right: "At least once every 30 minutes"
+    wrong:
+    - "At least once every 60 minutes"
+    - "Only when an engine alarm sounds"
+    - "Once at set-up and once before evacuation"
+
+  - id: eng-breach-response
+    question: "A hull breach is reported. What do the engineers' procedures require?"
+    right: "Respond within fifteen minutes and cordon off the hazard zone"
+    wrong:
+    - "Respond within thirty minutes and bolt the whole department"
+    - "Respond once the Chief Engineer has signed a work order"
+    - "Respond after the engines' next check and log the damage"
+
+  - id: eng-air-alarm-defaults
+    question: "When may an Atmospheric Technician change the default values on a room's air alarm?"
+    right: "To fix it or to deal with an emergency"
+    wrong:
+    - "Whenever it would save gas for the station"
+    - "Whenever a crew member in the room asks for it"
+    - "At the start of each shift, to suit their own setup"
+
+  - id: eng-ame-injection
+    question: "An antimatter engine has three cores. What is its highest safe injection rate?"
+    right: "6"
+    wrong:
+    - "3"
+    - "9"
+    - "12"
+
+  - id: eng-field-spacing
+    question: "What is the longest containment field that two field generators can make between them?"
+    right: "7 tiles"
+    wrong:
+    - "3 tiles"
+    - "10 tiles"
+    - "15 tiles"
+
+  - id: eng-tesla-field
+    question: "You are planning the containment for a tesla engine. Which field size does the guidebook suggest, and why?"
+    right: "The smallest, so the ball stays further from sensitive equipment"
+    wrong:
+    - "The largest, so the ball has room to grow without escaping"
+    - "The largest, so more tesla coils can sit inside the field"
+    - "The smallest, so the field generators need no emitters"
+
+  - id: eng-pa-scan
+    question: "Which cable must run under a particle accelerator's power box to feed it?"
+    right: "A medium voltage cable"
+    wrong:
+    - "A high voltage cable"
+    - "A low voltage cable"
+    - "A cable terminal pointing at it"
+
+  - id: eng-smes-charge
+    question: "You need an SMES to start charging. How is power fed into it?"
+    right: "High voltage through a cable terminal pointing at the unit"
+    wrong:
+    - "High voltage through a cable run straight under the unit"
+    - "Medium voltage through a substation placed beside it"
+    - "Low voltage through the nearest area power controller"
+
+  - id: eng-apc-voltage
+    question: "One room's lights and computers are dead. Which device turns medium voltage into the low voltage they use?"
+    right: "The APC"
+    wrong:
+    - "The substation"
+    - "The SMES"
+    - "The cable terminal"
+
+  - id: eng-sm-frezon
+    question: "The supermatter is heading towards delamination and must be shut down fast. Which gas helps do that?"
+    right: "Frezon"
+    wrong:
+    - "Tritium"
+    - "Plasma"
+    - "Oxygen"
+
+  - id: eng-delam-alert
+    question: "The supermatter has completely delaminated. What does the procedure say about the evacuation shuttle?"
+    right: "It is called"
+    wrong:
+    - "It is held until Engineering has filed a report"
+    - "It is recalled if it is already on its way"
+    - "It is called only if Central Command orders it"
+
+  - id: eng-singuloose
+    question: "The singularity has broken out of containment. Which response matches the procedure?"
+    right: "Call the evacuation shuttle and set Yellow Alert"
+    wrong:
+    - "Call the evacuation shuttle and set Delta Alert"
+    - "Call the evacuation shuttle but leave Green Alert up"
+    - "Set Yellow Alert but hold the shuttle until recapture has failed"
+
+  - id: eng-meteor-repairs
+    question: "A meteor storm is still hitting the station. How should repairs be handled?"
+    right: "Fix severe damage first and leave minor damage until the storm ends"
+    wrong:
+    - "Fix minor damage first while it is still quick to do"
+    - "Do no repairs at all until Central Command gives the word"
+    - "Fix all damage in the order in which it was reported"
+
+  - id: eng-spacing-order
+    question: "A room has been spaced. What is the right order of work?"
+    right: "Seal the hole first, then repressurise the room"
+    wrong:
+    - "Set the air alarm to Fill first, then look for the hole"
+    - "Open the nearby firelocks first, then seal the hole"
+    - "Weld the vents shut first, then remove the floor lattice"
+
+  - id: eng-firelock-lockout
+    question: "A firelock is in lockout and has no power. Which of these will open it?"
+    right: "Prying it with a crowbar"
+    wrong:
+    - "Any ID with Engineering access"
+    - "An empty hand, pressing twice"
+    - "Resetting the nearest fire alarm"
+
+  - id: eng-air-alarm-panic
+    question: "What does the Panic mode on an air alarm do to its linked devices?"
+    right: "Vents switch off and scrubbers siphon the air out"
+    wrong:
+    - "Vents run at full pressure and scrubbers switch off"
+    - "Vents siphon the air out and scrubbers switch off"
+    - "Vents and scrubbers switch off and firelocks open"
+
+  - id: eng-teg-loops
+    question: "When setting up a thermo-electric generator, what must be true of its hot and cold gas loops?"
+    right: "They are kept separate, so only heat passes between them"
+    wrong:
+    - "They are joined after the generator, so no gas is lost"
+    - "The hot loop must always feed the circulator on the left"
+    - "Both loops must be held at exactly the same temperature"
+
+  - id: eng-gas-mixer
+    question: "A gas mixer set to a ratio gives the wrong mix when one input is much hotter than the other. Why?"
+    right: "It mixes by pressure, not by amount of gas"
+    wrong:
+    - "It mixes by weight, and hot gas is much heavier"
+    - "It stops reading its settings above room temperature"
+    - "It cools the hotter input, which jams the side port"
+
+  - id: eng-access-configurator
+    question: "The Chief Engineer starts the shift with an access configurator. Which other role has one?"
+    right: "The Head of Personnel"
+    wrong:
+    - "The Head of Security"
+    - "The Research Director"
+    - "The Quartermaster"
+
+  - id: eng-solar-sheets
+    question: "You have a solar assembly and want to finish it into an ordinary solar panel. What goes in it?"
+    right: "Two glass sheets"
+    wrong:
+    - "Two steel sheets"
+    - "Two plasteel sheets"
+    - "Two metal rods"

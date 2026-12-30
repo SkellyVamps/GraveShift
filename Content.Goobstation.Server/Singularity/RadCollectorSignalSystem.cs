@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Systems;
 using Content.Goobstation.Shared.Factory;
-using Content.Server.DeviceLinking.Systems;
 using Content.Shared.DeviceLinking;
 using Content.Shared.Singularity.Components;
 using Robust.Shared.Prototypes;
@@ -28,7 +28,6 @@ public sealed partial class RadCollectorSignalSystem : EntitySystem
             if (!_automation.IsAutomated(uid))
                 continue;
 
-            var ent = (uid, comp);
             _appearance.TryGetData<int>(uid, RadiationCollectorVisuals.PressureState, out var rawState);
             var state = rawState switch
             {
@@ -51,6 +50,7 @@ public sealed partial class RadCollectorSignalSystem : EntitySystem
     {
         RadCollectorState.Empty => EmptyPort,
         RadCollectorState.Low => LowPort,
-        RadCollectorState.Full => FullPort
+        RadCollectorState.Full => FullPort,
+        _ => throw new ArgumentOutOfRangeException(nameof(state), state, null)
     };
 }

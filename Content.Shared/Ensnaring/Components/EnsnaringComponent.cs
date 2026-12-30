@@ -64,6 +64,9 @@ public sealed partial class EnsnaringComponent : Component
     [DataField]
     public bool CanMoveBreakout;
 
+/// <summary>
+/// The sound to play when being ensnared.
+/// </summary>
     [DataField]
     public SoundSpecifier? EnsnareSound = new SoundPathSpecifier("/Audio/Effects/snap.ogg");
 
@@ -93,8 +96,14 @@ public sealed class EnsnareEvent : EntityEventArgs
 /// <summary>
 /// Used whenever you want to do something when someone is freed by the <see cref="EnsnaringComponent"/>
 /// </summary>
-public sealed class EnsnareRemoveEvent : CancellableEntityEventArgs
+public sealed class EnsnareRemoveEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly float WalkSpeed;
     public readonly float SprintSpeed;
 

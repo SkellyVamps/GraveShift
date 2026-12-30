@@ -21,14 +21,14 @@ public sealed class JumpSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<JumpComponent, ComponentStartup>(OnJumpStartup);
+        SubscribeLocalEvent<JumpComponent, MapInitEvent>(OnJumpMapInit);
         SubscribeLocalEvent<JumpComponent, ComponentShutdown>(OnJumpShutdown);
         SubscribeLocalEvent<JumpComponent, JumpActionEvent>(OnJump);
         SubscribeLocalEvent<JumpComponent, StopThrowEvent>(OnStopThrow);
         SubscribeLocalEvent<JumpComponent, ThrowAttemptEvent>(OnThrowDoHit);
     }
 
-    private void OnJumpStartup(EntityUid uid, JumpComponent component, ComponentStartup args) =>
+    private void OnJumpMapInit(EntityUid uid, JumpComponent component, MapInitEvent args) =>
         _actions.AddAction(uid, ref component.JumpActionEntity, component.JumpAction);
 
     private void OnJumpShutdown(EntityUid uid, JumpComponent component, ref ComponentShutdown args) =>

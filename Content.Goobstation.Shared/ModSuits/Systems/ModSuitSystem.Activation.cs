@@ -64,7 +64,7 @@ public sealed partial class ModSuitSystem
         _actions.SetToggled(ent.Comp.ActivateActionEntity, true);
 
         if (user != null)
-            _popup.PopupClient(Loc.GetString("modsuit-activating"), ent, user.Value);
+            _popup.PopupEntity(Loc.GetString("modsuit-activating"), ent, user.Value);
 
         return true;
     }
@@ -143,7 +143,7 @@ public sealed partial class ModSuitSystem
     {
         ent.Comp.State = ModSuitState.Active;
         ent.Comp.ActivationQueue.Clear();
-        ent.Comp.Powered = GetBattery(ent) is { } battery && _battery.GetCharge(battery.AsNullable()) > 0f;
+        ent.Comp.Powered = GetBattery(ent) is { } battery && _battery.GetCharge(battery.Owner).Charge > 0f;
         Dirty(ent);
         RaiseUpdated(ent);
         _actions.SetToggled(ent.Comp.ActivateActionEntity, true);
@@ -153,7 +153,7 @@ public sealed partial class ModSuitSystem
         if (!silent && ent.Comp.Wearer is { } wearer)
         {
             _audio.PlayPredicted(ent.Comp.ActivateSound, ent, wearer);
-            _popup.PopupClient(Loc.GetString("modsuit-activated"), wearer, wearer);
+            _popup.PopupEntity(Loc.GetString("modsuit-activated"), wearer, wearer);
         }
 
         if (ent.Comp.Powered)
@@ -177,7 +177,7 @@ public sealed partial class ModSuitSystem
         if (!silent && ent.Comp.Wearer is { } wearer)
         {
             _audio.PlayPredicted(ent.Comp.DeactivateSound, ent, wearer);
-            _popup.PopupClient(Loc.GetString("modsuit-deactivated"), wearer, wearer);
+            _popup.PopupEntity(Loc.GetString("modsuit-deactivated"), wearer, wearer);
         }
 
         RefreshDrain(ent);
@@ -223,7 +223,7 @@ public sealed partial class ModSuitSystem
         if (wearer == null)
             return;
 
-        _popup.PopupClient(Loc.GetString("modsuit-seal-broken"), wearer.Value, wearer.Value, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("modsuit-seal-broken"), wearer.Value, wearer.Value, PopupType.LargeCaution);
         _audio.PlayPredicted(ent.Comp.SealBrokenSound, ent, wearer.Value);
     }
 
@@ -252,7 +252,7 @@ public sealed partial class ModSuitSystem
             return;
 
         _audio.PlayPredicted(part.Comp.SealSound, wearer, wearer);
-        _popup.PopupClient(Loc.GetString(sealing ? part.Comp.SealUpPopup : part.Comp.SealDownPopup,
+        _popup.PopupEntity(Loc.GetString(sealing ? part.Comp.SealUpPopup : part.Comp.SealDownPopup,
                 ("part", part.Owner)),
             wearer,
             wearer,

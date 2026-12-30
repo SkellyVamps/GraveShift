@@ -5,9 +5,9 @@ using Robust.Shared.Random;
 
 namespace Content.Client.Emp;
 
-public sealed class EmpSystem : SharedEmpSystem
+public sealed partial class EmpSystem : SharedEmpSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -31,7 +31,7 @@ public sealed class EmpSystem : SharedEmpSystem
             if (Timing.CurTime > comp.TargetTime)
             {
                 comp.TargetTime = Timing.CurTime + _random.NextFloat(0.8f, 1.2f) * comp.EffectCooldown;
-                Spawn(EmpDisabledEffectPrototype, transform.Coordinates);
+                SpawnAttachedTo(EmpDisabledEffectPrototype, transform.Coordinates);
             }
         }
     }

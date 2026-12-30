@@ -3,8 +3,7 @@
 - type: marking
   id: HumanTattooArmImheartmomR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_arm_imheartmom_r
@@ -12,8 +11,7 @@
 - type: marking
   id: HumanTattooArmlazaR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattooarm-laza_r
@@ -21,8 +19,7 @@
 - type: marking
   id: HumanTattooLineArmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_line_arm_r
@@ -30,8 +27,7 @@
 - type: marking
   id: HumanTattooSkeletarmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skelet_arm_r
@@ -39,8 +35,7 @@
 - type: marking
   id: ReptilianTattoSkeletArmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: tatto_skelet_arm_r
@@ -48,8 +43,7 @@
 - type: marking
   id: VulpPointsCrestArmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_crest-armsR
@@ -57,8 +51,7 @@
 - type: marking
   id: VulpPointsFadeArmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-armsR
@@ -66,8 +59,7 @@
 - type: marking
   id: VulpPointsSharpArmR
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-armsR

@@ -271,7 +271,7 @@
 
 - type: emote
   id: Hoot
-  name: Hoot
+  name: chat-emote-name-hoot # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/caw.png
   whitelist:
@@ -280,7 +280,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [ hoots. ]
+  chatMessages: [ chat-emote-msg-hoot ] # GraveShift - was plain text
   chatTriggers:
     - hoots
     - hoot

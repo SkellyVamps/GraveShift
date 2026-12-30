@@ -18,7 +18,7 @@
     sprite: Markers/jobs.rsi
     layers:
     - state: green
-    - sprite: Mobs/Silicon/chassis.rsi
+    - sprite: Mobs/Silicon/Chassis/synd_sec.rsi
       state: synd_sec
 
 - type: entity

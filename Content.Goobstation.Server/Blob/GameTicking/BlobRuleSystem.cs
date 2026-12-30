@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
+using Content.Shared.GameTicking;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.Blob;
 using Content.Goobstation.Server.Blob.Components;
 using Content.Goobstation.Shared.Blob.Components;
 using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Antag;
 using Content.Server.Audio;
 using Content.Server.Chat.Managers;
@@ -24,6 +27,9 @@ using Content.Shared.Objectives.Components;
 using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
+using Content.Shared.Station.Systems;
+using Content.Shared.Station.Components;
+using Content.Shared.GameTicking.Rules;
 
 namespace Content.Goobstation.Server.Blob.GameTicking;
 
@@ -56,15 +62,16 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
             _roundEndSystem.EndRound();
     }
 
-    protected override void Started(EntityUid uid, BlobRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<BlobRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
+        var (uid, _, gameRule) = rule;
         var activeRules = QueryActiveRules();
         while (activeRules.MoveNext(out var entityUid, out _, out _, out _))
         {
             if(uid == entityUid)
                 continue;
 
-            GameTicker.EndGameRule(uid, gameRule);
+            GameTicker.EndGameRule((uid, gameRule));
             Log.Warning("blob is active!!! remove!");
             break;
         }
@@ -115,8 +122,8 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
         return true;
     }
 
-    private const string StationAlertCritical = "delta";
-    private const string StationAlertDetected = "red";
+    private const string StationAlertCritical = "DeltaNuke";
+    private const string StationAlertDetected = "Red";
 
     private void CheckChangeStage(
         Entity<StationBlobConfigComponent?> stationUid,
@@ -139,7 +146,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                     blobRuleComp.DetectedAudio,
                     Color.Red);
 
-                _alertLevelSystem.SetLevel(stationUid, StationAlertDetected, true, true, true, true);
+                _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertDetected, true, true, true, true);
 
                 RaiseLocalEvent(stationUid,
                     new BlobChangeLevelEvent
@@ -173,7 +180,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
                 if (blobRuleComp.CriticalAudio != null)
                     _globalSound.DispatchEventMusic(Filter.Broadcast(), blobRuleComp.CriticalAudio, StationEventMusicType.Blob, AudioParams.Default.WithVolume(-2f));
 
-                _alertLevelSystem.SetLevel(stationUid, StationAlertCritical, true, true, true, true);
+                _alertLevelSystem.SetLevel(stationUid.Owner, StationAlertCritical, true, true, true, true);
 
                 RaiseLocalEvent(stationUid,
                     new BlobChangeLevelEvent
@@ -205,7 +212,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
     private void OnRoundEndRequestAttempt(ref RoundEndRequestAttemptEvent args)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var blob, out _))
+        while (query.MoveNext(out var blob, out _, out _))
         {
             if (blob.Stage is not (BlobStage.Begin or BlobStage.Critical))
                 continue;
@@ -215,12 +222,10 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
         }
     }
 
-    protected override void AppendRoundEndText(
-        EntityUid uid,
-        BlobRuleComponent blob,
-        GameRuleComponent gameRule,
-        ref RoundEndTextAppendEvent ev)
+    protected override void AppendRoundEndText(Entity<BlobRuleComponent> rule, ref RoundEndTextAppendEvent ev)
     {
+        var uid = rule.Owner;
+        var blob = rule.Comp;
         if (blob.Blobs.Count < 1)
             return;
 
@@ -270,7 +275,7 @@ public sealed partial class BlobRuleSystem : GameRuleSystem<BlobRuleComponent>
             else if (name != null)
                 result += "\n" + Loc.GetString("blob-was-a-blob-with-objectives-named", ("name", name));
 
-            foreach (var objectiveGroup in objectives.GroupBy(o => Comp<ObjectiveComponent>(o).LocIssuer))
+            foreach (var objectiveGroup in objectives.GroupBy(o => Comp<ObjectiveComponent>(o).Issuer))
             {
                 foreach (var objective in objectiveGroup)
                 {

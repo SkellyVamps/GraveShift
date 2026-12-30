@@ -742,6 +742,8 @@
   id: ChallengeCargoTechnician
   randomizeName: false
   components:
+    - type: RandomHumanoidAppearance # GraveShift
+      randomizeName: false
     - type: GhostRole
       name: ghost-role-information-lost-challenge-cargo-technican-name
       description: ghost-role-information-lost-challenge-cargo-technican-description

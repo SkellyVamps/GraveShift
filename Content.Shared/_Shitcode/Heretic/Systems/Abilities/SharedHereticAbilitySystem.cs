@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared.FixedPoint;
@@ -36,7 +38,7 @@ using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Roles;
 using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Systems;
@@ -58,7 +60,6 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly StatusEffectsSystem Status = default!;
     [Dependency] protected readonly SharedVoidCurseSystem Voidcurse = default!;
     [Dependency] protected readonly SharedHereticSystem Heretic = default!;
 
@@ -85,9 +86,8 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] private readonly ExamineSystemShared _examine = default!;
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _blood = default!;
+    [Dependency] private readonly BloodstreamSystem _blood = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     [Dependency] protected readonly SharedPopupSystem Popup = default!;
 
@@ -142,7 +142,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
                 HasComp<GhoulComponent>(look))
                 continue;
 
-            if (!HasComp<StatusEffectsComponent>(look))
+            if (!HasComp<StatusEffectReceiverComponent>(look))
                 continue;
 
             if (checkNullRod)
@@ -224,7 +224,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
                 continue;
 
             hasComp = true;
-            PredictedQueueDel(held);
+            QueueDel(held);
         }
 
         if (hasComp || !_hands.TryGetEmptyHand((ent, hands), out var emptyHand))
@@ -235,7 +235,7 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         if (_hands.TryPickup(ent, touch, emptyHand, animate: false, handsComp: hands))
             return touch;
 
-        PredictedQueueDel(touch);
+        QueueDel(touch);
         return null;
     }
 
@@ -306,7 +306,8 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
             _mobThreshold.SetAllowRevives(uid, false, thresholds);
         }
 
-        if (Resolve(uid, ref uid.Comp2, false) && uid.Comp2.BodyType == BodyType.Complex && (boneHeal != FixedPoint2.Zero || woundHeal != FixedPoint2.Zero))
+        if (Resolve(uid, ref uid.Comp2, false) && TryComp<SurgicalBodyComponent>(uid, out var surgicalBody) // GraveShift
+            && surgicalBody.BodyType == BodyType.Complex && (boneHeal != FixedPoint2.Zero || woundHeal != FixedPoint2.Zero))
         {
             if (_body.TryGetRootPart(uid, out var rootPart, uid.Comp2))
             {
@@ -413,8 +414,8 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
                 _blood.TryModifyBleedAmount((uid, blood), bleedHeal.Value.Float());
         }
 
-        if (bloodHeal == FixedPoint2.Zero || !TryComp(uid, out SolutionContainerManagerComponent? sol) ||
-            !_solution.ResolveSolution((uid, sol), blood.BloodSolutionName, ref blood.BloodSolution) ||
+        if (bloodHeal == FixedPoint2.Zero ||
+            !_solution.ResolveSolution(uid.Owner, blood.BloodSolutionName, ref blood.BloodSolution) ||
             blood.BloodSolution.Value.Comp.Solution.Volume >= blood.BloodReferenceSolution.Volume)
             return;
 

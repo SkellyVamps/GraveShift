@@ -171,7 +171,7 @@ public sealed partial class SandevistanSystem : EntitySystem
             RaiseLocalEvent(ent, ref ev);
         }
 
-        _speed.RefreshMovementSpeedModifiers(ent);
+        _speed.RefreshMovementSpeedModifiers(ent.Owner);
 
         EnsureComp<DogVisionComponent>(ent);
 
@@ -281,7 +281,7 @@ public sealed partial class SandevistanSystem : EntitySystem
     {
         var xform = Transform(uid);
         var coordinates = xform.Coordinates;
-        var afterimage = Spawn(null, coordinates);
+        var afterimage = SpawnAttachedTo(null, coordinates);
 
         var afterimageComp = EnsureComp<SandevistanAfterimageComponent>(afterimage);
         afterimageComp.SourceEntity = uid;
@@ -496,7 +496,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         // Mobs
         if (HasComp<MobStateComponent>(ent))
         {
-            _speed.RefreshMovementSpeedModifiers(ent);
+            _speed.RefreshMovementSpeedModifiers(ent.Owner);
             if (HasComp<DogVisionComponent>(ent))
                 RemCompDeferred<DogVisionComponent>(ent);
         }

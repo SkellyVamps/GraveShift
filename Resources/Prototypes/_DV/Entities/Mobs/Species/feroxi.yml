@@ -1,24 +1,30 @@
 - type: entity
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyFeroxi, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobFeroxi
   name: Urist McFin
   save: false
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Feroxi
-    hideLayersOnEquip:
-    - Snout
-    undergarmentBottom: UndergarmentBottomBoxersReptilian # todo marty doesn't fit needs adjusting
-  - type: Hunger
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: GoobFeroxiThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   # - type: Carriable # ShibaStation - disabled because broken, for now.
-  - type: Thirst
-    baseDecayRate: 0.25 # Goobstation base rate changed, 2 times more than base
   - type: Icon
     sprite: _Goobstation/Mobs/Species/Feroxi/parts.rsi #RedTerror Goob Resprite
     state: full
   - type: Body
-    prototype: Feroxi
   - type: Speech
     speechSounds: Tenor
     speechVerb: Feroxi
@@ -35,11 +41,13 @@
     noRot: true
     drawdepth: Mobs
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.RArm" ]
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
@@ -71,6 +79,7 @@
       - map: [ "eyes" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "maskalt" ] # Goob - alt mask gooblayer below hair
       - map: [ "enum.HumanoidVisualLayers.Hair" ]
@@ -137,7 +146,7 @@
     # Goob-Feroxi-Resprite-End
 
 - type: entity
-  parent: MobHumanDummy
+  parent: [ InitialBodyFeroxi, MobHumanDummy ] # GraveShift
   id: MobFeroxiDummy
   name: Feroxi Dummy
   save: false
@@ -145,14 +154,12 @@
   description: A dummy feroxi meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Feroxi
-    hideLayersOnEquip:
-    - Snout
   - type: Sprite # Why does feroxi redefine sprites in basemob but NOT in dummy (lobby) ???, fixing that - Goob 120
     netsync: false
     noRot: true
     drawdepth: Mobs
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -189,6 +196,7 @@
     - map: [ "eyes" ]
     - map: [ "neck" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "maskalt" ] # Goob - alt mask gooblayer below hair
     - map: [ "enum.HumanoidVisualLayers.Hair" ]

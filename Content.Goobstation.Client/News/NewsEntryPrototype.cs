@@ -4,7 +4,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Client.News;
 
-[Prototype("newsEntry")]
+[Prototype]
 public sealed partial class NewsEntryPrototype : IPrototype
 {
     [IdDataField]

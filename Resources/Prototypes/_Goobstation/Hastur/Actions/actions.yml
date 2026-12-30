@@ -6,9 +6,11 @@
   - type: Action
     useDelay: 150
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: devour
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
     deselectOnMiss: true
@@ -28,9 +30,11 @@
   - type: Action
     useDelay: 25
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: ranged_tentacle
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 10
     deselectOnMiss: true
@@ -50,9 +54,11 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Misc/Hastur/Void_Song.ogg
     useDelay: 60
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: insanity_aura
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:InsanityAuraEvent
 
@@ -63,9 +69,11 @@
   components:
   - type: Action
     useDelay: 360
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: mass_whisper
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:MassWhisperEvent
 
@@ -76,9 +84,11 @@
   components:
   - type: Action
     useDelay: 25
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: veil_void
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:VeilOfTheVoidEvent
 
@@ -89,9 +99,11 @@
   components:
   - type: Action
     useDelay: 60
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: omnipresence
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OmnipresenceEvent
 
@@ -103,9 +115,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 30
-    icon:
-      sprite: _Goobstation/Hastur/actions.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Hastur/actions.rsi
       state: clone
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 5
   - type: WorldTargetAction

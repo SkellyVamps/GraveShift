@@ -1,0 +1,63 @@
+What a character of Diona may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[Chest] 12 allowed, at most 4, limit 4
+  DionaFirefly DionaFlowersBody DionaLeafCover DionaLivingNymph DionaMossChest DionaThornsBody MycenaChest
+  MycenaChestGlow ScarChest ScarTopSurgeryLong ScarTopSurgeryShort ShelfChest
+[Head] 24 allowed, at most 15, limit 4
+  BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight DionaBigFirefly DionaBloomHead DionaBracketHead DionaBrushHead
+  DionaCornflowerHead DionaFicusHead DionaFlowersHead DionaGarlandHead DionaKingHead DionaLaurelHead DionaLotusHead
+  DionaOakHead DionaPalmHead DionaPollenDust DionaRootHead DionaRoseHead DionaRoseyHead DionaThornsHead DionaVinelHead
+  DionaVinesHead DionaWildflowerHead
+[HeadSide] 45 allowed, at most 8, limit 4
+  DionaMoonBloom DionaSpinnerHeadSide DionaSproutHeadSide EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft
+  EarringsCrescentRight EarringsCrossBasicLeft EarringsCrossBasicRight EarringsCrossSaintPeterLeft
+  EarringsCrossSaintPeterRight EarringsCrystalBasicLeft EarringsCrystalBasicRight EarringsCrystalLongLeft
+  EarringsCrystalLongRight EarringsDangleBasicLeft EarringsDangleBasicRight EarringsDangleLongLeft
+  EarringsDangleLongRight EarringsDropBasicLeft EarringsDropBasicRight EarringsDropColoredLeft EarringsDropColoredRight
+  EarringsDropLongLeft EarringsDropLongRight EarringsEightLeft EarringsEightRight EarringsGemstoneBasicLeft
+  EarringsGemstoneBasicRight EarringsGemstoneDoubleLeft EarringsGemstoneDoubleRight EarringsGemstoneLongLeft
+  EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight EarringsHoopBasicLeft EarringsHoopBasicRight
+  EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft EarringsStudRight JackHead MycenaHead MycenaHeadGlow
+  ShelfHead
+[HeadTop] 19 allowed, at most 5, limit 4
+  Amanita DionaLeafyHeadTop DionaMeadowHeadTop DionaShrubHeadTop DionaSunflower DionaSunflowerEyesUnshaded
+  DionaVineHeadTop EarsEvolox EarsEvoloxAlt WFMeridianPodHairCabbage WFMeridianPodHairFig WFMeridianPodHairHibiscus
+  WFMeridianPodHairIvy WFMeridianPodHairOrchid WFMeridianPodHairPrayer WFMeridianPodHairRose WFMeridianPodHairShrub
+  WFMeridianPodHairSpinach WFMeridianPodHairVine
+[LeftArm] 2 allowed, all fit at once, limit 2
+  MycenaArm MycenaArmGlow
+[Overlay] 1 allowed, all fit at once, limit 1, required, given if none is chosen: DionaVineOverlay
+  DionaVineOverlay
+[RightArm] 1 allowed, all fit at once, limit 2
+  WristBraceletArmRight
+[RightHand] 7 allowed, at most 2, limit 2
+  WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight
+  WristWatchRight WristWatchSilverRight
+[Tail] 1 allowed, all fit at once, limit none
+  TailTentacle^
+[UndergarmentBottom] 8 allowed, at most 3, limit 3
+  UndergarmentBottomBoxers UndergarmentBottomBriefs UndergarmentBottomSatin UnderwearBriefs UnderwearDefault
+  UnderwearLowriders UnderwearSatin UnderwearTanga
+[UndergarmentTop] 14 allowed, at most 1, limit 1
+  UndergarmentTopBinder UndergarmentTopBra UndergarmentTopSportsbra UndergarmentTopTanktop UndershirtBinder
+  UndershirtBraClassic UndershirtBraSports UndershirtBraStrapless UndershirtDefault UndershirtGrossSleeveless
+  UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
+
+== Female: compared with Male
+[Chest] 11 allowed, at most 4, limit 4
+- 12
+- ScarTopSurgeryLong
++ 11

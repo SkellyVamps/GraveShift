@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using Content.Goobstation.Shared.Xenobiology.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Organ;
@@ -25,7 +26,7 @@ public sealed partial class EatCorpseSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
-    private EntityQuery<OrganComponent> _organQuery;
+    private EntityQuery<SurgicalOrganComponent> _organQuery;
     private EntityQuery<BodyComponent> _bodyQuery;
     private EntityQuery<BodyPartComponent> _bodyPartQuery;
 
@@ -34,7 +35,7 @@ public sealed partial class EatCorpseSystem : EntitySystem
         SubscribeLocalEvent<CorpseEaterComponent, EatCorpseEvent>(OnEatCorpseAttempt);
         SubscribeLocalEvent<CorpseEaterComponent, EatCorpseDoAfterEvent>(OnEatCorpseDoAfterEvent);
 
-        _organQuery = GetEntityQuery<OrganComponent>();
+        _organQuery = GetEntityQuery<SurgicalOrganComponent>();
         _bodyQuery = GetEntityQuery<BodyComponent>();
         _bodyPartQuery = GetEntityQuery<BodyPartComponent>();
     }

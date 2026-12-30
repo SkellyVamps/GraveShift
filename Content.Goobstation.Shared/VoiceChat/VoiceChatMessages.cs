@@ -1,3 +1,5 @@
+using System.Numerics; // GraveShift
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Lidgren.Network;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -21,6 +23,9 @@ public sealed class MsgVoiceFrame : NetMessage
     public VoiceFormat Format;
     public bool Global;
     public float Range;
+    public Vector2? FallbackPosition; // GraveShift - where the source is, for a client that cannot see it
+    public VoiceAcoustic? Acoustic; // GraveShift - set when the server has judged walls and air for this listener
+    public float Volume = 1f; // GraveShift - of the radio speaker it comes out of, apart from walls and air
     public byte[] Payload = Array.Empty<byte>();
     public List<VoiceContributor>? Contributors;
 
@@ -34,6 +39,11 @@ public sealed class MsgVoiceFrame : NetMessage
         Format = (VoiceFormat) buffer.ReadByte();
         Global = buffer.ReadBoolean();
         Range = buffer.ReadFloat();
+        if (buffer.ReadBoolean()) // GraveShift
+            FallbackPosition = new Vector2(buffer.ReadFloat(), buffer.ReadFloat());
+        if (buffer.ReadBoolean()) // GraveShift
+            Acoustic = new VoiceAcoustic(buffer.ReadByte(), buffer.ReadByte());
+        Volume = buffer.ReadFloat(); // GraveShift
         var length = buffer.ReadVariableInt32();
         Payload = length is > 0 and <= VoiceCodec.FrameBytes ? buffer.ReadBytes(length) : Array.Empty<byte>();
 
@@ -58,6 +68,21 @@ public sealed class MsgVoiceFrame : NetMessage
         buffer.Write((byte) Format);
         buffer.Write(Global);
         buffer.Write(Range);
+        buffer.Write(FallbackPosition.HasValue); // GraveShift
+        if (FallbackPosition is { } fallback)
+        {
+            buffer.Write(fallback.X);
+            buffer.Write(fallback.Y);
+        }
+
+        buffer.Write(Acoustic.HasValue); // GraveShift
+        if (Acoustic is { } acoustic)
+        {
+            buffer.Write(acoustic.Gain);
+            buffer.Write(acoustic.Muffle);
+        }
+
+        buffer.Write(Volume); // GraveShift
         buffer.WriteVariableInt32(Payload.Length);
         buffer.Write(Payload);
 
@@ -116,6 +141,8 @@ public sealed class MsgVoiceSettings : NetMessage
 
     public bool HearSelf;
     public bool Receive = true;
+    public bool PrimaryOff; // GraveShift - no radio voice from the primary channel
+    public bool SecondaryOff; // GraveShift
     public List<string> MutedChannels = new();
     public List<ushort> MutedSpeakers = new();
 
@@ -123,6 +150,8 @@ public sealed class MsgVoiceSettings : NetMessage
     {
         HearSelf = buffer.ReadBoolean();
         Receive = buffer.ReadBoolean();
+        PrimaryOff = buffer.ReadBoolean(); // GraveShift
+        SecondaryOff = buffer.ReadBoolean(); // GraveShift
 
         var count = Math.Min(buffer.ReadVariableInt32(), MaxMutedChannels);
         MutedChannels = new List<string>(Math.Max(count, 0));
@@ -143,6 +172,8 @@ public sealed class MsgVoiceSettings : NetMessage
     {
         buffer.Write(HearSelf);
         buffer.Write(Receive);
+        buffer.Write(PrimaryOff); // GraveShift
+        buffer.Write(SecondaryOff); // GraveShift
 
         var count = Math.Min(MutedChannels.Count, MaxMutedChannels);
         buffer.WriteVariableInt32(count);
@@ -254,17 +285,20 @@ public sealed class MsgVoicePushToTalk : NetMessage
 
     public bool Pressed;
     public bool Radio;
+    public bool Secondary; // GraveShift - with Radio: the key of the secondary channel
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
         Pressed = buffer.ReadBoolean();
         Radio = buffer.ReadBoolean();
+        Secondary = buffer.ReadBoolean(); // GraveShift
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
     {
         buffer.Write(Pressed);
         buffer.Write(Radio);
+        buffer.Write(Secondary); // GraveShift
     }
 }
 

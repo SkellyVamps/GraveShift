@@ -40,6 +40,9 @@
       collection: MetalThud
   - type: BodyPart
     partComposition: Inorganic
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: ParentOrgan # GraveShift
   - type: SurgeryTool # Shitmed Change
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/organ1.ogg
@@ -98,9 +101,18 @@
   - type: Damageable
     damageContainer: InorganicMetaphysical
     damageModifierSet: EntropicColossus
-  - type: Butcherable
-    butcherDelay: 16
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineTime: 16
+    refineResult:
     - id: CosmicCultMindSink
       amount: 1
 
@@ -146,11 +158,3 @@
         ents: [ ]
       Bone: !type:Container # Shitmed Change
         ents: [ ]
-
-- type: body
-  id: ColossusBody
-  name: colossusbody
-  root: chest
-  slots:
-    chest:
-      part: ChestColossus

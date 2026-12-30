@@ -27,8 +27,8 @@ public sealed partial class RitualPathBasedSpawnBehavior : RitualCustomBehavior
         var coords = args.EntityManager.GetComponent<TransformComponent>(args.Platform).Coordinates;
 
         if (heretic.CurrentPath != null && SpawnedEntities.TryGetValue(heretic.CurrentPath, out var toSpawn))
-            args.EntityManager.SpawnEntity(toSpawn, coords);
+            args.EntityManager.SpawnAttachedTo(toSpawn, coords);
         else
-            args.EntityManager.SpawnEntity(FallbackEntity, coords);
+            args.EntityManager.SpawnAttachedTo(FallbackEntity, coords);
     }
 }

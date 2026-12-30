@@ -9,6 +9,6 @@
 #    You are a changeling.
 #    You are able to utilize and assume the identities of those you consume to evade a grim fate.
 
-#objective-issuer-changeling = [color=#FA2A55]The Hivemind[/color]
+objective-issuer-changeling = [color=#FA2A55]The Hivemind[/color]
 
 #changeling-round-end-agent-name = changeling

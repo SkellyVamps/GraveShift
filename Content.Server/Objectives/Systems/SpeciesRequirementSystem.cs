@@ -9,8 +9,10 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles species requirement for objectives that require a certain species.
 /// </summary>
-public sealed class SpeciesRequirementSystem : EntitySystem
+public sealed partial class SpeciesRequirementSystem : EntitySystem
 {
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
+
     public override void Initialize()
     {
         base.Initialize();
@@ -23,11 +25,11 @@ public sealed class SpeciesRequirementSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (!TryComp<HumanoidAppearanceComponent>(args.Mind.OwnedEntity, out var appearance)) {
+        if (!_humanoid.TryGetSpecies(args.Mind.OwnedEntity, out var species)) { // GraveShift
             args.Cancelled = true;
             return;
         }
-        if (!requirement.Comp.AllowedSpecies.Contains(appearance.Species))
+        if (!requirement.Comp.AllowedSpecies.Contains(species))
         {
             args.Cancelled = true;
             return;

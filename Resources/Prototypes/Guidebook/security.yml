@@ -8,7 +8,7 @@
   - Forensics
   - Defusal
   - CriminalRecords
-  - SpaceLaw # Goobstation
+  # GraveShift - official moved SpaceLaw under the SS14 entry (Guidebook/station.yml)
 
 - type: guideEntry
   id: Forensics

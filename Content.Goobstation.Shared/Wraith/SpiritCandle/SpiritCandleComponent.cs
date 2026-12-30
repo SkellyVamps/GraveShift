@@ -1,4 +1,4 @@
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -22,7 +22,7 @@ public sealed partial class SpiritCandleComponent : Component
     public TimeSpan WeakenedDuration = TimeSpan.FromSeconds(15);
 
     [ViewVariables]
-    public ProtoId<StatusEffectPrototype> Corporeal = "Corporeal";
+    public EntProtoId Corporeal = TimedStatusEffects.Corporeal; // GraveShift
 
     [ViewVariables]
     public EntProtoId Weakened = "StatusEffectWeakenedWraith";

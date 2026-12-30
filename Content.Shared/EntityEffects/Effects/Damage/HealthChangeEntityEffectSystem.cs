@@ -1,10 +1,10 @@
-﻿using Content.Shared.Damage;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Localizations;
 using Robust.Shared.Prototypes;
-using Content.Shared.Damage.Systems;
 using Content.Shared.Temperature.Components;
 
 namespace Content.Shared.EntityEffects.Effects.Damage;
@@ -16,7 +16,7 @@ namespace Content.Shared.EntityEffects.Effects.Damage;
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
 public sealed partial class HealthChangeEntityEffectSystem : EntityEffectSystem<DamageableComponent, HealthChange>
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
 
     protected override void Effect(Entity<DamageableComponent> entity, ref EntityEffectEvent<HealthChange> args)
     {
@@ -30,7 +30,7 @@ public sealed partial class HealthChangeEntityEffectSystem : EntityEffectSystem<
             if (!TryComp<TemperatureComponent>(entity, out var temp))
                 return; // condition stays the same so this is actually a good return in loop
 
-            damageSpec *= scaleTemp.GetEfficiencyMultiplier(temp.CurrentTemperature, args.Scale, false);
+            damageSpec *= scaleTemp.GetEfficiencyMultiplier(temp.Temperature, args.Scale, false);
         }
         // </Woundmed>
 
@@ -54,6 +54,9 @@ public sealed partial class HealthChange : EntityEffectBase<HealthChange>
     [DataField(required: true)]
     public DamageSpecifier Damage = default!;
 
+    /// <summary>
+    /// Should this effect ignore damage resistances?
+    /// </summary>
     [DataField]
     public bool IgnoreResistances = true;
 

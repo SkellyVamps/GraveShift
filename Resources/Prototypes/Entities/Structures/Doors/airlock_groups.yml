@@ -81,10 +81,10 @@
     chemistry: Medical
     command: Command
     engineering: Engineering
-    freezer: Civilian
+    freezer: Service # GraveShift: Service department
     glass: Civilian
-    hydroponics: Civilian
-    janitor: Civilian # Goobstation - Sweet new jani door
+    hydroponics: Service # GraveShift: Service department
+    janitor: Service # GraveShift: Service department; Goobstation jani door
     roboticist: Science # Goobstation
     maintenance: Civilian
     medical: Medical

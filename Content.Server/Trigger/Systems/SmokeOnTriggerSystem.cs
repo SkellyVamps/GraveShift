@@ -13,13 +13,13 @@ namespace Content.Server.Trigger.Systems;
 /// <summary>
 /// Handles creating smoke when <see cref="SmokeOnTriggerComponent"/> is triggered.
 /// </summary>
-public sealed class SmokeOnTriggerSystem : EntitySystem
+public sealed partial class SmokeOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SpreaderSystem _spreader = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private MapSystem _map = default!;
+    [Dependency] private SmokeSystem _smoke = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private SpreaderSystem _spreader = default!;
+    [Dependency] private TurfSystem _turf = default!;
 
     public override void Initialize()
     {
@@ -66,7 +66,7 @@ public sealed class SmokeOnTriggerSystem : EntitySystem
             return false;
 
         var coords = _map.MapToGrid(gridUid, mapCoords);
-        var smoke = Spawn(prototype, coords.SnapToGrid());
+        var smoke = SpawnAttachedTo(prototype, coords.SnapToGrid());
         if (!TryComp<SmokeComponent>(smoke, out var smokeComp))
         {
             Log.Error($"Smoke prototype {prototype} was missing SmokeComponent");

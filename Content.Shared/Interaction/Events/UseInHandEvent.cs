@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Clothing.EntitySystems;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
 using JetBrains.Annotations;
 
 namespace Content.Shared.Interaction.Events;
@@ -10,8 +10,11 @@ namespace Content.Shared.Interaction.Events;
 ///     Raised when using the entity in your hands.
 /// </summary>
 [PublicAPI]
-public sealed class UseInHandEvent : HandledEntityEventArgs
+public sealed class UseInHandEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     /// <summary>
     ///     Entity holding the item in their hand.
     /// </summary>

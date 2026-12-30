@@ -3,8 +3,7 @@
 - type: marking
   id: UndergarmentTopBinderRodentia
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: UndergarmentTopBraRodentia
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: UndergarmentTopSportsbraRodentia
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: UndergarmentTopTanktopRodentia
   bodyPart: UndergarmentTop
-  markingCategory: UndergarmentTop
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:

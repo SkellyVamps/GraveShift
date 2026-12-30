@@ -30,19 +30,19 @@ public sealed partial class ChangelingEquipmentSystem : EntitySystem
             && !args.SlotFlags.HasFlag(ent.Comp.RequiredSlot))
             return;
 
-        ent.Comp.User = args.Equipee;
+        ent.Comp.User = args.EquipTarget;
 
         Dirty(ent);
     }
 
     private void OnUnequipped(Entity<ChangelingEquipmentComponent> ent, ref GotUnequippedEvent args)
     {
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
     }
 
     private void OnDropped(Entity<ChangelingEquipmentComponent> ent, ref DroppedEvent args)
     {
-        PredictedQueueDel(ent.Owner);
+        QueueDel(ent.Owner);
     }
 
     private void OnRemoveAttempt(Entity<ChangelingEquipmentComponent> ent, ref ContainerGettingRemovedAttemptEvent args)

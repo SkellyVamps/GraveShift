@@ -9,15 +9,15 @@ using Robust.Shared.Map;
 
 namespace Content.Client.Shuttles.BUI;
 
+/// <summary>
+/// A BUI for piloting a shuttle. Wraps a <see cref="ShuttleConsoleWindow"/>.
+/// </summary>
+/// <seealso cref="ShuttleConsoleComponent"/>
 [UsedImplicitly]
-public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterface // Frontier: added partial
+public sealed partial class ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey) // Frontier: added partial
 {
     [ViewVariables]
     private ShuttleConsoleWindow? _window;
-
-    public ShuttleConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-    }
 
     protected override void Open()
     {
@@ -64,16 +64,6 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
             Coordinates = obj,
             Angle = angle,
         });
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            _window?.Dispose();
-        }
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

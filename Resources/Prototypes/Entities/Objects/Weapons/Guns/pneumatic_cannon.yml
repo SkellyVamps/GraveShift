@@ -6,6 +6,7 @@
   id: WeaponImprovisedPneumaticCannon
   description: Improvised using nothing but a pipe, some zipties, and a pneumatic cannon. Doesn't accept tanks without enough gas.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Cannons/pneumatic_cannon.rsi
     layers:
@@ -73,6 +74,7 @@
   suffix: Empty
   description: Load cream pie for optimal results.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Cannons/pie_cannon.rsi
     layers:
@@ -198,7 +200,7 @@
   suffix: Admeme
   components:
   - type: Item
-    size: Ginormous
+    size: Colossal
   - type: Storage
     maxItemSize: Ginormous
     grid:

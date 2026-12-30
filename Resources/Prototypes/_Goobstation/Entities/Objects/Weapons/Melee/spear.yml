@@ -26,7 +26,9 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Sprite
     sprite: Objects/Weapons/Melee/plasma_spear.rsi
     layers:
@@ -63,10 +65,9 @@
   - type: Construction
     graph: Spear
     node: spear
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 5
+    - SolutionMelee5
   - type: MeleeChemicalInjector
     transferAmount: 1
     solution: melee

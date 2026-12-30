@@ -11,17 +11,16 @@ namespace Content.Goobstation.Server.Xenobiology.HTN;
 public sealed partial class SlimeLatchOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private SlimeLatchSystem _slimeLatch = default!;
+    [Dependency] private SlimeLatchSystem _slimeLatch = default!;
 
     private EntityQuery<SlimeComponent> _slimeQuery = default!;
 
     [DataField]
     public string LatchKey = string.Empty;
 
-    public override void Initialize(IEntitySystemManager sysManager)
+    public override void Initialize(IDependencyCollection deps) // GraveShift - HTN operators use IDependencyCollection
     {
-        base.Initialize(sysManager);
-        _slimeLatch = sysManager.GetEntitySystem<SlimeLatchSystem>();
+        base.Initialize(deps);
 
         _slimeQuery = _entManager.GetEntityQuery<SlimeComponent>();
     }

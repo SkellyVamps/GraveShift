@@ -26,8 +26,8 @@ public sealed partial class ModifyEnvirosuitSpecial : JobSpecial
     public override void AfterEquip(EntityUid mob)
     {
         var entMan = IoCManager.Resolve<IEntityManager>();
-        if (!entMan.TryGetComponent<HumanoidAppearanceComponent>(mob, out var appearance) ||
-            appearance.Species != Species ||
+        if (!entMan.System<SharedHumanoidAppearanceSystem>().TryGetSpecies(mob, out var species) || // GraveShift
+            species != Species ||
             !entMan.System<InventorySystem>().TryGetSlotEntity(mob, Slot, out var jumpsuit) ||
             jumpsuit is not { } envirosuit ||
             !entMan.TryGetComponent<SelfExtinguisherComponent>(envirosuit, out var selfExtinguisher))

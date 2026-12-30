@@ -61,6 +61,7 @@
     deactivateSound: null
   - type: CombatMode
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
       - Alive
       - Critical

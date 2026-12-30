@@ -12,7 +12,6 @@
   startingGear: NavyOfficerGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   accessGroups:
   - AllAccess
   access:
@@ -49,7 +48,6 @@
   startingGear: NavyCaptainGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-null
-  canBeAntag: false
   requirements:
     - !type:AgeRequirement
       requiredAge: 21
@@ -90,7 +88,6 @@
   startingGear: NavyOfficerUndercoverGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   requirements:
     - !type:AgeRequirement
       requiredAge: 21
@@ -132,7 +129,6 @@
   startingGear: SpecialOperationsOfficerGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   requirements:
     - !type:AgeRequirement
       requiredAge: 21
@@ -174,7 +170,6 @@
   startingGear: DiplomatGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   requirements:
   - !type:AgeRequirement
     requiredAge: 21
@@ -212,7 +207,6 @@
   startingGear: InspectorGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   requirements:
   - !type:AgeRequirement
     requiredAge: 21
@@ -265,7 +259,6 @@
   startingGear: OuterCommanderGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-commander
-  canBeAntag: false
   requirements:
     - !type:AgeRequirement
       requiredAge: 21

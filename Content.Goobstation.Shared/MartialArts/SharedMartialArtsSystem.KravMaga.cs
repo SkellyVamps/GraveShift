@@ -88,7 +88,7 @@ public abstract partial class SharedMartialArtsSystem
 
         args.Handled = true;
 
-        _popupSystem.PopupClient(Loc.GetString("krav-maga-ready", ("action", kravActionComp.Name)), ent, ent);
+        _popupSystem.PopupEntity(Loc.GetString("krav-maga-ready", ("action", kravActionComp.Name)), ent, ent);
         ent.Comp.SelectedMove = kravActionComp.Configuration;
         ent.Comp.SelectedMoveComp = kravActionComp;
     }

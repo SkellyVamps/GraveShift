@@ -11,6 +11,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
+using Content.Shared.StatusEffectNew;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -29,7 +30,7 @@ public sealed class ESNamePeekOverlay : Overlay
     private const string RegularSmallFontPath = "/Fonts/NotoSans/NotoSans-Italic.ttf";
     private const int RegularFontSize = 12;
     private const int RegularSmallFontSize = 10;
-    private const float MinLightLevel = 0.1f;
+    private const float MinLightLevel = 0.01f; // GraveShift - 0.1 before engine 300, which calculates in linear light
     private const float MinStealthVisibility = 0.5f;
 
     [Dependency] private IEntityManager _entityManager = default!;
@@ -44,8 +45,10 @@ public sealed class ESNamePeekOverlay : Overlay
     private readonly LightLevelSystem _lightLevel;
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
-    private readonly SharedStealthSystem _stealth;
+    private readonly StealthSystem _stealth;
     private readonly StationAiSystem _stationAi;
+    private readonly StatusEffectsSystem _statusEffects; // GraveShift
+    private readonly SharedHumanoidAppearanceSystem _humanoid; // GraveShift
     private readonly ShaderInstance _shader;
 
     private readonly HashSet<Entity<MobStateComponent>> _nearbyEntities = new();
@@ -62,8 +65,10 @@ public sealed class ESNamePeekOverlay : Overlay
         _lightLevel = _entityManager.System<LightLevelSystem>();
         _transform = _entityManager.System<SharedTransformSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
-        _stealth = _entityManager.System<SharedStealthSystem>();
+        _stealth = _entityManager.System<StealthSystem>();
         _stationAi = _entityManager.System<StationAiSystem>();
+        _statusEffects = _entityManager.System<StatusEffectsSystem>(); // GraveShift - flash is a new status effect
+        _humanoid = _entityManager.System<SharedHumanoidAppearanceSystem>(); // GraveShift
 
         _shader = _prototypeManager.Index(UnshadedShader).Instance();
     }
@@ -74,7 +79,7 @@ public sealed class ESNamePeekOverlay : Overlay
             return false;
 
         var player = _playerManager.LocalEntity;
-        if (_entityManager.HasComponent<FlashedComponent>(player)
+        if (_statusEffects.HasEffectComp<FlashedStatusEffectComponent>(player)
             || _entityManager.TryGetComponent<BlindableComponent>(player, out var blindable) && blindable.IsBlind)
             return false;
 
@@ -129,7 +134,7 @@ public sealed class ESNamePeekOverlay : Overlay
                 || sprite.Color.A <= 0f)
                 continue;
 
-            if (_entityManager.TryGetComponent<StealthComponent>(ent, out var stealth)
+            if (_entityManager.TryGetComponent<InStealthComponent>(ent, out var stealth)
                 && _stealth.GetVisibility(ent, stealth) < MinStealthVisibility)
                 continue;
 
@@ -158,10 +163,10 @@ public sealed class ESNamePeekOverlay : Overlay
 
             handle.DrawString(font, (pos - dimensions / 2f).Rounded(), text, scale, color, outline);
 
-            if (!_entityManager.TryGetComponent<HumanoidAppearanceComponent>(ent, out var humanoid))
+            if (!_humanoid.TryGetTraits(ent, out var traits))
                 continue;
 
-            var pronouns = _loc.GetString(humanoid.Gender switch
+            var pronouns = _loc.GetString(traits.Gender switch
             {
                 Gender.Male => "humanoid-profile-editor-pronouns-male-text",
                 Gender.Female => "humanoid-profile-editor-pronouns-female-text",

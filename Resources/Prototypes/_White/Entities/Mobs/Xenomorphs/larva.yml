@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorph
+  parent: [ InitialBodyXenomorphLarva, BaseMobXenomorph ] # GraveShift
   id: BaseMobXenomorphLarva
   name: xenomorph larva
   description: An early stage of development characterized by small size, a worm-like body shape, and the absence of distinct limbs.
@@ -26,7 +26,7 @@
   #  - ActionTransferPlasma
   - type: VentCrawler
   - type: Body
-    prototype: XenomorphLarva
+  - type: SurgicalBody # GraveShift
   - type: Fixtures
     fixtures:
       fix1:
@@ -60,8 +60,11 @@
         Quantity: 50
   - type: MobPrice
     price: 250
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: xenomorph_larva
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   # - type: GuideHelp
   #   guides:
   #   - XenomorphLarva
@@ -97,14 +100,13 @@
   parent: MobXenomorphLarva
   id: RoundStartMobXenomorphLarva
   components:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
       enabledOnCrit: false
-      lastVisibility: 0.2
       enabled: true
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.5
-      movementVisibilityRate: 0.6
+      data:
+        passiveVisibilityRate: -0.5
+        movementVisibilityRate: 0.6
 
 - type: entity
   parent: [BaseMobXenomorphDungeon, BaseMobXenomorphLarva]

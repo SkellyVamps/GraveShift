@@ -1,0 +1,133 @@
+How the client draws the markings of the kind RightFoot. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Felinid Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingPantherRFoot: panther_r_foot
+
+== on Feroxi Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingDatasharkRFoot: datashark_r_foot
+
+== on Feroxi Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiRFootStripesTiger: feroxi-Rfoot-stripes-tiger
+FeroxiRFootTip: feroxi-Rfoot-tip
+
+== on Human Male, starts with #664228FF: over RFoot _Impstation/Mobs/Customization/Humanoid/rfoot.rsi, colours 1
+FootDollJointsTattooRight: doll
+
+== on Human Male, starts with #664228FF: over RFoot _Impstation/Mobs/Customization/Humanoid/rfoot.rsi, colours 1 2
+FootHeavyTattoosRight: heavy1, heavy2
+
+== on Human Male, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi, colours 1
+CyberLimbsMarkingBishopRFoot: r_foot
+
+== on Human Male, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_main.rsi, colours 1 2
+CyberLimbsMarkingHesphiastosRFoot: r_foot-1, r_foot-2
+
+== on IPC Unsexed, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_main.rsi, colours 1 2
+CyberLimbsMarkingShellguardRFoot: r_foot-1, r_foot-2
+
+== on IPC Unsexed, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi, colours 1
+CyberLimbsMarkingWardtakahashiRFoot: r_foot
+
+== on IPC Unsexed, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_main.rsi, colours 1 2
+CyberLimbsMarkingXionRFoot: r_foot-1, r_foot-2
+
+== on IPC Unsexed, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi, colours 1 2
+CyberLimbsMarkingZenghuRFoot: r_foot-1, r_foot-2
+
+== on IPC Unsexed, starts with skin: over RFoot _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCRFootDefault: r_foot
+
+== on IPC Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi, colours 1
+AndroidDefaultRFoot: r_foot
+
+== on IPC Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi, colours 1
+HI2RFoot: hi2ipc_r_foot
+IPCRFoot: ipc_r_foot
+PawsitronsRFoot: pawsitrons_r_foot
+SGMRFoot: sgmipc_r_foot
+SteampunkRFoot: staripc_r_foot
+WTMRFoot: wtmipc_r_foot
+XM2RFoot: xm2ipc_r_foot
+ZHPRFoot: zhpipc_r_foot
+
+== on IPC Unsexed, starts with white: over RFoot _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi, colours 1
+CyberLimbsMarkingMorpheusRFoot: r_foot
+
+== on IPC Unsexed, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi, colours 1
+AndroidScrapFootRight: r_foot_scrap
+AndroidSyntFootRight: r_foot_synt
+
+== on Reptilian Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingClawTipsRFoot: claw_tips_r_foot
+
+== on Resomi Unsexed, starts with skin: over RFoot _Floofstation/Mobs/Customization/resomi_parts.rsi, colours 1
+ResomiRLegFeathers: r_foot_feathers
+
+== on Resomi Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi, colours 1
+ResomiLFootFade: l_foot_fade
+ResomiRFootFade: r_foot_fade
+
+== on Resomi Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/LoneStar/_Starlight/Mobs/Customization/Resomi/resomi_leg_markings.rsi, colours 1 2
+ResomiRLegFeathersComplex: r_foot_feathers_primary, r_foot_feathers_secondary
+
+== on Rodentia Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingPossumSockRFoot: possum_sock_r_foot
+
+== on Rodentia Male, starts with skin: over RFoot _DV/Mobs/Species/Rodentia/parts.rsi, colours 1
+RodentiaFootRightBasic: r_foot
+
+== on Rodentia Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingSplotchesRFoot: splotches_r_foot
+
+== on Rodentia Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingRaggedGrayscaleRFoot: ragged_grayscale_r_foot
+WFMeridianMarkingReddishGrayscaleRFoot: reddish_grayscale_r_foot
+
+== on Shadowkin Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingTigerStripeRFoot: tiger_stripe_r_foot
+
+== on SlimePerson Male, starts with #F8F8F8FF: over RFoot _Impstation/Mobs/Customization/SlimePerson/rfoot.rsi, colours 1
+SlimeBonefootright: bone
+
+== on SlimePerson Male, starts with skin: over RFoot Mobs/Customization/slime_parts.rsi, colours 1
+SlimeGradientRightFoot: gradient_r_foot
+
+== on Tajaran Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingBovineRFoot: bovine_r_foot
+WFMeridianMarkingBovineSpotRFoot: bovine_spot_r_foot
+
+== on Vox Unsexed, starts with #937E3DFF, always has #937E3DFF: over RFoot Mobs/Customization/vox_parts.rsi, colours 1
+VoxRFootScales: r_foot
+
+== on Vox Unsexed, starts with #A0A654FF: over RFoot _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1 1
+AurelianVoxClawsFeetRight: claws_feet_right, claws_feet_right_behind
+
+== on Vox Unsexed, starts with #BC7D3EFF: over RLeg _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 2; over RFoot _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 2; over RFoot _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Species/AurelianVox/parts.rsi, colours 3
+AurelianVoxScutesLegsRight: scutes_legs_right, scutes_foot_right, l_foot_behind
+
+== on Vox Unsexed, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi, colours 1
+AurelianVoxRoboticFootRight: robotic_foot_right
+
+== on Vox Unsexed, starts with skin: over RFoot _Impstation/Mobs/Customization/Vox/rfoot.rsi, colours 1
+VoxFootGradientRFoot: gradient
+
+== on Vulpkanin Male, starts with #E5E3D1FF: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpClawsFootRight: claws_r_foot
+VulpPointsCrestFootRight: crest-foot-r
+VulpPointsFadeFootRight: points_fade-foot-r
+
+== on Vulpkanin Male, starts with hair: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, shader DisplacedDraw, colours 1
+WFMeridianMarkingDalmatianRFoot: dalmatian_r_foot
+WFMeridianMarkingDogSpotRFoot: dog_spot_r_foot
+WFMeridianMarkingHyenaRFoot: hyena_r_foot
+WFMeridianMarkingSabresuneRFoot: sabresune_r_foot
+
+== on Vulpkanin Male, starts with skin: over RFoot Mobs/Customization/Vulpkanin/body_markings.rsi, colours 1
+VulpPointsSharpFootRight: points_sharp-foot-r
+
+== on Vulpkanin Male, starts with skin: over RFoot _DV/Mobs/Customization/Vulpkanin/body_markings.rsi, shader DisplacedDraw, colours 1
+VulpPointsFeet: points_feet
+
+== on Yowie Male, starts with white: over RFoot _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
+YowieFurFeetRight: yowie_fur_feet_right

@@ -11,16 +11,10 @@ namespace Content.Goobstation.Server.Blob;
 public sealed partial class BlobPodZombifyOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
-    private BlobPodSystem _blobPodSystem = default!;
+    [Dependency] private BlobPodSystem _blobPodSystem = default!;
 
     [DataField("zombifyKey")]
     public string ZombifyKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _blobPodSystem = sysManager.GetEntitySystem<BlobPodSystem>();
-    }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
     {

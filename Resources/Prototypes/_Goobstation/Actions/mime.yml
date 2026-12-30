@@ -8,9 +8,11 @@
     raiseOnUser: true
     useDelay: 60
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Actions/mime.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/mime.rsi
       state: invisible_blockade
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:InvisibleBlockadeActionEvent
   - type: AdvancedMimeryAction
@@ -25,9 +27,11 @@
     raiseOnUser: true
     useDelay: 0.25 # use delay is controlled by FingerGunsActionComponent
     itemIconStyle: BigAction
-    icon:
-      sprite: _Goobstation/Actions/mime.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/mime.rsi
       state: finger_guns
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     repeat: true

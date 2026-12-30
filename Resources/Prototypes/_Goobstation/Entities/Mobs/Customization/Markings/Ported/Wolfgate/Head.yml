@@ -3,8 +3,7 @@
 - type: marking
   id: SynthHeadCore
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
     state: core
@@ -12,8 +11,7 @@
 - type: marking
   id: SynthHeadFracture
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
     state: fracture
@@ -21,8 +19,7 @@
 - type: marking
   id: SynthHeadStreak
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi
     state: streak
@@ -30,8 +27,8 @@
 - type: marking
   id: VulpHeadBlaze
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: blaze
@@ -39,8 +36,8 @@
 - type: marking
   id: VulpHeadMask
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: mask
@@ -48,8 +45,8 @@
 - type: marking
   id: VulpPatch
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: patch
@@ -57,8 +54,8 @@
 - type: marking
   id: VulpSlash
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: slash
@@ -66,8 +63,8 @@
 - type: marking
   id: VulpStripes1
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: stripes_1
@@ -75,8 +72,8 @@
 - type: marking
   id: VulpStripes2
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: stripes_2
@@ -84,8 +81,8 @@
 - type: marking
   id: VulpVulpine
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/head_markings.rsi
     state: vulpine
@@ -93,8 +90,7 @@
 - type: marking
   id: WFMeridianMarkingBackStripeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi
     state: back_stripe_head
@@ -102,8 +98,7 @@
 - type: marking
   id: WFMeridianMarkingClownCrossHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -116,8 +111,7 @@
 - type: marking
   id: WFMeridianMarkingClownLipsHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -130,8 +124,7 @@
 - type: marking
   id: WFMeridianMarkingCorgiHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -146,8 +139,7 @@
 - type: marking
   id: WFMeridianMarkingCorvidHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Harpy, Resomi, Vox]
+  groupWhitelist: [Harpy, Resomi, Vox]
   coloring:
     default:
       type:
@@ -162,8 +154,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -178,8 +169,7 @@
 - type: marking
   id: WFMeridianMarkingDogSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -194,8 +184,7 @@
 - type: marking
   id: WFMeridianMarkingDrakeEyesHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -208,8 +197,7 @@
 - type: marking
   id: WFMeridianMarkingEarsHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi
     state: ears_head
@@ -217,8 +205,7 @@
 - type: marking
   id: WFMeridianMarkingEeveeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -233,8 +220,7 @@
 - type: marking
   id: WFMeridianMarkingFennecHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -249,8 +235,7 @@
 - type: marking
   id: WFMeridianMarkingFoxHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -265,8 +250,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonMarkHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -281,8 +265,7 @@
 - type: marking
   id: WFMeridianMarkingHarlequinReversedHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -297,8 +280,7 @@
 - type: marking
   id: WFMeridianMarkingHawkHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -313,8 +295,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -329,8 +310,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaSideHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -345,8 +325,7 @@
 - type: marking
   id: WFMeridianMarkingInsectAntennaeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Chitinid, Moth]
+  groupWhitelist: [Chitinid, Moth]
   coloring:
     default:
       type:
@@ -359,8 +338,7 @@
 - type: marking
   id: WFMeridianMarkingLargeEyesHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -373,8 +351,7 @@
 - type: marking
   id: WFMeridianMarkingLightbearerHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin]
+  groupWhitelist: [Hydrakin]
   coloring:
     default:
       type:
@@ -387,8 +364,7 @@
 - type: marking
   id: WFMeridianMarkingMonsterMouthHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -401,8 +377,7 @@
 - type: marking
   id: WFMeridianMarkingMonsterMouthWhiteEyeCompatibleHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -415,8 +390,7 @@
 - type: marking
   id: WFMeridianMarkingOrcaHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -431,8 +405,7 @@
 - type: marking
   id: WFMeridianMarkingOtieHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -447,8 +420,7 @@
 - type: marking
   id: WFMeridianMarkingOtieSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -463,8 +435,7 @@
 - type: marking
   id: WFMeridianMarkingOtterHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -479,8 +450,7 @@
 - type: marking
   id: WFMeridianMarkingOtterHeadHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -495,8 +465,7 @@
 - type: marking
   id: WFMeridianMarkingPantherHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -511,8 +480,7 @@
 - type: marking
   id: WFMeridianMarkingPilotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -525,8 +493,7 @@
 - type: marking
   id: WFMeridianMarkingPilotJawHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -539,8 +506,7 @@
 - type: marking
   id: WFMeridianMarkingPossumHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -555,8 +521,7 @@
 - type: marking
   id: WFMeridianMarkingRaccoonHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -571,8 +536,7 @@
 - type: marking
   id: WFMeridianMarkingRaccoonSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -587,8 +551,7 @@
 - type: marking
   id: WFMeridianMarkingRatSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -603,8 +566,7 @@
 - type: marking
   id: WFMeridianMarkingRedPandaHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -619,8 +581,7 @@
 - type: marking
   id: WFMeridianMarkingRedPandaHeadHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -635,8 +596,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -651,8 +611,7 @@
 - type: marking
   id: WFMeridianMarkingScleraHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -665,8 +624,7 @@
 - type: marking
   id: WFMeridianMarkingScolipedeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -681,8 +639,7 @@
 - type: marking
   id: WFMeridianMarkingSharkHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -697,8 +654,7 @@
 - type: marking
   id: WFMeridianMarkingShepherdSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -713,8 +669,7 @@
 - type: marking
   id: WFMeridianMarkingSkunkHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -729,8 +684,7 @@
 - type: marking
   id: WFMeridianMarkingSlothHeadHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Yowie]
+  groupWhitelist: [Yowie]
   coloring:
     default:
       type:
@@ -745,8 +699,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi
     state: splotches_head
@@ -754,8 +707,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesSwappedHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_head.rsi
     state: splotches_swapped_head
@@ -763,8 +715,7 @@
 - type: marking
   id: WFMeridianMarkingTajaranHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -779,8 +730,7 @@
 - type: marking
   id: WFMeridianMarkingThreeEyesHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Arachnid]
+  groupWhitelist: [Arachnid]
   coloring:
     default:
       type:
@@ -793,8 +743,7 @@
 - type: marking
   id: WFMeridianMarkingTigerSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -809,8 +758,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -825,8 +773,7 @@
 - type: marking
   id: WFMeridianMarkingWolfHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -841,8 +788,7 @@
 - type: marking
   id: WFMeridianMarkingWolfSpotHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:

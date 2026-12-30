@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Examine;
+using Content.Shared.Interaction;
+using Content.Shared.Physics; // Goobstation
+using Content.Shared.PowerCell;
+using Content.Shared.Storage;
+using Content.Shared.Tag; // Goobstation
+using Robust.Shared.Map; // Goobstation
+using Robust.Shared.Network;
+using Robust.Shared.Physics.Components; // Goobstation
+
+namespace Content.Shared.Holosign;
+
+public sealed partial class HolosignSystem : EntitySystem
+{
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+
+    // Goobstation start
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private TagSystem _tag = default!;
+
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    // Goobstation end
+
+    [SubscribeLocalEvent]
+    private void OnExamine(Entity<HolosignProjectorComponent> ent, ref ExaminedEvent args)
+    {
+        // TODO: This should probably be using an itemstatus
+        // TODO: I'm too lazy to do this rn but it's literally copy-paste from emag.
+        var charges = _powerCell.GetRemainingUses(ent.Owner, ent.Comp.ChargeUse);
+        var maxCharges = _powerCell.GetMaxUses(ent.Owner, ent.Comp.ChargeUse);
+
+        using (args.PushGroup(nameof(HolosignProjectorComponent)))
+        {
+            args.PushMarkup(Loc.GetString("limited-charges-charges-remaining", ("charges", charges)));
+
+            if (charges > 0 && charges == maxCharges)
+            {
+                args.PushMarkup(Loc.GetString("limited-charges-max-charges"));
+            }
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBeforeInteract(Entity<HolosignProjectorComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (args.Handled
+            || !args.CanReach // prevent placing out of range
+            || HasComp<StorageComponent>(args.Target)) // if it's a storage component like a bag, we ignore usage so it can be stored
+            return;
+
+        // Goobstation start - don't place onto another holosign or a solid obstacle
+        var mapCoords = _transform.ToMapCoordinates(args.ClickLocation);
+        IEnumerable<EntityUid> look = _map.TryFindGridAt(mapCoords, out var grid, out var gridComp)
+            ? _map.GetAnchoredEntities((grid, gridComp), mapCoords)
+            : _lookup.GetEntitiesInRange(mapCoords, 0.1f);
+        foreach (var entity in look)
+        {
+            if (_tag.HasTag(entity, ent.Comp.HolosignTag))
+                return;
+
+            if (!_physicsQuery.TryComp(entity, out var physics) || !physics.CanCollide || !physics.Hard)
+                continue;
+
+            if ((physics.CollisionLayer &
+                 (int) (CollisionGroup.Impassable |
+                        CollisionGroup.LowImpassable |
+                        CollisionGroup.MidImpassable |
+                        CollisionGroup.HighImpassable)) != 0)
+                return;
+        }
+        // Goobstation end
+
+        if (!_powerCell.TryUseCharge(ent.Owner, ent.Comp.ChargeUse, user: args.User, predicted: true)) // if no battery or no charge, doesn't work
+            return;
+
+        if (ent.Comp.PredictedSpawn || _net.IsServer)
+            PredictedSpawnAtPosition(ent.Comp.SignProto, args.ClickLocation);
+
+        args.Handled = true;
+    }
+}

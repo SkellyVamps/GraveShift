@@ -4,7 +4,7 @@
   id: AurelianVoxBeak
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   coloring:
     default:
@@ -19,7 +19,7 @@
   id: AurelianVoxCrest
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   coloring:
     default:
@@ -33,8 +33,7 @@
 - type: marking
   id: AurelianVoxNeckMarkings
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi
@@ -43,8 +42,7 @@
 - type: marking
   id: AurelianVoxRoboticHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi
@@ -54,7 +52,7 @@
   id: BlinkingEyeBoth
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, SlimePerson, Tajaran, Vox, Vulpkanin, Yowie]
+  groupWhitelist: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, Slime, Tajaran, Vox, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -67,7 +65,7 @@
   id: BlinkingEyeLeft
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, SlimePerson, Tajaran, Vox, Vulpkanin, Yowie]
+  groupWhitelist: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, Slime, Tajaran, Vox, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -80,7 +78,7 @@
   id: BlinkingEyeRight
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, SlimePerson, Tajaran, Vox, Vulpkanin, Yowie]
+  groupWhitelist: [Arachnid, Chitinid, Diona, Dwarf, Felinid, Feroxi, Harpy, Human, Hydrakin, Moth, Oni, Reptilian, Resomi, Rodentia, Shadowkin, Slime, Tajaran, Vox, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -92,8 +90,7 @@
 - type: marking
   id: FacepaintClown
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -107,8 +104,7 @@
 - type: marking
   id: FacepaintClownMinimal
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -123,7 +119,7 @@
   id: FacepaintClownMinimalReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -138,7 +134,7 @@
   id: FacepaintClownMinimalVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -153,7 +149,7 @@
   id: FacepaintClownReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -167,8 +163,7 @@
 - type: marking
   id: FacepaintClownSad
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -183,7 +178,7 @@
   id: FacepaintClownSadReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -198,7 +193,7 @@
   id: FacepaintClownSadVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -212,8 +207,7 @@
 - type: marking
   id: FacepaintClownSerious
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -228,7 +222,7 @@
   id: FacepaintClownSeriousReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian, Vulpkanin]
+  groupWhitelist: [Reptilian, Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -242,8 +236,7 @@
 - type: marking
   id: FacepaintClownSmug
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -258,7 +251,7 @@
   id: FacepaintClownSmugReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -273,7 +266,7 @@
   id: FacepaintClownSmugVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -288,7 +281,7 @@
   id: FacepaintClownVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -302,8 +295,7 @@
 - type: marking
   id: FacepaintEyebrowsHead
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/shared.rsi
     state: facepaint_eyebrows
@@ -312,7 +304,7 @@
   id: FacepaintLipstickSnout
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian, Vulpkanin]
+  groupWhitelist: [Reptilian, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_NF/Mobs/Customization/facepaints/shared.rsi
     state: facepaint_lipstick_snout
@@ -320,8 +312,7 @@
 - type: marking
   id: FacepaintMime
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -335,8 +326,7 @@
 - type: marking
   id: FacepaintMimeBlush
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -351,7 +341,7 @@
   id: FacepaintMimeBlushReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -365,8 +355,7 @@
 - type: marking
   id: FacepaintMimeOdd
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -381,7 +370,7 @@
   id: FacepaintMimeOddReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -396,7 +385,7 @@
   id: FacepaintMimeOddVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -411,7 +400,7 @@
   id: FacepaintMimeReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -425,8 +414,7 @@
 - type: marking
   id: FacepaintMimeSad
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -441,7 +429,7 @@
   id: FacepaintMimeSadReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -456,7 +444,7 @@
   id: FacepaintMimeSadVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -470,8 +458,7 @@
 - type: marking
   id: FacepaintMimeSerious
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -486,7 +473,7 @@
   id: FacepaintMimeSeriousVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -501,7 +488,7 @@
   id: FacepaintMimeVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -515,8 +502,7 @@
 - type: marking
   id: FacepaintWhite
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   forcedColoring: true
   coloring:
     default:
@@ -531,7 +517,7 @@
   id: FacepaintWhiteReptilian
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   forcedColoring: true
   coloring:
     default:
@@ -546,7 +532,7 @@
   id: FacepaintWhiteVulpkanin
   bodyPart: Snout
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   forcedColoring: true
   coloring:
     default:
@@ -560,8 +546,7 @@
 - type: marking
   id: OniWarpaintDome
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Oni]
+  groupWhitelist: [Oni]
   coloring:
     default:
       type:
@@ -574,8 +559,7 @@
 - type: marking
   id: OniWarpaintJaw
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Oni]
+  groupWhitelist: [Oni]
   coloring:
     default:
       type:
@@ -588,8 +572,7 @@
 - type: marking
   id: OniWarpaintSkull
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Oni]
+  groupWhitelist: [Oni]
   coloring:
     default:
       type:
@@ -602,9 +585,7 @@
 - type: marking
   id: ScarEyeLeftSmall
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
-  followSkinColor: true
+  groupWhitelist: [Dwarf, Felinid, Human, Oni, Reptilian, Slime] # GraveShift - official species added
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi
     state: scar_eye_left_small
@@ -612,9 +593,7 @@
 - type: marking
   id: ScarEyeRightSmall
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
-  followSkinColor: true
+  groupWhitelist: [Dwarf, Felinid, Human, Oni, Reptilian, Slime] # GraveShift - official species added
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/Mobs/Customization/scars.rsi
     state: scar_eye_right_small

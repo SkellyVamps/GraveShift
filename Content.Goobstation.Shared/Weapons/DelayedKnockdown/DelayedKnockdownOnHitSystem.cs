@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Weapons.DelayedKnockdown;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.Clothing;
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Shared.Heretic.EntitySystems.PathSpecific;
@@ -10,9 +11,10 @@ using Content.Shared.Armor;
 using Content.Shared.Damage.Events;
 using Content.Shared.Heretic.Components.PathSpecific;
 using Content.Shared.Inventory;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Timing;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Shared.Weapons.DelayedKnockdown;
 
@@ -105,8 +107,8 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<DelayedKnockdownComponent, StatusEffectsComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var status))
+        var query = EntityQueryEnumerator<DelayedKnockdownComponent, StatusEffectReceiverComponent>(); // GraveShift
+        while (query.MoveNext(out var uid, out var comp, out _))
         {
             comp.Time -= frameTime;
 
@@ -134,7 +136,7 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
 
         foreach (var (hit, _) in args.HitEntities)
         {
-            if (!_status.CanAddStatusEffect(hit, "StatusEffectStunned")) // holy fucking slop
+            if (!_status.CanAddStatusEffect(hit, "StatusEffectStunned", forKnockdown: true)) // GraveShift - forKnockdown // holy fucking slop
                 continue;
 
             var ev = new DelayedKnockdownAttemptEvent();

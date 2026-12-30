@@ -12,6 +12,7 @@ using Content.Shared.Station.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
@@ -20,7 +21,6 @@ public sealed class CosmicMonumentSystem : EntitySystem
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
     [Dependency] private readonly MonumentSystem _monument = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
@@ -63,8 +63,8 @@ public sealed class CosmicMonumentSystem : EntitySystem
             _actions.RemoveAction(lead, leadComp.CosmicMonumentPlaceActionEntity);
         }
 
-        Spawn(MonumentCollider, pos);
-        var monument = Spawn(uid.Comp.MonumentPrototype, pos);
+        SpawnAttachedTo(MonumentCollider, pos);
+        var monument = SpawnAttachedTo(uid.Comp.MonumentPrototype, pos);
 
         _cultRule.TransferCultAssociation(uid, monument);
     }
@@ -90,13 +90,13 @@ public sealed class CosmicMonumentSystem : EntitySystem
            QueueDel(collider);
 
         //spawn the destination effect first because we only need one
-        var destEnt = Spawn(MonumentCosmicCultMoveEnd, pos);
+        var destEnt = SpawnAttachedTo(MonumentCosmicCultMoveEnd, pos);
         var destComp = EnsureComp<MonumentMoveDestinationComponent>(destEnt);
         destComp.Monument = cult.Comp.MonumentInGame;
         var coords = Transform(cult.Comp.MonumentInGame).Coordinates;
-        Spawn(MonumentCollider, pos); //spawn a new collider
-        Spawn(MonumentCosmicCultMoveStart, coords);
-        Spawn(MonumentCollider, Transform(cult.Comp.MonumentInGame).Coordinates); //spawn a new collider
+        SpawnAttachedTo(MonumentCollider, pos); //spawn a new collider
+        SpawnAttachedTo(MonumentCosmicCultMoveStart, coords);
+        SpawnAttachedTo(MonumentCollider, Transform(cult.Comp.MonumentInGame).Coordinates); //spawn a new collider
         _monument.PhaseOutMonument(cult.Comp.MonumentInGame);
         destComp.PhaseInTimer = cult.Comp.MonumentInGame.Comp.PhaseOutTimer + TimeSpan.FromSeconds(0.75);
     }

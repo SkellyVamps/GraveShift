@@ -1,5 +1,5 @@
 using Content.Goobstation.Common.Gatherable;
-using Content.Server.Gatherable.Components;
+using Content.Shared.Gatherable.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Whitelist;
 

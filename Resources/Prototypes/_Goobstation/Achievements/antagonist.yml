@@ -159,7 +159,7 @@
   name: achievement-chosen-one-name
   description: achievement-chosen-one-desc
   category: Antagonist
-  icon: { entity: ClothingHeadHatWizard }
+  icon: { entity: ClothingHeadHatWizardBlue }
   condition: !type:RoundEndCondition
     requirements:
     - !type:MindRoleCondition

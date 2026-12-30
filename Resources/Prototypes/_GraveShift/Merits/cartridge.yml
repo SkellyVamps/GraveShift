@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+- type: entity
+  parent: BasePDACartridge
+  id: MeritRecordCartridge
+  name: service record cartridge
+  description: A program that shows your standing points and their history.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:MeritRecordUi
+  - type: Cartridge
+    programName: merits-program-name
+    icon:
+      sprite: _GraveShift/Interface/program_icons.rsi
+      state: service_record
+
+# The authority program. It is only ever installed in code, on the PDA issued to a rank holder.
+- type: entity
+  parent: BasePDACartridge
+  id: MeritLedgerCartridge
+  name: crew ledger cartridge
+  description: A program for officers that lists the crew and changes their standing points and jobs.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:MeritLedgerUi
+  - type: Cartridge
+    programName: merits-ledger-program-name
+    icon:
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: paper
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionMeritsOpenRecord
+  name: Service Record
+  description: Open the crew service record.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: Sprite
+    sprite: _GraveShift/Interface/program_icons.rsi
+    layers:
+    - state: service_record
+  - type: InstantAction
+    event: !type:MeritOpenRecordActionEvent

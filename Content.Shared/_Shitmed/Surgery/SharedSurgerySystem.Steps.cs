@@ -32,11 +32,15 @@ using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared._Shitmed.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
+using Content.Goobstation.Common._GraveShift.Skills; // GraveShift
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
 
 public abstract partial class SharedSurgerySystem
 {
+    private static readonly ProtoId<DamageGroupPrototype> BruteDamageGroup = "Brute";
+    private static readonly ProtoId<DamageTypePrototype> PoisonDamageType = "Poison";
+
     private EntityQuery<BodyPartComponent> _partQuery;
     private EntityQuery<SurgeryIgnoreClothingComponent> _ignoreQuery;
     private EntityQuery<SurgeryStepComponent> _stepQuery;
@@ -230,7 +234,7 @@ public abstract partial class SharedSurgerySystem
         var activeHandEntity = _hands.EnumerateHeld(args.User).FirstOrDefault();
         if (activeHandEntity != default
             && !HasComp<BodyPartComponent>(activeHandEntity) // Omu
-            && !HasComp<OrganComponent>(activeHandEntity) // Omu
+            && !HasComp<SurgicalOrganComponent>(activeHandEntity) // Omu
             && ent.Comp.Action == "Insert"
             && TryComp(activeHandEntity, out ItemComponent? itemComp)
             && (itemComp.Size.Id == "Tiny"
@@ -295,7 +299,7 @@ public abstract partial class SharedSurgerySystem
         if (targetPart != default)
         {
             // We reward players for properly affixing the parts by healing a little bit of damage, and enabling the part temporarily.
-            _wounds.TryHealWoundsOnWoundable(targetPart.Id, 12f, out _, damageGroup: _prototypes.Index<DamageGroupPrototype>("Brute"));
+            _wounds.TryHealWoundsOnWoundable(targetPart.Id, 12f, out _, damageGroup: _prototypes.Index(BruteDamageGroup));
             RemComp<BodyPartReattachedComponent>(targetPart.Id);
         }
     }
@@ -351,7 +355,7 @@ public abstract partial class SharedSurgerySystem
             return;
 
         if (!HasComp(args.Tool, firstOrgan.Component.GetType())
-            || !TryComp<OrganComponent>(args.Tool, out var insertedOrgan)
+            || !TryComp<SurgicalOrganComponent>(args.Tool, out var insertedOrgan)
             || !_body.InsertOrgan(args.Part, args.Tool, insertedOrgan.SlotId, partComp, insertedOrgan))
             return;
 
@@ -435,7 +439,7 @@ public abstract partial class SharedSurgerySystem
                 if (_body.TryRemoveOrgan(organs[0].Id, organs[0].Organ))
                     _hands.TryPickupAnyHand(args.User, organs[0].Id);
                 else
-                    _popup.PopupClient(Loc.GetString("surgery-popup-step-SurgeryStepRemoveOrgan-failed"), args.User, args.User);
+                    _popup.PopupEntity(Loc.GetString("surgery-popup-step-SurgeryStepRemoveOrgan-failed"), args.User, args.User);
             }
         }
     }
@@ -462,7 +466,7 @@ public abstract partial class SharedSurgerySystem
     // TODO: Refactor bodies to include ears as a prototype instead of doing whatever the hell this is.
     private void OnAddMarkingStep(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepEvent args)
     {
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
+        if (!HasComp<HumanoidAppearanceComponent>(args.Body) // GraveShift
             || ent.Comp.Organ == null)
             return;
 
@@ -470,19 +474,16 @@ public abstract partial class SharedSurgerySystem
         if (organType.Component == null)
             return;
 
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
         if (!TryComp(args.Tool, out MarkingContainerComponent? markingComp)
             || !HasComp(args.Tool, organType.Component.GetType())
-            || bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList))
+            || _humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList)) // GraveShift
             return;
 
         markingList ??= new List<Marking>();
-        if (markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
+        if (markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString)))
             return;
 
-        EnsureComp<BodyPartAppearanceComponent>(args.Part);
-        _body.ModifyMarkings(args.Body, args.Part, bodyAppearance, ent.Comp.MarkingCategory, markingComp.Marking);
+        _humanoid.AddMarkingToPart(args.Body, ent.Comp.MarkingCategory, markingComp.Marking); // GraveShift
 
         if (ent.Comp.Accent != null
             && ent.Comp.Accent.Values.FirstOrDefault() is { } accent)
@@ -498,11 +499,8 @@ public abstract partial class SharedSurgerySystem
 
     private void OnAddMarkingCheck(Entity<SurgeryAddMarkingStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
-        var markingCategory = MarkingCategoriesConversion.FromHumanoidVisualLayers(ent.Comp.MarkingCategory);
-
-        if (!TryComp(args.Body, out HumanoidAppearanceComponent? bodyAppearance)
-            || !bodyAppearance.MarkingSet.Markings.TryGetValue(markingCategory, out var markingList)
-            || !markingList.Any(marking => marking.MarkingId.Contains(ent.Comp.MatchString)))
+        if (!_humanoid.TryGetMarkings(args.Body, ent.Comp.MarkingCategory, out var markingList) // GraveShift
+            || !markingList.Any(marking => marking.MarkingId.Id.Contains(ent.Comp.MatchString)))
             args.Cancelled = true;
     }
 
@@ -716,7 +714,7 @@ public abstract partial class SharedSurgerySystem
             surgeryTargetComponent.SepsisImmune)
             return;
 
-        var sepsis = new DamageSpecifier(_prototypes.Index<DamageTypePrototype>("Poison"), 5);
+        var sepsis = new DamageSpecifier(_prototypes.Index(PoisonDamageType), 5);
         var ev = new SurgeryStepDamageEvent(args.User, args.Body, args.Part, args.Surgery, sepsis, 0.5f);
         RaiseLocalEvent(args.Body, ref ev);
     }
@@ -924,7 +922,7 @@ public abstract partial class SharedSurgerySystem
             locResult = Loc.GetString($"surgery-popup-step-{stepId}",
                 ("user", userName), ("target", targetName), ("part", part));
 
-        _popup.PopupPredicted(locResult, user, user);
+        _popup.PopupEntity(locResult, user);
         return true;
     }
 
@@ -937,8 +935,11 @@ public abstract partial class SharedSurgerySystem
         if(TryComp<BuckleComponent>(target, out var buckleComp)) // Get buckle component from target.
             if(TryComp<OperatingTableComponent>(buckleComp.BuckledTo, out var operatingTableComponent))  // If they are buckled to entity with operating table component
                 speed *= operatingTableComponent.SpeedModifier; // apply surgery speed modifier
-        if (TryComp(user, out SurgerySpeedModifierComponent? surgerySpeedMod))
-            speed *= surgerySpeedMod.SpeedModifier;
+        // GraveShift start - crew skills: the better of the component and the skill
+        var userSpeed = new GetSurgeryUserSpeedEvent(CompOrNull<SurgerySpeedModifierComponent>(user)?.SpeedModifier ?? 1f);
+        RaiseLocalEvent(user, ref userSpeed);
+        speed *= userSpeed.Speed;
+        // GraveShift end
 
         return stepComp.Duration / speed;
     }
@@ -1052,7 +1053,7 @@ public abstract partial class SharedSurgerySystem
             return true;
 
         if (doPopup && check.Popup != null)
-            _popup.PopupClient(check.Popup, user, user, PopupType.SmallCaution);
+            _popup.PopupEntity(check.Popup, user, user, PopupType.SmallCaution);
 
         return false;
     }
@@ -1080,7 +1081,7 @@ public abstract partial class SharedSurgerySystem
 
     private ISurgeryToolComponent? GetSurgeryComp(EntityUid tool, IComponent component)
     {
-        if (EntityManager.TryGetComponent(tool, component.GetType(), out var found) && found is ISurgeryToolComponent data)
+        if (TryComp(tool, component.GetType(), out var found) && found is ISurgeryToolComponent data)
             return data;
 
         return null;

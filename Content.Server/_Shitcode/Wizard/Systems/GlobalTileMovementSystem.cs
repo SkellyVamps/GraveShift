@@ -6,7 +6,7 @@ using Content.Shared._Goobstation.Wizard.EventSpells;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
-using Content.Server.Ghost.Roles.Events;
+using Content.Shared.Ghost;
 using Content.Shared._Lavaland.Movement;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
@@ -81,7 +81,7 @@ public sealed class GlobalTileMovementSystem : EntitySystem
         }
     }
 
-    private void OnGhostRoleSpawnerUsed(GhostRoleSpawnerUsedEvent args)
+    private void OnGhostRoleSpawnerUsed(ref GhostRoleSpawnerUsedEvent args)
     {
         if (!GlobalTileMovementIsActive())
             return;

@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Goobstation.Common.Physics;
 using Content.Goobstation.Common.Religion;
@@ -8,13 +9,12 @@ using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Physics;
@@ -56,14 +56,14 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
     {
         var pos = Transform(origin).Coordinates;
 
-        Spawn(origin.Comp.BonusEffect, pos);
+        SpawnAttachedTo(origin.Comp.BonusEffect, pos);
         _audio.PlayPvs(origin.Comp.Sound, pos);
 
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
         var flammableQuery = GetEntityQuery<FlammableComponent>();
         var mobStateQuery = GetEntityQuery<MobStateComponent>();
         var dmgQuery = GetEntityQuery<DamageableComponent>();
-        var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+        var statusQuery = GetEntityQuery<StatusEffectReceiverComponent>();
 
         // Prioritize alive targets on fire, closest to origin
         var result = _lookup.GetEntitiesInRange(origin, origin.Comp.BonusRange, flags: LookupFlags.Dynamic)
@@ -76,9 +76,9 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
 
         foreach (var (uid, flam) in result)
         {
-            _flammable.AdjustFireStacks(uid, origin.Comp.BonusFireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+            _flammable.AdjustFireStacks((uid, flam), origin.Comp.BonusFireStacks, true, origin.Comp.FireProtectionPenetration);
 
-            if (statusQuery.TryComp(uid, out var status))
+            if (statusQuery.HasComp(uid))
                 _stun.KnockdownOrStun(uid, origin.Comp.BonusKnockdownTime, true);
 
             if (!dmgQuery.TryComp(uid, out var dmg))
@@ -168,7 +168,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
         if (antimagic)
             return true;
 
-        _flammable.AdjustFireStacks(target, origin.Comp.FireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+        _flammable.AdjustFireStacks((target, flam), origin.Comp.FireStacks, true, origin.Comp.FireProtectionPenetration);
 
         Dmg.TryChangeDamage(target,
             origin.Comp.FireBlastDamage * Body.GetVitalBodyPartRatio(target),
@@ -212,7 +212,7 @@ public sealed class FireBlastSystem : SharedFireBlastSystem
                 continue;
 
             if (flammableQuery.TryComp(ent.HitEntity, out var flam))
-                _flammable.AdjustFireStacks(ent.HitEntity, origin.Comp.CollisionFireStacks, flam, true, origin.Comp.FireProtectionPenetration);
+                _flammable.AdjustFireStacks((ent.HitEntity, flam), origin.Comp.CollisionFireStacks, true, origin.Comp.FireProtectionPenetration);
 
             if (!dmgQuery.TryComp(ent.HitEntity, out var dmg))
                 continue;

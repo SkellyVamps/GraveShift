@@ -18,10 +18,13 @@
     - UplinkWearables
     - UplinkJob
     - UplinkPointless
+    - UplinkObjective
     currencyWhitelist:
     - Telecrystal
     balance:
       Telecrystal: 0
+    expectedFaction:
+    - Syndicate
 
 - type: entity
   id: StorePresetSpellbook
@@ -40,6 +43,8 @@
     - SpellbookBundles      #Goobstation
     currencyWhitelist:
     - WizCoin
+    expectedFaction:
+    - Wizard
 
 - type: entity
   id: GhostAntagSpellPreset
@@ -79,3 +84,5 @@
     - Telecrystal
     balance:
       Telecrystal: 0
+
+# GraveShift - added from upstream (MERGE_HEAD)

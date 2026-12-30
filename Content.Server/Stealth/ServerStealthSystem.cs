@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: MIT
+
+using Content.Shared.Stealth;
+
+namespace Content.Server.Stealth;
+
+public sealed partial class ServerStealthSystem : StealthSystem;

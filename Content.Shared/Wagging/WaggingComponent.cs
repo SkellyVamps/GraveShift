@@ -8,18 +8,25 @@ namespace Content.Shared.Wagging;
 /// <summary>
 /// An emoting wag for markings.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
+[Access(typeof(WaggingSystem))]
 public sealed partial class WaggingComponent : Component
 {
-    [DataField]
+    /// <summary>
+    /// The prototype id of the wagging action.
+    /// </summary>
+    [DataField, AutoNetworkedField]
     public EntProtoId Action = "ActionToggleWagging";
 
-    [DataField]
+    /// <summary>
+    /// Reference to the action entity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
     public EntityUid? ActionEntity;
 
     /// <summary>
-    /// Is the entity currently wagging.
+    /// Whether the entity is currently wagging.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Wagging = false;
 }

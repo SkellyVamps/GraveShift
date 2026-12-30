@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Server.DoAfter;
 using Content.Server.Pinpointer;
 using Content.Server.Radio.EntitySystems;
@@ -10,6 +11,8 @@ using Content.Shared.Radio;
 using Content.Shared.Timing;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Server.PanicButton
 {

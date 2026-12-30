@@ -1,4 +1,5 @@
 using Content.Server.Body.Systems;
+using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body.Components;

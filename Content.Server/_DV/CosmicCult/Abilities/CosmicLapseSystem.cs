@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Religion; // Goobstation - Bible
 using Content.Server.Polymorph.Systems;
 using Content.Server.Popups;
@@ -21,6 +21,7 @@ public sealed class CosmicLapseSystem : EntitySystem
     [Dependency] private readonly PolymorphSystem _polymorph = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     private static readonly ProtoId<PolymorphPrototype> HumanLapse = "CosmicLapseMobHuman";
 
@@ -46,12 +47,12 @@ public sealed class CosmicLapseSystem : EntitySystem
 
         action.Handled = true;
         var tgtpos = Transform(action.Target).Coordinates;
-        Spawn(uid.Comp.LapseVFX, tgtpos);
+        SpawnAttachedTo(uid.Comp.LapseVFX, tgtpos);
         _popup.PopupEntity(Loc.GetString("cosmicability-lapse-success",
             ("target", Identity.Entity(action.Target, EntityManager))),
             uid,
             uid);
-        var species = Comp<HumanoidAppearanceComponent>(action.Target).Species;
+        _humanoid.TryGetSpecies(action.Target, out var species); // GraveShift - the action only allows humanoids
         var polymorphId = "CosmicLapseMob" + species;
 
         if (_prototype.HasIndex<PolymorphPrototype>(polymorphId))

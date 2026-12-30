@@ -173,7 +173,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockSeedsFilled
-  cost: 3600
+  cost: 4100 # GraveShift: official is 4000 (raised from 3750 when sunflower seeds were added); Goob's MegaSeed inventory is worth 100 more than official's, so keep the same +100 margin
   category: cargoproduct-category-name-hydroponics
   group: market
 
@@ -203,7 +203,7 @@
     sprite: Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockRoboticsFilled
-  cost: 1700 # Shitmed - was 1600, surgery tools increased it
+  cost: 1870 # Shitmed - was 1600, surgery tools increased it # GraveShift - was 1700; secure crate now 300 (was 75), sells for 1869
   category: cargoproduct-category-name-science
   group: market
 

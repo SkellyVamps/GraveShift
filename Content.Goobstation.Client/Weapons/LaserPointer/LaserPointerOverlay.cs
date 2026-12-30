@@ -17,6 +17,7 @@ public sealed class LaserPointerOverlay : Overlay
 
     private readonly TransformSystem _transform;
 
+    private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
     private readonly ShaderInstance _unshadedShader;
 
     public LaserPointerOverlay(IEntityManager entManager, IPrototypeManager prototype)
@@ -27,7 +28,7 @@ public sealed class LaserPointerOverlay : Overlay
 
         _transform = entManager.System<TransformSystem>();
 
-        _unshadedShader = prototype.Index<ShaderPrototype>("unshaded").Instance();
+        _unshadedShader = prototype.Index(UnshadedShader).Instance();
     }
 
     protected override void Draw(in OverlayDrawArgs args)

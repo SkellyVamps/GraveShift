@@ -30,7 +30,7 @@ public sealed partial class RatBiteSystem : EntitySystem
         if (args.Handled || !TryInjectReagents(target, comp.Reagents))
             return;
 
-        _popup.PopupClient(Loc.GetString("wraith-plaguerat-bite-you-message", ("target", target)), uid, uid);
+        _popup.PopupEntity(Loc.GetString("wraith-plaguerat-bite-you-message", ("target", target)), uid, uid);
         args.Handled = true;
     }
     private bool TryInjectReagents(EntityUid target, Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> reagents)

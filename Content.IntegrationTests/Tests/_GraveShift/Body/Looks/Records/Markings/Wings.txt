@@ -1,0 +1,52 @@
+How the client draws the markings of the kind Wings. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== not drawn, or not completely, on anybody who may choose it. Probably a fault, see _NotSeen.txt
+WingsDragon: dragon
+WingsHarpyBionic: bionic_wings_tone_1, bionic_wings_tone_2
+WingsSkeleton: skeleton
+
+== on Harpy Male, starts with hair: over RArm _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1
+HarpyWingClassic: classic_harpy
+HarpyWingDefaultHuescale: huescale_harpy
+HarpyWingDefaultWhitescale: whitescale_harpy
+HarpyWingFoldedHuescale: huescale_harpy_folded
+HarpyWingFoldedWhitescale: whitescale_harpy_folded
+HarpyWingOwlHuescale: huescale_harpy_wing_owl
+HarpyWingOwlWhitescale: whitescale_harpy_wing_owl
+
+== on Harpy Male, starts with hair: over RArm _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1
+HarpyColorlessZetawing: colorless_zetawing
+HarpyDownwardZetawing: downward_zetawing
+HarpyQuintetZetawing: quintet_zetawing
+HarpySmallZetawing: small_zetawing
+
+== on Harpy Male, starts with skin: over RArm _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1 2
+HarpyWing2ToneClassic: harpy_2tone_1, harpy_2tone_2
+HarpyWingBat: bat_wings_tone_1, bat_wings_tone_2
+HarpyWingBionic: bionic_wings_tone_1, bionic_wings_tone_2
+HarpyWingSpeckledClassic: harpy_speckled_1, harpy_speckled_2
+HarpyWingTipsClassic: harpy_wingtip_1, harpy_wingtip_2
+HarpyWingUndertoneClassic: harpy_undertone_1, harpy_undertone_2
+
+== on Harpy Male, starts with skin: over RArm _EinsteinEngines/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1 2 3
+HarpyWing3ToneClassic: harpy_3tone_1, harpy_3tone_2, harpy_3tone_3
+
+== on Harpy Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1 2
+HarpyColorableAsymagicalZetawing: asymagical_c_zetawing_layer1, asymagical_c_zetawing_layer2
+HarpyColorableDragobatZetawing: dragobat_c_zetawing_layer1, dragobat_c_zetawing_layer2
+
+== on Harpy Male, starts with skin: over RArm _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_EE/Mobs/Customization/Harpy/harpy_wings.rsi, colours 1 2 3
+HarpyTricolorParrotZetawing: tricolor_parrot_zetawing_layer1, tricolor_parrot_zetawing_layer2, tricolor_parrot_zetawing_layer3
+
+== on IPC Unsexed, starts with skin: over Wings _Goobstation/Mobs/Customization/IPCwings.rsi, colours 1 2
+WingsRoboticMerciful: merciful_base, merciful_light
+
+== on IPC Unsexed, starts with skin: over Wings _Goobstation/Mobs/Customization/IPCwings32.rsi, colours 1 2
+WingsMinimalistic: minimalistic_base, minimalistic_light
+
+== on IPC Unsexed, starts with skin: over Wings _SimpleStation/Mobs/Customization/wings96x34.rsi, colours 1 2
+WingsRobotic: robotic_base, robotic_light
+
+== on IPC Unsexed, starts with white: over Wings _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/rgb_wings.rsi, shader unshaded, colours 1
+WingsRoboticRGB: robotic_light_rgb

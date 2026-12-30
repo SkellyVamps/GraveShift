@@ -6,22 +6,17 @@
   name: stomach
   description: "Gross. This is hard to stomach."
   components:
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     slotId: stomach # Shitmed Change
   - type: Sprite
     state: stomach
   - type: Item
     size: Small
     heldPrefix: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh
   - type: Stomach
   - type: Metabolizer
     metabolizerTypes: [Animal]
@@ -35,7 +30,7 @@
   name: liver
   categories: [ HideSpawnMenu ]
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: liver # Shitmed
   - type: Sprite
     state: liver

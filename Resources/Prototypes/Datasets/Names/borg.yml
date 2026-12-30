@@ -5,4 +5,4 @@
   id: NamesBorg
   values:
     prefix: names-borg-dataset-
-    count: 45
+    count: 56 # GraveShift: official 51 + Goob 52-56 (see Locale/en-US/datasets/names/borg.ftl)

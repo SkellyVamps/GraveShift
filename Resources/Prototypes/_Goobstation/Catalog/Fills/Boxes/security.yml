@@ -6,10 +6,12 @@
   id: BoxTracker
   description: A box containing a couple trackers.
   components:
-  - type: StorageFill
-    contents:
-    - id: TrackingImplanter # Todo - Replace with biochip?
-      amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: TrackingImplanter # Todo - Replace with biochip?
+          amount: 4
   - type: Sprite
     layers:
     - state: box
@@ -20,10 +22,12 @@
   id: BoxLethalInjection
   description: A box containing several lethal injection syringes.
   components:
-  - type: StorageFill
-    contents:
-    - id: SyringePoisonLethalInjection
-      amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SyringePoisonLethalInjection
+          amount: 3
   - type: Sprite
     layers:
     - state: box
@@ -34,10 +38,12 @@
   id: BoxGrenadesBaton
   description: A box containing eight 40mm baton grenades for single target stunning.
   components:
-  - type: StorageFill
-    contents:
-    - id: GrenadeBaton
-      amount: 8
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GrenadeBaton
+          amount: 8
   - type: Storage
     grid:
     - 0,0,3,3
@@ -51,10 +57,12 @@
   id: BoxGrenadesFlash
   description: A box containing eight 40mm flashbang grenades for mass target stunning.
   components:
-  - type: StorageFill
-    contents:
-    - id: GrenadeFlash
-      amount: 8
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GrenadeFlash
+          amount: 8
   - type: Storage
     grid:
     - 0,0,3,3
@@ -68,14 +76,15 @@
   id: BoxGrenadesTeargas
   description: A box containing eight 40mm tear gas grenades for efficient riot dispersion.
   components:
-  - type: StorageFill
-    contents:
-    - id: GrenadeTeargas
-      amount: 8
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: GrenadeTeargas
+          amount: 8
   - type: Storage
     grid:
     - 0,0,3,3
     whitelist:
       tags:
       - Grenade
-

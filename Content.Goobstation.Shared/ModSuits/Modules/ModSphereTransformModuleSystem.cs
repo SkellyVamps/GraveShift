@@ -220,7 +220,7 @@ public sealed partial class ModSphereTransformModuleSystem : EntitySystem
 
         if (!_modSuit.TryUseCharge(suit, ent.Comp.MissilePower))
         {
-            _popup.PopupClient(Loc.GetString("modsuit-no-power"), user, user);
+            _popup.PopupEntity(Loc.GetString("modsuit-no-power"), user, user);
             return;
         }
 

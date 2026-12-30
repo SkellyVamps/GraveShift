@@ -4,8 +4,31 @@
 # The datafields of the components are only shallow copied using CopyComp.
 # Subscribe to CloningEvent instead if that is not enough.
 
-# for basic traits etc.
-# used by the random clone spawner
+# Traits that root mentally or otherwise only affect you mentally.
+- type: cloningSettings
+  id: TraitsMental
+  components:
+  - Pacified
+  - Paracusia
+  - LightweightDrunk
+
+# Traits that root in physical things in your body.
+- type: cloningSettings
+  id: TraitsPhysical
+  components:
+  - BlackAndWhiteOverlay
+  - Narcolepsy
+  - ImpairedMobility
+  # - LegsParalyzed (you get healed)
+  - PermanentBlindness
+  - Snoring
+  - Unrevivable
+
+- type: cloningSettings
+  parent: [TraitsMental, TraitsPhysical]
+  id: Traits
+
+# for basic physical traits
 - type: cloningSettings
   id: BaseClone
   components:
@@ -13,8 +36,14 @@
   - DetailExaminable
   - Dna
   - Fingerprint
+  - FootstepModifier # Footstep sounds!
+  - Grammar # Pronouns
+  - InnerBodyAnomalyVisuals # How you look with anomalies
   - NpcFactionMember
   - EncryptionKeyHolder # Goobstation
+  - RandomPrice
+  - TemperatureDamage
+  - TemperatureSpeed
   # traits
   - BlackAndWhiteOverlay
   - Clumsy
@@ -22,7 +51,6 @@
   # - LegsParalyzed (you get healed)
   - BlackAndWhiteOverlay # Goobstation?
   - LightweightDrunk
-  - Muted # Goobstation?
   - Narcolepsy
   - Pacified
   - Paracusia
@@ -79,13 +107,20 @@
   - LanguageKnowledge
   - ForeignerTrait
   # Einstein Engines - Language end
-  blacklist:
+  equipmentBlacklist:
     components:
     - AttachedClothing # helmets, which are part of the suit
     - ModPart # Goob
     - HumanoidAppearance # will cause problems for downstream felinids getting cloned as Urists
     - Implanter # they will spawn full again, but you already get the implant. And we can't do item slot copying yet # Goobstation?
     - VirtualItem
+  eventComponents:
+  - Damageable # Sprites and damage modifier
+  - Flammable # Displacements
+  - CreamPied # Displacements
+  - Hands # displacements
+  - Vocal # voice sounds
+  - EyeBlinking # for rsiPath and other blinking settings
 
 # all antagonist roles
 - type: cloningSettings
@@ -153,3 +188,32 @@
     state: preview
   - type: RandomCloneSpawner
     settings: BaseClone
+
+# for plant clones
+- type: cloningSettings
+  id: PlantClone
+  components:
+  - Plant
+  - PlantHarvest
+  - PlantChemicals
+  - PlantGrowth
+  - PlantAtmospheric
+  - PlantConsumeExudeGas
+  - PlantWeedPest
+  - PlantToxins
+  # traits
+  - PlantTraitKudzu
+  - PlantTraitLigneous
+  - PlantTraitScream
+  - PlantTraitUnviable
+  - PlantTraitSeedless
+
+# for plant lifecycle clones
+- type: cloningSettings
+  id: PlantLifecycleClone
+  parent: PlantClone
+  components:
+  # traits
+  - PlantTraitSampled
+  eventComponents:
+  - PlantHolder

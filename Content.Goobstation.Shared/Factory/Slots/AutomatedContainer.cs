@@ -28,7 +28,11 @@ public sealed partial class AutomatedContainer : AutomationSlot
 
         _container = EntMan.System<SharedContainerSystem>();
 
-        Container = _container.GetContainer(Owner, ContainerId);
+        // GraveShift - entities loaded from older maps may not have the container yet
+        // (official renamed the disposal unit's container), so create it if it is missing.
+        Container = _container.TryGetContainer(Owner, ContainerId, out var existing)
+            ? existing
+            : _container.EnsureContainer<Container>(Owner, ContainerId);
     }
 
     public override bool Insert(EntityUid item)

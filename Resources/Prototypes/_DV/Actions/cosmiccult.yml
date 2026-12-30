@@ -9,9 +9,11 @@
   - type: Action
     useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: siphon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
     whitelist:
@@ -32,9 +34,11 @@
   - type: Action
     useDelay: 120
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: blank
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
     canTargetSelf: true
@@ -56,9 +60,11 @@
   - type: Action
     useDelay: 999
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: monument
+      map: ["enum.ActionVisuals.Icon"]
   - type: ConfirmableAction
     popup: cosmicability-monument-spawn-confirm
     primeTime: 10 #increased to give you more time to figure out where you want to put it
@@ -76,9 +82,11 @@
   - type: Action
     useDelay: 600 # Goobstation
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: monument-relocate
+      map: ["enum.ActionVisuals.Icon"]
   - type: ConfirmableAction
     popup: cosmicability-monument-move-confirm
     primeTime: 10 #increased to give you more time to figure out where you want to put it
@@ -97,9 +105,11 @@
     checkCanInteract: false
     itemIconStyle: NoItem
     useDelay: 0
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: return
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventCosmicReturn {}
 
@@ -112,9 +122,11 @@
   - type: Action
     useDelay: 45
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: lapse
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
     canTargetSelf: true
@@ -136,9 +148,11 @@
     useDelay: 60
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: glare
+      map: ["enum.ActionVisuals.Icon"]
   - type: ConfirmableAction
     popup: cosmicability-glare-confirm
     confirmDelay: 0.1
@@ -155,9 +169,11 @@
   - type: Action
     useDelay: 15
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: ingress
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
     whitelist:
@@ -175,9 +191,11 @@
     useDelay: 80
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: entropic
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventCosmicImposition {}
 
@@ -190,9 +208,11 @@
   - type: Action
     useDelay: 60
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: nova
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 6000 # You're just picking a direction anyways
   - type: WorldTargetAction
@@ -207,9 +227,11 @@
   - type: Action
     useDelay: 25
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: corruption
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
   - type: EntityTargetAction
     whitelist:
@@ -231,9 +253,11 @@
   - type: Action
     useDelay: 18
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: sunder
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 7
     checkCanAccess: false # Goobstation - Fixes Teleport not working through windows
@@ -249,9 +273,11 @@
   - type: Action
     useDelay: 8
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: ingress
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: EntityTargetAction
@@ -270,9 +296,11 @@
     useDelay: 180
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: slumber
+      map: ["enum.ActionVisuals.Icon"]
   - type: ConfirmableAction
     popup: cosmicability-hibernate-confirm
     confirmDelay: 0.1
@@ -288,8 +316,10 @@
   - type: Action
     useDelay: 999
     itemIconStyle: NoItem
-    icon:
-      sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _DV/CosmicCult/Icons/cosmiccult_abilities.rsi
       state: nova
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventCosmicColossusEffigy {}

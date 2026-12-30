@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Suicide;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
@@ -51,6 +52,7 @@ public sealed partial class SharedGunExecutionSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const float GunExecutionTime = 4.0f;
 
@@ -164,7 +166,7 @@ public sealed partial class SharedGunExecutionSystem : EntitySystem
         Vector2 direction = Vector2.Zero;
         var attackerXform = Transform(attacker);
         var victimXform = Transform(victim);
-        var diff = victimXform.WorldPosition - attackerXform.WorldPosition;
+        var diff = _transform.GetWorldPosition(victimXform) - _transform.GetWorldPosition(attackerXform);
         if (diff != Vector2.Zero)
             direction = -diff.Normalized(); // recoil opposite of shot
 
@@ -206,7 +208,7 @@ public sealed partial class SharedGunExecutionSystem : EntitySystem
 
                     var prototype = _prototypeManager.Index<EntityPrototype>(cartridge.Prototype);
 
-                    prototype.TryGetComponent<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
+                    prototype.TryComp<ProjectileComponent>(out var projectileA, _componentFactory); // sloth forgive me
 
                     if (projectileA != null)
                     {
@@ -230,7 +232,7 @@ public sealed partial class SharedGunExecutionSystem : EntitySystem
                 }
 
                 if (ammoUid != null)
-                    PredictedDel(ammoUid.Value); // Trauma - ammo spawning is predicted
+                    Del(ammoUid.Value); // Trauma - ammo spawning is predicted
                 break;
         }
 

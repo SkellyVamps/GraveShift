@@ -3,21 +3,30 @@
 - type: entity
   save: false
   name: Urist McFluff
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyMoth, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobMoth
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Moth
-    hideLayersOnEquip:
-    - HeadTop
-  - type: Hunger
-  - type: Thirst
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Icon
     sprite: Mobs/Species/Moth/parts.rsi
     state: full
   - type: Body
-    prototype: Moth
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological
@@ -37,7 +46,6 @@
   - type: TypingIndicator
     proto: moth
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 5
@@ -55,8 +63,8 @@
 #        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: MothAccent
   - type: Vocal
-    wilhelm: "/Audio/_Goobstation/Voice/Moth/moth_sax.ogg" # Goobstation
-    wilhelmProbability: 0.1 # Goobstation
+    specialScream: "/Audio/_Goobstation/Voice/Moth/moth_sax.ogg" # Goobstation
+    specialScreamProbability: 0.1 # Goobstation
     sounds:
       Male: MaleMoth
       Female: FemaleMoth
@@ -69,9 +77,7 @@
     damage:
       types:
         Heat: 1.5 # moths burn more easily # Goobstation
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage # Moths hate the heat and thrive in the cold.
     heatDamageThreshold: 320
     coldDamageThreshold: 230
@@ -96,6 +102,7 @@
       - map: [ "enum.HumanoidVisualLayers.Head" ]
       - map: [ "enum.HumanoidVisualLayers.Snout" ]
       - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.RArm" ]
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
@@ -227,12 +234,11 @@
     subtleState: moth
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyMoth, BaseSpeciesDummy ] # GraveShift
   id: MobMothDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Moth
   - type: Inventory
     speciesId: moth
     femaleDisplacements:

@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using Content.Shared.Decals;
 using Content.Shared.Humanoid;
 using Robust.Shared.Prototypes;
@@ -13,7 +14,7 @@ public sealed partial class RandomHumanoidSkinColorSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<RandomHumanoidSkinColorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<RandomHumanoidSkinColorComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedVisualBodySystem)]); // GraveShift - after the first looks
     }
 
     private void OnMapInit(Entity<RandomHumanoidSkinColorComponent> ent, ref MapInitEvent args)

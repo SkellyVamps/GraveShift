@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Goob - ported from the old `seed` prototypes (_Goobstation/Hydroponics/seeds.yml) to the botany refactor (#44576) plant entities.
+# idealLight/idealHeat/splatPrototype no longer exist; heat tolerances follow the closest official plant.
+
+- type: entity
+  parent: BasePlant
+  id: StrangeBerryPlants
+  name: strange berry bush
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/strange_berries.rsi
+  - type: PlantData
+    name: seeds-strange-berries-name
+    packetPrototype: StrangeBerrySeeds
+    productPrototypes: [ FoodStrangeBerries ]
+  - type: Plant
+    lifespan: 50
+    maturation: 6
+    production: 6
+    yield: 4
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    nutrientConsumption: 0.6
+  - type: PlantChemicals
+    chemicals:
+      Artifexium:
+        min: 2
+        max: 5
+        potencyDivisor: 30
+      Vitamin:
+        min: 1
+        max: 4
+        potencyDivisor: 40
+
+- type: entity
+  parent: BasePlant
+  id: BluespaceTomatoPlants
+  name: bluespace tomato plant
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/bluespace_tomato.rsi
+  - type: PlantData
+    name: seeds-bluespace-tomato-name
+    packetPrototype: BluespaceTomatoSeeds
+    productPrototypes: [ FoodBluespaceTomato ]
+  - type: Plant
+    lifespan: 25
+    maturation: 8
+    production: 6
+    yield: 2
+    potency: 10
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 0.5
+    nutrientConsumption: 0.6
+  - type: PlantAtmospheric
+    lowHeatTolerance: 278 # 5°C, same as TomatoPlants (old idealHeat 298)
+    highHeatTolerance: 298 # 25°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        min: 1
+        max: 3
+        potencyDivisor: 20
+      Singulo:
+        min: 1
+        max: 10
+        potencyDivisor: 10
+
+- type: entity
+  parent: BasePlant
+  id: SpaceshroomPlants
+  name: spaceshroom
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Hydroponics/spaceshroom.rsi
+  - type: PlantData
+    noun: seeds-noun-spores
+    name: seeds-spaceshroom-name
+    packetPrototype: SpaceshroomSeeds
+    productPrototypes: [ FoodSpaceshroom ]
+  - type: Plant
+    lifespan: 25
+    maturation: 10
+    production: 5
+    yield: 3
+    growthStages: 3
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantGrowth
+    waterConsumption: 1
+    nutrientConsumption: 0.4
+  - type: PlantAtmospheric
+    lowHeatTolerance: 278 # 5°C, same as ChanterellePlants (old idealHeat 288)
+    highHeatTolerance: 298 # 25°C
+  # No chemicals: the produce keeps its own random spaceshroom solution (see BotanySystem.ProduceGrown, Goob).

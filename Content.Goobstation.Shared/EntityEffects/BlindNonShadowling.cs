@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Goobstation.Shared.Shadowling.Components;
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.Eye.Blinding.Components;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Humanoid;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
@@ -26,15 +27,7 @@ public sealed partial class BlindNonShadowlingSystem : EntityEffectSystem<Humano
             return;
         }
 
-        if (!TryComp<StatusEffectsComponent>(entity.Owner, out var statusEffects))
-            return;
-
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(
-            entity.Owner,
-            "TemporaryBlindness",
-            TimeSpan.FromSeconds(3),
-            true,
-            statusEffects);
+        _status.TryUpdateStatusEffectDuration(entity.Owner, BlindnessSystem.BlindingStatusEffect, TimeSpan.FromSeconds(3));
     }
 }
 

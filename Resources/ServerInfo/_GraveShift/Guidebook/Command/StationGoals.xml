@@ -1,0 +1,43 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Station Goals
+Once in a shift, at a time nobody can predict, Central Command may fax the station a [color=#1b67a5]station goal directive[/color]: one long-term project for the whole crew. There is never more than one goal in a shift, and some quiet shifts have none.
+
+  <Box>
+    <GuideEntityEmbed Entity="FaxMachineCaptain" Caption="Captain's fax"/>
+    <GuideEntityEmbed Entity="PaperStationGoal" Caption="Directive"/>
+  </Box>
+
+## When it arrives
+The directive prints at the Captain's fax machine and at any fax machine set up to receive directives. If the station has neither, it prints at another fax machine aboard. Central Command announces the goal to everyone at the same moment, so the whole crew knows its name and what it asks for.
+
+The goal is always something the crew on shift can do: a research goal is only sent while Science is staffed, a salvage goal only while there are salvagers, and so on. How much is asked for depends on how many crew are alive when the directive arrives.
+
+## Reading the directive
+The paper states the goal, lists its objectives and names the reward. It carries the Central Command stamp and cannot be edited.
+
+Examine the directive up close to read its [color=#a4885c]status strip[/color]: one line per objective, showing how far the station has come. The strip always reports on the goal that is currently in force.
+
+Losing the paper changes nothing about the goal. Any fax machine can copy a directive, and a copy has a working status strip too. Hand copies to the departments that have to do the work.
+
+## What counts
+Everything is measured from the moment the directive arrives. Work done earlier in the shift does not count.
+
+Goals come in a few families:
+- [bold]Research[/bold]: unlock further technologies.
+- [bold]Robotics[/bold]: build new exosuits and keep them in working order.
+- [bold]Engineering[/bold]: sell power with a power transmission laser, or ship canisters of refined gas.
+- [bold]Cargo and salvage[/bold]: complete cargo bounties or salvage job board jobs, sell refined rare materials, or sell trophies from Lavaland.
+- [bold]Service[/bold]: sell fresh produce or whole dishes made aboard.
+- [bold]The whole station[/bold]: build up the combined balance of the station's accounts.
+
+Goods for a goal are sold the usual way, on the cargo pallets, loose or in crates. Goods that Cargo can simply order do not count.
+
+## Reward
+When the goal is met, Central Command announces it and pays a credit reward: into the responsible department's account for a single-department goal, otherwise split across the station's accounts. A goal that has been met stays met, whatever happens afterwards.
+
+Failing a goal costs nothing. The end-of-shift summary notes whether the goal was met and how far the station got.
+</Document>

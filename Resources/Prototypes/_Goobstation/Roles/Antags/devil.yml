@@ -21,6 +21,19 @@
     species:
     - Plasmaman
 
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Devil
+  prefRoles:
+  - Devil
+  roundstartJobBlacklist: #chaplain is obvious, mime can't write.
+  - Chaplain
+  - Mime
+  chaosScore: 150
+  startingGear: DevilStartingGear
+  mindRoles:
+  - DevilMindRole
+
 - type: startingGear
   id: DevilStartingGear
   storage:

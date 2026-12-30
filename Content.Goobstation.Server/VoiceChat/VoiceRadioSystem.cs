@@ -1,8 +1,10 @@
 using System.Linq;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Server._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.Chat;
+using Content.Shared.Ghost.Components; // GraveShift
 using Content.Shared.Inventory;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
@@ -24,6 +26,7 @@ public sealed partial class VoiceRadioSystem : EntitySystem
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private VoiceDisguiseSystem _disguise = default!; // GraveShift
 
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
 
@@ -40,6 +43,7 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         base.Initialize();
 
         SubscribeNetworkEvent<VoiceRadioSelectEvent>(OnSelect);
+        InitializeTuning(); // GraveShift
 
         Subs.CVar(_cfg, GoobCVars.VoiceChatEnabled, _ => Refresh(), true);
         Subs.CVar(_cfg, GoobCVars.VoiceChatRadioEnabled, _ => Refresh(), true);
@@ -57,30 +61,6 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         Refresh();
     }
 
-    public bool TryGetTransmission(EntityUid speaker, out RadioChannelPrototype channel, out EntityUid radioSource)
-    {
-        return TryGetTransmission(speaker, false, out channel, out radioSource);
-    }
-
-    public bool TryGetTransmission(EntityUid speaker, bool force, out RadioChannelPrototype channel, out EntityUid radioSource)
-    {
-        channel = default!;
-        radioSource = default;
-
-        if (!_enabled ||
-            !TryComp<VoiceRadioComponent>(speaker, out var voiceRadio) ||
-            (voiceRadio.Active ?? (force && voiceRadio.Channels.Count > 0 ? (ProtoId<RadioChannelPrototype>?) voiceRadio.Channels[0] : null)) is not { } active ||
-            !_common && active == SharedChatSystem.CommonChannel ||
-            !_prototype.TryIndex(active, out var prototype) ||
-            !CanTransmit(speaker, prototype, out radioSource))
-        {
-            return false;
-        }
-
-        channel = prototype;
-        return true;
-    }
-
     public bool TryGetMicrophoneChannel(ProtoId<RadioChannelPrototype> id, out RadioChannelPrototype channel)
     {
         channel = default!;
@@ -95,9 +75,15 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         return true;
     }
 
-    public void GetReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers)
+    public bool GetReceivers(EntityUid radioSource, RadioChannelPrototype channel, List<EntityUid> receivers) // GraveShift - false if it cannot send
     {
-        _radio.GetVoiceReceivers(radioSource, channel, receivers);
+        return _radio.GetVoiceReceivers(radioSource, channel, receivers, _ghosts.IsAdminGhost(radioSource)); // GraveShift - admin ghosts reach everyone
+    }
+
+    // GraveShift - the frequency this radio sends and receives a channel on
+    public int GetFrequency(EntityUid radio, RadioChannelPrototype channel)
+    {
+        return _radio.GetFrequency(radio, channel);
     }
 
     private void Refresh()
@@ -113,6 +99,8 @@ public sealed partial class VoiceRadioSystem : EntitySystem
 
             _current.Add(uid);
             RefreshEntity(uid);
+            if (_enabled) // GraveShift
+                _ghosts.RememberChannels(session, uid);
         }
 
         foreach (var uid in _tracked)
@@ -129,30 +117,44 @@ public sealed partial class VoiceRadioSystem : EntitySystem
     {
         _channels.Clear();
         _receive.Clear();
+        _listen.Clear(); // GraveShift
+        // GraveShift start
+        var ghost = HasComp<GhostComponent>(uid);
         if (_enabled)
         {
-            CollectChannels(uid);
+            if (ghost)
+                CollectGhostChannels(uid);
+            else
+                CollectChannels(uid);
             CollectReceive(uid);
         }
 
-        if (_channels.Count == 0 && _receive.Count == 0)
+        if (ghost)
+        {
+            RefreshGhostTuning(uid);
+        }
+        else
+        {
+            RefreshTuning(uid); // also keeps the active channel in a slot
+        }
+        // GraveShift end
+        _disguise.Refresh(uid); // GraveShift
+
+        if (_channels.Count == 0 && _receive.Count == 0 && !(_enabled && ghost)) // GraveShift - ghosts have the channel of the dead
         {
             RemComp<VoiceRadioComponent>(uid);
             return;
         }
 
         var voiceRadio = EnsureComp<VoiceRadioComponent>(uid);
-        var active = voiceRadio.Active is { } current && _channels.Contains(current) ? current : (ProtoId<RadioChannelPrototype>?) null;
         if (voiceRadio.Channels.SequenceEqual(_channels) &&
-            voiceRadio.Receive.SequenceEqual(_receive) &&
-            voiceRadio.Active == active)
+            voiceRadio.Receive.SequenceEqual(_receive)) // GraveShift - Active is up to RefreshTuning
         {
             return;
         }
 
         voiceRadio.Channels = new List<ProtoId<RadioChannelPrototype>>(_channels);
         voiceRadio.Receive = new List<ProtoId<RadioChannelPrototype>>(_receive);
-        voiceRadio.Active = active;
         Dirty(uid, voiceRadio);
     }
 
@@ -200,6 +202,10 @@ public sealed partial class VoiceRadioSystem : EntitySystem
 
         if (TryComp<ActiveRadioComponent>(uid, out var intrinsic))
             AddReceive(uid, intrinsic);
+
+        // GraveShift - what the player's own radio only receives, without the loudspeakers they carry
+        _listen.AddRange(_receive.Except(_channels));
+        _listen.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
 
         foreach (var item in _inventory.GetHandOrInventoryEntities(uid))
         {
@@ -266,23 +272,5 @@ public sealed partial class VoiceRadioSystem : EntitySystem
         }
 
         return false;
-    }
-
-    private void OnSelect(VoiceRadioSelectEvent ev, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession.AttachedEntity is not { } uid ||
-            !TryComp<VoiceRadioComponent>(uid, out var voiceRadio))
-        {
-            return;
-        }
-
-        if (ev.Channel is { } channel && !voiceRadio.Channels.Contains(channel))
-            return;
-
-        if (voiceRadio.Active == ev.Channel)
-            return;
-
-        voiceRadio.Active = ev.Channel;
-        Dirty(uid, voiceRadio);
     }
 }

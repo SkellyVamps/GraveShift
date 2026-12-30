@@ -335,7 +335,7 @@
       back:
       - state: equipped-BACKPACK-sealed
   - type: StealTarget
-    stealGroup: ClothingOuterHardsuitRd
+    stealGroup: [ ClothingOuterHardsuitRd ]
   - type: Tag
     tags:
       - HighRiskItem

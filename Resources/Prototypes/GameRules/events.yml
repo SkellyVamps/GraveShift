@@ -26,6 +26,7 @@
     - id: SnakeSpawn
     - id: SpiderClownSpawn
     - id: SpiderSpawn
+    - id: VendorMalfunction
     - id: VentClog
     - id: TidemindDevelop # Goobstation - Tidemind
     - id: MothroachSpawn # DeltaV
@@ -35,6 +36,10 @@
     - id: ClownGoblinMigration # Goobstation - New Midrounds
     - !type:NestedSelector # Goobstation
       tableId: FestiveEventTable
+    - !type:NestedSelector # GraveShift - station goal directive
+      tableId: StationGoalEventsTable
+    - !type:NestedSelector # GraveShift - department audit
+      tableId: MeritAuditEventsTable
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -107,6 +112,16 @@
       max:  20
 
 - type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseStationEventVeryShortDelay
+  components:
+  - type: GameRule
+    delay:
+      min:  5
+      max:  10
+
+- type: entity
   id: BaseStationEventShortDelay
   parent: BaseGameRule
   abstract: true
@@ -143,6 +158,8 @@
   - type: GameRule
     chaosScore: 70
   - type: AnomalySpawnRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: BluespaceArtifact
@@ -163,6 +180,8 @@
       Anomaly: 10
     eventType: Chaotic # Goobstation
   - type: BluespaceArtifactRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: BluespaceLocker
@@ -180,10 +199,12 @@
   - type: GameRule
     chaosScore: 40
   - type: BluespaceLockerRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
-  id: BreakerFlip
   parent: BaseGameRule
+  id: BreakerFlip
   components:
   - type: StationEvent
     weight: 7
@@ -192,14 +213,18 @@
     chaos: # Goobstation
       Power: 30
     eventType: Maintenance # Goobstation
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
   # Goobstation
   - type: GameRule
     chaosScore: 60
   - type: BreakerFlipRule
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
-  id: BureaucraticError
   parent: BaseGameRule
+  id: BureaucraticError
   components:
   - type: StationEvent
     startAnnouncement: station-event-bureaucratic-error-announcement
@@ -217,6 +242,8 @@
     - MedicalIntern
     - SecurityCadet
     - TechnicalAssistant
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   id: ClericalError
@@ -232,6 +259,8 @@
   - type: GameRule
     chaosScore: 30
   - type: ClericalErrorRule
+  - type: DynamicRuleCost
+    cost: 15
 
 - type: entity
   parent: BaseGameRule
@@ -247,6 +276,8 @@
     chaosScore: 60
   - type: RandomEntityStorageSpawnRule
     prototype: MobSkeletonCloset
+  - type: DynamicRuleCost
+    cost: 50
 
 - type: entity
   parent: BaseGameRule
@@ -281,13 +312,10 @@
     - DragonSurviveObjective
   - type: AntagSelection
     agentName: dragon-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDragon
-      min: 1
-      max: 1
-      pickPlayer: false
-      mindRoles:
-      - MindRoleDragon
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: Dragon
   - type: DynamicRuleCost
     cost: 75
 
@@ -333,35 +361,13 @@
     - TerrorObjective
     - MassArrestObjective
     - NinjaSurviveObjective
+    - NinjaKillLimitObjective
   - type: AntagSelection
     agentName: ninja-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostSpaceNinja
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SpaceNinjaGear
-      roleLoadout:
-      - RoleSurvivalSpaceNinja
-      briefing:
-        text: ninja-role-greeting
-        color: Green
-        sound: /Audio/Misc/ninja_greeting.ogg
-      components:
-      - type: SpaceNinja
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      - type: AutoImplant
-        implants:
-        - MicroBombImplant # Goobstation
-      - type: RandomMetadata
-        nameSegments:
-        - NamesNinjaTitle
-        - NamesNinja
-        nameFormat: name-format-ninja
-      mindRoles:
-      - MindRoleNinja
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: SpaceNinja
   - type: DynamicRuleCost
     cost: 75
 
@@ -397,23 +403,12 @@
   - type: AntagRandomSpawn # TODO: improve spawning so they only start in maints
   - type: AntagSelection
     agentName: paradox-clone-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostParadoxClone
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: ParadoxCloneGear
-      roleLoadout:
-      - RoleSurvivalVoxTank # give vox something to breath in case they don't get a copy
-      - RoleSurvivalPlasmaTank # Goobstation
-      briefing:
-        text: paradox-clone-role-greeting
-        color: lightblue
-        sound: /Audio/Misc/paradox_clone_greeting.ogg
-      mindRoles:
-      - MindRoleParadoxClone
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: ParadoxClone
   - type: DynamicRuleCost
-    cost: 50
+    cost: 75
 
 #- type: entity   Goobstaion start - disabled until rework
 #  parent: BaseGameRule
@@ -504,6 +499,8 @@
   - type: GameRule
     chaosScore: 80 # most of the time scrubbers just clean it
   - type: GasLeakRule
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   id: KudzuGrowth
@@ -523,6 +520,8 @@
   - type: GameRule
     chaosScore: 80
   - type: KudzuGrowthRule
+  - type: DynamicRuleCost
+    cost: 40 #this shit can get insane
 
 - type: entity
   id: PowerGridCheck
@@ -536,8 +535,8 @@
       path: /Audio/Announcements/power_off.ogg
       params:
         volume: -4
-    duration: 60
-    maxDuration: 120
+    duration: 50
+    maxDuration: 100
     chaos: # Goobstation
       Power: 150
     eventType: Interference # Goobstation
@@ -545,6 +544,8 @@
   - type: GameRule
     chaosScore: 80
   - type: PowerGridCheckRule
+  - type: DynamicRuleCost
+    cost: 20
 
 - type: entity
   parent: BaseGameRule
@@ -579,6 +580,26 @@
     extraCount: 2
     lightBreakChancePerSecond: 0.0003
     doorToggleChancePerSecond: 0.001
+  - type: DynamicRuleCost
+    cost: 10
+
+- type: entity
+  parent: BaseStationEventVeryShortDelay
+  id: VendorMalfunction
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-vendor-malfunction-announcement
+    startAudio:
+      path: /Audio/Announcements/announce.ogg
+    weight: 5
+    duration: 1
+    eventType: Neutral # GraveShift: Goob's event type, stated like the other events here (Neutral is also the default)
+  # GraveShift: Goob's SecretPlus needs a chaos score on every rule it can fire; harmless event, priced like MimicVendorRule
+  - type: GameRule
+    chaosScore: 20
+  - type: VendorMalfunctionRule
+  - type: DynamicRuleCost
+    cost: 5
 
 - type: entity
   id: VentClog
@@ -603,13 +624,17 @@
     - Slime
     - SpaceGlue
     - SpaceLube
+  - type: DynamicRuleCost
+    cost: 15
+
+# Critters
 
 - type: entity
   id: SlimesSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/aliens.ogg
     earliestStart: 20
@@ -627,13 +652,15 @@
     table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
       children:
       - id: XenobioSlimeBabySpawner # goob edit - nuke wizden slimes in favor of xenobio
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SnakeSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     earliestStart: 20
@@ -653,13 +680,15 @@
       - id: MobPurpleSnake
       - id: MobSmallPurpleSnake
       - id: MobCobraSpace
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SpiderSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/aliens.ogg
     earliestStart: 20
@@ -674,15 +703,22 @@
   - type: GameRule
     chaosScore: 240
   - type: VentCrittersRule
-    table: # DeltaV: EntityTable instead of spawn entries
-      id: MobGiantSpiderAngry
+    table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
+      children:
+      - id: MobGiantSpiderTarantulaAngry
+      - id: MobGiantSpiderHunterAngry
+      - id: MobGiantSpiderGuardAngry
+      - id: MobGiantSpiderMidwifeAngry
+      - id: MobGiantSpiderNurseAngry
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: SpiderClownSpawn
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
-    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAnnouncement: station-event-vent-creatures-start-horde-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     earliestStart: 45 # DeltaV - was 20
@@ -699,7 +735,9 @@
   - type: VentCrittersRule
     playerRatio: 20 # DeltaV: Clown spiders are very robust
     table: # DeltaV: EntityTable instead of spawn entries
-      id: MobClownSpider
+      id: MobGiantSpiderClownAngry
+  - type: DynamicRuleCost
+    cost: 30
 
 - type: entity
   id: ZombieOutbreak
@@ -708,7 +746,7 @@
   - type: StationEvent
     earliestStart: 60 # Goobstation - was 90 (impossible on goob)
     minimumPlayers: 40
-    weight: 1 # Zombies was happening basically every single survival round, so now it's super rare
+    weight: 1
     duration: 1
     occursDuringRoundEnd: false
     chaos: # Goobstation
@@ -722,28 +760,13 @@
     chaosScore: 1400
   - type: ZombieRule
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ InitialInfected ]
-      max: 3
-      playerRatio: 10
-      blacklist:
-        components:
-        - BibleUser
-        - ZombieImmune
-        - AntagImmune
-      briefing:
-        text: zombie-patientzero-role-greeting
-        color: Plum
-        sound: "/Audio/Ambience/Antag/zombie_start.ogg"
-      components:
-      - type: PendingZombie #less time to prepare than normal
-        minInitialInfectedGrace: 300
-        maxInitialInfectedGrace: 450
-      - type: ZombifyOnDeath
-      - type: IncurableZombie
-      - type: InitialInfected
-      mindRoles:
-      - MindRoleInitialInfected
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: InitialInfectedOutbreak
+      range:
+        min: 1
+        max: 3
   - type: DynamicRuleCost
     cost: 200
 
@@ -771,27 +794,10 @@
     localePrefix: "loneop-" #Goobstation
     roundEndBehavior: Nothing
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointLoneNukeOperative
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SyndicateLoneOperativeGearFull
-      unequipOldGear: true # Goobstation?
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicatePrefix
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-generic
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleLoneops
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: LoneOp
   - type: DynamicRuleCost
     cost: 75
   - type: AntagLoadProfileRule # Goobstation
@@ -819,19 +825,15 @@
   - type: GameRule
   - type: AlertLevelInterceptionRule
   - type: AntagSelection
-    definitions:
-    - prefRoles: [ TraitorSleeper ]
-      fallbackRoles: [ Traitor ]
-      min: 1
-      max: 2
-      playerRatio: 10
-      chaosScore: 200 # Goobstation - same as roundstart traitor gamerule
-      blacklist:
-        components:
-        - AntagImmune
-        - CommandStaff
-      mindRoles:
-      - MindRoleTraitorSleeper
+    selectionTime: RuleStarted
+    antags:
+    - !type:LinearAntagCount
+      proto: TraitorSleeper
+      range:
+        min: 1
+        max: 2
+  - type: DynamicRuleCost
+    cost: 50
 
 - type: entity
   id: MassHallucinations
@@ -854,6 +856,8 @@
     maxSoundDistance: 7
     sounds:
       collection: Paracusia
+  - type: DynamicRuleCost
+    cost: 10
 
 - type: entity
   parent: BaseGameRule
@@ -872,11 +876,15 @@
   - type: GameRule
     chaosScore: 150
   - type: IonStormRule
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   id: MimicVendorRule
   parent: BaseGameRule
   components:
+  - type: DynamicRuleCost # GraveShift: budget price in the Dynamic game mode
+    cost: 15
   - type: StationEvent
     earliestStart: 0
     minimumPlayers: 20
@@ -917,6 +925,8 @@
     - Service
     blacklist:
     - External # don't space everything
+  - type: DynamicRuleCost
+    cost: 25
 
 - type: entity
   parent: BaseGameRule
@@ -925,7 +935,6 @@
   - type: StationEvent
     earliestStart: 0
     duration: 1
-    minimumPlayers: 1
     maxOccurrences: 2
     weight: 10
   - type: RandomSpawnRule
@@ -945,14 +954,15 @@
     duration: null
   - type: SpaceSpawnRule
     spawnDistance: 0
+  - type: DynamicRuleCost
+    cost: 45
   - type: AntagSpawner
     prototype: PlayerEngineeringBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictEngineeringCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictEngineeringCyborg
 
 - type: entity
   parent: BaseGameRule
@@ -977,11 +987,12 @@
   - type: AntagSpawner
     prototype: PlayerBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictGenericCyborg
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1000,11 +1011,12 @@
   - type: AntagSpawner
     prototype: PlayerJanitorBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictJanitorCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictJanitorCyborg
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1023,11 +1035,12 @@
   - type: AntagSpawner
     prototype: PlayerMedicalBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictMedicalCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictMedicalCyborg
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1046,11 +1059,12 @@
   - type: AntagSpawner
     prototype: PlayerMiningBorgDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictMiningCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictMiningCyborg
+  - type: DynamicRuleCost
+    cost: 45
 
 - type: entity
   parent: BaseGameRule
@@ -1071,8 +1085,9 @@
   - type: AntagSpawner
     prototype: PlayerBorgSyndicateDerelictGhostRole
   - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointGhostDerelictSyndicateAssaultCyborg
-      min: 1
-      max: 1
-      pickPlayer: false
+    selectionTime: Never
+    antags:
+    - !type:FixedAntagCount
+      proto: DerelictSyndicateAssaultCyborg
+  - type: DynamicRuleCost
+    cost: 45

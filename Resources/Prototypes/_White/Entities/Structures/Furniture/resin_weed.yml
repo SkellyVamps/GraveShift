@@ -15,8 +15,11 @@
     state: weed0
   - type: IconSmooth # Goobstation new sprites
     key: cm_xeno_weeds
-    base: weed_dir
-    mode: CardinalFlags
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:DirectionSpriteSmoothing
+      mask: [ cm_xeno_weeds ]
+      base: weed_dir
+      index: 1 # above the base weed layer, below the node layer of ResinWeedNode
 #  - type: SmoothEdge # goobstation new sprites
   - type: Damageable
     damageContainer: Biological

@@ -9,8 +9,11 @@ namespace Content.Shared.Interaction.Events;
 /// <summary>
 ///     Raised Directed at an entity to check whether they will handle the suicide.
 /// </summary>
-public sealed class SuicideEvent : HandledEntityEventArgs
+public sealed class SuicideEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public SuicideEvent(EntityUid victim)
     {
         Victim = victim;
@@ -21,8 +24,11 @@ public sealed class SuicideEvent : HandledEntityEventArgs
     public EntityUid Victim { get; private set; }
 }
 
-public sealed class SuicideByEnvironmentEvent : HandledEntityEventArgs
+public sealed class SuicideByEnvironmentEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public SuicideByEnvironmentEvent(EntityUid victim)
     {
         Victim = victim;
@@ -31,8 +37,11 @@ public sealed class SuicideByEnvironmentEvent : HandledEntityEventArgs
     public EntityUid Victim { get; set; }
 }
 
-public sealed class SuicideGhostEvent : HandledEntityEventArgs
+public sealed class SuicideGhostEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public SuicideGhostEvent(EntityUid victim)
     {
         Victim = victim;

@@ -196,8 +196,10 @@
   parent: SuitStorageBase
   suffix: Inquisitory Modsuit
   components:
-    - type: StorageFill
-      contents:
-        - id: OxygenTankFilled
-        - id: ClothingModsuitInquisitory
-        - id: ClothingMaskBreath
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+          - id: OxygenTankFilled
+          - id: ClothingModsuitInquisitory
+          - id: ClothingMaskBreath

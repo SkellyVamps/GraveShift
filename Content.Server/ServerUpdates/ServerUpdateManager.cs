@@ -20,15 +20,15 @@ namespace Content.Server.ServerUpdates;
 /// This was originally only designed for restarting on *update*,
 /// but now also handles periodic restarting to keep server uptime via <see cref="CCVars.ServerUptimeRestartMinutes"/>.
 /// </remarks>
-public sealed class ServerUpdateManager : IPostInjectInit
+public sealed partial class ServerUpdateManager : IPostInjectInit
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IWatchdogApi _watchdog = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IBaseServer _server = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IWatchdogApi _watchdog = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IBaseServer _server = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private ILogManager _logManager = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -52,6 +52,7 @@ public sealed class ServerUpdateManager : IPostInjectInit
 
     public void Update()
     {
+        ReportUpdate(); // GraveShift: tells the start script that the server is up
         if (_restartTime != null)
         {
             if (_restartTime < _gameTiming.RealTime)
@@ -76,8 +77,7 @@ public sealed class ServerUpdateManager : IPostInjectInit
     {
         if (_updateOnRoundEnd || ShouldShutdownDueToUptime())
         {
-            DoShutdown();
-            return true;
+            return DoShutdown(); // GraveShift: false if our update has to wait
         }
 
         return false;
@@ -103,6 +103,7 @@ public sealed class ServerUpdateManager : IPostInjectInit
     {
         _chatManager.DispatchServerAnnouncement(Loc.GetString("server-updates-received"));
         _updateOnRoundEnd = true;
+        _watchdogUpdate = true; // GraveShift: it stays when our own update is taken back
         ServerEmptyUpdateRestartCheck("update notification");
     }
 
@@ -128,17 +129,22 @@ public sealed class ServerUpdateManager : IPostInjectInit
             return;
         }
 
-        var restartDelay = TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.UpdateRestartDelay));
+        var restartDelay = ReleaseDelay ?? TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.UpdateRestartDelay)); // GraveShift: ReleaseDelay
         _restartTime = restartDelay + _gameTiming.RealTime;
 
         _sawmill.Debug("Started server-empty restart timer due to {Reason}", reason);
     }
 
-    private void DoShutdown()
+    private bool DoShutdown() // GraveShift: says whether the server really ends
     {
+        // GraveShift: the start script has to know that this is on purpose
+        if (!MarkLeaving())
+            return false;
+
         _sawmill.Debug($"Shutting down via {nameof(ServerUpdateManager)}!");
         var reason = _updateOnRoundEnd ? "server-updates-shutdown" : "server-updates-shutdown-uptime";
         _server.Shutdown(Loc.GetString(reason));
+        return true; // GraveShift
     }
 
     private bool ShouldShutdownDueToUptime()

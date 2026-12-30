@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.MartialArts;
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Goobstation.Shared.MartialArts.Components;
 using Content.Goobstation.Shared.MartialArts.Events;
 using Content.Shared._Shitmed.Targeting;
@@ -12,7 +14,6 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
@@ -41,7 +42,7 @@ public abstract partial class SharedMartialArtsSystem
 
         SubscribeLocalEvent<NinjutsuSneakAttackComponent, ComponentInit>(OnSneakAttackInit);
         SubscribeLocalEvent<NinjutsuSneakAttackComponent, ComponentRemove>(OnSneakAttackRemove);
-        SubscribeLocalEvent<NinjutsuSneakAttackComponent, StatusEffectEndedEvent>(OnAlertEffectEnded);
+        SubscribeLocalEvent<NinjutsuSneakAttackComponent, TimedStatusEffectEndedEvent>(OnAlertEffectEnded);
     }
 
     private void OnBeforeGunShot(Entity<NinjutsuSneakAttackComponent> ent, ref SelfBeforeGunShotEvent args)
@@ -49,9 +50,9 @@ public abstract partial class SharedMartialArtsSystem
         ResetDebuff(ent);
     }
 
-    private void OnAlertEffectEnded(Entity<NinjutsuSneakAttackComponent> ent, ref StatusEffectEndedEvent args)
+    private void OnAlertEffectEnded(Entity<NinjutsuSneakAttackComponent> ent, ref TimedStatusEffectEndedEvent args)
     {
-        if (args.Key == "LossOfSurprise")
+        if (args.Effect == TimedStatusEffects.LossOfSurprise)
             _alerts.ShowAlert(ent.Owner, ent.Comp.Alert);
     }
 
@@ -116,7 +117,7 @@ public abstract partial class SharedMartialArtsSystem
 
         var modifier = sneakAttack.TakedownSpeedModifier;
         _movementMod.TryUpdateMovementSpeedModDuration(target, MartsGenericSlow, TimeSpan.FromSeconds(slowdownTime), modifier, modifier);
-        _status.TryAddStatusEffect<MutedComponent>(target, "Muted", TimeSpan.FromSeconds(muteTime), true);
+        _newStatus.TryUpdateStatusEffectDuration(target, MutedStatusEffectSystem.Muted, TimeSpan.FromSeconds(muteTime));
 
         _audio.PlayPvs(sneakAttack.AssassinateSoundUnarmed, target);
         ComboPopup(ent, target, sneakAttack.TakedownComboName);
@@ -139,7 +140,7 @@ public abstract partial class SharedMartialArtsSystem
         if (ev.HitEntities.Count == 0)
             return;
 
-        var target = ev.HitEntities[0];
+        var target = ev.HitEntities.First();
         if (target == uid
             || !HasComp<MobStateComponent>(target)
             || !IsWeaponValid(uid, ev.Weapon, out _))
@@ -219,19 +220,11 @@ public abstract partial class SharedMartialArtsSystem
             return;
         }
 
-        // Paralyze, not knockdown
-        var time = proto.ParalyzeTime;
-        if (_status.TryGetTime(target, "KnockedDown", out var knockdownStartEnd))
+        // GraveShift - a stun for no longer than the knockdown lasts. No new knockdown, that would keep the target down forever.
+        if (TryComp<KnockedDownComponent>(target, out var knockedDown) && knockedDown.NextUpdate > _timing.CurTime)
         {
-            var knockdownTime = knockdownStartEnd.Value.Item2 - _timing.CurTime;
-            if (knockdownTime > TimeSpan.Zero)
-            {
-                if (time > knockdownTime)
-                    time = knockdownTime;
-
-                // We do not want to knockdown because it will stunlock the target
-                _stun.TryUpdateStunDuration(target, time);
-            }
+            var left = knockedDown.NextUpdate - _timing.CurTime;
+            _stun.TryUpdateStunDuration(target, proto.ParalyzeTime < left ? proto.ParalyzeTime : left);
         }
 
         DoDamage(ent, target, proto.DamageType, proto.ExtraDamage * GetDamageMultiplier(ent), out _);
@@ -281,10 +274,8 @@ public abstract partial class SharedMartialArtsSystem
 
     private void ResetDebuff(EntityUid uid)
     {
-        _status.TryAddStatusEffect<NinjutsuLossOfSurpriseComponent>(uid,
-            "LossOfSurprise",
-            TimeSpan.FromSeconds(5),
-            true);
+        // GraveShift - new status effects
+        _newStatus.TryUpdateStatusEffectDuration(uid, TimedStatusEffects.LossOfSurprise, TimeSpan.FromSeconds(5));
 
         _stealth.TryRevealNinja(uid);
     }

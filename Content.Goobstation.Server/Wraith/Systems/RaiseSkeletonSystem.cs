@@ -15,7 +15,7 @@ public sealed partial class RaiseSkeletonSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedRottingSystem _rotting = default!;
-    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = default!;
     [Dependency] private EntityStorageSystem _entityStorage = default!;
 
     public override void Initialize()
@@ -30,7 +30,7 @@ public sealed partial class RaiseSkeletonSystem : EntitySystem
         // check if we targeted a locker, early return and deploy skeleton if yes
         if (TryComp<EntityStorageComponent>(args.Target, out var entStorage))
         {
-            var skeleton = Spawn(ent.Comp.SkeletonProto, Transform(args.Target).Coordinates);
+            var skeleton = SpawnAttachedTo(ent.Comp.SkeletonProto, Transform(args.Target).Coordinates);
 
             if (!_entityStorage.Insert(skeleton, args.Target, entStorage))
             {
@@ -57,7 +57,7 @@ public sealed partial class RaiseSkeletonSystem : EntitySystem
         }
 
         // since both conditions passed, deploy the skeleton and gib them
-         Spawn(ent.Comp.SkeletonProto, Transform(args.Target).Coordinates);
+         SpawnAttachedTo(ent.Comp.SkeletonProto, Transform(args.Target).Coordinates);
         _bodySystem.GibBody(args.Target);
 
         args.Handled = true;

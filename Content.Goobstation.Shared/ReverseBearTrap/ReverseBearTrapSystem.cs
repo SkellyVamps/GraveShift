@@ -14,6 +14,7 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
+using Content.Shared.Tools;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee.Events;
@@ -21,6 +22,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
@@ -51,6 +53,10 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private WoundSystem _wound = default!; // Shitmed Change
     [Dependency] private SharedBodySystem _body = default!; // Shitmed Change
+
+    private static readonly ProtoId<ToolQualityPrototype> WeldingQuality = "Welding";
+    private static readonly ProtoId<TagPrototype> KeyTag = "ReverseBearTrapKey";
+
     public override void Initialize()
     {
         base.Initialize();
@@ -71,7 +77,7 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
         if (args.Slot != "head")
             return;
 
-        ArmTrap(uid, trap, args.Equipee);
+        ArmTrap(uid, trap, args.EquipTarget);
     }
 
     private void OnMeleeHit(EntityUid uid, ReverseBearTrapComponent trap, MeleeHitEvent args)
@@ -86,7 +92,7 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
             return;
 
         args.Handled = true;
-        var target = args.HitEntities[0];
+        var target = args.HitEntities.First();
         var user = args.User;
 
         _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-cuffing-observer",
@@ -96,19 +102,19 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
 
         if (target == user)
         {
-            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-target-self"), user, user);
+            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-target-self"), user, user);
         }
         else
         {
-            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-cuffing-target",
+            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-cuffing-target",
                 ("targetName", Identity.Name(target, EntityManager, user))), user, user);
-            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-cuffing-by-other",
+            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-cuffing-by-other",
                 ("otherName", Identity.Name(user, EntityManager, target))), target, target, PopupType.Large);
         }
 
         _audio.PlayPredicted(trap.StartCuffSound, uid, user);
 
-        var doAfterArgs = new DoAfterArgs(EntityManager, args.User, 3f,
+        var doAfterArgs = new DoAfterArgs(EntityManager, args.User, TimeSpan.FromSeconds(3),
             new BearTrapApplyDoAfterEvent(), uid, target, uid)
         {
             BreakOnDamage = true,
@@ -142,7 +148,7 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
                 {
                     DoContactInteraction = true,
                     Text = "Remove trap",
-                    Disabled = !activeItem.HasValue || !_toolSystem.HasQuality(activeItem.Value, "Welding"),
+                    Disabled = !activeItem.HasValue || !_toolSystem.HasQuality(activeItem.Value, WeldingQuality),
                     Act = () =>
                     {
                         var user = args.User;
@@ -152,19 +158,19 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
                             target, Filter.Pvs(target, entityManager: EntityManager)
                             .RemoveWhere(e => e.AttachedEntity == target || e.AttachedEntity == user), true);
 
-                        _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-welding-target",
+                        _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-welding-target",
                             ("targetName", Identity.Name(target, EntityManager, user))), user, user);
-                        _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-welding-by-other",
+                        _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-welding-by-other",
                             ("otherName", Identity.Name(user, EntityManager, target))), target, target, PopupType.Large);
 
-                        _toolSystem.UseTool(activeItem!.Value, args.User, uid, 5f, "Welding", new WeldFinishedEvent(), 3f);
+                        _toolSystem.UseTool(activeItem!.Value, args.User, uid, 5f, WeldingQuality, new WeldFinishedEvent(), 3f);
                     }
                 });
             }
 
             if (activeItem.HasValue
                 && TryComp<TagComponent>(activeItem, out var tagComponent)
-                && _tag.HasTag(tagComponent, "ReverseBearTrapKey"))
+                && _tag.HasTag(tagComponent, KeyTag))
             {
                 args.Verbs.Add(new Verb()
                 {
@@ -181,13 +187,13 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
 
                         if (target == user)
                         {
-                            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-unlocking-target-self"), user, user);
+                            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-unlocking-target-self"), user, user);
                         }
                         else
                         {
-                            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-unlocking-target",
+                            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-unlocking-target",
                                 ("targetName", Identity.Name(target, EntityManager, user))), user, user);
-                            _popup.PopupClient(Loc.GetString("reverse-bear-trap-component-start-unlocking-by-other",
+                            _popup.PopupEntity(Loc.GetString("reverse-bear-trap-component-start-unlocking-by-other",
                                 ("otherName", Identity.Name(user, EntityManager, target))), target, target, PopupType.Large);
                         }
 
@@ -319,7 +325,7 @@ public sealed partial class ReverseBearTrapSystem : EntitySystem
 
     private void ArmTrap(EntityUid uid, ReverseBearTrapComponent trap, EntityUid wearer)
     {
-        if (trap.Ticking || !EntityManager.EntityExists(wearer) || !_interaction.InRangeUnobstructed(uid, wearer))
+        if (trap.Ticking || !Exists(wearer) || !_interaction.InRangeUnobstructed(uid, wearer))
             return;
 
         trap.Ticking = true;

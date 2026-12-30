@@ -1,5 +1,6 @@
 - type: emoteSounds
   id: UnisexHydrakin
+  voiceSelectorName: humanoid-profile-editor-voice-neutral # GraveShift
   params:
     variation: 0.125
     volume: -8

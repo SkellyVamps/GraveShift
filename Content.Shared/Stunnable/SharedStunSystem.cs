@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Globalization;
 using System.Linq;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -27,8 +28,8 @@ using Content.Shared.Jittering;
 using Content.Shared.Speech.EntitySystems;
 using Content.Goobstation.Common.Stunnable;
 using Content.Shared.Bed.Sleep;
+using Content.Shared._Shitcode.Heretic.Components; // GraveShift
 using Content.Shared.Interaction;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -38,18 +39,18 @@ public abstract partial class SharedStunSystem : EntitySystem
 {
     public static readonly EntProtoId StunId = "StatusEffectStunned";
 
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] protected readonly ActionBlockerSystem Blocker = default!;
-    [Dependency] protected readonly AlertsSystem Alerts = default!;
-    [Dependency] protected readonly IGameTiming GameTiming = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
-    [Dependency] protected readonly SharedStaminaSystem Stamina = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _status = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] protected ActionBlockerSystem Blocker = default!;
+    [Dependency] protected AlertsSystem Alerts = default!;
+    [Dependency] protected IGameTiming GameTiming = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] protected SharedAppearanceSystem Appearance = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
+    [Dependency] protected SharedStaminaSystem Stamina = default!;
+    [Dependency] private StatusEffectNew.StatusEffectsSystem _status = default!;
 
     public override void Initialize()
     {
@@ -138,16 +139,16 @@ public abstract partial class SharedStunSystem : EntitySystem
     }
 
     // TODO STUN: Make events for different things. (Getting modifiers, attempt events, informative events...)
-    public bool TryAddStunDuration(EntityUid uid, TimeSpan duration)
+    public bool TryAddStunDuration(EntityUid uid, TimeSpan duration, bool visualized = false)
     {
         if (!_status.TryAddStatusEffectDuration(uid, StunId, duration))
             return false;
 
-        OnStunnedSuccessfully(uid, duration);
+        OnStunnedSuccessfully(uid, duration, visualized);
         return true;
     }
 
-    public bool TryUpdateStunDuration(EntityUid uid, TimeSpan? duration)
+    public bool TryUpdateStunDuration(EntityUid uid, TimeSpan? duration, bool visualized = false)
     {
         if (!_status.TryUpdateStatusEffectDuration(uid, StunId, duration))
             return false;
@@ -159,11 +160,11 @@ public abstract partial class SharedStunSystem : EntitySystem
             return false;
         // goob end
 
-        OnStunnedSuccessfully(uid, duration);
+        OnStunnedSuccessfully(uid, duration, visualized);
         return true;
     }
 
-    private void OnStunnedSuccessfully(EntityUid uid, TimeSpan? duration)
+    private void OnStunnedSuccessfully(EntityUid uid, TimeSpan? duration, bool visualized)
     {
         var ev = new StunnedEvent();
         RaiseLocalEvent(uid, ref ev);// todo: rename event or change how it is raised - this event is raised each time duration of stun was externally changed
@@ -171,8 +172,11 @@ public abstract partial class SharedStunSystem : EntitySystem
         var evDropHands = new DropHandItemsEvent();
         RaiseLocalEvent(uid, ref evDropHands);
 
+        if (visualized)
+            TrySeeingStars(uid);
+
         var timeForLogs = duration.HasValue
-            ? duration.Value.Seconds.ToString()
+            ? duration.Value.TotalSeconds.ToString(CultureInfo.CurrentCulture)
             : "Infinite";
         _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(uid):user} stunned for {timeForLogs} seconds");
     }
@@ -223,7 +227,11 @@ public abstract partial class SharedStunSystem : EntitySystem
     /// </summary>
     public bool KnockdownOrStun(EntityUid uid, TimeSpan time, bool refresh = true) // todo goobstation kill this shit
     {
-        return TryKnockdown(uid, time, refresh) || TryUpdateStunDuration(uid, time);
+        if (TryKnockdown(uid, time, refresh))
+            return true;
+
+        // GraveShift - Rust Charge prevents the knockdown, it must not turn it into a stun
+        return !HasComp<RustChargeComponent>(uid) && TryUpdateStunDuration(uid, time);
     }
 
     /// <summary>
@@ -338,7 +346,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         if (time != null)
         {
             UpdateKnockdownTime((uid, component), time.Value, refresh);
-            _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(uid):user} was knocked down for {time.Value.Seconds} seconds");
+            _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(uid):user} was knocked down for {time.Value.TotalSeconds} seconds");
         }
         else
         {
@@ -347,7 +355,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         }
     }
 
-    public bool TryAddParalyzeDuration(EntityUid uid, TimeSpan? duration)
+    public bool TryAddParalyzeDuration(EntityUid uid, TimeSpan? duration, bool visualized = false)
     {
         if (duration == null)
             return TryUpdateParalyzeDuration(uid, duration);
@@ -357,19 +365,19 @@ public abstract partial class SharedStunSystem : EntitySystem
 
         // We can't exit knockdown when we're stunned, so this prevents knockdown lasting longer than the stun.
         Knockdown(uid, null, false, true, true);
-        OnStunnedSuccessfully(uid, duration);
+        OnStunnedSuccessfully(uid, duration, visualized);
 
         return true;
     }
 
-    public bool TryUpdateParalyzeDuration(EntityUid uid, TimeSpan? duration)
+    public bool TryUpdateParalyzeDuration(EntityUid uid, TimeSpan? duration, bool visualized = false)
     {
         if (!_status.TryUpdateStatusEffectDuration(uid, StunId, duration))
             return false;
 
         // We can't exit knockdown when we're stunned, so this prevents knockdown lasting longer than the stun.
         Knockdown(uid, null, false, true, true);
-        OnStunnedSuccessfully(uid, duration);
+        OnStunnedSuccessfully(uid, duration, visualized);
 
         return true;
     }
@@ -438,7 +446,7 @@ public abstract partial class SharedStunSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnAttempt(EntityUid uid, StunnedComponent stunned, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, StunnedComponent stunned, ICancellableEvent args)
     {
         args.Cancel();
     }
@@ -446,14 +454,14 @@ public abstract partial class SharedStunSystem : EntitySystem
     private void OnEquipAttempt(EntityUid uid, StunnedComponent stunned, IsEquippingAttemptEvent args)
     {
         // is this a self-equip, or are they being stripped?
-        if (args.Equipee == uid)
+        if (args.User == uid)
             args.Cancel();
     }
 
     private void OnUnequipAttempt(EntityUid uid, StunnedComponent stunned, IsUnequippingAttemptEvent args)
     {
         // is this a self-equip, or are they being stripped?
-        if (args.Unequipee == uid)
+        if (args.User == uid)
             args.Cancel();
     }
 

@@ -1,3 +1,4 @@
+using Content.Shared.Antag.Components;
 using System.Linq;
 using Content.Goobstation.Server.StationEvents.Metric;
 using Content.Server.Antag.Components;
@@ -117,7 +118,7 @@ public sealed partial class GameDirectorSystem
             if (meta.EntityPrototype is not { } proto)
                 continue;
 
-            counts[proto.ID] = counts.GetValueOrDefault(proto.ID) + antag.AssignedMinds.Count;
+            counts[proto.ID] = counts.GetValueOrDefault(proto.ID) + _antag.GetAssignedAntagCount(antag);
         }
 
         ResetGaugeLabels(AntagsGauge);

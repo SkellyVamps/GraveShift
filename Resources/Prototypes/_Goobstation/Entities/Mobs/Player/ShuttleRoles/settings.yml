@@ -4,6 +4,8 @@
   id: VisitorAlien
   speciesWhitelist: Abductor
   components:
+    - type: RandomHumanoidAppearance # GraveShift
+      randomizeName: false
     - type: GhostTakeoverAvailable
     - type: GhostRole
       name: ghost-role-information-alien-tourist-name

@@ -21,9 +21,8 @@
   id: MobCosmicGodSpawn
   suffix: Spawn
   components:
-  - type: EmitSoundOnSpawn
-    sound:
-      path: /Audio/_DV/CosmicCult/god_summon.ogg
+  # GraveShift: the summon sound (god_summon.ogg) is played station-wide by MonumentSystem (CosmicFinaleComponent.GodSummonSound),
+  # so there is no positional EmitSoundOnSpawn here; an admin-spawned copy of this entity is silent.
   - type: Sprite
     layers:
     - state: spawn
@@ -92,10 +91,7 @@
   - type: CanMoveInAir
   - type: WarpPoint
     follow: true
-    blacklist:
-      tags:
-      - GhostOnlyWarp
-    location: The Unknown
+    location: warp-point-cosmic-unknown
   - type: CosmicGod
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-god
@@ -125,6 +121,3 @@
     raffle:
         settings: short
   - type: GhostTakeoverAvailable
-  - type: Tag
-    tags:
-      - GhostOnlyWarp

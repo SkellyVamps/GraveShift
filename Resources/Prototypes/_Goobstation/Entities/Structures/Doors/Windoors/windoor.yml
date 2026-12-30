@@ -1,5 +1,5 @@
 - type: entity
-  parent: WindoorSecure
+  parent: Windoor # GraveShift - official folded secure windoors into windoors
   id: WindoorSecureRoboticsLocked
   suffix: Robotics, Locked
   components:

@@ -40,6 +40,20 @@
       tags:
       - GrimoireGhost
 
+- type: listing
+  id: SpellbookGuardianDeck
+  name: spellbook-guardian-deck-name
+  description: spellbook-guardian-deck-description
+  productEntity: GuardianDeck
+  cost:
+    WizCoin: 2
+  categories:
+  - SpellbookSummons # GraveShift - next to Goob's magical lamp, which gives the same guardian
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  disableRefund: true
+
 # Defensive
 - type: listing
   id: SpellbookForceWall

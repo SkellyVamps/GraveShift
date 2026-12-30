@@ -1,0 +1,2776 @@
+== stored: species Abductor
+species: Abductor
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Abductor
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+== played: species Abductor
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+== stored: species Arachnid
+species: Arachnid
+sex: Unsexed
+size: 1 1
+emote voice: UnisexArachnid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Arachnid
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: SpiderHair2 #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #385878FF
+  Chest: ArachnidTorsoCore #2C5C52FF; ArachnidTorsoHourglass #337BA5FF; ArachnidTorsoSlashes #3A9AF880; ArachnidTorsoTarget #41B94BFF; ChestHeavyTattoos #48D89EFF #4FF7F1FF #561644FF; ChestTwistingRight #5D359780; ScarChest #6454EAFF; ScarTopSurgeryShort #6B733DFF; TattooCode2 #729290FF; TorsoIncision #79B1E3FF; GauzeStomach #5272F080
+  Head: ArachnidHeadSegments #B54DCFFF #BC6C22FF; SmileScars #C38B75FF; GauzeHead #4B539DFF
+  HeadSide: EarringsBangleRight #02A260FF; EarringsDropBasicLeft #09C1B3FF; EarringsHeavyRight #10E006FF
+  HeadTop: EarsPede #CAAAC8FF #D1C91B80 #D8E86EFF #DF07C1FF; WFMeridianEarsFourEars1 #E62614FF #ED4567FF; WFMeridianEarsFourEars3 #F464BA80 #FB830DFF
+  LArm: ArmHeavyTattoosLeft #B8C8CEFF #BFE721FF; TattooHeartL #C6067480
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #28B8FEFF #2FD75180; FootHeavyTattoosLeft #36F6A4FF #3D15F7FF
+  LHand: HandBraceletLeft #CD25C7FF; MakeupNailPolishLeft #D4441AFF; WristWatchLeatherLeft #DB636DFF
+  LLeg: BodyHairLeftLeg #135B05FF; LegHeavyTattoosLeft #1A7A58FF #2199ABFF
+  RArm: ArmHeavyTattoosRight #8E0EDCFF #952D2FFF; TattooCode5 #9C4C82FF
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosRight #051D5FFF #0C3CB280
+  RHand: HandBraceletRight #A36BD580; MakeupNailPolishRight #AA8A28FF; WristWatchLeatherRight #B1A97BFF
+  RLeg: BodyHairRightLeg #E282C0FF; LegHeavyTattoosRight #E9A11380 #F0C066FF
+  Snout: WFMeridianSnoutBugNoAntennaeBelowHair #17FF5980 #1E1EACFF; WFMeridianSnoutMandiblesTop #253DFFFF
+  Tail: CreepyArms #44344AFF
+  UndergarmentBottom: UnderwearDefault #87EF89FF
+  UndergarmentTop: UndershirtBraStrapless #80D03680
+== played: species Arachnid
+species: Arachnid
+sex: Unsexed
+size: 1 1
+emote voice: UnisexArachnid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: SpiderHair2 #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #385878FF
+  Chest: ArachnidTorsoCore #2C5C52FF; ArachnidTorsoHourglass #337BA5FF; ArachnidTorsoSlashes #3A9AF880; ArachnidTorsoTarget #41B94BFF; ChestHeavyTattoos #48D89EFF #4FF7F1FF #561644FF; ChestTwistingRight #5D359780; ScarChest #6454EAFF; ScarTopSurgeryShort #6B733DFF; TattooCode2 #729290FF; TorsoIncision #79B1E3FF; GauzeStomach #5272F080
+  Head: ArachnidHeadSegments #B54DCFFF #BC6C22FF; SmileScars #C38B75FF; GauzeHead #4B539DFF
+  HeadSide: EarringsBangleRight #02A260FF; EarringsDropBasicLeft #09C1B3FF; EarringsHeavyRight #10E006FF
+  HeadTop: EarsPede #CAAAC8FF #D1C91B80 #D8E86EFF #DF07C1FF; WFMeridianEarsFourEars1 #E62614FF #ED4567FF; WFMeridianEarsFourEars3 #F464BA80 #FB830DFF
+  LArm: ArmHeavyTattoosLeft #B8C8CEFF #BFE721FF; TattooHeartL #C6067480
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #28B8FEFF #2FD75180; FootHeavyTattoosLeft #36F6A4FF #3D15F7FF
+  LHand: HandBraceletLeft #CD25C7FF; MakeupNailPolishLeft #D4441AFF; WristWatchLeatherLeft #DB636DFF
+  LLeg: BodyHairLeftLeg #135B05FF; LegHeavyTattoosLeft #1A7A58FF #2199ABFF
+  RArm: ArmHeavyTattoosRight #8E0EDCFF #952D2FFF; TattooCode5 #9C4C82FF
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosRight #051D5FFF #0C3CB280
+  RHand: HandBraceletRight #A36BD580; MakeupNailPolishRight #AA8A28FF; WristWatchLeatherRight #B1A97BFF
+  RLeg: BodyHairRightLeg #E282C0FF; LegHeavyTattoosRight #E9A11380 #F0C066FF
+  Snout: WFMeridianSnoutBugNoAntennaeBelowHair #17FF5980 #1E1EACFF; WFMeridianSnoutMandiblesTop #253DFFFF
+  Tail: CreepyArms #44344AFF
+  UndergarmentBottom: UnderwearDefault #87EF89FF
+  UndergarmentTop: UndershirtBraStrapless #80D03680
+== stored: species BananaMen
+species: BananaMen
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species BananaMen
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+== played: species BananaMen
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFF2CCFF
+== stored: species Chitinid
+species: Chitinid
+sex: Male
+size: 1 1
+emote voice: UnisexChitinid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Chitinid
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFDA93FF
+  Chest: ChitinidChestToxic #E62614FF
+  Head: ChitinidHeadSpotted #B54DCFFF
+  HeadSide: WFMeridianFluffSnowDualColor #CAAAC8FF #D1C91B80
+  HeadTop: EarsAntennaSimple2 #BC6C22FF #C38B75FF
+  LArm: ChitinidLArmPlated #09C1B3FF; ChitinidLArmToxic #10E006FF; WFMeridianMarkingChitinLArm #17FF5980
+  LFoot: GauzeMothLowerLegLeft #561644FF
+  LHand: WFMeridianMarkingChitinLHand #1E1EACFF
+  LLeg: ChitinidLLegRadiant #3A9AF880; ChitinidLLegToxic #41B94BFF; WFMeridianMarkingChitinLLeg #48D89EFF
+  RArm: ChitinidRArmPlated #ED4567FF; ChitinidRArmToxic #F464BA80; WFMeridianMarkingChitinRArm #FB830DFF
+  RHand: WFMeridianMarkingChitinRHand #02A260FF
+  RLeg: ChitinidRLegRadiant #253DFFFF; ChitinidRLegToxic #2C5C52FF; WFMeridianMarkingChitinRLeg #337BA5FF; GauzeMothUpperLegRight #5D359780
+  Snout: WFMeridianSnoutBugNoAntennaeBelowHair #D8E86EFF #DF07C1FF
+  Tail: FairyWingsBubber #4FF7F1FF
+== played: species Chitinid
+species: Chitinid
+sex: Male
+size: 1 1
+emote voice: UnisexChitinid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFDA93FF
+  Chest: ChitinidChestToxic #E62614FF
+  Head: ChitinidHeadSpotted #B54DCFFF
+  HeadSide: WFMeridianFluffSnowDualColor #CAAAC8FF #D1C91B80
+  HeadTop: EarsAntennaSimple2 #BC6C22FF #C38B75FF
+  LArm: ChitinidLArmPlated #09C1B3FF; ChitinidLArmToxic #10E006FF; WFMeridianMarkingChitinLArm #17FF5980
+  LFoot: GauzeMothLowerLegLeft #561644FF
+  LHand: WFMeridianMarkingChitinLHand #1E1EACFF
+  LLeg: ChitinidLLegRadiant #3A9AF880; ChitinidLLegToxic #41B94BFF; WFMeridianMarkingChitinLLeg #48D89EFF
+  RArm: ChitinidRArmPlated #ED4567FF; ChitinidRArmToxic #F464BA80; WFMeridianMarkingChitinRArm #FB830DFF
+  RHand: WFMeridianMarkingChitinRHand #02A260FF
+  RLeg: ChitinidRLegRadiant #253DFFFF; ChitinidRLegToxic #2C5C52FF; WFMeridianMarkingChitinRLeg #337BA5FF; GauzeMothUpperLegRight #5D359780
+  Snout: WFMeridianSnoutBugNoAntennaeBelowHair #D8E86EFF #DF07C1FF
+  Tail: FairyWingsBubber #4FF7F1FF
+== stored: species Cyborg
+species: Cyborg
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Cyborg
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #F1F1EFFF
+== played: species Cyborg
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFF1CCFF
+== stored: species Diona
+species: Diona
+sex: Male
+size: 1 1
+emote voice: UnisexDiona
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Diona
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #CDB369FF
+  Chest: DionaFlowersBody #FB830DFF #02A260FF; DionaMossChest #09C1B3FF; MycenaChestGlow #10E006FF; ScarTopSurgeryShort #17FF5980
+  Head: DionaBigFirefly #7636E4FF; DionaFlowersHead #7D5537FF #84748AFF; DionaPalmHead #8B93DD80; DionaVinelHead #92B230FF #99D183FF
+  HeadSide: EarringsCrescentLeft #D1C91B80; EarringsDangleBasicRight #D8E86EFF #DF07C1FF; EarringsGemstoneBasicRight #E62614FF #ED4567FF; EarringsStudLeft #F464BA80
+  HeadTop: DionaMeadowHeadTop #A0F0D6FF; EarsEvolox #A70F29FF #AE2E7C80 #B54DCFFF #BC6C22FF; WFMeridianPodHairHibiscus #C38B75FF; WFMeridianPodHairShrub #CAAAC8FF
+  LArm: MycenaArm #561644FF; MycenaArmGlow #5D359780
+  LLeg: DionaVineOverlay #6B733DFF
+  RArm: WristBraceletArmRight #3A9AF880
+  RHand: WristWatchColorableRight #41B94BFF #48D89EFF; WristWatchRight #4FF7F1FF
+  Tail: TailTentacle #6454EAFF
+  UndergarmentBottom: UndergarmentBottomBriefs #253DFFFF; UnderwearDefault #2C5C52FF; UnderwearSatin #337BA5FF
+  UndergarmentTop: UndershirtBraStrapless #1E1EACFF
+== played: species Diona
+species: Diona
+sex: Male
+size: 1 1
+emote voice: UnisexDiona
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #CDB369FF
+  Chest: DionaFlowersBody #FB830DFF #02A260FF; DionaMossChest #09C1B3FF; MycenaChestGlow #10E006FF; ScarTopSurgeryShort #17FF5980
+  Head: DionaBigFirefly #7636E4FF; DionaFlowersHead #7D5537FF #84748AFF; DionaPalmHead #8B93DD80; DionaVinelHead #92B230FF #99D183FF
+  HeadSide: EarringsCrescentLeft #D1C91B80; EarringsDangleBasicRight #D8E86EFF #DF07C1FF; EarringsGemstoneBasicRight #E62614FF #ED4567FF; EarringsStudLeft #F464BA80
+  HeadTop: DionaMeadowHeadTop #A0F0D6FF; EarsEvolox #A70F29FF #AE2E7C80 #B54DCFFF #BC6C22FF; WFMeridianPodHairHibiscus #C38B75FF; WFMeridianPodHairShrub #CAAAC8FF
+  LArm: MycenaArm #561644FF; MycenaArmGlow #5D359780
+  LLeg: DionaVineOverlay #6B733DFF
+  RArm: WristBraceletArmRight #3A9AF880
+  RHand: WristWatchColorableRight #41B94BFF #48D89EFF; WristWatchRight #4FF7F1FF
+  Tail: TailTentacle #6454EAFF
+  UndergarmentBottom: UndergarmentBottomBriefs #253DFFFF; UnderwearDefault #2C5C52FF; UnderwearSatin #337BA5FF
+  UndergarmentTop: UndershirtBraStrapless #1E1EACFF
+== stored: species Dwarf
+species: Dwarf
+sex: Male
+size: 0.8 1
+emote voice: UnisexDwarf
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Dwarf
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; HumanoidAbs #10E006FF; ScarTopSurgeryLong #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSerious #7636E4FF; Shadow #7D5537FF
+  HeadSide: EarringsCrescentLeft #8B93DD80; EarringsCrossSaintPeterRight #92B230FF; EarringsDangleBasicLeft #99D183FF #A0F0D6FF; EarringsDropBasicRight #A70F29FF; EarringsEightRight #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopBasicRight #C38B75FF; HeadEarrings #CAAAC8FF #D1C91B80
+  HeadTop: Hairkusanagigeneric #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesAltLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: dogTail #135B05FF; dogTailWag #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== played: species Dwarf
+species: Dwarf
+sex: Male
+size: 0.8 1
+emote voice: UnisexDwarf
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; HumanoidAbs #10E006FF; ScarTopSurgeryLong #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSerious #7636E4FF; Shadow #7D5537FF
+  HeadSide: EarringsCrescentLeft #8B93DD80; EarringsCrossSaintPeterRight #92B230FF; EarringsDangleBasicLeft #99D183FF #A0F0D6FF; EarringsDropBasicRight #A70F29FF; EarringsEightRight #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopBasicRight #C38B75FF; HeadEarrings #CAAAC8FF #D1C91B80
+  HeadTop: Hairkusanagigeneric #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesAltLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: dogTail #135B05FF; dogTailWag #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== stored: species Felinid
+species: Felinid
+sex: Male
+size: 1 1
+emote voice: MaleFelinid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Felinid
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: CyberlimbTorsoXion #ED4567FF
+  Face: FaceEarRight #D1C91B80; FaceNeckSlimThick #D8E86EFF
+  Head: FacepaintClownSerious #A0F0D6FF; ScarEyeRight #A70F29FF
+  HeadSide: EarringsCrystalBasicRight #B54DCFFF #BC6C22FF; EarringsGemstoneLongLeft #C38B75FF #CAAAC8FF; PiercingLeftEar #B1A97BFF
+  HeadTop: Hairhimecutupgeneric #AE2E7C80
+  LArm: CyberlimbLArmXion #337BA5FF; WFMeridianMarkingPantherLArm #3A9AF880
+  LFoot: CyberLimbsMarkingBishopLFoot #80D03680; WFMeridianMarkingPantherLFoot #87EF89FF
+  LHand: CyberlimbLHandHephaestusTitan #41B94BFF; WFMeridianMarkingPantherLHand #48D89EFF; WristWatchLeatherLeft #4FF7F1FF
+  LLeg: CyberlimbLLegXion #729290FF; WFMeridianMarkingBandsAndStripesLLeg #79B1E3FF
+  RArm: CyberlimbRArmXion #10E006FF; WFMeridianMarkingPantherRArm #17FF5980
+  RFoot: CyberLimbsMarkingBishopRFoot #6454EAFF; WFMeridianMarkingPantherRFoot #6B733DFF
+  RHand: CyberlimbRHandHephaestusTitan #1E1EACFF; WFMeridianMarkingPantherRHand #253DFFFF; WristWatchLeatherRight #2C5C52FF; GauzeBoxerWrapRight #AA8A28FF
+  RLeg: CyberlimbRLegNanotrasen #561644FF; WFMeridianMarkingBandsAndStripesRLeg #5D359780
+  Snout: FelinidCatSnout #DF07C1FF #E62614FF
+  Tail: FelinidTailBasicWithBow #8E0EDCFF #952D2FFF #9C4C82FF #A36BD580
+  UndergarmentBottom: RMCUnderwearLowriders #02A260FF; RMCUnderwearTanga #09C1B3FF
+  UndergarmentTop: RMCUndershirtRolled #F464BA80; RMCUndershirtSleeveless #FB830DFF
+== played: species Felinid
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: CyberlimbTorsoXion #ED4567FF
+  Face: FaceEarRight #D1C91B80; FaceNeckSlimThick #D8E86EFF
+  Head: FacepaintClownSerious #A0F0D6FF; ScarEyeRight #A70F29FF
+  HeadSide: EarringsCrystalBasicRight #B54DCFFF #BC6C22FF; EarringsGemstoneLongLeft #C38B75FF #CAAAC8FF; PiercingLeftEar #B1A97BFF
+  HeadTop: Hairhimecutupgeneric #AE2E7C80
+  LArm: CyberlimbLArmXion #337BA5FF
+  LFoot: CyberLimbsMarkingBishopLFoot #80D03680
+  LHand: CyberlimbLHandHephaestusTitan #41B94BFF; WristWatchLeatherLeft #4FF7F1FF
+  LLeg: CyberlimbLLegXion #729290FF; WFMeridianMarkingBandsAndStripesLLeg #79B1E3FF
+  RArm: CyberlimbRArmXion #10E006FF
+  RFoot: CyberLimbsMarkingBishopRFoot #6454EAFF
+  RHand: CyberlimbRHandHephaestusTitan #1E1EACFF; WristWatchLeatherRight #2C5C52FF; GauzeBoxerWrapRight #AA8A28FF
+  RLeg: CyberlimbRLegNanotrasen #561644FF; WFMeridianMarkingBandsAndStripesRLeg #5D359780
+  UndergarmentBottom: RMCUnderwearLowriders #02A260FF; RMCUnderwearTanga #09C1B3FF
+  UndergarmentTop: RMCUndershirtRolled #F464BA80
+== stored: species Feroxi
+species: Feroxi
+sex: Male
+size: 1 1
+emote voice: MaleFeroxi
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Feroxi
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #8DB9D6FF
+  Chest: FeroxiTorsoCountershadingM #CAAAC8FF; ScarChest #D1C91B80; WFMeridianMarkingDatasharkChest #D8E86EFF; GauzeShoulder #80D03680
+  Eyes: BlinkingEyeLeft #8B93DD80
+  Head: ScarEyeLeft #92B230FF; WFMeridianMarkingOrcaHead #99D183FF
+  HeadTop: FeroxiEarsAltTiger #A0F0D6FF #A70F29FF #AE2E7C80
+  LArm: FeroxiLArmStripesBlitz #17FF5980
+  LFoot: FeroxiLFootStripesTiger #09C1B3FF; WFMeridianMarkingDatasharkLFoot #10E006FF
+  LHand: FeroxiLHandStripesTiger #ED4567FF; FeroxiLHandTip #F464BA80; GauzeLeftArm #79B1E3FF
+  LLeg: FeroxiLLegStripesBlitz #337BA5FF
+  RArm: FeroxiRArmStripesBlitz #1E1EACFF; FeroxiRArmStripesTiger #253DFFFF; WFMeridianMarkingDatasharkRArm #2C5C52FF
+  RFoot: FeroxiRFootStripesTiger #FB830DFF; WFMeridianMarkingDatasharkRFoot #02A260FF
+  RHand: FeroxiRHandStripesTiger #DF07C1FF; FeroxiRHandTip #E62614FF
+  RLeg: FeroxiRLegStripesBlitz #3A9AF880; FeroxiRLegStripesTiger #41B94BFF; WFMeridianMarkingDatasharkRLeg #48D89EFF
+  Snout: FeroxiSnoutNurseCountershading #B54DCFFF #BC6C22FF #C38B75FF
+  Tail: FeroxiTipTailAndDorsal #4FF7F1FF #561644FF #5D359780 #6454EAFF #6B733DFF #729290FF
+== played: species Feroxi
+species: Feroxi
+sex: Male
+size: 1 1
+emote voice: MaleFeroxi
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #8DB9D6FF
+  Chest: FeroxiTorsoCountershadingM #CAAAC8FF; ScarChest #D1C91B80; WFMeridianMarkingDatasharkChest #D8E86EFF; GauzeShoulder #80D03680
+  Eyes: BlinkingEyeLeft #8B93DD80
+  Head: ScarEyeLeft #92B230FF; WFMeridianMarkingOrcaHead #99D183FF
+  HeadTop: FeroxiEarsAltTiger #A0F0D6FF #A70F29FF #AE2E7C80
+  LArm: FeroxiLArmStripesBlitz #17FF5980
+  LFoot: FeroxiLFootStripesTiger #09C1B3FF; WFMeridianMarkingDatasharkLFoot #10E006FF
+  LHand: FeroxiLHandStripesTiger #ED4567FF; FeroxiLHandTip #F464BA80; GauzeLeftArm #79B1E3FF
+  LLeg: FeroxiLLegStripesBlitz #337BA5FF
+  RArm: FeroxiRArmStripesBlitz #1E1EACFF; FeroxiRArmStripesTiger #253DFFFF; WFMeridianMarkingDatasharkRArm #2C5C52FF
+  RFoot: FeroxiRFootStripesTiger #FB830DFF; WFMeridianMarkingDatasharkRFoot #02A260FF
+  RHand: FeroxiRHandStripesTiger #DF07C1FF; FeroxiRHandTip #E62614FF
+  RLeg: FeroxiRLegStripesBlitz #3A9AF880; FeroxiRLegStripesTiger #41B94BFF; WFMeridianMarkingDatasharkRLeg #48D89EFF
+  Snout: FeroxiSnoutNurseCountershading #B54DCFFF #BC6C22FF #C38B75FF
+  Tail: FeroxiTipTailAndDorsal #4FF7F1FF #561644FF #5D359780 #6454EAFF #6B733DFF #729290FF
+== stored: species Gingerbread
+species: Gingerbread
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Gingerbread
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  HeadSide: EarringsCrescentLeft #F464BA80; EarringsCrossSaintPeterRight #FB830DFF; EarringsCrystalLongRight #02A260FF #09C1B3FF; EarringsDropBasicLeft #10E006FF; EarringsDropLongRight #17FF5980 #1E1EACFF; EarringsGemstoneDoubleLeft #253DFFFF #2C5C52FF #337BA5FF; EarringsHeavyLeft #3A9AF880; EarringsHoopMiniRight #41B94BFF
+  LArm: WristBraceletArmLeft #6B733DFF
+  LHand: WristWatchColorableLeft #729290FF #79B1E3FF; WristWatchHoloLeft #80D03680; WristWatchLeft #87EF89FF
+  RArm: WristBraceletArmRight #48D89EFF
+  RHand: WristWatchColorableRight #4FF7F1FF #561644FF; WristWatchHoloRight #5D359780; WristWatchRight #6454EAFF
+== played: species Gingerbread
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  HeadSide: EarringsCrescentLeft #F464BA80; EarringsCrossSaintPeterRight #FB830DFF; EarringsCrystalLongRight #02A260FF #09C1B3FF; EarringsDropBasicLeft #10E006FF; EarringsDropLongRight #17FF5980 #1E1EACFF; EarringsGemstoneDoubleLeft #253DFFFF #2C5C52FF #337BA5FF; EarringsHeavyLeft #3A9AF880; EarringsHoopMiniRight #41B94BFF
+  LArm: WristBraceletArmLeft #6B733DFF
+  LHand: WristWatchColorableLeft #729290FF #79B1E3FF; WristWatchHoloLeft #80D03680; WristWatchLeft #87EF89FF
+  RArm: WristBraceletArmRight #48D89EFF
+  RHand: WristWatchColorableRight #4FF7F1FF #561644FF; WristWatchHoloRight #5D359780; WristWatchRight #6454EAFF
+== stored: species Harpy
+species: Harpy
+sex: Male
+size: 0.8 0.8
+emote voice: SoundsHarpyMale
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Harpy
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: TattooTribal1 #FB830DFF
+  Eyes: BlinkingEyeRight #7636E4FF; TattooEyeRightGlowy #7D5537FF; GauzeBlindfold #4FF7F1FF; TattooEyeshadowUpper #561644FF
+  Face: FaceEarRight #E62614FF; FaceNeckSlimThick #ED4567FF
+  Head: HarpyEarsDefault #84748AFF
+  HeadSide: EarringsCrescentLeft #8B93DD80; EarringsCrystalBasicLeft #92B230FF #99D183FF; EarringsDangleLongLeft #A0F0D6FF #A70F29FF; EarringsDropLongLeft #AE2E7C80 #B54DCFFF; EarringsGemstoneDoubleLeft #BC6C22FF #C38B75FF #CAAAC8FF; EarringsHoopBasicLeft #D1C91B80; PointyEarsLarge #D8E86EFF; PointyEarsUpwards #DF07C1FF
+  LFoot: WFMeridianMarkingHarpyClawsLFoot #1E1EACFF; WFMeridianMarkingHarpyLowerLegsLFoot #253DFFFF
+  LLeg: WFMeridianMarkingCorvidLLeg #2C5C52FF; WFMeridianMarkingHarpyUpperLegsLLeg #337BA5FF
+  RArm: HarpySmallZetawing #3A9AF880; HarpyWingOwlHuescale #41B94BFF
+  RLeg: WFMeridianMarkingHarpyLowerLegsRLeg #10E006FF; WFMeridianMarkingHawkRLeg #17FF5980
+  Snout: SnoutHookBeak #F464BA80
+  Tail: HarpyWingsBubber #48D89EFF
+  UndergarmentBottom: UnderwearLowriders #09C1B3FF
+  UndergarmentTop: UndershirtGrossSleeveless #02A260FF
+== played: species Harpy
+species: Harpy
+sex: Male
+size: 0.8 0.8
+emote voice: SoundsHarpyMale
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: TattooTribal1 #FB830DFF
+  Eyes: BlinkingEyeRight #7636E4FF; TattooEyeRightGlowy #7D5537FF; GauzeBlindfold #4FF7F1FF; TattooEyeshadowUpper #561644FF
+  Face: FaceEarRight #E62614FF; FaceNeckSlimThick #ED4567FF
+  Head: HarpyEarsDefault #84748AFF
+  HeadSide: EarringsCrescentLeft #8B93DD80; EarringsCrystalBasicLeft #92B230FF #99D183FF; EarringsDangleLongLeft #A0F0D6FF #A70F29FF; EarringsDropLongLeft #AE2E7C80 #B54DCFFF; EarringsGemstoneDoubleLeft #BC6C22FF #C38B75FF #CAAAC8FF; EarringsHoopBasicLeft #D1C91B80; PointyEarsLarge #D8E86EFF; PointyEarsUpwards #DF07C1FF
+  LFoot: WFMeridianMarkingHarpyClawsLFoot #1E1EACFF; WFMeridianMarkingHarpyLowerLegsLFoot #253DFFFF
+  LLeg: WFMeridianMarkingCorvidLLeg #2C5C52FF; WFMeridianMarkingHarpyUpperLegsLLeg #337BA5FF
+  RArm: HarpySmallZetawing #3A9AF880; HarpyWingOwlHuescale #41B94BFF
+  RLeg: WFMeridianMarkingHarpyLowerLegsRLeg #10E006FF; WFMeridianMarkingHawkRLeg #17FF5980
+  Snout: SnoutHookBeak #F464BA80
+  Tail: HarpyWingsBubber #48D89EFF
+  UndergarmentBottom: UnderwearLowriders #09C1B3FF
+  UndergarmentTop: UndershirtGrossSleeveless #02A260FF
+== stored: species Human
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Human
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; ProstheticShoulderL #10E006FF; ScarTopSurgeryShort #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentRight #8B93DD80; EarringsCrystalBasicRight #92B230FF #99D183FF; EarringsDangleLongRight #A0F0D6FF #A70F29FF; EarringsEightLeft #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopMiniRight #C38B75FF; PointyEarsLarge #CAAAC8FF; PointyEarsUpwards #D1C91B80
+  HeadTop: Hairlong2generic #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== played: species Human
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; ProstheticShoulderL #10E006FF; ScarTopSurgeryShort #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentRight #8B93DD80; EarringsCrystalBasicRight #92B230FF #99D183FF; EarringsDangleLongRight #A0F0D6FF #A70F29FF; EarringsEightLeft #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopMiniRight #C38B75FF; PointyEarsLarge #CAAAC8FF; PointyEarsUpwards #D1C91B80
+  HeadTop: Hairlong2generic #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== stored: species Hydrakin
+species: Hydrakin
+sex: Unsexed
+size: 1 1
+emote voice: UnisexHydrakin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Hydrakin
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: HydrakinEnforcerChest #CAAAC8FF; HydrakinMysticChest #D1C91B80; HydrakinRebelChest #D8E86EFF; WFMeridianMarkingDrakeBoneChest #DF07C1FF
+  Head: HydrakinEyesRing #B54DCFFF; HydrakinProtoFace1 #9C4C82FF; HydrakinProtoFace5 #A36BD580
+  HeadSide: WFMeridianFrillsNeckFrills #C38B75FF
+  HeadTop: WFMeridianHornsAntlersPalmated #BC6C22FF
+  LArm: HydrakinEnforcerLeftArm #1E1EACFF; HydrakinHydraLeftArm #253DFFFF; HydrakinProtoLeftArm #3A9AF880; HydrakinRebelLeftArm #41B94BFF
+  LHand: WFMeridianMarkingDrakeBoneLHand #02A260FF; WFMeridianMarkingGuilmonMarkLHand #09C1B3FF
+  LLeg: WFMeridianMarkingGuilmonMarkLLeg #17FF5980; HydrakinEnforcerLeftLeg #561644FF; HydrakinHydraLeftLeg #5D359780; HydrakinProtoLeftLeg #729290FF; HydrakinRebelLeftLeg #79B1E3FF
+  RArm: WFMeridianMarkingGuilmonMarkRArm #E62614FF; WFMeridianMarkingGuilmonRArm #ED4567FF; HydrakinHydraRightArm #2C5C52FF; HydrakinMysticRightArm #337BA5FF; HydrakinRebelRightArm #48D89EFF; HydrakinTribalRightArm #4FF7F1FF
+  RHand: WFMeridianMarkingDrakeBoneRHand #F464BA80; WFMeridianMarkingGuilmonRHand #FB830DFF
+  RLeg: WFMeridianMarkingGuilmonMarkRLeg #10E006FF; HydrakinHydraRightLeg #6454EAFF; HydrakinMysticRightLeg #6B733DFF; HydrakinRebelRightLeg #80D03680; HydrakinTribalRightLeg #87EF89FF
+  Tail: HydrakinTailSpiny #8E0EDCFF #952D2FFF
+== played: species Hydrakin
+species: Hydrakin
+sex: Unsexed
+size: 1 1
+emote voice: UnisexHydrakin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: HydrakinEnforcerChest #CAAAC8FF; HydrakinMysticChest #D1C91B80; HydrakinRebelChest #D8E86EFF; WFMeridianMarkingDrakeBoneChest #DF07C1FF
+  Head: HydrakinEyesRing #B54DCFFF; HydrakinProtoFace1 #9C4C82FF; HydrakinProtoFace5 #A36BD580
+  HeadSide: WFMeridianFrillsNeckFrills #C38B75FF
+  HeadTop: WFMeridianHornsAntlersPalmated #BC6C22FF
+  LArm: HydrakinEnforcerLeftArm #1E1EACFF; HydrakinHydraLeftArm #253DFFFF; HydrakinProtoLeftArm #3A9AF880; HydrakinRebelLeftArm #41B94BFF
+  LHand: WFMeridianMarkingDrakeBoneLHand #02A260FF; WFMeridianMarkingGuilmonMarkLHand #09C1B3FF
+  LLeg: WFMeridianMarkingGuilmonMarkLLeg #17FF5980; HydrakinEnforcerLeftLeg #561644FF; HydrakinHydraLeftLeg #5D359780; HydrakinProtoLeftLeg #729290FF; HydrakinRebelLeftLeg #79B1E3FF
+  RArm: WFMeridianMarkingGuilmonMarkRArm #E62614FF; WFMeridianMarkingGuilmonRArm #ED4567FF; HydrakinHydraRightArm #2C5C52FF; HydrakinMysticRightArm #337BA5FF; HydrakinRebelRightArm #48D89EFF; HydrakinTribalRightArm #4FF7F1FF
+  RHand: WFMeridianMarkingDrakeBoneRHand #F464BA80; WFMeridianMarkingGuilmonRHand #FB830DFF
+  RLeg: WFMeridianMarkingGuilmonMarkRLeg #10E006FF; HydrakinHydraRightLeg #6454EAFF; HydrakinMysticRightLeg #6B733DFF; HydrakinRebelRightLeg #80D03680; HydrakinTribalRightLeg #87EF89FF
+  Tail: HydrakinTailSpiny #8E0EDCFF #952D2FFF
+== stored: species IPC
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species IPC
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: HI2Chest #7636E4FF
+  Face: ScreenOrange #68F83E80
+  Groin: MobIPCGroinFemaleDefault #D8E86EFF
+  Head: CyberLimbsMarkingWardtakahashiHead #4C7CF2FF
+  HeadTop: BunnyEars #539B45FF #5ABA98FF; RobotAntennaTowers #61D9EBFF
+  LArm: CyberlimbLArmXion #92B230FF
+  LFoot: HI2LFoot #D1C91B80
+  LHand: CyberLimbsMarkingZenghuLHand #99D183FF #A0F0D6FF
+  LLeg: CyberLimbsMarkingZenghuLLeg #C38B75FF #CAAAC8FF; LegDollJointsTattooLeftIPCONLY #10E006FF; LegDollJointsTattooRightIPCONLY #17FF5980
+  RArm: CyberlimbRArmXion #7D5537FF
+  RFoot: CyberLimbsMarkingZenghuRFoot #B54DCFFF #BC6C22FF
+  RHand: CyberLimbsMarkingZenghuRHand #84748AFF #8B93DD80
+  RLeg: CyberLimbsMarkingZenghuRLeg #A70F29FF #AE2E7C80
+  Snout: IPCsnoutysmile #6F1791FF
+  Tail: FoxThreeTails #F464BA80 #FB830DFF; RobowingWingsBubber #02A260FF #09C1B3FF
+  Wings: WingsRobotic #DF07C1FF #E62614FF; WingsRoboticRGB #ED4567FF
+== played: species IPC
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: HI2Chest #7636E4FF
+  Face: ScreenOrange #68F83E80
+  Groin: MobIPCGroinFemaleDefault #D8E86EFF
+  Head: CyberLimbsMarkingWardtakahashiHead #4C7CF2FF
+  HeadTop: BunnyEars #539B45FF #5ABA98FF; RobotAntennaTowers #61D9EBFF
+  LArm: CyberlimbLArmXion #92B230FF
+  LFoot: HI2LFoot #D1C91B80
+  LHand: CyberLimbsMarkingZenghuLHand #99D183FF #A0F0D6FF
+  LLeg: CyberLimbsMarkingZenghuLLeg #C38B75FF #CAAAC8FF; LegDollJointsTattooLeftIPCONLY #10E006FF; LegDollJointsTattooRightIPCONLY #17FF5980
+  RArm: CyberlimbRArmXion #7D5537FF
+  RFoot: CyberLimbsMarkingZenghuRFoot #B54DCFFF #BC6C22FF
+  RHand: CyberLimbsMarkingZenghuRHand #84748AFF #8B93DD80
+  RLeg: CyberLimbsMarkingZenghuRLeg #A70F29FF #AE2E7C80
+  Snout: IPCsnoutysmile #6F1791FF
+  Tail: FoxThreeTails #F464BA80 #FB830DFF; RobowingWingsBubber #02A260FF #09C1B3FF
+  Wings: WingsRobotic #DF07C1FF #E62614FF; WingsRoboticRGB #ED4567FF
+== stored: species Kobold
+species: Kobold
+sex: Male
+size: 1 1
+emote voice: MaleReptilian
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Kobold
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #9A7C5AFF
+  HeadSide: LizardHornsFloppyKoboldEars #A0F0D6FF
+  HeadTop: LizardHornsAyrshire #8B93DD80 #92B230FF; LizardHornsKoboldEars #99D183FF
+== played: species Kobold
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #9A7C5AFF
+== stored: species Monkey
+species: Monkey
+sex: Male
+size: 1 1
+emote voice: MonkeyMode
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Monkey
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+== played: species Monkey
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFF2CCFF
+== stored: species Moth
+species: Moth
+sex: Male
+size: 1 1
+emote voice: MaleMoth
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Moth
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFDA93FF
+  Chest: ChestStarMoth #02A260FF; MothChestDeathhead #09C1B3FF; MothChestGlow #10E006FF; MothChestMoonfly #17FF5980; MothChestRoyal #1E1EACFF; MothChitinidBodyMarkings #253DFFFF; ScarStomachBullets #2C5C52FF; TorsoIncisionMoth #337BA5FF
+  Face: MakeupMothBlush #ED4567FF; MakeupMothLips #F464BA80
+  Head: MothHeadGothic #61D9EBFF
+  HeadSide: PlateBlunt #AE2E7C80; PlateHeart #B54DCFFF; PlateSmallSpike #BC6C22FF; WFMeridianFluffFirewatch #C38B75FF; WFMeridianFluffInsectMaleTertiary #CAAAC8FF; WFMeridianFluffMoonFly #D1C91B80; WFMeridianFluffSnowDualColor #D8E86EFF #DF07C1FF; WFMeridianFluffWhiteFly #E62614FF
+  HeadTop: AntennaHeart #68F83E80 #6F1791FF; EarsLunasune #7636E4FF #7D5537FF #84748AFF #8B93DD80; MothAntennasDfan #92B230FF; MothAntennasMaple #99D183FF; MothAntennasWhitefly #A0F0D6FF; WFMeridianEarsMediumSetaceousAntenna #A70F29FF
+  LArm: CyberLimbsMarkingBishopLArm #AA8A28FF #B1A97BFF #B8C8CEFF; WFMeridianMarkingWhiteflyGrayscaleLArm #BFE721FF; MothLArmGothic #2FD75180
+  LFoot: CyberLimbsMarkingBishopLFoot #1A7A58FF; CyberLimbsMarkingHesphiastosLFoot #2199ABFF #28B8FEFF; GauzeMothLowerLegLeft #5272F080
+  LHand: CyberLimbsMarkingBishopLHand #C6067480; CyberLimbsMarkingHesphiastosLHand #CD25C7FF #D4441AFF
+  LLeg: CyberLimbsMarkingBishopLLeg #051D5FFF #0C3CB280; WFMeridianMarkingWhiteflyGrayscaleLLeg #135B05FF; MothLLegDeathhead #3D15F7FF
+  RArm: CyberLimbsMarkingBishopRArm #79B1E3FF #80D03680 #87EF89FF; WFMeridianMarkingWhiteflyGrayscaleRArm #8E0EDCFF; MothRArmWhitefly #36F6A4FF
+  RFoot: CyberLimbsMarkingBishopRFoot #F0C066FF; CyberLimbsMarkingHesphiastosRFoot #F7DFB9FF #FEFE0CFF
+  RHand: CyberLimbsMarkingBishopRHand #952D2FFF; CyberLimbsMarkingHesphiastosRHand #9C4C82FF #A36BD580
+  RLeg: CyberLimbsMarkingBishopRLeg #DB636DFF #E282C0FF; WFMeridianMarkingWhiteflyGrayscaleRLeg #E9A11380; MothRLegMoonfly #44344AFF
+  Snout: MouthpartsHymenopteraLarge #FB830DFF
+  Tail: MothWingsLovers #4B539DFF; MothFireflyOverlay #599143FF #60B096FF
+  UndergarmentBottom: UndergarmentBottomBoxers #41B94BFF; UndergarmentBottomBriefs #48D89EFF; UndergarmentBottomSatin #4FF7F1FF; UnderwearBriefs #561644FF; UnderwearDefault #5D359780; UnderwearLowriders #6454EAFF; UnderwearSatin #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraStrapless #3A9AF880
+== played: species Moth
+species: Moth
+sex: Male
+size: 1 1
+emote voice: MaleMoth
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFDA93FF
+  Chest: ChestStarMoth #02A260FF; MothChestDeathhead #09C1B3FF; MothChestGlow #10E006FF; MothChestMoonfly #17FF5980; MothChestRoyal #1E1EACFF; MothChitinidBodyMarkings #253DFFFF; ScarStomachBullets #2C5C52FF; TorsoIncisionMoth #337BA5FF
+  Face: MakeupMothBlush #ED4567FF; MakeupMothLips #F464BA80
+  Head: MothHeadGothic #61D9EBFF
+  HeadSide: PlateBlunt #AE2E7C80; PlateHeart #B54DCFFF; PlateSmallSpike #BC6C22FF; WFMeridianFluffFirewatch #C38B75FF; WFMeridianFluffInsectMaleTertiary #CAAAC8FF; WFMeridianFluffMoonFly #D1C91B80; WFMeridianFluffSnowDualColor #D8E86EFF #DF07C1FF; WFMeridianFluffWhiteFly #E62614FF
+  HeadTop: AntennaHeart #68F83E80 #6F1791FF; EarsLunasune #7636E4FF #7D5537FF #84748AFF #8B93DD80; MothAntennasDfan #92B230FF; MothAntennasMaple #99D183FF; MothAntennasWhitefly #A0F0D6FF; WFMeridianEarsMediumSetaceousAntenna #A70F29FF
+  LArm: CyberLimbsMarkingBishopLArm #AA8A28FF #B1A97BFF #B8C8CEFF; WFMeridianMarkingWhiteflyGrayscaleLArm #BFE721FF; MothLArmGothic #2FD75180
+  LFoot: CyberLimbsMarkingBishopLFoot #1A7A58FF; CyberLimbsMarkingHesphiastosLFoot #2199ABFF #28B8FEFF; GauzeMothLowerLegLeft #5272F080
+  LHand: CyberLimbsMarkingBishopLHand #C6067480; CyberLimbsMarkingHesphiastosLHand #CD25C7FF #D4441AFF
+  LLeg: CyberLimbsMarkingBishopLLeg #051D5FFF #0C3CB280; WFMeridianMarkingWhiteflyGrayscaleLLeg #135B05FF; MothLLegDeathhead #3D15F7FF
+  RArm: CyberLimbsMarkingBishopRArm #79B1E3FF #80D03680 #87EF89FF; WFMeridianMarkingWhiteflyGrayscaleRArm #8E0EDCFF; MothRArmWhitefly #36F6A4FF
+  RFoot: CyberLimbsMarkingBishopRFoot #F0C066FF; CyberLimbsMarkingHesphiastosRFoot #F7DFB9FF #FEFE0CFF
+  RHand: CyberLimbsMarkingBishopRHand #952D2FFF; CyberLimbsMarkingHesphiastosRHand #9C4C82FF #A36BD580
+  RLeg: CyberLimbsMarkingBishopRLeg #DB636DFF #E282C0FF; WFMeridianMarkingWhiteflyGrayscaleRLeg #E9A11380; MothRLegMoonfly #44344AFF
+  Snout: MouthpartsHymenopteraLarge #FB830DFF
+  Tail: MothWingsLovers #4B539DFF; MothFireflyOverlay #599143FF #60B096FF
+  UndergarmentBottom: UndergarmentBottomBoxers #41B94BFF; UndergarmentBottomBriefs #48D89EFF; UndergarmentBottomSatin #4FF7F1FF; UnderwearBriefs #561644FF; UnderwearDefault #5D359780; UnderwearLowriders #6454EAFF; UnderwearSatin #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraStrapless #3A9AF880
+== stored: species Oni
+species: Oni
+sex: Male
+size: 1.2 1.2
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Oni
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestBackstabbed #92B230FF; ChestTwistingRight #99D183FF; HumanTattooChurchdomes #A0F0D6FF; HumanTattooRose #A70F29FF; ScarChest #AE2E7C80; TattooCode2 #B54DCFFF; TattooNightlingChest #BC6C22FF; WFMeridianMarkingTattooInfinityChest #C38B75FF
+  Eyes: TattooEyeshadowUpper #9C4C82FF
+  Face: FaceEyebrowLeft #84748AFF; FaceNosestripe #8B93DD80
+  Head: FacepaintClownSmug #4C7CF2FF; ScarEyeRight #539B45FF
+  HeadSide: EarringsCrystalBasicLeft #61D9EBFF #68F83E80; EarringsGemstoneBasicRight #6F1791FF #7636E4FF; PointyEarsLarge #7D5537FF
+  HeadTop: Hairsidetail3generic #5ABA98FF
+  LArm: CyberLimbsMarkingBishopLArm #10E006FF #17FF5980 #1E1EACFF; WFMeridianMarkingGothicGrayscaleLArm #253DFFFF
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #79B1E3FF #80D03680; FootHeavyTattoosLeft #87EF89FF #8E0EDCFF
+  LHand: HandBraceletLeft #2C5C52FF; MakeupNailPolishLeft #337BA5FF; WristWatchHoloLeft #3A9AF880
+  LLeg: LegDollJointsTattooLeft #6B733DFF; WFMeridianMarkingBurntOffGrayscaleLLeg #729290FF
+  RArm: CyberLimbsMarkingHesphiastosRArm #E62614FF #ED4567FF; WFMeridianMarkingBurntOffGrayscaleRArm #F464BA80
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #4FF7F1FF #561644FF; FootHeavyTattoosRight #5D359780 #6454EAFF; DwarfConstellationRFoot #952D2FFF
+  RHand: HandBraceletRight #FB830DFF; MakeupNailPolishRight #02A260FF; WristWatchHoloRight #09C1B3FF
+  RLeg: LegDollJointsTattooRight #41B94BFF; WFMeridianMarkingBandsAndStripesRLeg #48D89EFF
+  UndergarmentBottom: RMCUnderwearLowriders #D8E86EFF; RMCUnderwearTanga #DF07C1FF
+  UndergarmentTop: RMCUndershirtRolled #CAAAC8FF; RMCUndershirtSleeveless #D1C91B80
+== played: species Oni
+species: Oni
+sex: Male
+size: 1.2 1.2
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestBackstabbed #92B230FF; ChestTwistingRight #99D183FF; HumanTattooChurchdomes #A0F0D6FF; HumanTattooRose #A70F29FF; ScarChest #AE2E7C80; TattooCode2 #B54DCFFF; TattooNightlingChest #BC6C22FF; WFMeridianMarkingTattooInfinityChest #C38B75FF
+  Eyes: TattooEyeshadowUpper #9C4C82FF
+  Face: FaceEyebrowLeft #84748AFF; FaceNosestripe #8B93DD80
+  Head: FacepaintClownSmug #4C7CF2FF; ScarEyeRight #539B45FF
+  HeadSide: EarringsCrystalBasicLeft #61D9EBFF #68F83E80; EarringsGemstoneBasicRight #6F1791FF #7636E4FF; PointyEarsLarge #7D5537FF
+  HeadTop: Hairsidetail3generic #5ABA98FF
+  LArm: CyberLimbsMarkingBishopLArm #10E006FF #17FF5980 #1E1EACFF; WFMeridianMarkingGothicGrayscaleLArm #253DFFFF
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #79B1E3FF #80D03680; FootHeavyTattoosLeft #87EF89FF #8E0EDCFF
+  LHand: HandBraceletLeft #2C5C52FF; MakeupNailPolishLeft #337BA5FF; WristWatchHoloLeft #3A9AF880
+  LLeg: LegDollJointsTattooLeft #6B733DFF; WFMeridianMarkingBurntOffGrayscaleLLeg #729290FF
+  RArm: CyberLimbsMarkingHesphiastosRArm #E62614FF #ED4567FF; WFMeridianMarkingBurntOffGrayscaleRArm #F464BA80
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #4FF7F1FF #561644FF; FootHeavyTattoosRight #5D359780 #6454EAFF; DwarfConstellationRFoot #952D2FFF
+  RHand: HandBraceletRight #FB830DFF; MakeupNailPolishRight #02A260FF; WristWatchHoloRight #09C1B3FF
+  RLeg: LegDollJointsTattooRight #41B94BFF; WFMeridianMarkingBandsAndStripesRLeg #48D89EFF
+  UndergarmentBottom: RMCUnderwearLowriders #D8E86EFF; RMCUnderwearTanga #DF07C1FF
+  UndergarmentTop: RMCUndershirtRolled #CAAAC8FF; RMCUndershirtSleeveless #D1C91B80
+== stored: species Plasmaman
+species: Plasmaman
+sex: Unsexed
+size: 1 1
+emote voice: UnisexPlasmaman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Plasmaman
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #A349A4FF
+  Eyes: PlasmamanEyesBig #CAAAC8FF; PlasmamanEyesSubordinate #D1C91B80
+  Wings: WingsSkeleton #D8E86EFF
+== played: species Plasmaman
+species: Plasmaman
+sex: Unsexed
+size: 1 1
+emote voice: UnisexPlasmaman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #A349A4FF
+  Eyes: PlasmamanEyesBig #CAAAC8FF; PlasmamanEyesSubordinate #D1C91B80
+  Wings: WingsSkeleton #D8E86EFF
+== stored: species Reptilian
+species: Reptilian
+sex: Male
+size: 1 1
+emote voice: MaleReptilian
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Reptilian
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #34A223FF
+  Chest: ChestHeavyTattoos #6454EAFF #6B733DFF #729290FF; LizardChestBackspikes #79B1E3FF; LizardChestSpinesLongMembraneWithoutTail #80D03680; LizardChestTiger #87EF89FF; ReptilianDrawingSkeleton #8E0EDCFF; ScarTopSurgeryLong #952D2FFF; TattooCode2 #9C4C82FF; TorsoIncision #A36BD580
+  Face: FaceEyebrowLeft #4FF7F1FF; FaceNeckSlim #561644FF
+  Head: SnakeHead #D1C91B80 #D8E86EFF #DF07C1FF #E62614FF #ED4567FF; LizardHeadAquaticFrills #F464BA80
+  HeadSide: EarringsCrescentLeft #10E006FF; EarringsDangleBasicRight #17FF5980 #1E1EACFF; EarringsGemstoneBasicLeft #253DFFFF #2C5C52FF; EarringsHoopMiniRight #337BA5FF; LizardFrillsHood #3A9AF880 #41B94BFF; WFMeridianFrillsHorns #48D89EFF
+  HeadTop: ReptilianHornsJacksonchameleon #FB830DFF; WFMeridianHornsHighRiseHorns #02A260FF #09C1B3FF
+  LArm: ArmTwistingLeft #DB636DFF; WFMeridianMarkingColorBandsLArm #E282C0FF
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #2FD75180 #36F6A4FF; WFMeridianMarkingClawTipsLFoot #3D15F7FF; GauzeLizardFootLeft #750D8F80; SpeciesAdaptorReptilianLFoot #7C2CE2FF
+  LHand: HandDollJointsTattooLeft #E9A11380; WFMeridianMarkingColorBandsLHand #F0C066FF; WristWatchHoloLeft #F7DFB9FF
+  LLeg: LegDollJointsTattooLeft #2199ABFF; ReptilianTattoSkeletLegL #28B8FEFF
+  RArm: BadMoltRArm #B8C8CEFF; WFMeridianMarkingColorBandsRArm #BFE721FF
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #0C3CB280 #135B05FF; WFMeridianMarkingClawTipsRFoot #1A7A58FF
+  RHand: HandDollJointsTattooRight #C6067480; WFMeridianMarkingColorBandsRHand #CD25C7FF; WristWatchHoloRight #D4441AFF
+  RLeg: LegDollJointsTattooRight #FEFE0CFF; ReptilianTattoSkeletLegR #051D5FFF
+  Snout: FacepaintLipstickSnout #CAAAC8FF; LizardSnoutTall #5D359780
+  Tail: TailRaptor #4B539DFF #5272F080 #599143FF #60B096FF #67CFE9FF #6EEE3CFF
+  UndergarmentBottom: UnderwearDefault #B1A97BFF
+  UndergarmentTop: UndershirtBraStrapless #AA8A28FF
+  Wings: WingsDragon #44344AFF
+== played: species Reptilian
+species: Reptilian
+sex: Male
+size: 1 1
+emote voice: MaleReptilian
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #34A223FF
+  Chest: ChestHeavyTattoos #6454EAFF #6B733DFF #729290FF; LizardChestBackspikes #79B1E3FF; LizardChestSpinesLongMembraneWithoutTail #80D03680; LizardChestTiger #87EF89FF; ReptilianDrawingSkeleton #8E0EDCFF; ScarTopSurgeryLong #952D2FFF; TattooCode2 #9C4C82FF; TorsoIncision #A36BD580
+  Face: FaceEyebrowLeft #4FF7F1FF; FaceNeckSlim #561644FF
+  Head: SnakeHead #D1C91B80 #D8E86EFF #DF07C1FF #E62614FF #ED4567FF; LizardHeadAquaticFrills #F464BA80
+  HeadSide: EarringsCrescentLeft #10E006FF; EarringsDangleBasicRight #17FF5980 #1E1EACFF; EarringsGemstoneBasicLeft #253DFFFF #2C5C52FF; EarringsHoopMiniRight #337BA5FF; LizardFrillsHood #3A9AF880 #41B94BFF; WFMeridianFrillsHorns #48D89EFF
+  HeadTop: ReptilianHornsJacksonchameleon #FB830DFF; WFMeridianHornsHighRiseHorns #02A260FF #09C1B3FF
+  LArm: ArmTwistingLeft #DB636DFF; WFMeridianMarkingColorBandsLArm #E282C0FF
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #2FD75180 #36F6A4FF; WFMeridianMarkingClawTipsLFoot #3D15F7FF; GauzeLizardFootLeft #750D8F80; SpeciesAdaptorReptilianLFoot #7C2CE2FF
+  LHand: HandDollJointsTattooLeft #E9A11380; WFMeridianMarkingColorBandsLHand #F0C066FF; WristWatchHoloLeft #F7DFB9FF
+  LLeg: LegDollJointsTattooLeft #2199ABFF; ReptilianTattoSkeletLegL #28B8FEFF
+  RArm: BadMoltRArm #B8C8CEFF; WFMeridianMarkingColorBandsRArm #BFE721FF
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #0C3CB280 #135B05FF; WFMeridianMarkingClawTipsRFoot #1A7A58FF
+  RHand: HandDollJointsTattooRight #C6067480; WFMeridianMarkingColorBandsRHand #CD25C7FF; WristWatchHoloRight #D4441AFF
+  RLeg: LegDollJointsTattooRight #FEFE0CFF; ReptilianTattoSkeletLegR #051D5FFF
+  Snout: FacepaintLipstickSnout #CAAAC8FF; LizardSnoutTall #5D359780
+  Tail: TailRaptor #4B539DFF #5272F080 #599143FF #60B096FF #67CFE9FF #6EEE3CFF
+  UndergarmentBottom: UnderwearDefault #B1A97BFF
+  UndergarmentTop: UndershirtBraStrapless #AA8A28FF
+  Wings: WingsDragon #44344AFF
+== stored: species Resomi
+species: Resomi
+sex: Unsexed
+size: 0.9 1
+emote voice: MaleAvaliEmote
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Resomi
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairLowfade #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FAF7F7FF
+  Chest: ResomiBackPatch #02A260FF; ResomiBackPatchFull #09C1B3FF; ResomiBelly #10E006FF; ResomiBodyCoat #17FF5980; ResomiBodyLines #1E1EACFF; ResomiBodyStripes #253DFFFF; ResomiFluff #2C5C52FF; ResomiFluffGroin #337BA5FF; ResomiGroinStripes #41B94BFF; ResomiGauzeStomach #0C3CB280
+  Eyes: ResomiTattooEyeLeft #92B230FF
+  Head: ResomiFluffHead #8B93DD80
+  HeadSide: ResomiHeadFluff #BC6C22FF; ResomiHeadFluffShort #C38B75FF; ResomiLowerEars #CAAAC8FF; ResomiUpperEars #D1C91B80; ResomiUpperEarsAlternate #D8E86EFF #DF07C1FF; ResomiUpperEarsShort #E62614FF
+  HeadTop: ResomiEars #99D183FF; ResomiHeadJewelleryFourLeft #A0F0D6FF; ResomiHeadJewelleryOneLeft #A70F29FF; ResomiHeadJewelleryThreeLeft #AE2E7C80; ResomiHeadJewelleryTwoLeft #B54DCFFF
+  LArm: ResomiLArmCoat #729290FF; ResomiLShoulderFade #79B1E3FF
+  LFoot: ResomiLLegFeathers #CD25C7FF; ResomiLLegFeathersComplex #D4441AFF #DB636DFF
+  LHand: ResomiLArmFade #80D03680; ResomiLArmFeathers #87EF89FF; ResomiLArmFeathersComplex #8E0EDCFF #952D2FFF
+  LLeg: ResomiLLegCoat #BFE721FF; ResomiLLegStripes #C6067480; WFMeridianMarkingCorvidLLeg #E282C0FF
+  RArm: ResomiRArmCoat #48D89EFF; ResomiRShoulderFade #4FF7F1FF
+  RFoot: ResomiRFootFade #AA8A28FF; ResomiRLegFeathersComplex #B1A97BFF #B8C8CEFF; ResomiGauzeFootRight #051D5FFF
+  RHand: ResomiRArmFade #561644FF; ResomiRArmFeathers #5D359780; ResomiRArmFeathersComplex #6454EAFF #6B733DFF
+  RLeg: ResomiRLegFade #9C4C82FF; WFMeridianMarkingCorvidRLeg #A36BD580
+  Snout: SnoutBirdSmall #ED4567FF #F464BA80 #FB830DFF
+  Tail: ResomiFluffyChest #3A9AF880; ResomiFeathersBig #E9A11380 #F0C066FF; ResomiTailStubbyFeathered #F7DFB9FF #FEFE0CFF
+== played: species Resomi
+species: Resomi
+sex: Unsexed
+size: 0.9 1
+emote voice: MaleAvaliEmote
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairLowfade #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FAF7F7FF
+  Chest: ResomiBackPatch #02A260FF; ResomiBackPatchFull #09C1B3FF; ResomiBelly #10E006FF; ResomiBodyCoat #17FF5980; ResomiBodyLines #1E1EACFF; ResomiBodyStripes #253DFFFF; ResomiFluff #2C5C52FF; ResomiFluffGroin #337BA5FF; ResomiGroinStripes #41B94BFF; ResomiGauzeStomach #0C3CB280
+  Eyes: ResomiTattooEyeLeft #92B230FF
+  Head: ResomiFluffHead #8B93DD80
+  HeadSide: ResomiHeadFluff #BC6C22FF; ResomiHeadFluffShort #C38B75FF; ResomiLowerEars #CAAAC8FF; ResomiUpperEars #D1C91B80; ResomiUpperEarsAlternate #D8E86EFF #DF07C1FF; ResomiUpperEarsShort #E62614FF
+  HeadTop: ResomiEars #99D183FF; ResomiHeadJewelleryFourLeft #A0F0D6FF; ResomiHeadJewelleryOneLeft #A70F29FF; ResomiHeadJewelleryThreeLeft #AE2E7C80; ResomiHeadJewelleryTwoLeft #B54DCFFF
+  LArm: ResomiLArmCoat #729290FF; ResomiLShoulderFade #79B1E3FF
+  LFoot: ResomiLLegFeathers #CD25C7FF; ResomiLLegFeathersComplex #D4441AFF #DB636DFF
+  LHand: ResomiLArmFade #80D03680; ResomiLArmFeathers #87EF89FF; ResomiLArmFeathersComplex #8E0EDCFF #952D2FFF
+  LLeg: ResomiLLegCoat #BFE721FF; ResomiLLegStripes #C6067480; WFMeridianMarkingCorvidLLeg #E282C0FF
+  RArm: ResomiRArmCoat #48D89EFF; ResomiRShoulderFade #4FF7F1FF
+  RFoot: ResomiRFootFade #AA8A28FF; ResomiRLegFeathersComplex #B1A97BFF #B8C8CEFF; ResomiGauzeFootRight #051D5FFF
+  RHand: ResomiRArmFade #561644FF; ResomiRArmFeathers #5D359780; ResomiRArmFeathersComplex #6454EAFF #6B733DFF
+  RLeg: ResomiRLegFade #9C4C82FF; WFMeridianMarkingCorvidRLeg #A36BD580
+  Snout: SnoutBirdSmall #ED4567FF #F464BA80 #FB830DFF
+  Tail: ResomiFluffyChest #3A9AF880; ResomiFeathersBig #E9A11380 #F0C066FF; ResomiTailStubbyFeathered #F7DFB9FF #FEFE0CFF
+== stored: species Rodentia
+species: Rodentia
+sex: Male
+size: 0.8 0.8
+emote voice: MaleRodentia
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Rodentia
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #747474FF
+  Chest: ChestHeavyTattoos #BFE721FF #C6067480 #CD25C7FF; ChestTwistingRight #D4441AFF; RodentiaChestCountershade #DB636DFF; TattooAnchor #E282C0FF; TattooDragon #E9A11380 #F0C066FF; TorsoIncision #F7DFB9FF; WFMeridianMarkingBellySlimChest #FEFE0CFF; WFMeridianMarkingFloofChest #051D5FFF; WFMeridianMarkingPossumChest #0C3CB280; WFMeridianMarkingSimpleLightBellyChest #135B05FF
+  Eyes: GauzeLefteyePatch #BB43CD80
+  Head: WFMeridianMarkingOtterHeadHead #BC6C22FF
+  HeadSide: HeadEarrings #4FF7F1FF #561644FF; HeadEarringsDrop #5D359780 #6454EAFF; HeadEarringsWeights #6B733DFF #729290FF; RodentiaCheeksFluff #79B1E3FF; RodentiaCheeksFluffAltCounter #80D03680 #87EF89FF; RodentiaCheeksFluffCounter #8E0EDCFF #952D2FFF; RodentiaCheeksRound #9C4C82FF; RodentiaCheeksRoundCounter #A36BD580 #AA8A28FF
+  HeadTop: RodentiaCheeksWhiskers #B54DCFFF; EarsBunnyAlt #C38B75FF #CAAAC8FF #D1C91B80 #D8E86EFF; EarsMurid #DF07C1FF #E62614FF #ED4567FF #F464BA80; EarsRabbitLop #FB830DFF #02A260FF #09C1B3FF #10E006FF; RodentiaHeadTopEarBat #17FF5980; RodentiaHeadTopEarHamster #1E1EACFF #253DFFFF; RodentiaHeadTopEarNone #2C5C52FF; RodentiaHeadTopMouseEars2 #337BA5FF; WFMeridianEarsRabbitLarge #3A9AF880 #41B94BFF #48D89EFF
+  LArm: ArmTwistingLeft #4B539DFF; WFMeridianMarkingRatSpotLArm #5272F080
+  LFoot: RodentiaFootLeftBasic #98A82E80; WFMeridianMarkingRaggedGrayscaleLFoot #9FC781FF
+  LHand: HandDollJointsTattooLeft #599143FF; HandTwistingLeft #60B096FF; WFMeridianMarkingRaccoonLHand #67CFE9FF
+  LLeg: RodentiaLegLeftBasic #8A6A88FF; WFMeridianMarkingRedPandaLLeg #9189DBFF
+  RArm: ArmTwistingRight #28B8FEFF; WFMeridianMarkingRatSpotRArm #2FD75180
+  RFoot: RodentiaFootRightBasic #7C2CE2FF; WFMeridianMarkingReddishGrayscaleRFoot #834B35FF
+  RHand: HandDollJointsTattooRight #36F6A4FF; HandTwistingRight #3D15F7FF; WFMeridianMarkingRaccoonRHand #44344AFF
+  RLeg: RodentiaLegRightBasic #6EEE3CFF; WFMeridianMarkingRedPandaRLeg #750D8F80; GauzeUpperLegRight #C26220FF
+  Snout: SnoutOtie #B1A97BFF #B8C8CEFF
+  Tail: RodentiaTailMouse2 #A6E6D4FF; TailSquirrel #AD0527FF #B4247AFF
+  UndergarmentBottom: UndergarmentBottomBriefsRodentia #2199ABFF
+  UndergarmentTop: UndergarmentTopSportsbraRodentia #1A7A58FF
+== played: species Rodentia
+species: Rodentia
+sex: Male
+size: 0.8 0.8
+emote voice: MaleRodentia
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #747474FF
+  Chest: ChestHeavyTattoos #BFE721FF #C6067480 #CD25C7FF; ChestTwistingRight #D4441AFF; RodentiaChestCountershade #DB636DFF; TattooAnchor #E282C0FF; TattooDragon #E9A11380 #F0C066FF; TorsoIncision #F7DFB9FF; WFMeridianMarkingBellySlimChest #FEFE0CFF; WFMeridianMarkingFloofChest #051D5FFF; WFMeridianMarkingPossumChest #0C3CB280; WFMeridianMarkingSimpleLightBellyChest #135B05FF
+  Eyes: GauzeLefteyePatch #BB43CD80
+  Head: WFMeridianMarkingOtterHeadHead #BC6C22FF
+  HeadSide: HeadEarrings #4FF7F1FF #561644FF; HeadEarringsDrop #5D359780 #6454EAFF; HeadEarringsWeights #6B733DFF #729290FF; RodentiaCheeksFluff #79B1E3FF; RodentiaCheeksFluffAltCounter #80D03680 #87EF89FF; RodentiaCheeksFluffCounter #8E0EDCFF #952D2FFF; RodentiaCheeksRound #9C4C82FF; RodentiaCheeksRoundCounter #A36BD580 #AA8A28FF
+  HeadTop: RodentiaCheeksWhiskers #B54DCFFF; EarsBunnyAlt #C38B75FF #CAAAC8FF #D1C91B80 #D8E86EFF; EarsMurid #DF07C1FF #E62614FF #ED4567FF #F464BA80; EarsRabbitLop #FB830DFF #02A260FF #09C1B3FF #10E006FF; RodentiaHeadTopEarBat #17FF5980; RodentiaHeadTopEarHamster #1E1EACFF #253DFFFF; RodentiaHeadTopEarNone #2C5C52FF; RodentiaHeadTopMouseEars2 #337BA5FF; WFMeridianEarsRabbitLarge #3A9AF880 #41B94BFF #48D89EFF
+  LArm: ArmTwistingLeft #4B539DFF; WFMeridianMarkingRatSpotLArm #5272F080
+  LFoot: RodentiaFootLeftBasic #98A82E80; WFMeridianMarkingRaggedGrayscaleLFoot #9FC781FF
+  LHand: HandDollJointsTattooLeft #599143FF; HandTwistingLeft #60B096FF; WFMeridianMarkingRaccoonLHand #67CFE9FF
+  LLeg: RodentiaLegLeftBasic #8A6A88FF; WFMeridianMarkingRedPandaLLeg #9189DBFF
+  RArm: ArmTwistingRight #28B8FEFF; WFMeridianMarkingRatSpotRArm #2FD75180
+  RFoot: RodentiaFootRightBasic #7C2CE2FF; WFMeridianMarkingReddishGrayscaleRFoot #834B35FF
+  RHand: HandDollJointsTattooRight #36F6A4FF; HandTwistingRight #3D15F7FF; WFMeridianMarkingRaccoonRHand #44344AFF
+  RLeg: RodentiaLegRightBasic #6EEE3CFF; WFMeridianMarkingRedPandaRLeg #750D8F80; GauzeUpperLegRight #C26220FF
+  Snout: SnoutOtie #B1A97BFF #B8C8CEFF
+  Tail: RodentiaTailMouse2 #A6E6D4FF; TailSquirrel #AD0527FF #B4247AFF
+  UndergarmentBottom: UndergarmentBottomBriefsRodentia #2199ABFF
+  UndergarmentTop: UndergarmentTopSportsbraRodentia #1A7A58FF
+== stored: species Scurret
+species: Scurret
+sex: Male
+size: 1 1
+emote voice: Scurret
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Scurret
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+== played: species Scurret
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFF2CCFF
+== stored: species Shadow
+species: Shadow
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Shadow
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Eyes: LesserShadowlingEyes #8B93DD80
+== played: species Shadow
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+== stored: species Shadowkin
+species: Shadowkin
+sex: Male
+size: 0.85 0.85
+emote voice: MaleShadowkin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Shadowkin
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestBackstabbed #E62614FF; ChestNecklace #ED4567FF; ChestTwistingRight #F464BA80; ProstheticShoulderR #FB830DFF; TattooCode1 #02A260FF; TattooDragon #09C1B3FF #10E006FF; TattooVinesHumanoid #17FF5980; WFMeridianMarkingLightBellyChest #1E1EACFF
+  Eyes: BlinkingEyeRight #CAAAC8FF; TattooEyeRight #D1C91B80
+  Head: Neckfur #B8C8CEFF
+  HeadTop: EarsShadekinPiercingRight #D8E86EFF #DF07C1FF
+  LArm: ArmHeavyTattoosLeft #41B94BFF #48D89EFF; WFMeridianMarkingFlooferSockLArm #4FF7F1FF
+  LFoot: FootDollJointsTattooLeft #9C4C82FF; WFMeridianMarkingTigerStripeLFoot #A36BD580
+  LHand: HandDollJointsTattooLeft #561644FF; HandTwistingLeft #5D359780
+  LLeg: LegHeavyTattoosLeft #87EF89FF #8E0EDCFF; WFMeridianMarkingSkunkLLeg #952D2FFF; BodyShadekinInk #B1A97BFF
+  RArm: ArmProstheticRight #253DFFFF; TattooHeartR #2C5C52FF
+  RFoot: FootDollJointsTattooRight #79B1E3FF; WFMeridianMarkingTigerStripeRFoot #80D03680
+  RHand: HandDollJointsTattooRight #337BA5FF; HandTwistingRight #3A9AF880
+  RLeg: LegHeavyTattoosRight #6454EAFF #6B733DFF; WFMeridianMarkingSkunkRLeg #729290FF
+  Tail: TailShadowkinBigFluff #AA8A28FF
+== played: species Shadowkin
+species: Shadowkin
+sex: Male
+size: 0.85 0.85
+emote voice: MaleShadowkin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestBackstabbed #E62614FF; ChestNecklace #ED4567FF; ChestTwistingRight #F464BA80; ProstheticShoulderR #FB830DFF; TattooCode1 #02A260FF; TattooDragon #09C1B3FF #10E006FF; TattooVinesHumanoid #17FF5980; WFMeridianMarkingLightBellyChest #1E1EACFF
+  Eyes: BlinkingEyeRight #CAAAC8FF; TattooEyeRight #D1C91B80
+  Head: Neckfur #B8C8CEFF
+  HeadTop: EarsShadekinPiercingRight #D8E86EFF #DF07C1FF
+  LArm: ArmHeavyTattoosLeft #41B94BFF #48D89EFF; WFMeridianMarkingFlooferSockLArm #4FF7F1FF
+  LFoot: FootDollJointsTattooLeft #9C4C82FF; WFMeridianMarkingTigerStripeLFoot #A36BD580
+  LHand: HandDollJointsTattooLeft #561644FF; HandTwistingLeft #5D359780
+  LLeg: LegHeavyTattoosLeft #87EF89FF #8E0EDCFF; WFMeridianMarkingSkunkLLeg #952D2FFF; BodyShadekinInk #B1A97BFF
+  RArm: ArmProstheticRight #253DFFFF; TattooHeartR #2C5C52FF
+  RFoot: FootDollJointsTattooRight #79B1E3FF; WFMeridianMarkingTigerStripeRFoot #80D03680
+  RHand: HandDollJointsTattooRight #337BA5FF; HandTwistingRight #3A9AF880
+  RLeg: LegHeavyTattoosRight #6454EAFF #6B733DFF; WFMeridianMarkingSkunkRLeg #729290FF
+  Tail: TailShadowkinBigFluff #FFFFFFFF
+== stored: species Shadowling
+species: Shadowling
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Shadowling
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: AbominationTorso #E62614FF
+  HeadTop: AbominationHorns #DF07C1FF
+== played: species Shadowling
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+== stored: species Skeleton
+species: Skeleton
+sex: Male
+size: 1 1
+emote voice: Skeleton
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Skeleton
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #F1F1EFFF
+== played: species Skeleton
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFF1CCFF
+== stored: species SlimePerson
+species: SlimePerson
+sex: Male
+size: 1 1
+emote voice: MaleSlime
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species SlimePerson
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairNitori #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #B8B8B8FF
+  Chest: ChestCutHere #41B94BFF; ChestTwistingLeft #48D89EFF; ProstheticShoulderR #4FF7F1FF; ScarTopSurgeryLong #561644FF; SlimeCoreGlowing #5D359780; TattooCode2 #6454EAFF; TattooNanotrasenChest #6B733DFF; bubble #729290FF
+  Eyes: SlimeEyesDroopyGlowing #FB830DFF; TattooEyeshadowUpper #36F6A4FF
+  Face: FaceEarRight #2C5C52FF; FaceNeckSlimThick #337BA5FF
+  Head: ScarEyeLeft #F464BA80
+  HeadSide: EarringsCrossSaintPeterLeft #10E006FF; EarringsDropLongLeft #17FF5980 #1E1EACFF; EarringsHoopMiniLeft #253DFFFF
+  HeadTop: SlimeEarsCarblunkle #02A260FF; SlimeEarsStalksSmall #09C1B3FF
+  LArm: ArmProstheticLeft #AA8A28FF; TattooHeartL #B1A97BFF
+  LFoot: FootHeavyTattoosLeft #0C3CB280 #135B05FF; SlimeGradientLeftFoot #1A7A58FF
+  LHand: HandRingsLeft #B8C8CEFF #BFE721FF; WristWatchHoloLeft #C6067480
+  LLeg: LegHeavyTattoosLeft #F7DFB9FF #FEFE0CFF; SlimeBonelegleft #051D5FFF
+  RArm: ArmProstheticRight #87EF89FF; TattooCode5 #8E0EDCFF
+  RFoot: FootHeavyTattoosRight #E282C0FF #E9A11380; SlimeGradientRightFoot #F0C066FF
+  RHand: HandRingsRight #952D2FFF #9C4C82FF; WristWatchHoloRight #A36BD580; GauzeBoxerWrapRight #2FD75180
+  RLeg: LegHeavyTattoosRight #CD25C7FF #D4441AFF; SlimeBonelegright #DB636DFF
+  Snout: SlimeSnout #3A9AF880
+  Tail: SlimeTailHoppingSlime #2199ABFF; TailTentacle #28B8FEFF
+  UndergarmentBottom: UnderwearDefault #80D03680
+  UndergarmentTop: UndershirtBraStrapless #79B1E3FF
+== played: species SlimePerson
+species: SlimePerson
+sex: Male
+size: 1 1
+emote voice: MaleSlime
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairNitori #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #B8B8B8FF
+  Chest: ChestCutHere #41B94BFF; ChestTwistingLeft #48D89EFF; ProstheticShoulderR #4FF7F1FF; ScarTopSurgeryLong #561644FF; SlimeCoreGlowing #5D359780; TattooCode2 #6454EAFF; TattooNanotrasenChest #6B733DFF; bubble #729290FF
+  Eyes: SlimeEyesDroopyGlowing #FB830DFF; TattooEyeshadowUpper #36F6A4FF
+  Face: FaceEarRight #2C5C52FF; FaceNeckSlimThick #337BA5FF
+  Head: ScarEyeLeft #F464BA80
+  HeadSide: EarringsCrossSaintPeterLeft #10E006FF; EarringsDropLongLeft #17FF5980 #1E1EACFF; EarringsHoopMiniLeft #253DFFFF
+  HeadTop: SlimeEarsCarblunkle #02A260FF; SlimeEarsStalksSmall #09C1B3FF
+  LArm: ArmProstheticLeft #AA8A28FF; TattooHeartL #B1A97BFF
+  LFoot: FootHeavyTattoosLeft #0C3CB280 #135B05FF; SlimeGradientLeftFoot #1A7A58FF
+  LHand: HandRingsLeft #B8C8CEFF #BFE721FF; WristWatchHoloLeft #C6067480
+  LLeg: LegHeavyTattoosLeft #F7DFB9FF #FEFE0CFF; SlimeBonelegleft #051D5FFF
+  RArm: ArmProstheticRight #87EF89FF; TattooCode5 #8E0EDCFF
+  RFoot: FootHeavyTattoosRight #E282C0FF #E9A11380; SlimeGradientRightFoot #F0C066FF
+  RHand: HandRingsRight #952D2FFF #9C4C82FF; WristWatchHoloRight #A36BD580; GauzeBoxerWrapRight #2FD75180
+  RLeg: LegHeavyTattoosRight #CD25C7FF #D4441AFF; SlimeBonelegright #DB636DFF
+  Snout: SlimeSnout #3A9AF880
+  Tail: SlimeTailHoppingSlime #2199ABFF; TailTentacle #28B8FEFF
+  UndergarmentBottom: UnderwearDefault #80D03680
+  UndergarmentTop: UndershirtBraStrapless #79B1E3FF
+== stored: species Synth
+species: Synth
+sex: Male
+size: 1 1
+emote voice: UnisexSilicon
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Synth
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: SynthChestCross #B54DCFFF; SynthChestStarCross #BC6C22FF; SyntheticBodyScute #C38B75FF
+  Head: SynthHeadCore #7636E4FF; SynthVisor #7D5537FF #84748AFF #8B93DD80
+  HeadSide: SynthCompositeHood #A0F0D6FF; SynthSolarFans #A70F29FF
+  HeadTop: SynthAntennaMajestic #92B230FF; SyntheticHornSlash #99D183FF
+  LArm: SynthLArmLight #CAAAC8FF; SynthLArmStreak #D1C91B80; WFMeridianMarkingSynthCollarLightsLArm #DF07C1FF
+  LLeg: SynthLLegCore #E62614FF; SynthLLegStreak #ED4567FF
+  RArm: SynthRArmStarPauldron #D8E86EFF
+  RLeg: SynthRLegCore #F464BA80; SynthRLegStreak #FB830DFF
+  Snout: synthliz_basic #AE2E7C80
+  Tail: SynthTailSynthlizWag #02A260FF
+== played: species Synth
+species: Synth
+sex: Male
+size: 1 1
+emote voice: UnisexSilicon
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: FacialHairShaved #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: SynthChestCross #B54DCFFF; SynthChestStarCross #BC6C22FF; SyntheticBodyScute #C38B75FF
+  Head: SynthHeadCore #7636E4FF; SynthVisor #7D5537FF #84748AFF #8B93DD80
+  HeadSide: SynthCompositeHood #A0F0D6FF; SynthSolarFans #A70F29FF
+  HeadTop: SynthAntennaMajestic #92B230FF; SyntheticHornSlash #99D183FF
+  LArm: SynthLArmLight #CAAAC8FF; SynthLArmStreak #D1C91B80; WFMeridianMarkingSynthCollarLightsLArm #DF07C1FF
+  LLeg: SynthLLegCore #E62614FF; SynthLLegStreak #ED4567FF
+  RArm: SynthRArmStarPauldron #D8E86EFF
+  RLeg: SynthRLegCore #F464BA80; SynthRLegStreak #FB830DFF
+  Snout: synthliz_basic #AE2E7C80
+  Tail: SynthTailSynthlizWag #02A260FF
+== stored: species Tajaran
+species: Tajaran
+sex: Male
+size: 0.9 0.9
+emote voice: MaleFelinid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Tajaran
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairOdango #859DDFFF
+beard: HumanFacialHairHogan #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestHeavyTattoos #ED4567FF #F464BA80 #FB830DFF; ChestTwistingRight #02A260FF; TajaranBelly1 #09C1B3FF; TajaranLeopardChest #10E006FF; TattooAnchor #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TorsoIncision #2C5C52FF; WFMeridianMarkingBellySlimChest #337BA5FF; WFMeridianMarkingFloofChest #3A9AF880; WFMeridianMarkingSimpleLightBellyChest #41B94BFF; TajaranSkeletonBody #0C3CB280
+  Eyes: TattooEyeRight #A70F29FF
+  Head: ScarEyeRight #A0F0D6FF
+  HeadSide: HeadEarrings #BC6C22FF #C38B75FF; HeadEarringsDrop #CAAAC8FF #D1C91B80; HeadEarringsWeights #D8E86EFF #DF07C1FF
+  HeadTop: TajaranEarsStubby #AE2E7C80 #B54DCFFF
+  LArm: CyberLimbsMarkingBishopLArm #79B1E3FF #80D03680 #87EF89FF; WFMeridianMarkingPantherLArm #8E0EDCFF
+  LFoot: FootHeavyTattoosLeft #E282C0FF #E9A11380; WFMeridianMarkingReddishGrayscaleLFoot #F0C066FF; GauzeLowerLegLeft #051D5FFF
+  LHand: HandBraceletLeft #952D2FFF; HandTwistingLeft #9C4C82FF; WFMeridianMarkingPantherLHand #A36BD580
+  LLeg: LegHeavyTattoosLeft #CD25C7FF #D4441AFF; WFMeridianMarkingPantherLLeg #DB636DFF
+  RArm: CyberLimbsMarkingBishopRArm #48D89EFF #4FF7F1FF #561644FF; WFMeridianMarkingLowerLimbRArm #5D359780
+  RFoot: FootDollJointsTattooRight #BFE721FF; WFMeridianMarkingReddishGrayscaleRFoot #C6067480
+  RHand: HandBraceletRight #6454EAFF; HandTwistingRight #6B733DFF; WFMeridianMarkingPantherRHand #729290FF
+  RLeg: LegHeavyTattoosRight #AA8A28FF #B1A97BFF; WFMeridianMarkingReddishGrayscaleRLeg #B8C8CEFF
+  Snout: TajaranMuzzleinears #E62614FF
+  Tail: TailRingAnimated #F7DFB9FF #FEFE0CFF
+== played: species Tajaran
+species: Tajaran
+sex: Male
+size: 0.9 0.9
+emote voice: MaleFelinid
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairOdango #859DDFFF
+beard: HumanFacialHairHogan #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: ChestHeavyTattoos #ED4567FF #F464BA80 #FB830DFF; ChestTwistingRight #02A260FF; TajaranBelly1 #09C1B3FF; TajaranLeopardChest #10E006FF; TattooAnchor #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TorsoIncision #2C5C52FF; WFMeridianMarkingBellySlimChest #337BA5FF; WFMeridianMarkingFloofChest #3A9AF880; WFMeridianMarkingSimpleLightBellyChest #41B94BFF; TajaranSkeletonBody #0C3CB280
+  Eyes: TattooEyeRight #A70F29FF
+  Head: ScarEyeRight #A0F0D6FF
+  HeadSide: HeadEarrings #BC6C22FF #C38B75FF; HeadEarringsDrop #CAAAC8FF #D1C91B80; HeadEarringsWeights #D8E86EFF #DF07C1FF
+  HeadTop: TajaranEarsStubby #AE2E7C80 #B54DCFFF
+  LArm: CyberLimbsMarkingBishopLArm #79B1E3FF #80D03680 #87EF89FF; WFMeridianMarkingPantherLArm #8E0EDCFF
+  LFoot: FootHeavyTattoosLeft #E282C0FF #E9A11380; WFMeridianMarkingReddishGrayscaleLFoot #F0C066FF; GauzeLowerLegLeft #051D5FFF
+  LHand: HandBraceletLeft #952D2FFF; HandTwistingLeft #9C4C82FF; WFMeridianMarkingPantherLHand #A36BD580
+  LLeg: LegHeavyTattoosLeft #CD25C7FF #D4441AFF; WFMeridianMarkingPantherLLeg #DB636DFF
+  RArm: CyberLimbsMarkingBishopRArm #48D89EFF #4FF7F1FF #561644FF; WFMeridianMarkingLowerLimbRArm #5D359780
+  RFoot: FootDollJointsTattooRight #BFE721FF; WFMeridianMarkingReddishGrayscaleRFoot #C6067480
+  RHand: HandBraceletRight #6454EAFF; HandTwistingRight #6B733DFF; WFMeridianMarkingPantherRHand #729290FF
+  RLeg: LegHeavyTattoosRight #AA8A28FF #B1A97BFF; WFMeridianMarkingReddishGrayscaleRLeg #B8C8CEFF
+  Snout: TajaranMuzzleinears #E62614FF
+  Tail: TailRingAnimated #F7DFB9FF #FEFE0CFF
+== stored: species Vox
+species: Vox
+sex: Unsexed
+size: 1 1
+emote voice: UnisexVox
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Vox
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: VoxHairCatfish #859DDFFF
+beard: VoxFacialHairFu #CBD31DFF
+eyes: #11095BFF
+skin: #6C741DFF
+  Chest: VoxBelly #99D183FF; VoxTailSingleStripe #48D89EFF
+  Eyes: BlinkingEyeBoth #4C7CF2FF; TattooEyeshadowVoxLarge #41B94BFF
+  FacialHair: LargeWattle #68F83E80
+  Head: ScarsVoxSlashRightHead #539B45FF; VoxScarBlasted #5ABA98FF; VoxVisage #61D9EBFF
+  HeadSide: VoxStreamers #6F1791FF #7636E4FF #7D5537FF
+  LArm: AurelianVoxRoboticArmLeft #CAAAC8FF; VoxArmsStripesLHand #D1C91B80
+  LFoot: AurelianVoxRoboticFootLeft #10E006FF; VoxFootGradientLFoot #17FF5980
+  LHand: AurelianVoxScutesArmsLeft #D8E86EFF; VoxLArmProsthetic #DF07C1FF
+  LLeg: FeatheredLegL #02A260FF; VoxLegGradientLLeg #09C1B3FF
+  RArm: AurelianVoxRoboticArmRight #AE2E7C80; VoxArmsStripesRHand #B54DCFFF
+  RFoot: AurelianVoxRoboticFootRight #F464BA80; VoxFootGradientRFoot #FB830DFF
+  RHand: AurelianVoxScutesArmsRight #BC6C22FF; VoxRArmProsthetic #C38B75FF
+  RLeg: FeatheredLegR #E62614FF; VoxLegsStripesRLeg #ED4567FF
+  Snout: SnoutToucan #84748AFF #8B93DD80; VoxBeakCoverTip #92B230FF
+  Tail: VoxCocktail #1E1EACFF #253DFFFF #2C5C52FF #337BA5FF; VoxTailShort2 #3A9AF880
+  UndergarmentBottom: UnderwearHighWaisted #A70F29FF
+  UndergarmentTop: UndergarmentTopSportsbraVox #A0F0D6FF
+== played: species Vox
+species: Vox
+sex: Unsexed
+size: 1 1
+emote voice: UnisexVox
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: VoxHairCatfish #859DDFFF
+beard: VoxFacialHairFu #CBD31DFF
+eyes: #11095BFF
+skin: #6C741DFF
+  Chest: VoxBelly #99D183FF; VoxTailSingleStripe #48D89EFF
+  Eyes: BlinkingEyeBoth #4C7CF2FF; TattooEyeshadowVoxLarge #41B94BFF
+  FacialHair: LargeWattle #68F83E80
+  Head: ScarsVoxSlashRightHead #539B45FF; VoxScarBlasted #5ABA98FF; VoxVisage #61D9EBFF
+  HeadSide: VoxStreamers #6F1791FF #7636E4FF #7D5537FF
+  LArm: AurelianVoxRoboticArmLeft #CAAAC8FF; VoxArmsStripesLHand #D1C91B80
+  LFoot: AurelianVoxRoboticFootLeft #10E006FF; VoxFootGradientLFoot #17FF5980
+  LHand: AurelianVoxScutesArmsLeft #D8E86EFF; VoxLArmProsthetic #DF07C1FF
+  LLeg: FeatheredLegL #02A260FF; VoxLegGradientLLeg #09C1B3FF
+  RArm: AurelianVoxRoboticArmRight #AE2E7C80; VoxArmsStripesRHand #B54DCFFF
+  RFoot: AurelianVoxRoboticFootRight #F464BA80; VoxFootGradientRFoot #FB830DFF
+  RHand: AurelianVoxScutesArmsRight #BC6C22FF; VoxRArmProsthetic #C38B75FF
+  RLeg: FeatheredLegR #E62614FF; VoxLegsStripesRLeg #ED4567FF
+  Snout: SnoutToucan #84748AFF #8B93DD80; VoxBeakCoverTip #92B230FF
+  Tail: VoxCocktail #1E1EACFF #253DFFFF #2C5C52FF #337BA5FF; VoxTailShort2 #3A9AF880
+  UndergarmentBottom: UnderwearHighWaisted #A70F29FF
+  UndergarmentTop: UndergarmentTopSportsbraVox #A0F0D6FF
+== stored: species Vulpkanin
+species: Vulpkanin
+sex: Male
+size: 1 1
+emote voice: MaleVulpkanin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Vulpkanin
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairOdango #859DDFFF
+beard: HumanFacialHairHogan #CBD31DFF
+eyes: #11095BFF
+skin: #985629FF
+  Chest: TattooAnchor #4FF7F1FF; WFMeridianMarkingHarlequinReversedChest #561644FF
+  Face: FaceEyebrowRight #253DFFFF; FaceNeckSlim #2C5C52FF
+  Head: WFMeridianMarkingFennecHead #D1C91B80
+  HeadSide: EarringsCrystalLongLeft #10E006FF #17FF5980; EarringsHeavyLeft #1E1EACFF
+  HeadTop: EarsPerky #D8E86EFF #DF07C1FF #E62614FF #ED4567FF; VulpEarOtie #F464BA80 #FB830DFF; WFMeridianEarsFennecLarge #02A260FF #09C1B3FF
+  LArm: VulpPointsCrestArmLeft #A36BD580; WFMeridianMarkingLoversGrayscaleLArm #AA8A28FF
+  LFoot: VulpClawsFootLeft #F7DFB9FF; WFMeridianMarkingLoversGrayscaleLFoot #FEFE0CFF; GauzeLowerLegLeft #135B05FF
+  LHand: HandHeavyTattoosLeft #B1A97BFF #B8C8CEFF; WFMeridianMarkingClawTipsLHand #BFE721FF; WristWatchHoloLeft #C6067480
+  LLeg: VulpPointsCrestLegs #E9A11380; WFMeridianMarkingLoversGrayscaleLLeg #F0C066FF
+  RArm: TattooHeartR #79B1E3FF; WFMeridianMarkingLoversGrayscaleRArm #80D03680
+  RFoot: VulpClawsFootRight #DB636DFF; WFMeridianMarkingHyenaRFoot #E282C0FF; GauzeVulpLowerLegRight #1A7A58FF
+  RHand: HandHeavyTattoosRight #87EF89FF #8E0EDCFF; VulpPointsHands #952D2FFF; WristWatchGoldRight #9C4C82FF
+  RLeg: VulpPointsCrestLegRight #CD25C7FF; WFMeridianMarkingRaggedGrayscaleRLeg #D4441AFF
+  Snout: FacepaintMimeSeriousVulpkanin #CAAAC8FF; VulpSnoutFade #337BA5FF #3A9AF880; VulpSnoutTop #41B94BFF; VulpSnoutVulpineLines #48D89EFF
+  Tail: VulpTailAustralianShepherdAnimated #051D5FFF #0C3CB280
+  UndergarmentBottom: UndergarmentBottomBoxersVulpkanin #6B733DFF; UndergarmentBottomSatinVulpkanin #729290FF
+  UndergarmentTop: UndergarmentTopBraVulpkanin #5D359780; UndergarmentTopTanktopVulpkanin #6454EAFF
+== played: species Vulpkanin
+species: Vulpkanin
+sex: Male
+size: 1 1
+emote voice: MaleVulpkanin
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairOdango #859DDFFF
+beard: HumanFacialHairHogan #CBD31DFF
+eyes: #11095BFF
+skin: #985629FF
+  Chest: TattooAnchor #4FF7F1FF; WFMeridianMarkingHarlequinReversedChest #561644FF
+  Face: FaceEyebrowRight #253DFFFF; FaceNeckSlim #2C5C52FF
+  Head: WFMeridianMarkingFennecHead #D1C91B80
+  HeadSide: EarringsCrystalLongLeft #10E006FF #17FF5980; EarringsHeavyLeft #1E1EACFF
+  HeadTop: EarsPerky #D8E86EFF #DF07C1FF #E62614FF #ED4567FF; VulpEarOtie #F464BA80 #FB830DFF; WFMeridianEarsFennecLarge #02A260FF #09C1B3FF
+  LArm: VulpPointsCrestArmLeft #A36BD580; WFMeridianMarkingLoversGrayscaleLArm #AA8A28FF
+  LFoot: VulpClawsFootLeft #F7DFB9FF; WFMeridianMarkingLoversGrayscaleLFoot #FEFE0CFF; GauzeLowerLegLeft #135B05FF
+  LHand: HandHeavyTattoosLeft #B1A97BFF #B8C8CEFF; WFMeridianMarkingClawTipsLHand #BFE721FF; WristWatchHoloLeft #C6067480
+  LLeg: VulpPointsCrestLegs #E9A11380; WFMeridianMarkingLoversGrayscaleLLeg #F0C066FF
+  RArm: TattooHeartR #79B1E3FF; WFMeridianMarkingLoversGrayscaleRArm #80D03680
+  RFoot: VulpClawsFootRight #DB636DFF; WFMeridianMarkingHyenaRFoot #E282C0FF; GauzeVulpLowerLegRight #1A7A58FF
+  RHand: HandHeavyTattoosRight #87EF89FF #8E0EDCFF; VulpPointsHands #952D2FFF; WristWatchGoldRight #9C4C82FF
+  RLeg: VulpPointsCrestLegRight #CD25C7FF; WFMeridianMarkingRaggedGrayscaleRLeg #D4441AFF
+  Snout: FacepaintMimeSeriousVulpkanin #CAAAC8FF; VulpSnoutFade #337BA5FF #3A9AF880; VulpSnoutTop #41B94BFF; VulpSnoutVulpineLines #48D89EFF
+  Tail: VulpTailAustralianShepherdAnimated #051D5FFF #0C3CB280
+  UndergarmentBottom: UndergarmentBottomBoxersVulpkanin #6B733DFF; UndergarmentBottomSatinVulpkanin #729290FF
+  UndergarmentTop: UndergarmentTopBraVulpkanin #5D359780; UndergarmentTopTanktopVulpkanin #6454EAFF
+== stored: species Yowie
+species: Yowie
+sex: Male
+size: 1.4 1.3
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: species Yowie
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #D8D8D8FF
+  Chest: ChestBackstabbed #A0F0D6FF; ChestHeavyTattoos #A70F29FF #AE2E7C80 #B54DCFFF; ChestStar #BC6C22FF; ChestTwistingRight #C38B75FF; ProstheticShoulderL #CAAAC8FF; ScarTopSurgeryLong #D1C91B80; TattooAnchor #D8E86EFF; TattooCode2 #DF07C1FF; TattooDragon #E62614FF #ED4567FF; TorsoIncision #F464BA80; GauzeShoulder #BFE721FF
+  Eyes: BlinkingEyeRight #7636E4FF
+  Face: FaceCrowRight #92B230FF; FaceLowercheekRight #99D183FF
+  Groin: YowieFurGroin #B1A97BFF
+  Head: SmileScars #7D5537FF
+  HeadTop: EarsBear #84748AFF #8B93DD80
+  LArm: ArmProstheticLeft #337BA5FF; WristBraceletArmLeft #3A9AF880
+  LFoot: FootHeavyTattoosLeft #9C4C82FF #A36BD580; YowieFurFeetLeft #AA8A28FF
+  LHand: HandHeavyTattoosLeft #41B94BFF #48D89EFF; WristBraceletLeft #4FF7F1FF; WristWatchLeatherLeft #561644FF; GauzeLeftArm #B8C8CEFF
+  LLeg: LegHeavyTattoosLeft #87EF89FF #8E0EDCFF; WFMeridianMarkingRaggedGrayscaleLLeg #952D2FFF
+  RArm: ArmProstheticRight #09C1B3FF; WFMeridianMarkingRaggedGrayscaleRArm #10E006FF
+  RFoot: FootHeavyTattoosRight #729290FF #79B1E3FF; YowieFurFeetRight #80D03680
+  RHand: HandHeavyTattoosRight #17FF5980 #1E1EACFF; WristBraceletRight #253DFFFF; WristWatchLeatherRight #2C5C52FF
+  RLeg: LegHeavyTattoosRight #5D359780 #6454EAFF; WFMeridianMarkingRaggedGrayscaleRLeg #6B733DFF
+  UndergarmentBottom: UnderwearLowriders #02A260FF
+  UndergarmentTop: UndershirtGrossSleeveless #FB830DFF
+== played: species Yowie
+species: Yowie
+sex: Male
+size: 1.3 1.3
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #D8D8D8FF
+  Chest: ChestBackstabbed #A0F0D6FF; ChestHeavyTattoos #A70F29FF #AE2E7C80 #B54DCFFF; ChestStar #BC6C22FF; ChestTwistingRight #C38B75FF; ProstheticShoulderL #CAAAC8FF; ScarTopSurgeryLong #D1C91B80; TattooAnchor #D8E86EFF; TattooCode2 #DF07C1FF; TattooDragon #E62614FF #ED4567FF; TorsoIncision #F464BA80; GauzeShoulder #BFE721FF
+  Eyes: BlinkingEyeRight #7636E4FF
+  Face: FaceCrowRight #92B230FF; FaceLowercheekRight #99D183FF
+  Groin: YowieFurGroin #B1A97BFF
+  Head: SmileScars #7D5537FF
+  HeadTop: EarsBear #84748AFF #8B93DD80
+  LArm: ArmProstheticLeft #337BA5FF; WristBraceletArmLeft #3A9AF880
+  LFoot: FootHeavyTattoosLeft #9C4C82FF #A36BD580; YowieFurFeetLeft #AA8A28FF
+  LHand: HandHeavyTattoosLeft #41B94BFF #48D89EFF; WristBraceletLeft #4FF7F1FF; WristWatchLeatherLeft #561644FF; GauzeLeftArm #B8C8CEFF
+  LLeg: LegHeavyTattoosLeft #87EF89FF #8E0EDCFF; WFMeridianMarkingRaggedGrayscaleLLeg #952D2FFF
+  RArm: ArmProstheticRight #09C1B3FF; WFMeridianMarkingRaggedGrayscaleRArm #10E006FF
+  RFoot: FootHeavyTattoosRight #729290FF #79B1E3FF; YowieFurFeetRight #80D03680
+  RHand: HandHeavyTattoosRight #17FF5980 #1E1EACFF; WristBraceletRight #253DFFFF; WristWatchLeatherRight #2C5C52FF
+  RLeg: LegHeavyTattoosRight #5D359780 #6454EAFF; WFMeridianMarkingRaggedGrayscaleRLeg #6B733DFF
+  UndergarmentBottom: UnderwearLowriders #02A260FF
+  UndergarmentTop: UndershirtGrossSleeveless #FB830DFF
+== stored: beard in another colour
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: beard in another colour
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: beard in another colour
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: bald with a beard
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: bald with a beard
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairBald #14845AFF
+beard: HumanFacialHairFullbeard #29E153FF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== played: bald with a beard
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #14845AFF
+beard: HumanFacialHairFullbeard #29E153FF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== stored: hair without a beard
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: hair without a beard
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: FacialHairShaved #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== played: hair without a beard
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: FacialHairShaved #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== stored: hair and beard of two pictures
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: hair and beard of two pictures
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairLongovereye #14845AFF
+beard: FloralBeard #3000A6FF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: HumanTattooSkeletfootR #28B8FEFF
+== played: hair and beard of two pictures
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairLongovereye #14845AFF
+beard: FloralBeard #3000A6FF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: HumanTattooSkeletfootR #28B8FEFF
+== stored: hair and beard without markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: hair and beard without markings
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #371FF9FF
+eyes: #22C200FF
+skin: #C09070FF
+== played: hair and beard without markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #371FF9FF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: wings and tail
+species: Harpy
+sex: Male
+size: 0.8 0.8
+emote voice: SoundsHarpyMale
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: wings and tail
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  Tail: WFMeridianWingsHarpyFluffyDualTone #A70F29FF #AE2E7C80 #B54DCFFF #BC6C22FF
+  Wings: WingsHarpyBionic #99D183FF #A0F0D6FF
+== played: wings and tail
+species: Harpy
+sex: Male
+size: 0.8 0.8
+emote voice: SoundsHarpyMale
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  Tail: WFMeridianWingsHarpyFluffyDualTone #A70F29FF #AE2E7C80 #B54DCFFF #BC6C22FF
+  Wings: WingsHarpyBionic #99D183FF #A0F0D6FF
+== stored: at the limits
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: at the limits
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; ProstheticShoulderL #10E006FF; ScarTopSurgeryShort #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentRight #8B93DD80; EarringsCrystalBasicRight #92B230FF #99D183FF; EarringsDangleLongRight #A0F0D6FF #A70F29FF; EarringsEightLeft #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopMiniRight #C38B75FF; PointyEarsLarge #CAAAC8FF; PointyEarsUpwards #D1C91B80
+  HeadTop: Hairlong2generic #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== played: at the limits
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #ED4567FF; ChestStar #F464BA80; CyberlimbTorsoMorpheus #FB830DFF; DwarfMarkCobra #02A260FF; HumanTattooKrenelMercenary #09C1B3FF; ProstheticShoulderL #10E006FF; ScarTopSurgeryShort #17FF5980; TattooDragon #1E1EACFF #253DFFFF; TattooVinesHumanoid #2C5C52FF; WFMeridianMarkingTattooInfinityChest #337BA5FF
+  Face: FaceEarRight #D8E86EFF; FaceNeckWide #DF07C1FF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentRight #8B93DD80; EarringsCrystalBasicRight #92B230FF #99D183FF; EarringsDangleLongRight #A0F0D6FF #A70F29FF; EarringsEightLeft #AE2E7C80; EarringsGemstoneLongLeft #B54DCFFF #BC6C22FF; EarringsHoopMiniRight #C38B75FF; PointyEarsLarge #CAAAC8FF; PointyEarsUpwards #D1C91B80
+  HeadTop: Hairlong2generic #84748AFF
+  LArm: CyberlimbLArmBishop #9C4C82FF; WFMeridianMarkingBandsAndStripesLArm #A36BD580
+  LFoot: CyberLimbsMarkingHesphiastosLFoot #F7DFB9FF #FEFE0CFF; FootHeavyTattoosLeft #051D5FFF #0C3CB280
+  LHand: CyberlimbLHandXion #AA8A28FF; HandTwistingLeft #B1A97BFF; WristWatchHoloLeft #B8C8CEFF
+  LLeg: CyberlimbLLegZenghu #E9A11380; WFMeridianMarkingBandsAndStripesLLeg #F0C066FF
+  RArm: CyberlimbRArmBishop #79B1E3FF; WFMeridianMarkingBandsAndStripesRArm #80D03680
+  RFoot: CyberLimbsMarkingHesphiastosRFoot #CD25C7FF #D4441AFF; FootHeavyTattoosRight #DB636DFF #E282C0FF; DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  RHand: CyberlimbRHandXion #87EF89FF; HandTwistingRight #8E0EDCFF; WristWatchHoloRight #952D2FFF
+  RLeg: CyberlimbRLegNanotrasen #BFE721FF; WFMeridianMarkingBandsAndStripesAltRLeg #C6067480
+  Snout: HumanNoseNubby #E62614FF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+  UndergarmentBottom: RMCUnderwearBriefs #41B94BFF; RMCUnderwearSatin #48D89EFF; RMCUnderwearTanga #4FF7F1FF; UndergarmentBottomBriefs #561644FF; UndergarmentBottomSatin #5D359780; UnderwearDefault #6454EAFF; UnderwearLowriders #6B733DFF; UnderwearTanga #729290FF
+  UndergarmentTop: UndershirtBraClassic #3A9AF880
+== stored: above the limits
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: above the limits
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #17FF5980; ChestNecklace #1E1EACFF; CyberlimbTorsoBishop #253DFFFF; CyberlimbTorsoXion #2C5C52FF; DwarfTattooShootingStar #337BA5FF; HumanTattooNarsi #3A9AF880; HumanoidAbs #41B94BFF; ScarStomachBullets #48D89EFF; TattooCode2 #4FF7F1FF; TattooNanotrasenChest #561644FF; TorsoIncision #5D359780; WFMeridianMarkingTattooInfinityChest #6454EAFF
+  Face: FaceEarRight #F464BA80; FaceNeckWide #FB830DFF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentLeft #99D183FF; EarringsCrossSaintPeterRight #A0F0D6FF; EarringsDangleBasicLeft #A70F29FF #AE2E7C80; EarringsDropBasicRight #B54DCFFF; EarringsEightLeft #BC6C22FF; EarringsGemstoneLongLeft #C38B75FF #CAAAC8FF; EarringsHoopBasicRight #D1C91B80; HeadEarrings #D8E86EFF #DF07C1FF; PointyEarsSmall #E62614FF; PointyEarsWide #ED4567FF
+  HeadTop: Hairbedheadv3generic #84748AFF; Hairlong2generic #8B93DD80; HumanLongEars #92B230FF
+  LArm: ArmTwistingLeft #051D5FFF; CyberlimbLArmXion #0C3CB280; TattooHeartL #135B05FF; WFMeridianMarkingTattooInfinityLArm #1A7A58FF
+  LFoot: CyberLimbsMarkingBishopLFoot #B4247AFF; CyberLimbsMarkingHesphiastosLFoot #BB43CD80 #C26220FF; FootDollJointsTattooLeft #C98173FF; FootHeavyTattoosLeft #D0A0C6FF #D7BF19FF
+  LHand: CyberlimbLHandHephaestusTitan #2199ABFF; HandBraceletLeft #28B8FEFF; HandTwistingLeft #2FD75180; WFMeridianMarkingTattooTigerLHand #36F6A4FF; WristWatchLeatherLeft #3D15F7FF
+  LLeg: CyberlimbLLegMorpheus #9189DBFF; LegHeavyTattoosLeft #98A82E80 #9FC781FF; VitiligoLegL #A6E6D4FF; WFMeridianMarkingTattooInfinityLLeg #AD0527FF
+  RArm: ArmTwistingRight #C6067480; CyberlimbRArmZenghu #CD25C7FF; TattooCode5 #D4441AFF; WFMeridianMarkingTattooInfinityRArm #DB636DFF
+  RFoot: CyberLimbsMarkingBishopRFoot #67CFE9FF; CyberLimbsMarkingHesphiastosRFoot #6EEE3CFF #750D8F80; FootDollJointsTattooRight #7C2CE2FF; FootHeavyTattoosRight #834B35FF #8A6A88FF; DwarfConstellationRFoot #16D604FF; HumanTattooSkeletfootR #1DF557FF
+  RHand: CyberlimbRHandHephaestusTitan #E282C0FF; HandBraceletRight #E9A11380; HandTwistingRight #F0C066FF; WFMeridianMarkingTattooTigerRHand #F7DFB9FF; WristWatchLeatherRight #FEFE0CFF
+  RLeg: CyberLimbsMarkingHesphiastosRLeg #44344AFF #4B539DFF; LegDollJointsTattooRight #5272F080; TattooSilverburghRightLeg #599143FF; WFMeridianMarkingTattooInfinityRLeg #60B096FF
+  Snout: HumanNoseBlob #02A260FF; HumanNoseNubby #09C1B3FF; HumanNoseUppie #10E006FF
+  Tail: DobleFur #DEDE6C80 #E5FDBFFF; FelinidLeopardAnimated #EC1C12FF #F33B65FF; FoxThreeTails #FA5AB8FF #01790B80; VulpTail #08985EFF #0FB7B1FF
+  UndergarmentBottom: RMCUnderwearBriefs #80D03680; RMCUnderwearLowriders #87EF89FF; RMCUnderwearTanga #8E0EDCFF; UndergarmentBottomBoxers #952D2FFF; UndergarmentBottomBriefs #9C4C82FF; UndergarmentBottomSatin #A36BD580; UnderwearBriefs #AA8A28FF; UnderwearLowriders #B1A97BFF; UnderwearSatin #B8C8CEFF; UnderwearTanga #BFE721FF
+  UndergarmentTop: RMCUndershirtSleeveless #6B733DFF; UndershirtBraClassic #729290FF; UndershirtRolled #79B1E3FF
+== played: above the limits
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMulletArcane #859DDFFF
+beard: HumanFacialHairGt #CBD31DFF
+eyes: #11095BFF
+skin: #FFE1CCFF
+  Chest: BodyScarr #17FF5980; ChestNecklace #1E1EACFF; CyberlimbTorsoBishop #253DFFFF; CyberlimbTorsoXion #2C5C52FF; DwarfTattooShootingStar #337BA5FF; HumanTattooNarsi #3A9AF880; HumanoidAbs #41B94BFF; ScarStomachBullets #48D89EFF; TattooCode2 #4FF7F1FF; TattooNanotrasenChest #561644FF
+  Face: FaceEarRight #F464BA80; FaceNeckWide #FB830DFF
+  Head: FacepaintClownSmug #7636E4FF; SmileScars #7D5537FF
+  HeadSide: EarringsCrescentLeft #99D183FF; EarringsCrossSaintPeterRight #A0F0D6FF; EarringsDangleBasicLeft #A70F29FF #AE2E7C80; EarringsDropBasicRight #B54DCFFF; EarringsEightLeft #BC6C22FF; EarringsGemstoneLongLeft #C38B75FF #CAAAC8FF; EarringsHoopBasicRight #D1C91B80; HeadEarrings #D8E86EFF #DF07C1FF
+  HeadTop: Hairbedheadv3generic #84748AFF
+  LArm: ArmTwistingLeft #051D5FFF; CyberlimbLArmXion #0C3CB280
+  LFoot: CyberLimbsMarkingBishopLFoot #B4247AFF; CyberLimbsMarkingHesphiastosLFoot #BB43CD80 #C26220FF
+  LHand: CyberlimbLHandHephaestusTitan #2199ABFF; HandBraceletLeft #28B8FEFF; HandTwistingLeft #2FD75180
+  LLeg: CyberlimbLLegMorpheus #9189DBFF; LegHeavyTattoosLeft #98A82E80 #9FC781FF
+  RArm: ArmTwistingRight #C6067480; CyberlimbRArmZenghu #CD25C7FF
+  RFoot: CyberLimbsMarkingBishopRFoot #67CFE9FF; CyberLimbsMarkingHesphiastosRFoot #6EEE3CFF #750D8F80; DwarfConstellationRFoot #16D604FF; HumanTattooSkeletfootR #1DF557FF
+  RHand: CyberlimbRHandHephaestusTitan #E282C0FF; HandBraceletRight #E9A11380; HandTwistingRight #F0C066FF
+  RLeg: CyberLimbsMarkingHesphiastosRLeg #44344AFF #4B539DFF; LegDollJointsTattooRight #5272F080
+  Snout: HumanNoseBlob #02A260FF
+  Tail: DobleFur #DEDE6C80 #E5FDBFFF; FelinidLeopardAnimated #EC1C12FF #F33B65FF
+  UndergarmentBottom: RMCUnderwearBriefs #80D03680; RMCUnderwearLowriders #87EF89FF; RMCUnderwearTanga #8E0EDCFF; UndergarmentBottomBoxers #952D2FFF; UndergarmentBottomBriefs #9C4C82FF; UndergarmentBottomSatin #A36BD580; UnderwearBriefs #AA8A28FF; UnderwearLowriders #B1A97BFF
+  UndergarmentTop: RMCUndershirtSleeveless #6B733DFF
+== stored: unknown marking
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: unknown marking
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  unknown: MarkingFromAnotherServer #3E3E4CFF #455D9F80
+== played: unknown marking
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== stored: too many and too few colours
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: too many and too few colours
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  HeadSide: EarringsCrystalBasicRight #92B230FF
+  RFoot: DwarfConstellationRFoot #2199ABFF #4C7CF2FF
+== played: too many and too few colours
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  HeadSide: EarringsCrystalBasicRight *
+  RFoot: DwarfConstellationRFoot *
+== stored: marking of another species
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: marking of another species
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  Head: CyberLimbsMarkingWardtakahashiHead #4C7CF2FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== played: marking of another species
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+== stored: smallest
+species: Human
+sex: Male
+size: 0.9 0.9
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: smallest
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== played: smallest
+species: Human
+sex: Male
+size: 0.9 0.9
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: largest
+species: Human
+sex: Male
+size: 1.2 1.1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: largest
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== played: largest
+species: Human
+sex: Male
+size: 1.2 1.1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: odd size
+species: Human
+sex: Male
+size: 1.0371 0.9123
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: odd size
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== played: odd size
+species: Human
+sex: Male
+size: 1.0371 0.9123
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: every setting
+species: Human
+sex: Female
+size: 1.1 0.95
+emote voice: FemaleHuman
+bark: Alto
+character voice: -1.5 1.25 -0.3 0.2 0.1 0.6 0.4
+species voice effect: True
+name: every setting
+description: Says "hi", it's Zoë\nand 100% {fine}; [bold]--
+age: 42
+gender: Epicene
+spawn: Cryosleep
+no job: StayInLobby
+jobs: Captain High, Passenger Low
+antagonists: Traitor
+traits: ByondYourPrime
+loadouts: JobCaptain 'Cap 'Tain' (CaptainHead [CaptainHead])
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+== played: every setting
+species: Human
+sex: Female
+size: 1.1 0.95
+emote voice: FemaleHuman
+bark: Alto
+character voice: -1.5 1.25 -0.3 0.2 0.1 0.6 0.4
+species voice effect: True
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #14845AFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: FelinidDouble #135B05FF; RodentiaTailDefault #1A7A58FF
+== stored: no list of markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: no list of markings
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+== played: no list of markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: broken markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: broken markings
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: broken markings
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: no body markings
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: no body markings
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+== played: no body markings
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+== stored: skin of no human
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: skin of no human
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #00FF20FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: skin of no human
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #5F3110FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: too large and too thin
+species: Human
+sex: Male
+size: 5 0.1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: too large and too thin
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: too large and too thin
+species: Human
+sex: Male
+size: 1.2 0.9
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairAfro #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: hair and beard that are gone
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: hair and beard that are gone
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HairFromAnotherServer #14845AFF
+beard: BeardFromAnotherServer #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: hair and beard that are gone
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HairBald #14845AFF
+beard: FacialHairShaved #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: hair of another species
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: hair of another species
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: AurelianVoxHairLongQuills #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== played: hair of another species
+species: Human
+sex: Male
+size: 1 1
+emote voice: MaleHuman
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: AurelianVoxHairLongQuills #14845AFF
+beard: HumanFacialHairFullbeard #1BA3ADFF
+eyes: #22C200FF
+skin: #C09070FF
+  RFoot: DwarfConstellationRFoot #2199ABFF; HumanTattooSkeletfootR #28B8FEFF
+  Tail: RodentiaTailDefault #1A7A58FF
+== stored: marking of another sex
+species: Rodentia
+sex: Male
+size: 0.8 0.8
+emote voice: MaleRodentia
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: marking of another sex
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #747474FF
+  Chest: RodentiaChestCountershadeF #253DFFFF
+  Head: WFMeridianMarkingOtterHeadHead #BC6C22FF
+  HeadTop: RodentiaCheeksWhiskers #B54DCFFF
+== played: marking of another sex
+species: Rodentia
+sex: Male
+size: 0.8 0.8
+emote voice: MaleRodentia
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #747474FF
+  Head: WFMeridianMarkingOtterHeadHead #BC6C22FF
+  HeadTop: RodentiaCheeksWhiskers #B54DCFFF
+== stored: above the limits of an IPC
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+name: above the limits of an IPC
+description:
+age: 18
+gender: Male
+spawn: None
+no job: SpawnAsOverflow
+jobs: Passenger High
+antagonists:
+traits:
+loadouts:
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: BS2Chest #92B230FF; HI2Chest #99D183FF; SteampunkChest #A0F0D6FF
+  Face: ScreenEight #7636E4FF; ScreenOrange #7D5537FF; ScreenStars #84748AFF
+  Groin: MobIPCGroinDefault #729290FF; MobIPCGroinFemaleDefault #79B1E3FF
+  Head: CyberLimbsMarkingBishopHeadAlt #4C7CF2FF; CyberLimbsMarkingWardtakahashiHead #539B45FF; PawsitronsHead #5ABA98FF
+  HeadTop: BunnyEars #61D9EBFF #68F83E80; RobotAntennaTowers #6F1791FF
+  LArm: BSHLArm #D8E86EFF; CyberlimbLArmXion #DF07C1FF; SGMLArm #E62614FF
+  LFoot: CyberLimbsMarkingBishopLFoot #5D359780; HI2LFoot #6454EAFF; SteampunkLFoot #6B733DFF
+  LHand: BSHLHand #ED4567FF; CyberLimbsMarkingZenghuLHand #F464BA80 #FB830DFF; MobIPCLHandDefault #02A260FF
+  LLeg: BS2LLeg #41B94BFF; CyberLimbsMarkingZenghuLLeg #48D89EFF #4FF7F1FF; SteampunkLLeg #561644FF; LegDollJointsTattooLeftIPCONLY #B1A97BFF; LegDollJointsTattooRightIPCONLY #B8C8CEFF
+  RArm: BSHRArm #A70F29FF; CyberlimbRArmXion #AE2E7C80; SGMRArm #B54DCFFF
+  RFoot: CyberLimbsMarkingBishopRFoot #253DFFFF; CyberLimbsMarkingZenghuRFoot #2C5C52FF #337BA5FF; SteampunkRFoot #3A9AF880
+  RHand: BSHRHand #BC6C22FF; CyberLimbsMarkingZenghuRHand #C38B75FF #CAAAC8FF; MobIPCRHandDefault #D1C91B80
+  RLeg: BS2RLeg #09C1B3FF; CyberLimbsMarkingZenghuRLeg #10E006FF #17FF5980; SteampunkRLeg #1E1EACFF
+  Snout: IPCsnoutysmile #8B93DD80
+  Tail: FoxThreeTails #952D2FFF #9C4C82FF; RobowingWingsBubber #A36BD580 #AA8A28FF
+  Wings: WingsRobotic #80D03680 #87EF89FF; WingsRoboticRGB #8E0EDCFF
+== played: above the limits of an IPC
+species: IPC
+sex: Unsexed
+size: 1 1
+emote voice: UnisexIPC
+bark: Alto
+character voice: 0 0 0 0 0 0 0
+species voice effect: False
+hair: HumanHairMullet #859DDFFF
+beard: HumanFacialHairHandlebar #CBD31DFF
+eyes: #11095BFF
+skin: #FFFFFFFF
+  Chest: BS2Chest #92B230FF
+  Face: ScreenEight #7636E4FF
+  Groin: MobIPCGroinDefault #729290FF
+  Head: CyberLimbsMarkingBishopHeadAlt #4C7CF2FF
+  HeadTop: BunnyEars #61D9EBFF #68F83E80; RobotAntennaTowers #6F1791FF
+  LArm: BSHLArm #D8E86EFF
+  LFoot: CyberLimbsMarkingBishopLFoot #5D359780
+  LHand: BSHLHand #ED4567FF
+  LLeg: BS2LLeg #41B94BFF; LegDollJointsTattooLeftIPCONLY #B1A97BFF; LegDollJointsTattooRightIPCONLY #B8C8CEFF
+  RArm: BSHRArm #A70F29FF
+  RFoot: CyberLimbsMarkingBishopRFoot #253DFFFF
+  RHand: BSHRHand #BC6C22FF
+  RLeg: BS2RLeg #09C1B3FF
+  Snout: IPCsnoutysmile #8B93DD80
+  Tail: FoxThreeTails #952D2FFF #9C4C82FF; RobowingWingsBubber #A36BD580 #AA8A28FF
+  Wings: WingsRobotic #80D03680 #87EF89FF; WingsRoboticRGB #8E0EDCFF

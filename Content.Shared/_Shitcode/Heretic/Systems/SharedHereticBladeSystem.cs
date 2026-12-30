@@ -242,7 +242,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
         if (heretic.Ascended)
         {
-            _popup.PopupClient(Loc.GetString("heretic-blade-break-fail-acended-message"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("heretic-blade-break-fail-acended-message"), args.User, args.User);
             return;
         }
 
@@ -256,7 +256,7 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
         RandomTeleport(args.User, ent, rtp);
         _audio.PlayPredicted(ent.Comp.ShatterSound, args.User, args.User);
-        _popup.PopupClient(Loc.GetString("heretic-blade-use"), args.User, args.User);
+        _popup.PopupEntity(Loc.GetString("heretic-blade-use"), args.User, args.User);
         args.Handled = true;
     }
 

@@ -10,3 +10,23 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 5h # 5h # Goobstation-RoleTime
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: Blob
+  prefRoles:
+  - Blob
+  roundstartJobBlacklist: # Goobstation
+  - Chaplain
+  allowNonHumans: true
+  blacklist:
+    components:
+    - CommandStaff
+    - AntagImmune
+    - Silicon
+  mindRoles:
+  - MindRoleBlob
+  briefing:
+    text: blob-carrier-role-greeting
+    color: Plum
+    sound: /Audio/Announcements/bloblarm.ogg

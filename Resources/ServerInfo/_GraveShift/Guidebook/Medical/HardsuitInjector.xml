@@ -1,0 +1,30 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Suit Injector
+
+Some hardsuits have an emergency injector built into the chest. It holds one autoinjector cartridge and can put the whole cartridge into the wearer.
+
+<GuideEntityEmbed Entity="CartridgeEpinephrine"/>
+<GuideEntityEmbed Entity="CartridgeBicaridine"/>
+<GuideEntityEmbed Entity="CartridgeDermaline"/>
+
+## Loading
+- Use the [bold]Injector compartment[/bold] button to open the compartment, then click your suit with a cartridge.
+- Close it again so nobody can swap your cartridge without you noticing.
+- Looking closely at a suit shows a green light if it is loaded and a red one if it is empty.
+
+## Firing
+- [bold]Fire suit injector[/bold] injects the loaded cartridge into you. The cartridge is used up.
+- If you go critical with a cartridge loaded, the suit fires on its own.
+- After firing, the injector needs a minute to recycle.
+
+## Helping someone else
+- Right-click the wearer and pick [bold]Open injector compartment[/bold]. It takes a few seconds and they will notice.
+- Then, holding a cartridge, right-click them again and pick [bold]Load cartridge into injector[/bold].
+- If the wearer is critical the suit fires the new cartridge almost at once, but never sooner than ten seconds after its last shot.
+
+The medical and security techfabs print cartridges, and the NanoMed Plus and SecTech sell them.
+</Document>

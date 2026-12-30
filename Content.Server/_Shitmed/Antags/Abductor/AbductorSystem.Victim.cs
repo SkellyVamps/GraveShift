@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Goobstation.Common.Abductor;
 using Content.Server._Shitmed.GameTicking.Rules.Components;
 using Content.Server.Administration.Logs;
@@ -13,6 +14,7 @@ using Content.Shared._Shitmed.Roles;
 using Content.Shared.Database;
 using Content.Shared.Humanoid;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 namespace Content.Server._Shitmed.Antags.Abductor;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
@@ -22,7 +24,8 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     [Dependency] private readonly RoleSystem _role = default!;
     [Dependency] private readonly AntagSelectionSystem _antag = default!;
 
-    private static readonly string DefaultAbductorVictimRule = "AbductorVictim";
+    private static readonly EntProtoId DefaultAbductorVictimRule = "AbductorVictim";
+    private static readonly ProtoId<AntagSpecifierPrototype> AbductorVictimSpec = "AbductorVictim"; // GraveShift
     public void InitializeVictim()
     {
         SubscribeLocalEvent<AbductorComponent, SurgeryStepEvent>(OnSurgeryStepComplete);
@@ -55,7 +58,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         {
             _role.MindAddRole(mindId, "MindRoleAbductorVictim");
             victimComp.Implanted = true;
-            _antag.ForceMakeAntag<AbductorVictimRuleComponent>(actor.PlayerSession, DefaultAbductorVictimRule);
+            _antag.ForceMakeAntag<AbductorVictimRuleComponent>(actor.PlayerSession, DefaultAbductorVictimRule, AbductorVictimSpec);
 
             _adminLogManager.Add(LogType.Mind,
                 LogImpact.Medium,

@@ -20,9 +20,9 @@
     sprite: Mobs/Ghosts/revenant.rsi
     layers:
     - state: active
-  - type: StatusEffects
+  - type: StatusEffectReceiver # GraveShift
     allowed:
-    - Corporeal
+    - GraveShiftStatusEffectCorporeal
   - type: Damageable
     damageContainer: ManifestedSpirit
     damageModifierSet: ManifestedSpirit
@@ -34,8 +34,6 @@
       - Ghost
   - type: ContentEye
     maxZoom: 1.2, 1.2
-  - type: NameIdentifier
-    group: GenericNumber
   - type: GhostRole
     makeSentient: true
     name: ghost-role-information-revenant-name
@@ -82,6 +80,9 @@
     - NamesRevenantAdjective
     - NamesRevenantTheme
     nameFormat: name-format-revenant
+  - type: Grammar
+    attributes:
+      proper: true
   - type: Speech
     speechVerb: Ghost
   - type: LanguageSpeaker # Einstein Engines - Languages
@@ -97,5 +98,6 @@
     tags:
     - SlowImmune
     - KnockdownImmune
+    - AllowPortalTraversal
   - type: WeakToHoly # Goobstation Shitchap
     alwaysTakeHoly: true

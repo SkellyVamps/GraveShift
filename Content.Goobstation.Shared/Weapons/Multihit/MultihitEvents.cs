@@ -14,8 +14,11 @@ public record struct MultihitGetWeaponsEvent(EntityUid User,
     List<EntityUid> Weapons);
 
 [Serializable, NetSerializable, ImplicitDataDefinitionForInheritors]
-public abstract partial class BaseMultihitUserConditionEvent : HandledEntityEventArgs
+public abstract partial class BaseMultihitUserConditionEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public EntityUid User = EntityUid.Invalid;
 }
 

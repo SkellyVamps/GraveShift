@@ -10,7 +10,7 @@
   id: BaseCorporateObjective
   components:
   - type: Objective
-    issuer: objective-issuer-syndicate
+    issuer: TheSyndicate
   - type: RoleRequirement
     roles:
     - TraitorRole
@@ -113,14 +113,15 @@
   - type: TargetObjective
     title: objective-condition-kill-maroon-title
   - type: PickRandomPerson
-    filters:
-    - !type:BodyMindFilter
+    conditions:
+    - !type:BodyWhitelistCondition
       whitelist:
         components:
         - CommandStaff
       # Can't have multiple objectives to kill the same person.
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
   - type: KillPersonCondition
@@ -141,18 +142,20 @@
   - type: TargetObjective
     title: objective-condition-other-traitor-alive-title
   - type: PickRandomPerson
-    filters:
-    - !type:HasRoleMindFilter
+    conditions:
+    - !type:RoleCondition
       whitelist:
         components:
         - TraitorRole
     # Can't have multiple objectives to help/save the same person
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - HelpProgressCondition
         - KeepAliveCondition
-    - !type:ConflictingTargetMindFilter
+    - !type:ConflictingTargetCondition
+      inverted: true
 
 - type: entity
   parent: [BaseCorporateSocialObjective, BaseHelpProgressObjective]
@@ -164,25 +167,28 @@
   - type: TargetObjective
     title: objective-condition-other-traitor-progress-title
   - type: PickRandomPerson
-    filters:
-    - !type:HasRoleMindFilter
+    conditions:
+    - !type:RoleCondition
       whitelist:
         components:
         - TraitorRole
     # Can't help anyone who is tasked with helping:
     # 1. thats boring
     # 2. no cyclic progress dependencies!!!
-    - !type:ObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveCondition
+      inverted: true
+      whitelist:
         components:
         - HelpProgressCondition
     # Can't have multiple objectives to help/save the same person
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - HelpProgressCondition
         - KeepAliveCondition
-    - !type:ConflictingTargetMindFilter
+    - !type:ConflictingTargetCondition
+      inverted: true
 
 # steal
 
@@ -382,13 +388,14 @@
   - type: TargetObjective
     title: objective-condition-pkill-person
   - type: PickRandomPerson
-    filters:
-    - !type:HasRoleMindFilter
+    conditions:
+    - !type:RoleCondition
       whitelist:
         components:
         - TraitorRole
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
   - type: KillPersonCondition
@@ -408,9 +415,10 @@
   - type: TargetObjective
     title: objective-condition-pkill-person
   - type: PickRandomPerson
-    filters:
-    - !type:TargetObjectiveMindFilter
-      blacklist:
+    conditions:
+    - !type:ObjectiveTargetCondition
+      inverted: true
+      whitelist:
         components:
         - KillPersonCondition
   - type: KillPersonCondition

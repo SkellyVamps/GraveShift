@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: GraveShiftDocumentPrinter
+  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  name: document printer
+  description: A tabletop printer loaded with every form the station has ever needed, and a few it hoped it never would. Feed it blank paper.
+  components:
+  - type: DocumentPrinter
+    paperStack: Paper
+    blankPaper: Paper
+    letterhead: graveshift-form-letterhead
+    footer: graveshift-form-footer
+  - type: Sprite
+    sprite: Structures/Machines/fax_machine.rsi
+    drawdepth: SmallObjects
+    layers:
+    - state: icon
+      color: "#E0B36A"
+    - state: idle
+      map: [ "light" ]
+    - state: printing
+      map: [ "printing" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        light:
+          True: { visible: true }
+          False: { visible: false }
+      enum.DocumentPrinterVisuals.State:
+        printing:
+          Printing: { visible: true }
+          Idle: { visible: false }
+          Empty: { visible: false }
+        light:
+          Printing: { color: "#FFFFFF" }
+          Idle: { color: "#FFFFFF" }
+          Empty: { color: "#FF5A5A" }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 25
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: ESForcedFacingUi
+  - type: ActivatableUI
+    key: enum.DocumentPrinterUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.DocumentPrinterUiKey.Key:
+        type: DocumentPrinterBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: Machine
+    board: GraveShiftDocumentPrinterMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - GraveShiftDocumentPrinter
+
+- type: entity
+  id: GraveShiftDocumentPrinterFilled
+  parent: GraveShiftDocumentPrinter
+  suffix: Filled
+  components:
+  - type: DocumentPrinter
+    paperCount: 60

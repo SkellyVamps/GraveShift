@@ -4,7 +4,7 @@
   id: SyntheticAntennaLeft
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Human]
+  groupWhitelist: [Human]
   coloring:
     default:
       type:
@@ -18,7 +18,7 @@
   id: SyntheticAntennaRight
   bodyPart: Head
   markingCategory: HeadSide
-  speciesRestriction: [Human]
+  groupWhitelist: [Human]
   coloring:
     default:
       type:

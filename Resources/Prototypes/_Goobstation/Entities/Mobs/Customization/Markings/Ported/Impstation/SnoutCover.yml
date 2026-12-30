@@ -4,7 +4,8 @@
   id: VulpSnoutTop
   bodyPart: Snout
   markingCategory: SnoutCover
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi
     state: snout-top
@@ -13,7 +14,8 @@
   id: VulpSnoutVulpineLines
   bodyPart: Snout
   markingCategory: SnoutCover
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/Mobs/Customization/Vulpkanin/snout_markings.rsi
     state: vulpine-lines

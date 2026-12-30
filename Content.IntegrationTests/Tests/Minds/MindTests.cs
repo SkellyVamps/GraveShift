@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Server.Database;
+using System.Linq;
+using Content.IntegrationTests.Fixtures;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Mind;
@@ -11,6 +15,7 @@ using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems; // GraveShift
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -26,12 +31,11 @@ using Robust.Server.Player;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using System.Linq;
 
 namespace Content.IntegrationTests.Tests.Minds;
 
 [TestFixture]
-public sealed partial class MindTests
+public sealed partial class MindTests : GameTest
 {
     private static readonly ProtoId<DamageTypePrototype> BluntDamageType = "Blunt";
 
@@ -39,12 +43,12 @@ public sealed partial class MindTests
     private const string Prototypes = @"
 - type: entity
   id: MindTestEntityDamageable
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: MindContainer
   - type: Damageable
     damageContainer: Biological
-  - type: Body
-    prototype: Human
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: MobState
   - type: MobThresholds
@@ -64,7 +68,7 @@ public sealed partial class MindTests
     [Test]
     public async Task TestCreateAndTransferMindToNewEntity()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -73,7 +77,7 @@ public sealed partial class MindTests
         {
             var mindSystem = entMan.EntitySysManager.GetEntitySystem<SharedMindSystem>();
 
-            var entity = entMan.SpawnEntity(null, new MapCoordinates());
+            var entity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
 
             var mind = mindSystem.CreateMind(null);
@@ -83,14 +87,12 @@ public sealed partial class MindTests
             mindSystem.TransferTo(mind, entity, mind: mind);
             Assert.That(mindSystem.GetMind(entity, mindComp), Is.EqualTo(mind.Owner));
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestReplaceMind()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -99,7 +101,7 @@ public sealed partial class MindTests
         {
             var mindSystem = entMan.EntitySysManager.GetEntitySystem<SharedMindSystem>();
 
-            var entity = entMan.SpawnEntity(null, new MapCoordinates());
+            var entity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
 
             var mindId = mindSystem.CreateMind(null).Owner;
@@ -115,14 +117,12 @@ public sealed partial class MindTests
                 Assert.That(mind.OwnedEntity, Is.Not.EqualTo(entity));
             });
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestEntityDeadWhenGibbed()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -137,7 +137,7 @@ public sealed partial class MindTests
 
         await server.WaitAssertion(() =>
         {
-            entity = entMan.SpawnEntity("MindTestEntityDamageable", new MapCoordinates());
+            entity = entMan.Spawn("MindTestEntityDamageable", new MapCoordinates());
             mindContainerComp = entMan.EnsureComponent<MindContainerComponent>(entity);
 
             mindId = mindSystem.CreateMind(null);
@@ -161,8 +161,9 @@ public sealed partial class MindTests
             // Goob start
 
             if (entMan.TryGetComponent(entity, out BodyComponent? body) &&
-                body.BodyType == BodyType.Complex &&
-                body.RootContainer?.ContainedEntity is EntityUid rootPart)
+                entMan.TryGetComponent(entity, out SurgicalBodyComponent? surgicalBody) && // GraveShift
+                surgicalBody.BodyType == BodyType.Complex &&
+                entMan.System<SharedBodySystem>().GetRootPartOrNull((entity, body)) is { } rootPart) // GraveShift
             {
                 foreach (var (woundable, _) in woundSystem.GetAllWoundableChildren(rootPart))
                 {
@@ -188,14 +189,12 @@ public sealed partial class MindTests
             var mind = entMan.GetComponent<MindComponent>(mindId);
             Assert.That(mindSystem.IsCharacterDeadPhysically(mind));
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestMindTransfersToOtherEntity()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -204,8 +203,8 @@ public sealed partial class MindTests
         {
             var mindSystem = entMan.EntitySysManager.GetEntitySystem<SharedMindSystem>();
 
-            var entity = entMan.SpawnEntity(null, new MapCoordinates());
-            var targetEntity = entMan.SpawnEntity(null, new MapCoordinates());
+            var entity = entMan.Spawn(null, new MapCoordinates());
+            var targetEntity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
             entMan.EnsureComponent<MindContainerComponent>(targetEntity);
 
@@ -222,18 +221,12 @@ public sealed partial class MindTests
                 Assert.That(mindSystem.GetMind(targetEntity), Is.EqualTo(mind));
             });
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestOwningPlayerCanBeChanged()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings
-        {
-            Connected = true,
-            DummyTicker = false
-        });
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -247,7 +240,7 @@ public sealed partial class MindTests
         MindComponent mind = default!;
         await server.WaitAssertion(() =>
         {
-            var entity = entMan.SpawnEntity(null, new MapCoordinates());
+            var entity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
             entMan.DirtyEntity(entity);
 
@@ -281,14 +274,12 @@ public sealed partial class MindTests
         });
 
         await pair.RunTicksSync(5);
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestAddRemoveHasRoles()
     {
-        await using var pair = await PoolManager.GetServerClient();
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -298,7 +289,7 @@ public sealed partial class MindTests
             var mindSystem = entMan.EntitySysManager.GetEntitySystem<SharedMindSystem>();
             var roleSystem = entMan.EntitySysManager.GetEntitySystem<SharedRoleSystem>();
 
-            var entity = entMan.SpawnEntity(null, new MapCoordinates());
+            var entity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
 
             var mindId = mindSystem.CreateMind(null).Owner;
@@ -351,15 +342,13 @@ public sealed partial class MindTests
                 Assert.That(roleSystem.MindHasRole<JobRoleComponent>(mindId), Is.False);
             });
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestPlayerCanGhost()
     {
         // Client is needed to spawn session
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -374,7 +363,7 @@ public sealed partial class MindTests
 
         await server.WaitAssertion(() =>
         {
-            entity = entMan.SpawnEntity(null, new MapCoordinates());
+            entity = entMan.Spawn(null, new MapCoordinates());
             var mindComp = entMan.EnsureComponent<MindContainerComponent>(entity);
 
             mindId = mindSystem.CreateMind(player.UserId, "Mindy McThinker");
@@ -403,7 +392,7 @@ public sealed partial class MindTests
         {
             Assert.That(mind.OwnedEntity, Is.Not.Null);
 
-            mob = entMan.SpawnEntity(null, new MapCoordinates());
+            mob = entMan.Spawn(null, new MapCoordinates());
 
             mindSystem.MakeSentient(mob);
             mobMindId = mindSystem.CreateMind(player.UserId, "Mindy McThinker the Second");
@@ -427,19 +416,12 @@ public sealed partial class MindTests
                 Assert.That(mId, Is.Not.EqualTo(mindId));
             });
         });
-
-        await pair.CleanReturnAsync();
     }
 
     [Test]
     public async Task TestGhostDoesNotInfiniteLoop()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings
-        {
-            DummyTicker = false,
-            Connected = true,
-            Dirty = true
-        });
+        var pair = Pair;
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IServerEntityManager>();
@@ -473,7 +455,7 @@ public sealed partial class MindTests
 
             Assert.That(mind.OwnedEntity, Is.Not.Null);
 
-            ghostRole = entMan.SpawnEntity("GhostRoleTestEntity", MapCoordinates.Nullspace);
+            ghostRole = entMan.Spawn("GhostRoleTestEntity", MapCoordinates.Nullspace);
         });
 
         await pair.RunTicksSync(20);
@@ -510,7 +492,5 @@ public sealed partial class MindTests
             Assert.That(player.AttachedEntity, Is.Not.Null);
             Assert.That(player.AttachedEntity!.Value, Is.EqualTo(ghost));
         });
-
-        await pair.CleanReturnAsync();
     }
 }

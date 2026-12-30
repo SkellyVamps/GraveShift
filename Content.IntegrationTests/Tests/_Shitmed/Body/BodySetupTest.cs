@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Administration.Systems;
@@ -29,6 +31,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.GameTicking;
 
 namespace Content.IntegrationTests.Tests._Shitmed.Body;
 
@@ -85,7 +88,7 @@ public sealed class BodySetupTest
             InnateToolComponent toolComponent = null;
             await server.WaitAssertion(() =>
             {
-                if (!proto.TryGetComponent(out toolComponent, compFactory))
+                if (!proto.TryComp(out toolComponent, compFactory))
                     skip = true;
             });
 
@@ -121,7 +124,7 @@ public sealed class BodySetupTest
 
         var protoMan = server.ResolveDependency<IPrototypeManager>();
         var damageableSystem = server.EntMan.System<DamageableSystem>();
-        var bodySys = server.EntMan.System<BodySystem>();
+        var bodySys = server.EntMan.System<ServerSurgicalBodySystem>();
 
         EntityUid target = default;
 
@@ -160,7 +163,7 @@ public sealed class BodySetupTest
         });
 
         var server = pair.Server;
-        var bodySys = server.EntMan.System<BodySystem>();
+        var bodySys = server.EntMan.System<ServerSurgicalBodySystem>();
 
         foreach (var speciesPrototype in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>())
         {
@@ -177,7 +180,7 @@ public sealed class BodySetupTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(dummy, Is.Not.EqualTo(EntityUid.Invalid));
-                var bodyComp = server.EntMan.GetComponent<BodyComponent>(dummy);
+                var bodyComp = server.EntMan.GetComponent<SurgicalBodyComponent>(dummy); // GraveShift
                 var legs = bodyComp.LegEntities;
                 var legsCount = bodySys.GetBodyPartCount(dummy, BodyPartType.Leg);
                 Assert.That(legsCount, Is.EqualTo(legs.Count));
@@ -257,7 +260,7 @@ public sealed class BodySetupTest
 
                     Assert.That(consciousnessSystem.TryGetNerveSystem(dummy, out var dummyNerveSys));
 
-                    Assert.That(entMan.HasComponent<OrganComponent>(dummyNerveSys), $"Failed species to pass the test: {speciesPrototype.ID}, organ {dummyNerveSys}");
+                    Assert.That(entMan.HasComponent<SurgicalOrganComponent>(dummyNerveSys), $"Failed species to pass the test: {speciesPrototype.ID}, organ {dummyNerveSys}");
                     Assert.That(entMan.HasComponent<ConsciousnessRequiredComponent>(dummyNerveSys), $"Failed species to pass the test: {speciesPrototype.ID}");
 
                     Assert.That(consciousnessSystem.CheckConscious(dummy, consciousness), $"Failed species to pass the test: {speciesPrototype.ID}");
@@ -281,7 +284,7 @@ public sealed class BodySetupTest
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IEntityManager>();
-        var bodySystem = entMan.System<BodySystem>();
+        var bodySystem = entMan.System<ServerSurgicalBodySystem>();
         var woundSystem = entMan.System<WoundSystem>();
         var consciousnessSystem = entMan.System<ConsciousnessSystem>();
         var rejuvenateSystem = entMan.System<RejuvenateSystem>();
@@ -339,7 +342,7 @@ public sealed class BodySetupTest
         var server = pair.Server;
 
         var entMan = server.ResolveDependency<IEntityManager>();
-        var bodySystem = entMan.System<BodySystem>();
+        var bodySystem = entMan.System<ServerSurgicalBodySystem>();
 
         await server.WaitAssertion(() =>
         {
@@ -387,7 +390,7 @@ public sealed class BodySetupTest
         var mobStateSystem = entMan.System<MobStateSystem>();
         var mobThresholdSystem = entMan.System<MobThresholdSystem>();
         var damageableSystem = entMan.System<DamageableSystem>();
-        var bodySystem = entMan.System<BodySystem>();
+        var bodySystem = entMan.System<ServerSurgicalBodySystem>();
 
         await server.WaitAssertion(() =>
         {
@@ -429,7 +432,8 @@ public sealed class BodySetupTest
                 var lethalDamage = deadThreshold.Value + FixedPoint2.New(10);
                 var damageSpecifier = new DamageSpecifier(protoMan.Index(_dieTestDamageType), lethalDamage);
                 if (entMan.TryGetComponent<BodyComponent>(entity, out var body)
-                    && body.BodyType == BodyType.Complex)
+                    && entMan.TryGetComponent<SurgicalBodyComponent>(entity, out var surgicalBody) // GraveShift
+                    && surgicalBody.BodyType == BodyType.Complex)
                 {
                     if (!bodySystem.TryGetRootPart(entity, out var rootPart, body))
                     {

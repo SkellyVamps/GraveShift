@@ -93,7 +93,7 @@ public sealed partial class PrizeSystem : EntitySystem
                 break;
 
             case AnnounceType.Popup:
-                _popupSystem.PopupPredicted(Loc.GetString(prize.WinMessage), uid, uid);
+                _popupSystem.PopupEntity(Loc.GetString(prize.WinMessage), uid);
                 break;
         }
     }

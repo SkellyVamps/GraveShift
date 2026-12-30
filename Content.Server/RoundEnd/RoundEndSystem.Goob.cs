@@ -34,9 +34,9 @@ public sealed partial class RoundEndSystem
         try
         {
             if (countdownTime is { } time)
-                RequestRoundEnd(time, requester, false);
+                RequestRoundEnd(time, requester, checkCooldown: false);
             else
-                RequestRoundEnd(requester, false);
+                RequestRoundEnd(requester, checkCooldown: false);
         }
         finally
         {

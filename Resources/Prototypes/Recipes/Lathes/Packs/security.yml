@@ -11,6 +11,7 @@
   - TargetHuman
   - TargetSyndicate
   - Zipties
+  - SecurityBola
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -96,6 +97,7 @@
   - EmptyDetonator
   #- ExplosivePayload # Goobstation
   - ShrapnelPayload # Goobstation
+  - GrenadeFrag
   - GrenadeBlast
   - GrenadeEMP
   - GrenadeFlash
@@ -125,8 +127,6 @@
   - MagazinePistolSubMachineGunUranium
   - MagazineRifleIncendiary
   - MagazineRifleUranium
-  - MagazineShotgunBeanbag
-  - MagazineShotgunIncendiary
   - SpeedLoaderMagnumIncendiary
   - SpeedLoaderMagnumUranium
 

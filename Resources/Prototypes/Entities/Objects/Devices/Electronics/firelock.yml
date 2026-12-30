@@ -16,7 +16,7 @@
       - DroneUsable # Goobstation
       - FirelockElectronics
     - type: StaticPrice
-      price: 61
+      price: 14 # GraveShift: official's price, was 61
     - type: PhysicalComposition
       materialComposition:
         Glass: 0

@@ -4,8 +4,14 @@ using Content.Shared.Inventory;
 namespace Content.Goobstation.Shared.InternalResources.Events;
 
 [ByRefEvent]
-public sealed class InternalResourcesAmountChangeAttemptEvent(EntityUid uid, InternalResourcesData data, float amount) : CancellableEntityEventArgs
+public sealed class InternalResourcesAmountChangeAttemptEvent(EntityUid uid, InternalResourcesData data, float amount) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid EntityUid { get; } = uid;
     public InternalResourcesData InternalResources { get; } = data;
     public float ChangeAmount { get; } = amount;

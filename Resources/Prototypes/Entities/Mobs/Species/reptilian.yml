@@ -3,29 +3,34 @@
 - type: entity
   save: false
   name: Urisst' Mzhand
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyReptilian, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobReptilian
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Reptilian
-    hideLayersOnEquip:
-    - Snout
-#    - HeadTop # WWDP - Because visible horns its cool
-    - HeadSide
-    undergarmentBottom: UndergarmentBottomBoxersReptilian
-  - type: Hunger
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Puller
     needsHands: false
-  - type: Thirst
   - type: Icon
     sprite: Mobs/Species/Reptilian/parts.rsi
     state: full
   - type: Body
-    prototype: Reptilian
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeatLizard
       amount: 5
@@ -61,9 +66,7 @@
     damage:
       types:
         Slash: 5
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage
     heatDamageThreshold: 400
     coldDamageThreshold: 285
@@ -117,18 +120,12 @@
     - ReptilianEmotes
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyReptilian, BaseSpeciesDummy ] # GraveShift
   id: MobReptilianDummy
   categories: [ HideSpawnMenu ]
   description: A dummy reptilian meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Reptilian
-    hideLayersOnEquip: # WWDP
-    - Snout
-#    - HeadTop # WWDP - Because visible horns its cool
-    - HeadSide
-    undergarmentBottom: UndergarmentBottomBoxersReptilian
   - type: Inventory
     speciesId: reptilian
     # WWDP-Edit-Start

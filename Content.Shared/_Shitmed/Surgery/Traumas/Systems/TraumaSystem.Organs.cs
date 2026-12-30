@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Pain;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -23,7 +23,7 @@ public partial class TraumaSystem
     private void InitOrgans()
     {
         SubscribeLocalEvent<WoundableComponent, OrganIntegrityChangedEventOnWoundable>(OnOrganIntegrityOnWoundableChanged);
-        SubscribeLocalEvent<OrganComponent, OrganIntegrityChangedEvent>(OnOrganIntegrityChanged);
+        SubscribeLocalEvent<SurgicalOrganComponent, OrganIntegrityChangedEvent>(OnOrganIntegrityChanged);
         SubscribeLocalEvent<WoundableComponent, OrganDamageSeverityChangedOnWoundable>(OnOrganSeverityChanged);
     }
 
@@ -63,7 +63,7 @@ public partial class TraumaSystem
         }
     }
 
-    private void OnOrganIntegrityChanged(Entity<OrganComponent> organ, ref OrganIntegrityChangedEvent args)
+    private void OnOrganIntegrityChanged(Entity<SurgicalOrganComponent> organ, ref OrganIntegrityChangedEvent args)
     {
         if (organ.Comp.Body == null)
             return;
@@ -84,7 +84,7 @@ public partial class TraumaSystem
             || args.NewSeverity < args.OldSeverity)
             return;
 
-        _popup.PopupClient(Loc.GetString($"popup-trauma-OrganDamage-{args.NewSeverity.ToString()}", ("part", bodyPart)),
+        _popup.PopupEntity(Loc.GetString($"popup-trauma-OrganDamage-{args.NewSeverity.ToString()}", ("part", bodyPart)),
             body.Value,
             body.Value,
             PopupType.SmallCaution);
@@ -95,9 +95,7 @@ public partial class TraumaSystem
         if (_consciousness.TryGetNerveSystem(body.Value, out var nerveSys)
             && !_mobState.IsDead(body.Value))
         {
-            var sex = Sex.Unsexed;
-            if (TryComp<HumanoidAppearanceComponent>(body, out var humanoid))
-                sex = humanoid.Sex;
+            var sex = _humanoid.GetSex(body.Value); // GraveShift
 
             if (nerveSys.Value.Comp.OrganDestructionReflexSounds.TryGetValue(sex, out var reflexSound))
                 _pain.PlayPainSoundWithCleanup(
@@ -155,7 +153,7 @@ public partial class TraumaSystem
         return false;
     }
 
-    public void RestoreOrganIntegrity(EntityUid uid, OrganComponent? organ = null)
+    public void RestoreOrganIntegrity(EntityUid uid, SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(uid, ref organ))
             return;
@@ -171,7 +169,7 @@ public partial class TraumaSystem
         FixedPoint2 severity,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (severity == 0
             || !Resolve(uid, ref organ))
@@ -189,7 +187,7 @@ public partial class TraumaSystem
         FixedPoint2 severity,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (severity == 0
             || !Resolve(uid, ref organ))
@@ -205,7 +203,7 @@ public partial class TraumaSystem
         FixedPoint2 change,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (change == 0
             || !Resolve(uid, ref organ))
@@ -223,7 +221,7 @@ public partial class TraumaSystem
     public bool TryRemoveOrganDamageModifier(EntityUid uid,
         EntityUid effectOwner,
         string identifier,
-        OrganComponent? organ = null)
+        SurgicalOrganComponent? organ = null)
     {
         if (!Resolve(uid, ref organ))
             return false;
@@ -242,7 +240,7 @@ public partial class TraumaSystem
 
     #region Private API
 
-    private void UpdateOrganIntegrity(EntityUid uid, OrganComponent organ)
+    private void UpdateOrganIntegrity(EntityUid uid, SurgicalOrganComponent organ)
     {
         var oldIntegrity = organ.OrganIntegrity;
 
@@ -252,17 +250,17 @@ public partial class TraumaSystem
 
         organ.OrganIntegrity = FixedPoint2.Clamp(organ.IntegrityCap - totalDamage, 0, organ.IntegrityCap);
 
-        _container.TryGetContainingContainer((uid, Transform(uid), MetaData(uid)), out var container);
+        var limb = _body.GetParentPartOrNull(uid); // GraveShift
 
         if (oldIntegrity != organ.OrganIntegrity)
         {
             var ev = new OrganIntegrityChangedEvent(oldIntegrity, organ.OrganIntegrity);
             RaiseLocalEvent(uid, ref ev);
 
-            if (container != null)
+            if (limb != null)
             {
                 var ev1 = new OrganIntegrityChangedEventOnWoundable((uid, organ), oldIntegrity, organ.OrganIntegrity);
-                RaiseLocalEvent(container.Owner, ref ev1);
+                RaiseLocalEvent(limb.Value, ref ev1);
             }
         }
 
@@ -284,10 +282,10 @@ public partial class TraumaSystem
         {
             var ev = new OrganDamageSeverityChanged(organ.OrganSeverity, nearestSeverity);
             RaiseLocalEvent(uid, ref ev);
-            if (container != null)
+            if (limb != null)
             {
                 var ev1 = new OrganDamageSeverityChangedOnWoundable((uid, organ), organ.OrganSeverity, nearestSeverity);
-                RaiseLocalEvent(container.Owner, ref ev1);
+                RaiseLocalEvent(limb.Value, ref ev1);
             }
         }
 

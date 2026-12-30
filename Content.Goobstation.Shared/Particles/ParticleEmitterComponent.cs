@@ -7,7 +7,7 @@ namespace Content.Goobstation.Shared.Particles;
 /// <summary>
 /// Spawns a particle effect on this entity when it initializes.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, ComponentProtoName("GoobParticleEmitter")] // GraveShift: official added its own ParticleEmitter component
 public sealed partial class ParticleEmitterComponent : Component
 {
     /// <summary>

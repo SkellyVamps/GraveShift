@@ -17,10 +17,9 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 5
     fillBaseName: GenericPatchSmall-
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 30
+    - SolutionMedicalPatchPrefilled
   - type: MedicalPatch
     singleUse: true
     transferAmount: 0.25
@@ -32,14 +31,10 @@
   suffix: Bicaridine
   components:
   - type: Label
-    currentLabel: Bicaridine 30u
-  - type: SolutionContainerManager
+    localizedLabel: graveshift-label-bicaridine-30u
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 30
-        reagents:
-          - ReagentId: Bicaridine
-            Quantity: 30
+    - SolutionMedicalPatchBicaridine
 
 - type: entity
   parent: MedicalPatchPrefilledBase
@@ -48,11 +43,7 @@
   suffix: Dermaline
   components:
   - type: Label
-    currentLabel: Dermaline 30u
-  - type: SolutionContainerManager
+    localizedLabel: graveshift-label-dermaline-30u
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 30
-        reagents:
-          - ReagentId: Dermaline
-            Quantity: 30
+    - SolutionMedicalPatchDermaline

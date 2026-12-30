@@ -1,0 +1,70 @@
+What a character of Shadowkin may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[Chest] 23 allowed, at most 8, limit 8
+  BodyShadekinNeck ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft
+  ChestTwistingRight HumanoidAbs ProstheticShoulderL ProstheticShoulderR TattooAnchor TattooCode1 TattooCode2
+  TattooCode3 TattooDragon TattooLoops TattooTribal1 TattooVinesHumanoid TorsoIncision WFMeridianMarkingFloofChest
+  WFMeridianMarkingLightBellyChest WFMeridianMarkingPantherChest
+[FacialHair] 58 would be worn, but none is offered
+[Hair] 731 would be worn, but none is offered
+[Head] 8 allowed, all fit at once, limit none
+  BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight HumanoidEyebags TattooEyeLeft TattooEyeLeftGlowy TattooEyeRight
+  TattooEyeRightGlowy
+[HeadTop] 47 allowed, at most 1, limit 1, required, given if none is chosen: EarsShadowkin
+  EarsBat EarsCatNormal EarsFaeFox EarsPerky EarsShadekinAqua EarsShadekinAquaIncolor EarsShadekinBull
+  EarsShadekinBullSmooth EarsShadekinFluffy EarsShadekinFluffyButterfly EarsShadekinFluffyCowling EarsShadekinFluffyCrow
+  EarsShadekinFluffyMotley EarsShadekinFluffyRingedAll EarsShadekinFluffyRingedLeft EarsShadekinFluffyRingedRight
+  EarsShadekinFluffySpidy EarsShadekinGauzedAll EarsShadekinGauzedLeft EarsShadekinGauzedRight EarsShadekinMotley
+  EarsShadekinPiercingAll EarsShadekinPiercingLeft EarsShadekinPiercingRight EarsShadekinRingedAll
+  EarsShadekinRingedLeft EarsShadekinRingedRight EarsShadekinSaggy EarsShadekinSaggyBrawly EarsShadekinSaggyGauzedAll
+  EarsShadekinSaggyGauzedLeft EarsShadekinSaggyGauzedRight EarsShadekinSaggyGradient EarsShadekinSaggyZebra
+  EarsShadekinShady EarsShadekinShort EarsShadekinShortButterfly EarsShadekinShortRingedAll EarsShadekinShortRingedLeft
+  EarsShadekinShortRingedRight EarsShadowkin EarsShadowkinStriped WFMeridianEarsCatBigColorableInner
+  WFMeridianEarsCatFoldColorableInner WFMeridianEarsCatLynxColorableInner WFMeridianEarsCatMiqoteColorableInner
+  WFMeridianEarsCatRoundColorableInner
+[LeftArm] 7 allowed, all fit at once, limit none
+  ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft TattooHeartL
+  WFMeridianMarkingFlooferSockLArm WFMeridianMarkingTigerStripeLArm
+[LeftFoot] 3 allowed, all fit at once, limit none
+  FootDollJointsTattooLeft FootHeavyTattoosLeft WFMeridianMarkingTigerStripeLFoot
+[LeftHand] 7 allowed, all fit at once, limit none
+  HandBraceletLeft HandDollJointsTattooLeft HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft
+  WFMeridianMarkingTigerStripeLHand
+[LeftLeg] 4 allowed, all fit at once, limit none
+  LegDollJointsTattooLeft LegHeavyTattoosLeft LegTwistingLeft WFMeridianMarkingSkunkLLeg
+[Overlay] 21 allowed, all fit at once, limit none
+  BodyShadekinArrow BodyShadekinBlackHole BodyShadekinBrace BodyShadekinBrawly BodyShadekinHeart BodyShadekinInk
+  BodyShadekinInk2 BodyShadekinInk3 BodyShadekinInk4 BodyShadekinInk5 BodyShadekinInk6 BodyShadekinInkAnim
+  BodyShadekinLines BodyShadekinShield BodyShadekinVacuum Neckfur PiercingLeftEar* PiercingRightEar*
+  TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingTigerStripeLLeg
+[RightArm] 9 allowed, all fit at once, limit none
+  ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight TattooCode4 TattooCode5 TattooHeartR
+  WFMeridianMarkingFlooferSockRArm WFMeridianMarkingTigerStripeRArm
+[RightFoot] 3 allowed, all fit at once, limit none
+  FootDollJointsTattooRight FootHeavyTattoosRight WFMeridianMarkingTigerStripeRFoot
+[RightHand] 7 allowed, all fit at once, limit none
+  HandBraceletRight HandDollJointsTattooRight HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight
+  WFMeridianMarkingTigerStripeRHand
+[RightLeg] 5 allowed, all fit at once, limit none
+  LegDollJointsTattooRight LegHeavyTattoosRight LegTwistingRight WFMeridianMarkingSkunkRLeg
+  WFMeridianMarkingTigerStripeRLeg
+[Tail] 21 allowed, at most 1, limit 1, required, given if none is chosen: TailShadowkin
+  FelinidTiger* Tail9sune* TailCatBig* TailCatBigWag* TailShadekinMedium* TailShadekinMediumTwoColored*
+  TailShadekinShorter* TailShadekinShorterBrush* TailShadowkin* TailShadowkinBig* TailShadowkinBigFluff*
+  TailShadowkinMedium* TailShadowkinShorter* TailSkunk* TailStripe* TailThreeCat* TailThreeCatWag* TailTwoCat*
+  TailTwoCatWag* WFMeridianTailShadekinFluffy* WFMeridianTailShadekinStriped*
+
+== Female: compared with Male

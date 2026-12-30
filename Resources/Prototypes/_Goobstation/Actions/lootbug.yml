@@ -5,10 +5,17 @@
   description: Consume various materials to insides of your body.
   components:
   - type: Action
-    icon: { sprite : Interface/Actions/devour.rsi, state: icon }
-    iconOn: { sprite : Interface/Actions/devour.rsi, state: icon-on }
     itemIconStyle: BigAction
     priority: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/devour.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: Interface/Actions/devour.rsi
+      state: icon-on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -21,4 +28,3 @@
       - Steel
       - Ore
       - Telecrystal
-

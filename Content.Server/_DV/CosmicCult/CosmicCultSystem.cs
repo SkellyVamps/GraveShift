@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
+using Content.Shared.Antag;
+using Content.Shared.GameTicking.Events;
 using Content.Server._DV.CosmicCult.EntitySystems;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server._EinsteinEngines.Radio; // Goobstation - Shitchap
 using Content.Server.Actions;
-using Content.Server.AlertLevel;
+using Content.Shared.AlertLevel;
 using Content.Server.Atmos.Components;
 using Content.Server.Audio;
 using Content.Server.Antag;
@@ -28,7 +31,8 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Polymorph;
 using Content.Shared.Speech.Components;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
+using Content.Goobstation.Common._GraveShift.StatusEffects; // GraveShift
+using Content.Shared.StatusEffectNew;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -38,10 +42,9 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Popups;
-using Content.Shared.Radio;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Radio.Components;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server._DV.CosmicCult;
 
@@ -76,9 +79,7 @@ public sealed partial class CosmicCultSystem
 
     private readonly ResPath _mapPath = new("Maps/_DV/Nonstations/cosmicvoid.yml");
     private static readonly EntProtoId CosmicEchoVfx = "CosmicEchoVfx";
-    private static readonly ProtoId<StatusEffectPrototype> EntropicDegen = "EntropicDegen";
     private static readonly ProtoId<RadioChannelPrototype> CosmicRadio = "CosmicRadio";
-    private static readonly ProtoId<StatusEffectPrototype> EntropicDegenNonCultist = "EntropicDegenNonCultist"; // Goobstation change. For non-cultist equipment debuff
 
     public override void Initialize()
     {
@@ -87,7 +88,8 @@ public sealed partial class CosmicCultSystem
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
 
         SubscribeLocalEvent<CosmicCultComponent, ComponentInit>(OnStartCultist);
-        SubscribeLocalEvent<CosmicCultLeadComponent, ComponentInit>(OnStartCultLead);
+        SubscribeLocalEvent<CosmicCultComponent, MapInitEvent>(OnCultistMapInit);
+        SubscribeLocalEvent<CosmicCultLeadComponent, MapInitEvent>(OnStartCultLead);
         SubscribeLocalEvent<CosmicCultLeadComponent, ComponentShutdown>(OnCultLeadShutdown);
         SubscribeLocalEvent<CosmicCultComponent, GetVisMaskEvent>(OnGetVisMask);
 
@@ -127,7 +129,7 @@ public sealed partial class CosmicCultSystem
             return;
 
         if (cult.Comp.CurrentTier > 1 && !_random.Prob(0.5f))
-            Spawn(CosmicEchoVfx, Transform(uid).Coordinates);
+            SpawnAttachedTo(CosmicEchoVfx, Transform(uid).Coordinates);
     }
 
     #region Housekeeping
@@ -152,7 +154,11 @@ public sealed partial class CosmicCultSystem
     {
         _eye.RefreshVisibilityMask(ent.Owner);
         _alerts.ShowAlert(ent.Owner, ent.Comp.EntropyAlert);
+    }
 
+    // GraveShift: actions may only be spawned once the entity is map-initialized, so this was split out of OnStartCultist.
+    private void OnCultistMapInit(Entity<CosmicCultComponent> ent, ref MapInitEvent args)
+    {
         if (!HasComp<HumanoidAppearanceComponent>(ent)) return; // Non-humanoids don't get abilities
         foreach (var actionId in ent.Comp.CosmicCultActions)
         {
@@ -164,7 +170,7 @@ public sealed partial class CosmicCultSystem
     /// <summary>
     /// Add the Monument summon action to the cult lead.
     /// </summary>
-    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref ComponentInit args)
+    private void OnStartCultLead(Entity<CosmicCultLeadComponent> uid, ref MapInitEvent args)
     {
         if (_cultRule.AssociatedGamerule(uid) is not { } cult)
             return;
@@ -226,20 +232,20 @@ public sealed partial class CosmicCultSystem
     #region Equipment Pickup
     private void OnGotCosmicItemEquipped(Entity<CosmicEquipmentComponent> ent, ref GotEquippedEvent args)
     {
-        if (!EntityIsCultist(args.Equipee))
-            _statusEffects.TryAddStatusEffect<CosmicEntropyNonCultistComponent>(args.Equipee, EntropicDegenNonCultist, TimeSpan.FromDays(1), true); // TimeSpan.MaxValue causes a crash here, so we use FromDays(1) instead.
+        if (!EntityIsCultist(args.EquipTarget))
+            _statusEffects.TryUpdateStatusEffectDuration(args.EquipTarget, TimedStatusEffects.EntropicDegenNonCultist, TimeSpan.FromDays(1)); // TimeSpan.MaxValue causes a crash here, so we use FromDays(1) instead.
     }
 
     private void OnGotCosmicItemUnequipped(Entity<CosmicEquipmentComponent> ent, ref GotUnequippedEvent args)
     {
-        if (!EntityIsCultist(args.Equipee))
-            _statusEffects.TryRemoveStatusEffect(args.Equipee, EntropicDegenNonCultist);
+        if (!EntityIsCultist(args.EquipTarget))
+            RemoveNonCultistDebuff(args.EquipTarget);
     }
     private void OnGotHeld(Entity<CosmicEquipmentComponent> ent, ref GotEquippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
         {
-            _statusEffects.TryAddStatusEffect<CosmicEntropyNonCultistComponent>(args.User, EntropicDegenNonCultist, TimeSpan.FromDays(1), true);
+            _statusEffects.TryUpdateStatusEffectDuration(args.User, TimedStatusEffects.EntropicDegenNonCultist, TimeSpan.FromDays(1));
             _popup.PopupEntity(Loc.GetString("cosmiccult-gear-pickup", ("ITEM", args.Equipped)), args.User, args.User, PopupType.MediumCaution);
         }
     }
@@ -247,41 +253,55 @@ public sealed partial class CosmicCultSystem
     private void OnGotUnheld(Entity<CosmicEquipmentComponent> ent, ref GotUnequippedHandEvent args)
     {
         if (!EntityIsCultist(args.User))
-            _statusEffects.TryRemoveStatusEffect(args.User, EntropicDegenNonCultist);
+            RemoveNonCultistDebuff(args.User);
+    }
+
+    // GraveShift - deleted at once rather than at the end of the tick: moving an item from a hand to a slot
+    // removes the debuff and applies it again in the same tick.
+    private void RemoveNonCultistDebuff(EntityUid uid)
+    {
+        if (!TerminatingOrDeleted(uid)
+            && _statusEffects.TryGetStatusEffect(uid, TimedStatusEffects.EntropicDegenNonCultist, out var effect))
+            Del(effect.Value);
     }
 
     private void OnGotSpeechOverrideEquipped(Entity<SpeechOverrideComponent> ent, ref GotEquippedEvent args)
     {
-        if (ent.Comp.OverrideIDs is not { } overrides || !TryComp<VocalComponent>(args.Equipee, out var vocalComp))
+        if (ent.Comp.OverrideIDs is not { } overrides || !TryComp<VocalComponent>(args.EquipTarget, out var vocalComp))
             return;
-        ent.Comp.StoredIDs = vocalComp.Sounds;
-        vocalComp.Sounds = overrides;
+        ent.Comp.StoredIDs = vocalComp.SoundsOverride; // GraveShift - the wearer's own sounds stay as they are
+        vocalComp.SoundsOverride = overrides; // GraveShift
         var ev = new SoundsChangedEvent();
-        RaiseLocalEvent(args.Equipee, ref ev);
+        RaiseLocalEvent(args.EquipTarget, ref ev);
     }
 
     private void OnGotSpeechOverrideUnequipped(Entity<SpeechOverrideComponent> ent, ref GotUnequippedEvent args)
     {
-        if (ent.Comp.StoredIDs is not { } stored || !TryComp<VocalComponent>(args.Equipee, out var vocalComp)) return;
+        // GraveShift start - usually nothing was stored
+        var stored = ent.Comp.StoredIDs;
         ent.Comp.StoredIDs = null;
-        vocalComp.Sounds = stored;
+        if (ent.Comp.OverrideIDs == null || !TryComp<VocalComponent>(args.EquipTarget, out var vocalComp))
+            return;
+
+        vocalComp.SoundsOverride = stored;
+        // GraveShift end
         var ev = new SoundsChangedEvent();
-        RaiseLocalEvent(args.Equipee, ref ev);
+        RaiseLocalEvent(args.EquipTarget, ref ev);
     }
     #endregion
 
     #region Movespeed
     private void OnStartInfluenceStride(Entity<InfluenceStrideComponent> uid, ref ComponentInit args) => // i wish movespeed was easier to work with
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     private void OnEndInfluenceStride(Entity<InfluenceStrideComponent> uid, ref ComponentRemove args) => // that movespeed applies more-or-less correctly
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     private void OnStartImposition(Entity<CosmicImposingComponent> uid, ref ComponentInit args) // these functions just make sure
     {
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     }
     private void OnEndImposition(Entity<CosmicImposingComponent> uid, ref ComponentRemove args) // as various cosmic cult effects get added and removed
     {
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     }
 
     private void OnRefreshMoveSpeed(EntityUid uid, InfluenceStrideComponent comp, RefreshMovementSpeedModifiersEvent args)
@@ -295,9 +315,9 @@ public sealed partial class CosmicCultSystem
 
     // Goob start
     private void OnStartCosmicEmpowered(Entity<CosmicEmpoweredSpeedComponent> uid, ref ComponentInit args) =>
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     private void OnEndCosmicEmpowered(Entity<CosmicEmpoweredSpeedComponent> uid, ref ComponentRemove args) =>
-        _movementSpeed.RefreshMovementSpeedModifiers(uid);
+        _movementSpeed.RefreshMovementSpeedModifiers(uid.Owner);
     private void OnCosmicEmpoweredMove(EntityUid uid, CosmicEmpoweredSpeedComponent comp, RefreshMovementSpeedModifiersEvent args) =>
         args.ModifySpeed(comp.SpeedBoost, comp.SpeedBoost);
     // Goob end

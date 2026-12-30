@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Components;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Shared.Silicon.Bots;
@@ -22,12 +23,12 @@ public sealed partial class PickNearbyFillableItemOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
 
-    private EntityWhitelistSystem _whitelistSystem = default!;
-    private SharedMaterialStorageSystem _sharedMaterialStorage = default!;
-    private EntityLookupSystem _lookup = default!;
-    private PathfindingSystem _pathfinding = default!;
-    private SharedHandsSystem _sharedHandsSystem = default!;
-    private TagSystem _tagSystem = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private SharedMaterialStorageSystem _sharedMaterialStorage = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
+    [Dependency] private SharedHandsSystem _sharedHandsSystem = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     [DataField] public string RangeKey = NPCBlackboard.FillbotPickupRange;
 
@@ -43,17 +44,6 @@ public sealed partial class PickNearbyFillableItemOperator : HTNOperator
     [DataField]
     public ProtoId<TagPrototype> TrashProto = "Trash";
 
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _whitelistSystem = sysManager.GetEntitySystem<EntityWhitelistSystem>();
-        _lookup = sysManager.GetEntitySystem<EntityLookupSystem>();
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _sharedMaterialStorage = sysManager.GetEntitySystem<SharedMaterialStorageSystem>();
-        _sharedHandsSystem = sysManager.GetEntitySystem<SharedHandsSystem>();
-        _tagSystem = sysManager.GetEntitySystem<TagSystem>();
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

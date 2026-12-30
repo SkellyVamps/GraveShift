@@ -27,7 +27,7 @@
   - type: TimedDespawn
     lifetime: 3.3
   - type: PointLight
-    radarColor: "#C92BCC"
+    color: "#C92BCC" # GraveShift - was radarColor, which a light ignores. Same colour as the radar blip
   - type: ExplodeOnTrigger
   - type: Explosive
     explosionType: Default

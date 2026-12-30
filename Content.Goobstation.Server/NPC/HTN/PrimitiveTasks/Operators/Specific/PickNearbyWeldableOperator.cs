@@ -21,10 +21,10 @@ public sealed partial class PickNearbyWeldableOperator : HTNOperator
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    private EntityLookupSystem _lookup = default!;
-    private WeldbotSystem _weldbot = default!;
-    private PathfindingSystem _pathfinding = default!;
-    private TagSystem _tagSystem = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private WeldbotSystem _weldbot = default!;
+    [Dependency] private PathfindingSystem _pathfinding = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     [DataField]
     public string RangeKey = NPCBlackboard.WeldbotWeldRange;
@@ -40,15 +40,6 @@ public sealed partial class PickNearbyWeldableOperator : HTNOperator
     /// </summary>
     [DataField(required: true)]
     public string TargetMoveKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _lookup = sysManager.GetEntitySystem<EntityLookupSystem>();
-        _weldbot = sysManager.GetEntitySystem<WeldbotSystem>();
-        _pathfinding = sysManager.GetEntitySystem<PathfindingSystem>();
-        _tagSystem = sysManager.GetEntitySystem<TagSystem>();
-    }
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

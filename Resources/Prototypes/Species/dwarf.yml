@@ -5,8 +5,7 @@
   name: species-name-dwarf
   roundStart: true
   prototype: MobDwarf
-  sprites: MobHumanSprites
-  markingLimits: MobHumanMarkingLimits
+  markingsGroup: Dwarf # GraveShift: the group that markings name
   dollPrototype: MobDwarfDummy
   skinColoration: HumanToned
   # begin Goobstation: port EE height/width sliders
@@ -18,3 +17,10 @@
   defaultWidth: 1
   maxWidth: 1.3
   # end Goobstation: port EE height/width sliders
+  defaultSoundsBySex:
+  - UnisexDwarf
+  - FemaleDwarf
+  - UnisexDwarf
+  voices:
+  - UnisexDwarf
+  - FemaleDwarf

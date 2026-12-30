@@ -1,4 +1,4 @@
-﻿using Content.Shared.DoAfter;
+using Content.Shared.DoAfter;
 using Content.Shared.Inventory;
 using Robust.Shared.Serialization;
 
@@ -18,8 +18,14 @@ public sealed partial class InjectorDoAfterEvent : SimpleDoAfterEvent;
 /// <param name="target">The target who the user is trying to inject.</param>
 /// <param name="overrideMessage">The resulting message that gets displayed per popup.</param>
 public abstract partial class BeforeInjectTargetEvent(EntityUid user, EntityUid usedInjector, EntityUid target, string? overrideMessage = null)
-    : CancellableEntityEventArgs, IInventoryRelayEvent
+    : EntityEventArgs, ICancellableEvent, IInventoryRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid EntityUsingInjector = user;
     public readonly EntityUid UsedInjector = usedInjector;
     public EntityUid TargetGettingInjected = target;

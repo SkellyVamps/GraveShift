@@ -141,4 +141,11 @@ public sealed class SprintToggleEvent(bool isSprinting) : EntityEventArgs
 public sealed class SprintStartEvent : EntityEventArgs;
 
 [ByRefEvent]
-public sealed class SprintAttemptEvent : CancellableEntityEventArgs;
+public sealed class SprintAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}

@@ -15,6 +15,7 @@ public sealed partial class DnaData : ReagentData
         return new DnaData
         {
             DNA = DNA,
+            Freshness = Freshness, // GraveShift - solutions are copied on every split and transfer; keep the spill time
         };
     }
     [DataField] // Goobstation

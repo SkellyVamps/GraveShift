@@ -79,7 +79,7 @@ public partial class RadiationSystem
             foreach (var source in _sources)
             {
                 // send ray towards destination entity
-                if (Irradiate(source, destUid, destTrs, destWorld, debug) is not {} ray)
+                if (Irradiate(source, destUid, destTrs, destWorld, debug) is not { } ray)
                     continue;
 
                 // add rads to total rad exposure
@@ -166,7 +166,7 @@ public partial class RadiationSystem
         // if source and destination on the same grid it's possible that
         // between them can be another grid (ie. shuttle in center of donut station)
         // however we can do simplification and ignore that case
-        if (GridcastSimplifiedSameGrid && destTrs.GridUid is {} gridUid && source.GridUid == gridUid)
+        if (GridcastSimplifiedSameGrid && destTrs.GridUid is { } gridUid && source.GridUid == gridUid)
         {
             if (!_gridQuery.TryGetComponent(gridUid, out var gridComponent))
                 return ray;
@@ -218,12 +218,12 @@ public partial class RadiationSystem
             yield return (new Vector2i((int)Math.Floor(sourceGridPos.X), (int)Math.Floor(sourceGridPos.Y)), 0f);
             yield break;
         }
-        
+
         var currentX = (int)Math.Floor(sourceGridPos.X);
         var currentY = (int)Math.Floor(sourceGridPos.Y);
         var destX = (int)Math.Floor(destGridPos.X);
         var destY = (int)Math.Floor(destGridPos.Y);
-        
+
         var stepX = 0;
         float tDeltaX = 0, tMaxX = float.MaxValue;
         if (delta.X != 0)
@@ -233,7 +233,7 @@ public partial class RadiationSystem
             tMaxX = (xEdge - sourceGridPos.X) / delta.X;
             tDeltaX = stepX / delta.X;
         }
-        
+
         var stepY = 0;
         float tDeltaY = 0, tMaxY = float.MaxValue;
         if (delta.Y != 0)
@@ -243,16 +243,16 @@ public partial class RadiationSystem
             tMaxY = (yEdge - sourceGridPos.Y) / delta.Y;
             tDeltaY = stepY / delta.Y;
         }
-        
+
         var entry = sourceGridPos;
         var maxIterations = Math.Abs(destX - currentX) + Math.Abs(destY - currentY) + 2;
         var iterations = 0;
-        
+
         while (true)
         {
             if (++iterations > maxIterations)
                 yield break;
-            
+
             var tExit = Math.Min(tMaxX, tMaxY);
             var exitIsX = tMaxX < tMaxY;
             if (tExit > 1f)
@@ -260,10 +260,10 @@ public partial class RadiationSystem
             var exit = sourceGridPos + delta * tExit;
             var cell = new Vector2i(currentX, currentY);
             yield return (cell, (exit - entry).Length());
-            
+
             if (tExit >= 1f - 1e-6f)
                 break;
-                
+
             if (exitIsX)
             {
                 currentX += stepX;

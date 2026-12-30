@@ -9,9 +9,12 @@
   - type: AbductorConsole
   - type: Sprite
     sprite: _Shitmed/Structures/Machines/abductor_console.rsi
-    layers:
-    - map: ["console"]
-      state: console
+  - type: ComputerVisuals # GraveShift: single-state console, drawn on the inherited frame layer
+    stateFrame: console
+    stateKeyboard: null
+    stateScreen: null
+    stateKeys: null
+    statePanel: null
   - type: ActivatableUI
     key: enum.AbductorConsoleUIKey.Key
   - type: UserInterface
@@ -45,9 +48,12 @@
   components:
   - type: Sprite
     sprite: _Shitmed/Structures/Machines/abductor_camera_console.rsi
-    layers:
-    - map: ["console"]
-      state: console
+  - type: ComputerVisuals # GraveShift: single-state console, drawn on the inherited frame layer
+    stateFrame: console
+    stateKeyboard: null
+    stateScreen: null
+    stateKeys: null
+    statePanel: null
   - type: AbductorHumanObservationConsole
   - type: ActivatableUI
     key: enum.AbductorCameraConsoleUIKey.Key

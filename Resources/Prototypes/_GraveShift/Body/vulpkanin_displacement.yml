@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Maps for the markings of Vulpkanin.
+
+# Official's, it moves hair that was drawn for human heads.
+- type: displacementData
+  id: VulpkaninHair
+  displacement:
+    sizeMaps:
+      32:
+        sprite: Mobs/Species/Vulpkanin/displacement.rsi
+        state: hair
+
+# Many of our markings were drawn for a wider body: this map makes the pixels transparent that lay on the old body and lie beside
+# the new one, and moves nothing. A marking with "canBeDisplaced: false" is left alone: official's own, which were drawn for this
+# body, and things that stick out, such as socks and prosthetics. Tails, ears, beards and underwear are never cut.
+- type: displacementData
+  id: VulpkaninFit
+  displacement:
+    sizeMaps:
+      32:
+        sprite: _GraveShift/Mobs/Species/Vulpkanin/fit.rsi
+        state: fit
+
+# These move the claw tips, which were drawn for wider feet, onto the feet.
+- type: displacementData
+  id: VulpkaninClawTipsLFoot
+  displacement:
+    sizeMaps:
+      32:
+        sprite: _GraveShift/Mobs/Species/Vulpkanin/claw_tips.rsi
+        state: l_foot
+
+- type: displacementData
+  id: VulpkaninClawTipsRFoot
+  displacement:
+    sizeMaps:
+      32:
+        sprite: _GraveShift/Mobs/Species/Vulpkanin/claw_tips.rsi
+        state: r_foot

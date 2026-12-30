@@ -73,7 +73,7 @@ public sealed partial class GoobTriggerSystem : EntitySystem
             return;
 
         var xform = Transform(target.Value);
-        var spawns = _entityTable.GetSpawns(ent.Comp.Table, _random.GetRandom()).ToList();
+        var spawns = _entityTable.GetSpawns(ent.Comp.Table, _random).ToList(); // GraveShift - official now takes IRobustRandom
 
         if (ent.Comp.UseMapCoords)
         {
@@ -82,7 +82,7 @@ public sealed partial class GoobTriggerSystem : EntitySystem
             {
                 foreach (var spawn in spawns)
                 {
-                    EntityManager.PredictedSpawn(spawn, mapCoords);
+                    PredictedSpawn(spawn, mapCoords);
                 }
             }
             else if (_net.IsServer)

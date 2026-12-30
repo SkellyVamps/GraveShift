@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
-using Content.Server.GameTicking;
-using Content.Server.GameTicking.Rules;
-using Content.Server.GameTicking.Rules.Components;
+using System.Linq;
+using Content.Goobstation.Common._GraveShift.Codewords;
 using Content.Server.Traitor.Components;
+using Content.Shared.Codewords;
+using Content.Shared.Paper;
+using Robust.Shared.Configuration;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using System.Linq;
-using Content.Server.Codewords;
-using Content.Shared.Paper;
 
 namespace Content.Server.Traitor.Systems;
 
-public sealed class TraitorCodePaperSystem : EntitySystem
+public sealed partial class TraitorCodePaperSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly CodewordSystem _codewordSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private CodewordSystem _codewordSystem = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -49,7 +49,17 @@ public sealed class TraitorCodePaperSystem : EntitySystem
         traitorCode = null;
 
         var codesMessage = new FormattedMessage();
-        var codeList = _codewordSystem.GetCodewords(component.CodewordFaction).ToList();
+        // GraveShift - maps like Central Command load before the round has codewords, so there are none to ask for.
+        // A paper on them that was meant to list the real ones says that they follow by fax, see CodewordFaxSystem.
+        if (!component.FakeCodewords && !_codewordSystem.CodewordsAvailable() && _cfg.GetCVar(CodewordFaxCVars.Enabled))
+        {
+            traitorCode = Loc.GetString("codeword-registry-by-fax");
+            return true;
+        }
+
+        var codeList = _codewordSystem.CodewordsAvailable()
+            ? _codewordSystem.GetCodewords(component.CodewordFaction).ToList()
+            : new List<string>();
 
         if (codeList.Count == 0)
         {

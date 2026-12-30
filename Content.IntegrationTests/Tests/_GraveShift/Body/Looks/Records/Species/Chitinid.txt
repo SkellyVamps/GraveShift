@@ -1,0 +1,421 @@
+The looks of Chitinid. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _DV/Mobs/Species/Chitinid/parts.rsi groin_m, #7F55AAFF
+Chest: _DV/Mobs/Species/Chitinid/parts.rsi chest_m, #7F55AAFF
+Head: _DV/Mobs/Species/Chitinid/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: _DV/Mobs/Species/Chitinid/parts.rsi eyes, #1EC864FF
+RArm: _DV/Mobs/Species/Chitinid/parts.rsi r_arm, #7F55AAFF
+LArm: _DV/Mobs/Species/Chitinid/parts.rsi l_arm, #7F55AAFF
+RLeg: _DV/Mobs/Species/Chitinid/parts.rsi r_leg, #7F55AAFF
+LLeg: _DV/Mobs/Species/Chitinid/parts.rsi l_leg, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LHand: _DV/Mobs/Species/Chitinid/parts.rsi l_hand, #7F55AAFF
+RHand: _DV/Mobs/Species/Chitinid/parts.rsi r_hand, #7F55AAFF
+LFoot: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
+RFoot: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #7F55AAFF
+Handcuffs: empty
+gloves: empty
+shoes: empty
+ears: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+id: empty
+back: empty
+TailOversuit: empty
+neck: empty
+Tail: empty
+ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
+FacialHair: empty
+Hair: empty
+HeadSide: empty
+HeadTop: empty
+ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
+mask: empty
+head: empty
+pocket1: empty
+pocket2: empty
+clownedon: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _DV/Mobs/Species/Chitinid/parts.rsi groin_f, #7F55AAFF
+~ Chest: _DV/Mobs/Species/Chitinid/parts.rsi chest_f, #7F55AAFF
+~ Head: _DV/Mobs/Species/Chitinid/parts.rsi head_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking BeeWingsBubber - kind Tail, over Tail (compared with: Male, bare)
+- ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
++ BeeWingsBubber-m_wings_bee_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bee_behind, #AA1111FF [over Tail]
+
+== marking BlinkingEyeBoth - kind Head, over Eyes (compared with: Male, bare)
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
+
+== marking ChitinidChestCharred - kind Chest, over Chest (compared with: Male, bare)
++ ChitinidChestCharred-charred_chest: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_chest, #AA1111FF [over Chest]
+
+== marking ChitinidLArmCharred - kind LeftArm, over LArm (compared with: Male, bare)
++ ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF [over LArm]
+
+== marking ChitinidLLegCharred - kind LeftLeg, over LLeg (compared with: Male, bare)
++ ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF [over LLeg]
+
+== marking ChitinidRArmCharred - kind RightArm, over RArm (compared with: Male, bare)
++ ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF [over RArm]
+
+== marking ChitinidRLegCharred - kind RightLeg, over RLeg (compared with: Male, bare)
++ ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF [over RLeg]
+
+== marking EarsAntennaFuzzball - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF [over HeadTop]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_secondary, #AA1111FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_tertiary, #11AA11FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary]
+
+== marking GauzeHead - kind Overlay, over Head (compared with: Male, bare)
++ GauzeHead-gauze_head: Mobs/Customization/gauze.rsi gauze_head, #AA1111FF [over Head]
+
+== marking GauzeMothLowerLegLeft - kind Overlay, over LFoot (compared with: Male, bare)
++ GauzeMothLowerLegLeft-gauze_moth_lowerleg_l: Mobs/Customization/gauze.rsi gauze_moth_lowerleg_l, #AA1111FF [over LFoot]
+
+== marking GauzeMothLowerLegRight - kind Overlay, over RFoot (compared with: Male, bare)
++ GauzeMothLowerLegRight-gauze_moth_lowerleg_r: Mobs/Customization/gauze.rsi gauze_moth_lowerleg_r, #AA1111FF [over RFoot]
+
+== marking SnoutBug - kind Snout, over Snout, several pictures (compared with: Male, bare)
++ SnoutBug-snout_bug_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_primary, #AA1111FF [over Snout]
++ SnoutBug-snout_bug_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_secondary, #11AA11FF [over SnoutBug-snout_bug_primary]
+
+== marking WFMeridianFluffInsectFemaleTertiary - kind HeadSide, over HeadSide (compared with: Male, bare)
++ WFMeridianFluffInsectFemaleTertiary-insect_female_tertiary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi insect_female_tertiary, #AA1111FF [over HeadSide]
+
+== marking WFMeridianMarkingChitinLHand - kind LeftHand, over LHand (compared with: Male, bare)
++ WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF [over LHand]
+
+== marking WFMeridianMarkingChitinRHand - kind RightHand, over RHand (compared with: Male, bare)
++ WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF [over RHand]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ ChitinidChestCharred-charred_chest: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_chest, #AA1111FF [over Chest]
++ GauzeHead-gauze_head: Mobs/Customization/gauze.rsi gauze_head, #AA1111FF [over Head]
++ SnoutBug-snout_bug_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_primary, #AA1111FF [over Snout]
++ SnoutBug-snout_bug_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_secondary, #11AA11FF [over SnoutBug-snout_bug_primary]
++ BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF [over Eyes]
++ ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF [over RArm]
++ ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF [over LArm]
++ ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF [over RLeg]
++ ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF [over LLeg]
++ WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF [over LHand]
++ WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF [over RHand]
+- ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
++ BeeWingsBubber-m_wings_bee_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bee_behind, #AA1111FF [over Tail]
++ WFMeridianFluffInsectFemaleTertiary-insect_female_tertiary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi insect_female_tertiary, #AA1111FF [over HeadSide]
+- ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF [over HeadTop]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_secondary, #AA1111FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary]
++ EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_tertiary, #11AA11FF [over EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- GauzeHead-gauze_head: Mobs/Customization/gauze.rsi gauze_head, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_tertiary, #11AA11FF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_tertiary, #11AA11FF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
+
+== severed with the groin: GroinChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi groin_f, #7F55AAFF
+ChitinidWingsDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_wings.rsi default, #7F55AAFF
+
+== severed with the groin: RightLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+- ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
+
+== severed with the head: HeadChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi head_f, #7F55AAFF
+ChitinidAntennasDefault-default: _DV/Mobs/Customization/Chitinid/chitinid_antennas.rsi default, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF
+~ LLeg: empty
+- ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF
+~ LFoot: empty
+~ RFoot: empty
+- BeeWingsBubber-m_wings_bee_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bee_behind, #AA1111FF
+
+== severed with the groin: GroinChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi groin_m, #7F55AAFF
+BeeWingsBubber-m_wings_bee_behind: _Goobstation/Mobs/Customization/Ported/LoneStar/_Bubber/Mobs/Customization/wings.rsi m_wings_bee_behind, #AA1111FF
+
+== severed with the groin: RightLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_leg, #7F55AAFF
+ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF
+
+== severed with the groin: RightFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_leg, #7F55AAFF
+ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF
+
+== severed with the groin: LeftFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- SnoutBug-snout_bug_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_primary, #AA1111FF
+- SnoutBug-snout_bug_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_secondary, #11AA11FF
+~ Eyes: empty
+- BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
+- WFMeridianFluffInsectFemaleTertiary-insect_female_tertiary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi insect_female_tertiary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_secondary, #AA1111FF
+- EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_ADJ_tertiary, #11AA11FF
+
+== severed with the head: HeadChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi head_m, #7F55AAFF
+BlinkingEyeBoth-blinking_eye_both: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/Eyes/blinking.rsi blinking_eye_both, #AA1111FF
+EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_secondary: colours not compared
+EarsAntennaFuzzball-m_ears_antenna_fuzzball_ADJ_tertiary: colours not compared
+EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_secondary, #AA1111FF
+EarsAntennaFuzzball-m_ears_antenna_fuzzball_FRONT_tertiary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_antenna_fuzzball_FRONT_tertiary, #11AA11FF
+SnoutBug-snout_bug_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_primary, #AA1111FF
+SnoutBug-snout_bug_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_bug_secondary, #11AA11FF
+WFMeridianFluffInsectFemaleTertiary-insect_female_tertiary: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/fluff.rsi insect_female_tertiary, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF
+~ LHand: empty
+- WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
+
+== severed with the left arm: LeftArmChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_arm, #7F55AAFF
+ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF
+
+== severed with the left arm: LeftHandChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_hand, #7F55AAFF
+WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+
+== severed with the left foot: LeftFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
+
+== severed with the left hand: LeftHandChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_hand, #7F55AAFF
+WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF
+~ LFoot: empty
+
+== severed with the left leg: LeftLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_leg, #7F55AAFF
+ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF
+
+== severed with the left leg: LeftFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi l_foot, #7F55AAFF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF
+~ RHand: empty
+- WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
+
+== severed with the right arm: RightArmChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_arm, #7F55AAFF
+ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF
+
+== severed with the right arm: RightHandChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_hand, #7F55AAFF
+WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #7F55AAFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
+
+== severed with the right hand: RightHandChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_hand, #7F55AAFF
+WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF
+~ RFoot: empty
+
+== severed with the right leg: RightLegChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_leg, #7F55AAFF
+ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF
+
+== severed with the right leg: RightFootChitinid
+limb: _DV/Mobs/Species/Chitinid/parts.rsi r_foot, #7F55AAFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ChitinidLArmCharred-charred_l_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_arm, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- WFMeridianMarkingChitinLHand-chitin_l_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_l_hand, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- ChitinidLLegCharred-charred_l_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_l_leg, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ChitinidRArmCharred-charred_r_arm: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_arm, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- WFMeridianMarkingChitinRHand-chitin_r_hand: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_arms.rsi chitin_r_hand, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- ChitinidRLegCharred-charred_r_leg: _DV/Mobs/Customization/Chitinid/chitinid_parts.rsi charred_r_leg, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

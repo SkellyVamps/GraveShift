@@ -29,3 +29,13 @@ delivery-fragile-broken-examine = This is a [color=red]fragile {$type}[/color]. 
 
 delivery-bomb-examine = This is a [color=purple]bomb {$type}[/color]. Oh no.
 delivery-bomb-primed-examine = This is a [color=purple]bomb {$type}[/color]. Reading this is a bad use of your time.
+
+delivery-unlocked-self = You unlock the {$delivery} with your fingerprint.
+
+delivery-opened-self = You open the {$delivery}.
+
+delivery-unlocked-others = {CAPITALIZE($recipient)} unlocked the {$delivery} with {POSS-ADJ($possadj)} fingerprint.
+
+delivery-opened-others = {CAPITALIZE($recipient)} opened the {$delivery}.
+
+delivery-priority-delivered-examine = This is a [color=orange]priority {$type}[/color]. It got delivered on time.

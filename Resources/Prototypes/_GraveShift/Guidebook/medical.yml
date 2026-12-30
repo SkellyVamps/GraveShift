@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: HardsuitInjector
+  name: guide-entry-hardsuit-injector
+  text: "/ServerInfo/_GraveShift/Guidebook/Medical/HardsuitInjector.xml"

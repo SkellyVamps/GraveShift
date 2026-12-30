@@ -4,6 +4,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 using Content.Shared.Timing;
 using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Timing.Systems;
 
 namespace Content.Goobstation.Server.Religion.OnPray.TimedToggleOnPray;
 

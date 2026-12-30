@@ -278,7 +278,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   [bold]Any total brig time that adds up to above 10 minutes will be shortened to meet this limit.[/bold]
 
-  [bold]Perma may be given to exceptionally problematic crewmembers within reason, even if the maximum crime does not allow for perma.[/bold]
+  [bold]Perma may be given to exceptionally problematic crewmembers within reason, even if the maximum crime does not allow for perma. It may also be given when the charges add up to more than 20 minutes before the sentence is cut to 10.[/bold]
 
   ## I Degree
   - For minor crimes, fix the issue then warn the person to not attempt the crime again, if they still proceed to do it at a later date, a brig time may be better.

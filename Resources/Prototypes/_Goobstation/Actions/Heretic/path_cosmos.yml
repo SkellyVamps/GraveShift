@@ -10,9 +10,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/Magic/forcewall.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: cosmic_rune
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticCosmicRune
   - type: HereticAction
@@ -30,9 +32,11 @@
   - type: Action
     useDelay: 1
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: star_touch
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticStarTouch
   - type: HereticAction
@@ -50,9 +54,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/_Goobstation/Heretic/cosmic_energy.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: star_blast
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 0
     checkCanAccess: false
@@ -76,9 +82,11 @@
     itemIconStyle: NoItem
     sound:
       path: /Audio/_Goobstation/Heretic/cosmic_expansion.ogg
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: cosmic_domain
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EventHereticCosmicExpansion
   - type: HereticAction
@@ -96,9 +104,11 @@
     checkCanInteract: false
     useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: gazer_beam_charge
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:StarGazeEvent
   - type: HereticAction
@@ -115,9 +125,11 @@
     checkCanInteract: false
     useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: stargazer
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ResetStarGazerConsciousnessEvent
   - type: ConfirmableAction
@@ -133,8 +145,10 @@
     checkCanInteract: false
     useDelay: 5
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Heretic/abilities_heretic.rsi
       state: stargazer
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:StarGazerSeekMasterEvent

@@ -10,7 +10,7 @@ namespace Content.Goobstation.Server.PlayerListener;
 public sealed partial class RageQuitNotifySystem
 {
     [Dependency] private DiscordWebhook _discord = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     private WebhookData? _webhook;
 
     private void InitializeDiscord()

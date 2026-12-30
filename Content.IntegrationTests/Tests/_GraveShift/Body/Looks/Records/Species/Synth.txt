@@ -1,0 +1,463 @@
+The looks of Synth. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _Afterlight/Species/Synth/parts.rsi groin, #7F55AAFF
+Chest: _Afterlight/Species/Synth/parts.rsi chest, #7F55AAFF
+Head: _Afterlight/Species/Synth/parts.rsi head, #7F55AAFF
+SynthJawComposite-jaw_composite: _Afterlight/Mobs/Customization/Synth/head.rsi jaw_composite, #7F55AAFF
+SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
+Snout: empty
+SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #7F55AAFF
+SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #7F55AAFF
+Eyes: _Afterlight/Species/Synth/parts.rsi eyes, #1EC864FF
+RArm: _Afterlight/Species/Synth/parts.rsi r_arm, #7F55AAFF
+LArm: _Afterlight/Species/Synth/parts.rsi l_arm, #7F55AAFF
+RLeg: _Afterlight/Species/Synth/parts.rsi r_leg, #7F55AAFF
+LLeg: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+RFoot: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
+LHand: _Afterlight/Species/Synth/parts.rsi l_hand, #7F55AAFF
+RHand: _Afterlight/Species/Synth/parts.rsi r_hand, #7F55AAFF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
+SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #7F55AAFF
+Tail: empty
+SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+Special: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+no difference
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0-displacement: _Afterlight/Species/Synth/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Afterlight/Species/Synth/displacement.rsi gloves, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Afterlight/Species/Synth/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Afterlight/Species/Synth/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0-displacement: _Afterlight/Species/Synth/displacement.rsi jumpsuit, bends jumpsuit-0 [over jumpsuit]
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING, shader DisplacedDraw [over jumpsuit-0-displacement]
++ gloves-0-displacement: _Afterlight/Species/Synth/displacement.rsi gloves, bends gloves-0 [over gloves]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND, shader DisplacedDraw [over gloves-0-displacement]
++ shoes-0-displacement: _Afterlight/Species/Synth/displacement.rsi shoes, bends shoes-0 [over shoes]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF, shader DisplacedDraw [over shoes-0-displacement]
++ shoes-1-displacement: _Afterlight/Species/Synth/displacement.rsi shoes, bends shoes-1 [over shoes-0]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET, shader DisplacedDraw [over shoes-1-displacement]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking SingleAntenna - kind Head, over HeadTop, several pictures (compared with: Male, bare)
+- SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+- SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+- SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
++ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over SynthAntenna-antenna_synth]
++ SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF [over SingleAntenna-singleantennaprimary]
+
+== marking SynthAntenna - kind HeadTop, over HeadTop (compared with: Male, bare)
+~ SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
+
+== marking SynthChestComposite - kind Chest, over Chest, several pictures (compared with: Male, bare)
++ SynthChestComposite-composite: _Afterlight/Mobs/Customization/Synth/chest.rsi composite, #AA1111FF [over Chest]
++ SynthChestComposite-composite_frame: _Afterlight/Mobs/Customization/Synth/chest.rsi composite_frame, #11AA11FF [over SynthChestComposite-composite]
+
+== marking SynthCompositeHood - kind HeadSide, over HeadSide (compared with: Male, bare)
++ SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF [over HeadSide]
+
+== marking SynthHeadCore - kind Head, over Head (compared with: Male, bare)
+- SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+- SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+- SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
++ SynthHeadCore-core: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/head.rsi core, #AA1111FF [over SynthJawComposite-jaw_composite]
+
+== marking SynthLArmCore - kind Arms, over LArm (compared with: Male, bare)
++ SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF [over LArm]
+
+== marking SynthLFootToes - kind Legs, over LFoot (compared with: Male, bare)
++ SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF [over LFoot]
+
+== marking SynthLLegCore - kind Legs, over LLeg (compared with: Male, bare)
++ SynthLLegCore-leg_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi leg_core_l, #AA1111FF [over LLeg]
+
+== marking SynthRArmCore - kind Arms, over RArm (compared with: Male, bare)
++ SynthRArmCore-arm_core_r: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_r, #AA1111FF [over RArm]
+
+== marking SynthRFootToes - kind Legs, over RFoot (compared with: Male, bare)
++ SynthRFootToes-toes_r: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_r, #AA1111FF [over RFoot]
+
+== marking SynthRLegCore - kind Legs, over RLeg (compared with: Male, bare)
++ SynthRLegCore-leg_core_r: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi leg_core_r, #AA1111FF [over RLeg]
+
+== marking SynthSnout - kind Snout, over Snout, several pictures (compared with: Male, bare)
+~ SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #AA1111FF
+~ SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #11AA11FF
+
+== marking SynthTailComposite - kind Tail, linked colours, over Tail, over TailBehind, several pictures (compared with: Male, bare)
++ SynthTailComposite-factory_composite_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_BEHIND, #AA1111FF [over TailBehind]
+- SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+- SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
++ SynthTailComposite-factory_composite_FRONT: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_FRONT, #AA1111FF [over Tail]
+
+== marking SynthTailSynthliz - kind Tail, over Tail, wags (compared with: Male, bare)
+- SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+- SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
++ SynthTailSynthliz-tail_synthliz: _Goobstation/Mobs/Customization/Synth/synthliz_tails.rsi tail_synthliz, #AA1111FF [over Tail]
+
+== marking TailCable - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures (compared with: Male, bare)
++ TailCable-m_tail_cable_BEHIND_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_cable_BEHIND_primary, #AA1111FF [over TailBehind]
++ TailCable-m_tail_cable_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_cable_FRONT_primary, #AA1111FF [over TailOversuit]
+- SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+- SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
+
+== wagging SynthTailSynthliz (compared with: marking SynthTailSynthliz - kind Tail, over Tail, wags)
+- SynthTailSynthliz-tail_synthliz: _Goobstation/Mobs/Customization/Synth/synthliz_tails.rsi tail_synthliz, #AA1111FF
++ SynthTailSynthlizWag-tail_synthliz_wagging: _Goobstation/Mobs/Customization/Synth/synthliz_tails.rsi tail_synthliz_wagging, #AA1111FF [over Tail]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ SynthTailComposite-factory_composite_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_BEHIND, #AA1111FF [over TailBehind]
++ SynthChestComposite-composite: _Afterlight/Mobs/Customization/Synth/chest.rsi composite, #AA1111FF [over Chest]
++ SynthChestComposite-composite_frame: _Afterlight/Mobs/Customization/Synth/chest.rsi composite_frame, #11AA11FF [over SynthChestComposite-composite]
+- SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+- SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+- SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
+~ SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #AA1111FF
+~ SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #11AA11FF
++ SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF [over LArm]
++ SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF [over LFoot]
++ SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF [over HeadSide]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+~ SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
++ SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF [over SynthAntenna-antenna_synth]
++ SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF [over SingleAntenna-singleantennaprimary]
+- SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+- SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
++ SynthTailComposite-factory_composite_FRONT: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_FRONT, #AA1111FF [over Tail]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+no difference
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0-displacement: _Afterlight/Species/Synth/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0-displacement: _Afterlight/Species/Synth/displacement.rsi head, bends head-0 [over head]
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET, shader DisplacedDraw [over head-0-displacement]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0-displacement: _Afterlight/Species/Synth/displacement.rsi mask, bends mask-0 [over mask]
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK, shader DisplacedDraw [over mask-0-displacement]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0-displacement: _Afterlight/Species/Synth/displacement.rsi outerclothing, bends outerClothing-0 [over outerClothing]
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING, shader DisplacedDraw [over outerClothing-0-displacement]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+- SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
+
+== severed with the groin: GroinSynth
+limb: _Afterlight/Species/Synth/parts.rsi groin, #7F55AAFF
+SynthTail-factory: _Afterlight/Mobs/Customization/Synth/tail.rsi factory, #7F55AAFF
+SynthTail-factory_composite: _Afterlight/Mobs/Customization/Synth/tail.rsi factory_composite, #7F55AAFF
+
+== severed with the groin: RightLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+- SynthJawComposite-jaw_composite: _Afterlight/Mobs/Customization/Synth/head.rsi jaw_composite, #7F55AAFF
+- SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+- SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+- SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
+- SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #7F55AAFF
+- SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #7F55AAFF
+~ Eyes: empty
+- SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
+- SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #7F55AAFF
+
+== severed with the head: HeadSynth
+limb: _Afterlight/Species/Synth/parts.rsi head, #7F55AAFF
+SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #7F55AAFF
+SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
+SynthJawComposite-jaw_composite: _Afterlight/Mobs/Customization/Synth/head.rsi jaw_composite, #7F55AAFF
+SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #7F55AAFF
+SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #7F55AAFF
+SynthVisor-visor: _Afterlight/Mobs/Customization/Synth/head.rsi visor, #7F55AAFF
+SynthVisor-visor_frame: _Afterlight/Mobs/Customization/Synth/head.rsi visor_frame, #7F55AAFF
+SynthVisor-visor_plate: _Afterlight/Mobs/Customization/Synth/head.rsi visor_plate, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+- SynthTailComposite-factory_composite_BEHIND: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_BEHIND, #AA1111FF
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+- SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+~ RFoot: empty
+- SynthTailComposite-factory_composite_FRONT: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_FRONT, #AA1111FF
+
+== severed with the groin: GroinSynth
+limb: _Afterlight/Species/Synth/parts.rsi groin, #7F55AAFF
+SynthTailComposite-factory_composite_BEHIND: colours not compared
+SynthTailComposite-factory_composite_FRONT: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/Genitals/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Synth/tail.rsi factory_composite_FRONT, #AA1111FF
+
+== severed with the groin: RightLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- SynthJawComposite-jaw_composite: _Afterlight/Mobs/Customization/Synth/head.rsi jaw_composite, #7F55AAFF
+- SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #AA1111FF
+- SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #11AA11FF
+~ Eyes: empty
+- SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
+- SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
+- SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF
+- SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF
+
+== severed with the head: HeadSynth
+limb: _Afterlight/Species/Synth/parts.rsi head, #7F55AAFF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+SingleAntenna-singleantennaprimary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennaprimary, #AA1111FF
+SingleAntenna-singleantennasecondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/unique.rsi singleantennasecondary, #11AA11FF
+SynthAntenna-antenna_synth: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_synth, #AA1111FF
+SynthAntennaLight-antenna_light: _Afterlight/Mobs/Customization/Synth/antenna.rsi antenna_light, #7F55AAFF
+SynthCompositeHood-composite_hood: _Afterlight/Mobs/Customization/Synth/headside.rsi composite_hood, #AA1111FF
+SynthJawComposite-jaw_composite: _Afterlight/Mobs/Customization/Synth/head.rsi jaw_composite, #7F55AAFF
+SynthSnout-chin: _Afterlight/Mobs/Customization/Synth/snout.rsi chin, #11AA11FF
+SynthSnout-nose: _Afterlight/Mobs/Customization/Synth/snout.rsi nose, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF
+~ LHand: empty
+
+== severed with the left arm: LeftArmSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_arm, #7F55AAFF
+SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF
+
+== severed with the left arm: LeftHandSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_hand, #7F55AAFF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== severed with the left foot: LeftFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+
+== severed with the left hand: LeftHandSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_hand, #7F55AAFF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+~ LFoot: empty
+- SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== severed with the left leg: LeftLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_leg, #7F55AAFF
+
+== severed with the left leg: LeftFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi l_foot, #7F55AAFF
+SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+~ RHand: empty
+
+== severed with the right arm: RightArmSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_arm, #7F55AAFF
+
+== severed with the right arm: RightHandSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_hand, #7F55AAFF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+
+== severed with the right foot: RightFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+
+== severed with the right hand: RightHandSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_hand, #7F55AAFF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+~ RFoot: empty
+
+== severed with the right leg: RightLegSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_leg, #7F55AAFF
+
+== severed with the right leg: RightFootSynth
+limb: _Afterlight/Species/Synth/parts.rsi r_foot, #7F55AAFF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- SynthLArmCore-arm_core_l: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/arms.rsi arm_core_l, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- SynthLFootToes-toes_l: _Afterlight/Mobs/Customization/Synth/feet.rsi toes_l, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging SynthTailSynthliz (compared with: marking SynthTailSynthliz - kind Tail, over Tail, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

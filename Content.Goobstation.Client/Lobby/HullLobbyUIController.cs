@@ -1,5 +1,6 @@
 using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
+using Content.Client.UserInterface.Systems.Info; // GraveShift
 using Content.Goobstation.Client.News;
 using Content.Goobstation.Client.News.UI;
 using Content.Goobstation.Shared.Lobby;
@@ -36,6 +37,10 @@ public sealed partial class HullLobbyUIController : UIController, IOnStateEntere
             if (_roundInfo.Info is { } info)
                 UpdateRoundInfo(info);
         }
+
+        // GraveShift
+        UIManager.GetUIController<InfoUIController>().RoleplayLevelChanged += UpdateRoleplayLevel;
+        UpdateRoleplayLevel();
     }
 
     public void OnStateExited(LobbyState state)
@@ -45,12 +50,20 @@ public sealed partial class HullLobbyUIController : UIController, IOnStateEntere
         if (_roundInfo != null)
             _roundInfo.Updated -= UpdateRoundInfo;
 
+        UIManager.GetUIController<InfoUIController>().RoleplayLevelChanged -= UpdateRoleplayLevel; // GraveShift
+
         _lobby = null;
     }
 
     private void UpdateUnread()
     {
         _lobby?.SetNewsUnread(_news.UnreadCount > 0);
+    }
+
+    // GraveShift
+    private void UpdateRoleplayLevel()
+    {
+        _lobby?.SetRoleplayLevel(UIManager.GetUIController<InfoUIController>().RoleplayLevel);
     }
 
     private void UpdateRoundInfo(LobbyRoundInfoEvent info)

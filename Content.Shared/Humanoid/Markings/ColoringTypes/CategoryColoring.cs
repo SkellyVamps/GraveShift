@@ -12,15 +12,17 @@ public sealed partial class CategoryColoring : LayerColoringType
     [DataField("category", required: true)]
     public MarkingCategories Category;
 
-    public override Color? GetCleanColor(Color? skin, Color? eyes, MarkingSet markingSet)
+    public override Color? GetCleanColor(Color? skin, Color? eyes, List<Marking> otherMarkings)
     {
-        Color? outColor = null;
-        if (markingSet.TryGetCategory(Category, out var markings) &&
-            markings.Count > 0)
+        // GraveShift start - official takes the first marking of any kind. Here the list can hold the whole body.
+        var manager = IoCManager.Resolve<MarkingManager>();
+        foreach (var marking in otherMarkings)
         {
-            outColor = markings[0].MarkingColors.FirstOrDefault();
+            if (manager.TryGetMarking(marking, out var prototype) && prototype.MarkingCategory == Category)
+                return marking.MarkingColors.FirstOrDefault();
         }
 
-        return outColor;
+        return null;
+        // GraveShift end
     }
 }

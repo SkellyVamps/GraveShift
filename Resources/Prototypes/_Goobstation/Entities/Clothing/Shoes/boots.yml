@@ -65,7 +65,7 @@
   - type: ModifyStandingUpTime
     multiplier: 0.5
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 2 minutes of thrust
       volume: 2
@@ -94,7 +94,7 @@
     footstepSoundCollection:
       collection: FootstepHeavySuit
   - type: GasTank
-    outputPressure: 42.6
+    releasePressure: 42.6
     air:
       # 2 minutes of thrust
       volume: 2

@@ -1,6 +1,6 @@
-using Content.Shared._White.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Content.Shared.StatusIcon;
 
 namespace Content.Shared._White.Xenomorphs.Infection;
 
@@ -9,7 +9,7 @@ namespace Content.Shared._White.Xenomorphs.Infection;
 public sealed partial class XenomorphInfectedComponent : Component
 {
     [AutoNetworkedField, ViewVariables]
-    public Dictionary<int, ProtoId<InfectionIconPrototype>> InfectedIcons = new();
+    public Dictionary<int, ProtoId<StatusIconPrototype>> InfectedIcons = new();
 
     [ViewVariables]
     public EntityUid Infection;

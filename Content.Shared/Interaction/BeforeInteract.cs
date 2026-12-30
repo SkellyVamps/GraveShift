@@ -9,8 +9,11 @@ namespace Content.Shared.Interaction
     ///     Raised directed on the used object when clicking on another object before an interaction is handled.
     /// </summary>
     [PublicAPI]
-    public sealed class BeforeRangedInteractEvent : HandledEntityEventArgs
+    public sealed class BeforeRangedInteractEvent : EntityEventArgs, IHandleableEvent
     {
+        /// <inheritdoc/>
+        public bool Handled { get; set; }
+
         /// <summary>
         ///     Entity that triggered the interaction.
         /// </summary>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Numerics;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -23,6 +24,8 @@ public sealed class BackStabSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
 
+    private static readonly ProtoId<DamageTypePrototype> SlashDamageType = "Slash";
+
     public static readonly SoundSpecifier BackstabSound =
         new SoundPathSpecifier("/Audio/_Goobstation/Weapons/Effects/guillotine.ogg");
 
@@ -38,7 +41,7 @@ public sealed class BackStabSystem : EntitySystem
         if (ent.Comp.DamageMultiplier < 1f || !args.IsHit || args.HitEntities.Count != 1)
             return;
 
-        var target = args.HitEntities[0];
+        var target = args.HitEntities.First();
 
         if (!TryBackstab(target, args.User, ent.Comp.Tolerance))
             return;
@@ -47,7 +50,7 @@ public sealed class BackStabSystem : EntitySystem
 
         var damage = total * ent.Comp.DamageMultiplier;
 
-        args.BonusDamage += new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>("Slash"), damage - total);
+        args.BonusDamage += new DamageSpecifier(_prototypeManager.Index(SlashDamageType), damage - total);
     }
 
     public bool TryBackstab(EntityUid target,

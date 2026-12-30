@@ -15,9 +15,9 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    private ExamineSystemShared _examine = default!;
-    private NPCSteeringSystem _steering = default!;
-    private SharedTransformSystem _transform = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private NPCSteeringSystem _steering = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const string LastSeenTimeKey = "ChaseLastSeenTime";
     private const string LastSeenPositionKey = "ChaseLastSeenPosition";
@@ -49,14 +49,6 @@ public sealed partial class ChaseTargetOperator : HTNOperator, IHtnConditionalSh
 
     [DataField]
     public string? LostFreshKey;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-        _examine = sysManager.GetEntitySystem<ExamineSystemShared>();
-        _steering = sysManager.GetEntitySystem<NPCSteeringSystem>();
-        _transform = sysManager.GetEntitySystem<SharedTransformSystem>();
-    }
 
     public override void Startup(NPCBlackboard blackboard)
     {

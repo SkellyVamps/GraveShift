@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Goobstation.Shared._GraveShift.Temperature; // GraveShift
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
@@ -31,6 +32,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
     [Dependency] private readonly ActionBlockerSystem _blocker = default!;
     [Dependency] private readonly TemperatureSystem _temperature = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private readonly BodyRewarmingSystem _rewarming = default!; // GraveShift
 
     private const string IceCubeFixture = "ice-cube-fixture";
 
@@ -40,7 +42,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
 
         SubscribeLocalEvent<IceCubeComponent, ComponentStartup>(IceCubeAdded);
         SubscribeLocalEvent<IceCubeComponent, ComponentShutdown>(IceCubeRemoved);
-        SubscribeLocalEvent<IceCubeComponent, OnTemperatureChangeEvent>(OnTemperatureChange);
+        SubscribeLocalEvent<IceCubeComponent, TemperatureChangedEvent>(OnTemperatureChange);
         SubscribeLocalEvent<IceCubeComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<IceCubeComponent, BeforeStaminaDamageEvent>(OnStaminaDamage, before: [typeof(SharedStaminaSystem)]);
         SubscribeLocalEvent<IceCubeOnProjectileHitComponent, ProjectileHitEvent>(OnHit);
@@ -55,7 +57,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
             return;
 
         ent.Comp.SustainedDamage += args.Value * ent.Comp.StaminaDamageMeltProbabilityMultiplier;
-        if (ShouldUnfreeze(ent, temperature.CurrentTemperature))
+        if (ShouldUnfreeze(ent, temperature.Temperature))
             RemCompDeferred(ent, ent.Comp);
     }
 
@@ -79,7 +81,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
         {
             _temperature.ForceChangeTemperature(uid,
                 MathF.Min(comp.UnfreezeTemperatureThreshold + 10f,
-                    temperature.CurrentTemperature + heat.Float() * comp.TemperaturePerHeatDamageIncrease),
+                    temperature.Temperature + heat.Float() * comp.TemperaturePerHeatDamageIncrease),
                 temperature);
         }
 
@@ -91,7 +93,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
 
         ent.Comp.SustainedDamage += realDamage * ent.Comp.SustainedDamageMeltProbabilityMultiplier;
 
-        if (ShouldUnfreeze(ent, temperature.CurrentTemperature))
+        if (ShouldUnfreeze(ent, temperature.Temperature))
             RemCompDeferred(ent.Owner, ent.Comp);
     }
 
@@ -113,7 +115,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
         return max <= min ? 1f : Math.Clamp((value - min) / (max - min), 0f , 1f);
     }
 
-    private void OnTemperatureChange(Entity<IceCubeComponent> ent, ref OnTemperatureChangeEvent args)
+    private void OnTemperatureChange(Entity<IceCubeComponent> ent, ref TemperatureChangedEvent args)
     {
         if (args.TemperatureDelta > 0f && args.CurrentTemperature > ent.Comp.UnfreezeTemperatureThreshold)
             RemCompDeferred(ent.Owner, ent.Comp);
@@ -129,7 +131,7 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
         if (TryComp(uid, out TemperatureComponent? temperature))
         {
             _temperature.ForceChangeTemperature(uid,
-                MathF.Max(temperature.CurrentTemperature, comp.UnfrozenTemperature),
+                MathF.Max(temperature.Temperature, comp.UnfrozenTemperature),
                 temperature);
         }
 
@@ -168,8 +170,11 @@ public sealed class IceCubeSystem : SharedIceCubeSystem
 
         if (TryComp(uid, out TemperatureComponent? temperature))
         {
+            // GraveShift - bodies are too heavy now to melt the cube and recover on their own.
+            _rewarming.StartRewarming(uid, comp.UnfreezeTemperatureThreshold + 1f);
+
             _temperature.ForceChangeTemperature(uid,
-                MathF.Min(temperature.CurrentTemperature, comp.FrozenTemperature),
+                MathF.Min(temperature.Temperature, comp.FrozenTemperature),
                 temperature);
         }
 

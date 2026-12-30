@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McPlants
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyDiona, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobDiona
   abstract: true
   components:
@@ -12,16 +12,25 @@
     layers:
     - kudzu
   - type: HumanoidAppearance
-    species: Diona
-  - type: Hunger
-    baseDecayRate: 0.020833 # Goobstation base rate changed, 2 times lower than base
-  - type: Thirst
-    baseDecayRate: 0.0625 # Goobsatation base rate changed, 2 times lower than base
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: GoobDionaHunger
+      Thirst:
+        prototype: GoobDionaThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Icon
     sprite: Mobs/Species/Diona/parts.rsi
     state: full
   - type: Body
-    prototype: Diona
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological
@@ -34,7 +43,6 @@
 #      Burn:
 #        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodMeatPlant
         amount: 5
@@ -134,12 +142,11 @@
   - type: Rootable
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyDiona, BaseSpeciesDummy ] # GraveShift
   id: MobDionaDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Diona
   - type: Inventory
     templateId: diona
     femaleDisplacements:

@@ -96,7 +96,7 @@ namespace Content.Goobstation.Server.NTR.Scan
                     store);
                     _chatManager.TrySendInGameICMessage(uid, Loc.GetString("ntr-scan-success", ("amount", points)), InGameICChatType.Speak, true);
 
-                    Spawn("BluespaceTeleportationEffect", Transform(target).Coordinates);
+                    SpawnAttachedTo("BluespaceTeleportationEffect", Transform(target).Coordinates);
                 }
             }
 

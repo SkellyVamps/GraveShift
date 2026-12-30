@@ -120,7 +120,7 @@ public sealed partial class DiseaseSystem
         if (!Resolve(ent, ref ent.Comp) || HasEffect(ent, effectId))
             return false;
 
-        var effectUid = Spawn(effectId, new EntityCoordinates(ent, Vector2.Zero));
+        var effectUid = SpawnAttachedTo(effectId, new EntityCoordinates(ent, Vector2.Zero));
         if (!TryAddEffect(ent, effectUid, out effect))
         {
             QueueDel(effectUid);

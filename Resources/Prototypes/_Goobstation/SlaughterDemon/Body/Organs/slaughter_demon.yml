@@ -8,7 +8,7 @@
   - type: Sprite
     sprite: _Goobstation/SlaughterDemon/heart.rsi
     state: demon_heart
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -20,6 +20,7 @@
       blood:
       - Blood
       - AmmoniaBlood
+      - SulfurBlood # GraveShift
       - InsectBlood
       - CopperBlood
       - ZombieBlood
@@ -34,12 +35,13 @@
   id: OrganMagicSlaughterHeart
   suffix: Wizard
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: BloodCrawl
       blood:
       - Blood
       - AmmoniaBlood
+      - SulfurBlood # GraveShift
       - InsectBlood
       - CopperBlood
       - ZombieBlood
@@ -95,7 +97,7 @@
     - type: TypingIndicator
       proto: guardian
     - type: Vocal
-      sounds:
+      soundsOverride: # GraveShift - wins over the voice of the character
         Male: SlaughterDemon
         Female: SlaughterDemon
         Unsexed: SlaughterDemon

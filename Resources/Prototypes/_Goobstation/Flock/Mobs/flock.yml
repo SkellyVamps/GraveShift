@@ -57,8 +57,17 @@
   - type: HTN
     rootTask:
       task: SimpleRangedHostileCompound
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    verbText: refined-slice-verb-name
+    verbDefaultTooltip: refined-slice-verb-message-default
+    toolMissingQualityTooltip: refined-slice-verb-message-tool
+    popupForUser: refined-butchered-success
+    popupForOther: refined-butchered-success-others
+    verbIcon: Interface/VerbIcons/cutlery.svg.192dpi.png
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/Culinary/chop.ogg
+    refineResult:
       - id: MaterialFlockCube
         amount: 1
         prob: 0.25
@@ -132,4 +141,3 @@
         - MobMask
         layer:
         - MobLayer
-

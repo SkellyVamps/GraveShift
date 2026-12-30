@@ -6,21 +6,17 @@ namespace Content.Goobstation.Shared.Gib;
 
 public sealed partial class GibIgnoreSolutionContainersSystem : EntitySystem
 {
-    [Dependency] private SharedSolutionContainerSystem _soln = default!;
-
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SolutionContainerManagerComponent, AttemptEntityContentsGibEvent>(OnAttempt);
+        SubscribeLocalEvent<SolutionManagerComponent, AttemptEntityContentsGibEvent>(OnAttempt);
     }
 
-    private void OnAttempt(Entity<SolutionContainerManagerComponent> ent, ref AttemptEntityContentsGibEvent args)
+    // GraveShift - solutions now live in a single SolutionManager container (official solutions refactor)
+    private void OnAttempt(Entity<SolutionManagerComponent> ent, ref AttemptEntityContentsGibEvent args)
     {
-        foreach (var container in _soln.EnumerateSolutionContainers(ent.AsNullable()))
-        {
-            args.ExcludedContainers ??= new();
-            args.ExcludedContainers.Add(container);
-        }
+        args.ExcludedContainers ??= new();
+        args.ExcludedContainers.Add(ent.Comp.Container);
     }
 }

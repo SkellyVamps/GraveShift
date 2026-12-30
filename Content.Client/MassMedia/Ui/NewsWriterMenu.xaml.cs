@@ -13,7 +13,7 @@ namespace Content.Client.MassMedia.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class NewsWriterMenu : FancyWindow
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private TimeSpan? _nextPublish;
 
@@ -87,15 +87,6 @@ public sealed partial class NewsWriterMenu : FancyWindow
         var margin = ArticleEditorPanel.Margin;
         // Bandaid for the funny 1 pixel margin differences
         ArticleEditorPanel.Margin =  new Thickness(Width - 1, margin.Top, margin.Right, margin.Bottom);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-        if (!disposing)
-            return;
-
-        ButtonCreate.OnPressed -= OnCreate;
     }
 
     private void OnCreate(BaseButton.ButtonEventArgs buttonEventArgs)

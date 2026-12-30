@@ -8,10 +8,12 @@
   - type: Action
     priority: -21
     useDelay: 2
-    icon:
-      sprite: _Lavaland/Objects/Weapons/hierophant_club.rsi
-      state: icon
     itemIconStyle: NoItem
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Lavaland/Objects/Weapons/hierophant_club.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 30

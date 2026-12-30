@@ -5,7 +5,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-cosmiccult
+    issuer: CosmicCult
   - type: RoleRequirement
     roles:
     - CosmicCultRole
@@ -17,7 +17,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-cosmiccult
+    issuer: CosmicCult
   - type: RoleRequirement
     roles:
     - CosmicColossusRole
@@ -108,7 +108,9 @@
       sprite: _DV/CosmicCult/Icons/objectives.rsi
       state: effigy
   - type: CosmicEffigyCondition
+    whitelist: # GraveShift - cosmic cult's own beacon tags (whitelist style, like upstream ninja #40758)
+      tags:
+      - CosmicEffigyTarget
     blacklist:
       tags:
-      - GhostOnlyWarp
-      - NinjaBombingTargetBlocker # Use the same blacklist as ninja
+      - CosmicEffigyTargetBlacklist

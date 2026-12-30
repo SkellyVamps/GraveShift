@@ -63,7 +63,7 @@ public sealed class AreaSpawnerSystem : EntitySystem
 
             foreach (var tile in validTiles)
             {
-                var spawnedUid = Spawn(areaSpawner.SpawnPrototype, Transform(uid).Coordinates.Offset(tile));
+                var spawnedUid = SpawnAttachedTo(areaSpawner.SpawnPrototype, Transform(uid).Coordinates.Offset(tile));
                 areaSpawner.Spawneds.Add(spawnedUid);
             }
         }

@@ -2,13 +2,12 @@
 - type: entity
   save: false
   name: Urist McShadow
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyShadow, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobShadow
   abstract: true
   components:
   - type: Absorbable # idk why
   - type: HumanoidAppearance
-    species: Shadow
   - type: Fingerprint
   - type: Blindable
   - type: FireVisuals
@@ -18,7 +17,7 @@
   - type: Inventory
     speciesId: shadowling
   - type: Body
-    prototype: Shadow
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Tag
     tags:
@@ -33,6 +32,7 @@
       types:
         Heat: 10
   - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
     - Alive
     damageCap: 40
@@ -61,12 +61,11 @@
   - type: ZombieImmune # Goobstation
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyShadow, BaseSpeciesDummy ] # GraveShift
   id: MobShadowDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Shadow
 
 - type: entity
   parent: BaseMobShadow

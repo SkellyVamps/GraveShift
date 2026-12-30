@@ -2,6 +2,7 @@
 
 - type: antag
   id: Pirate
+  name: roles-antag-pirate-name # GraveShift - had no name
   antagonist: true
   setPreference: false
   objective: roles-antag-syndicate-agent-objective
@@ -12,6 +13,20 @@
     inverted: true
     species:
     - Plasmaman
+
+- type: antagSpecifier
+  id: Pirate
+  pickPlayer: false
+  spawnerPrototype: SpawnPointPirateCaptain
+  startingGear: PirateGear
+  components:
+  - type: RandomMetadata
+    nameSegments: # GraveShift - official split the commando names into first/last
+    - NamesDeathCommandoFirst
+    - NamesDeathCommandoLast
+    nameFormat: name-format-standard
+  mindRoles:
+  - MindRolePirate
 
 - type: entity
   parent: BaseMindRoleAntag

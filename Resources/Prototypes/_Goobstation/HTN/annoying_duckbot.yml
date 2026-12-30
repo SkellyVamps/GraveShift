@@ -52,7 +52,6 @@
   - !type:ComponentQuery
     components:
     - type: HumanoidAppearance
-      species: Human
   considerations:
   - !type:TargetDistanceCon
     curve: !type:PresetCurve

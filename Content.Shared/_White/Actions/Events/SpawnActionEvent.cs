@@ -49,8 +49,8 @@ public sealed partial class PlaceTileEntityEvent : WorldTargetActionEvent
     /// <summary>
     /// The prototype of the entity to be created
     /// </summary>
-    [DataField]
-    public EntProtoId? Entity;
+    [DataField("entity")]
+    public EntProtoId? EntityPrototype;
 
     /// <summary>
     /// The identifier of the tile to be placed
@@ -80,7 +80,7 @@ public sealed partial class PlaceTileEntityEvent : WorldTargetActionEvent
 [Serializable, NetSerializable]
 public sealed partial class PlaceTileEntityDoAfterEvent : DoAfterEvent
 {
-    public NetCoordinates Target;
+    public NetCoordinates TargetCoordinates;
     public EntProtoId? Entity;
     public string? TileId;
     public SoundSpecifier? Audio;

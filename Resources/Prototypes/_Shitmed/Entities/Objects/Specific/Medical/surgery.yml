@@ -37,6 +37,8 @@
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/saw.ogg # TODO: SOUND
   - type: Stitches
+  - type: StaticPrice
+    price: 47 # GraveShift: about what printing one costs, was 60
 
 - type: entity
   name: tissue cutter
@@ -102,6 +104,8 @@
           params:
             variation: 0.125
             volume: -5
+  - type: StaticPrice
+    price: 60 # GraveShift: keeps its price
 
 - type: entity
   name: power pinches
@@ -166,6 +170,8 @@
           params:
             variation: 0.125
             volume: -5
+  - type: StaticPrice
+    price: 60 # GraveShift: keeps its price
 
 - type: entity
   name: energy stapler
@@ -226,6 +232,8 @@
           params:
             variation: 0.125
             volume: -5
+  - type: StaticPrice
+    price: 60 # GraveShift: keeps its price
 
 - type: entity
   name: bone multitool

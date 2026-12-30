@@ -16,7 +16,7 @@ public sealed partial class AdminNotesLinePopup : Popup
     public event Action<int, NoteType>? OnEditPressed;
     public event Action<int, NoteType>? OnDeletePressed;
 
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     public AdminNotesLinePopup(SharedAdminNote note, string playerName, bool showDelete, bool showEdit)
     {
@@ -95,21 +95,5 @@ public sealed partial class AdminNotesLinePopup : Popup
     {
         DeleteButton.Text = Loc.GetString("admin-notes-delete");
         DeleteButton.ModulateSelfOverride = null;
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing)
-        {
-            return;
-        }
-
-        EditButton.OnPressed -= EditPressed;
-        DeleteButton.OnPressed -= DeletePressed;
-
-        OnEditPressed = null;
-        OnDeletePressed = null;
     }
 }

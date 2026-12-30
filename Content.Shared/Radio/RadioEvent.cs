@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Chat;
+using Content.Shared._EinsteinEngines.Language;
+
+namespace Content.Shared.Radio;
+
+/// <summary>
+/// Event raised when a radio message is received.
+/// </summary>
+[ByRefEvent]
+public readonly record struct RadioReceiveEvent(
+    EntityUid MessageSource,
+    RadioChannelPrototype Channel,
+    ChatMessage OriginalChatMsg,
+    ChatMessage LanguageObfuscatedChatMsg,
+    LanguagePrototype Language,
+    EntityUid RadioSource
+    );
+// Einstein Engines - Language end
+
+/// <summary>
+/// Event raised on the parent entity of a headset radio when a radio message is received.
+/// </summary>
+[ByRefEvent]
+public readonly record struct HeadsetRadioReceiveRelayEvent(RadioReceiveEvent RelayedEvent);
+
+/// <summary>
+/// Use this event to cancel sending message per receiver.
+/// </summary>
+[ByRefEvent]
+public record struct RadioReceiveAttemptEvent(RadioChannelPrototype Channel, EntityUid RadioSource, EntityUid RadioReceiver)
+{
+    public readonly RadioChannelPrototype Channel = Channel;
+    public readonly EntityUid RadioSource = RadioSource;
+    public readonly EntityUid RadioReceiver = RadioReceiver;
+    public bool Cancelled = false;
+}
+
+/// <summary>
+/// Use this event to cancel sending message to every receiver.
+/// </summary>
+[ByRefEvent]
+public record struct RadioSendAttemptEvent(RadioChannelPrototype Channel, EntityUid RadioSource)
+{
+    public readonly RadioChannelPrototype Channel = Channel;
+    public readonly EntityUid RadioSource = RadioSource;
+    public bool Cancelled = false;
+}

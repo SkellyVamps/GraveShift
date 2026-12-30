@@ -35,7 +35,7 @@ namespace Content.Server.Administration.Commands
                 return;
             }
 
-            var bodySystem = _entManager.System<BodySystem>();
+            var bodySystem = _entManager.System<ServerSurgicalBodySystem>();
 
             if (bodySystem.AddOrganToFirstValidSlot(partId.Value, organId.Value))
             {

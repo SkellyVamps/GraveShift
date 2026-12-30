@@ -1,0 +1,27 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# Character Voices
+
+In voice chat, each of your characters can have a voice of their own. It changes your microphone voice a little: deeper or
+higher, smaller or larger, rough, breathy and so on. Many species add a light touch as well, such as a hiss or a purr. Your
+other characters, the lobby and ghosts are not affected.
+
+## Choosing a voice
+In the lobby, press Customize and go to "Voice in voice chat" on the Identity tab. Pick a ready-made voice or keep your own,
+and move the two sliders if you like. You can also turn off the sound of your species there. Save the character when you are
+done.
+
+Listen lets you hear yourself for up to 30 seconds. Your voice page has to be open for it. The microphone is open meanwhile, so
+you need no key, and nobody else hears you.
+
+## In the round
+- The voice belongs to the body. A clone keeps it, a changeling copies it, and in someone else's body you sound like them.
+- Masks and closed helmets add their own sound on top.
+- A voice disguiser replaces it completely.
+- IPCs, cyborgs, xenos and abductors keep the voice they are built with.
+
+It is not a disguise. People who know your voice may still recognize you, and admins can always hear your real voice in the
+recordings.
+</Document>

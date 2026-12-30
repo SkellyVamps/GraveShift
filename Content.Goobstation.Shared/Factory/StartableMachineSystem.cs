@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Payloads;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Power.EntitySystems;
@@ -8,7 +10,7 @@ namespace Content.Goobstation.Shared.Factory;
 
 public sealed partial class StartableMachineSystem : EntitySystem
 {
-    [Dependency] private SharedDeviceLinkSystem _device = default!;
+    [Dependency] private DeviceLinkSystem _device = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
 
     private EntityQuery<StartableMachineComponent> _query;
@@ -21,6 +23,7 @@ public sealed partial class StartableMachineSystem : EntitySystem
 
         SubscribeLocalEvent<StartableMachineComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<StartableMachineComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<StartableMachineComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
     }
 
     public override void Update(float frameTime)
@@ -44,19 +47,28 @@ public sealed partial class StartableMachineSystem : EntitySystem
 
     private void OnSignalReceived(Entity<StartableMachineComponent> ent, ref SignalReceivedEvent args)
     {
-        if (args.Port == ent.Comp.StartPort)
+        HandleSignal(ent, args.Port, SignalState.Momentary);
+    }
+
+    private void OnLogicSignalReceived(Entity<StartableMachineComponent> ent, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        HandleSignal(ent, args.Port, args.Data.State);
+    }
+
+    private void HandleSignal(Entity<StartableMachineComponent> ent, string port, SignalState state)
+    {
+        if (port == ent.Comp.StartPort)
         {
             TryStart((ent, ent.Comp));
         }
-        else if (args.Port == ent.Comp.AutoStartPort)
+        else if (port == ent.Comp.AutoStartPort)
         {
-            var state = SignalState.Momentary;
-            args.Data?.TryGetValue<SignalState>("logic_state", out state);
             ent.Comp.AutoStart = state switch
             {
                 SignalState.Momentary => !ent.Comp.AutoStart,
                 SignalState.High => true,
-                SignalState.Low => false
+                SignalState.Low => false,
+                _ => throw new ArgumentOutOfRangeException(nameof(state), state, null)
             };
         }
     }

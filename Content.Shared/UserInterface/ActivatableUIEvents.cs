@@ -7,8 +7,14 @@ namespace Content.Shared.UserInterface;
 /// This is raised BEFORE opening a UI! Do not listen and then open / do something use
 /// <see cref="AfterActivatableUIOpenEvent"/> for that.
 /// </summary>
-public sealed class ActivatableUIOpenAttemptEvent(EntityUid user, bool silent) : CancellableEntityEventArgs
+public sealed class ActivatableUIOpenAttemptEvent(EntityUid user, bool silent) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     /// <summary>
     /// The player trying to open the UI.
     /// </summary>
@@ -26,8 +32,14 @@ public sealed class ActivatableUIOpenAttemptEvent(EntityUid user, bool silent) :
 /// This is raised BEFORE opening a UI! Do not listen and then open / do something use
 /// <see cref="AfterActivatableUIOpenEvent"/> for that.
 /// </summary>
-public sealed class UserOpenActivatableUIAttemptEvent(EntityUid user, EntityUid target, bool silent) : CancellableEntityEventArgs //have to one-up the already stroke-inducing name
+public sealed class UserOpenActivatableUIAttemptEvent(EntityUid user, EntityUid target, bool silent) : EntityEventArgs, ICancellableEvent //have to one-up the already stroke-inducing name
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     /// <summary>
     /// The player trying to open the UI.
     /// </summary>

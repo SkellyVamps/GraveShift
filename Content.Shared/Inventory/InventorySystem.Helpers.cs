@@ -9,7 +9,7 @@ namespace Content.Shared.Inventory;
 
 public partial class InventorySystem
 {
-    [Dependency] private readonly SharedStorageSystem _storageSystem = default!;
+    [Dependency] private SharedStorageSystem _storageSystem = default!;
 
     /// <summary>
     /// Yields all entities in hands or inventory slots with the specific flags.
@@ -31,6 +31,17 @@ public partial class InventorySystem
         while (slotEnumerator.NextItem(out var item))
         {
             yield return item;
+        }
+    }
+
+    /// <summary>
+    /// Drops all entities in hands or inventory slots with the specific flags.
+    /// </summary>
+    public void DropAllEntitiesInHandOrInventory(Entity<HandsComponent?, InventoryComponent?> user, SlotFlags flags = SlotFlags.All)
+    {
+        foreach (var item in GetHandOrInventoryEntities(user, flags))
+        {
+            _transform.DropNextTo(item, user.Owner);
         }
     }
 
@@ -69,8 +80,19 @@ public partial class InventorySystem
                && (slot.SlotFlags & flags) != 0;
     }
 
-    public bool SpawnItemInSlot(EntityUid uid, string slot, string prototype, bool silent = false, bool force = false, InventoryComponent? inventory = null)
+    public bool SpawnItemInSlot(EntityUid uid,
+        string slot,
+        string prototype,
+        bool silent = false,
+        bool force = false,
+        InventoryComponent? inventory = null)
     {
+        return SpawnItemInSlot(uid, slot, prototype, out _, silent, force, inventory);
+    }
+
+    public bool SpawnItemInSlot(EntityUid uid, string slot, string prototype, [NotNullWhen(true)] out EntityUid? spawned, bool silent = false, bool force = false, InventoryComponent? inventory = null)
+    {
+        spawned = null;
         if (!Resolve(uid, ref inventory, false))
             return false;
 
@@ -83,21 +105,21 @@ public partial class InventorySystem
             return false;
 
         // If the prototype in question doesn't exist, we do nothing.
-        if (!_prototypeManager.HasIndex<EntityPrototype>(prototype))
+        if (!ProtoMan.HasIndex<EntityPrototype>(prototype))
             return false;
 
         // Let's spawn this first...
-        var item = Spawn(prototype, Transform(uid).Coordinates);
-
-        // Helper method that deletes the item and returns false.
-        bool DeleteItem()
-        {
-            Del(item);
-            return false;
-        }
+        var item = SpawnAttachedTo(prototype, Transform(uid).Coordinates);
 
         // We finally try to equip the item, otherwise we delete it.
-        return TryEquip(uid, item, slot, silent, force) || DeleteItem();
+        if (TryEquip(uid, item, slot, silent, force))
+        {
+            spawned = item;
+            return true;
+        }
+
+        Del(item);
+        return false;
     }
 
     /// <summary>

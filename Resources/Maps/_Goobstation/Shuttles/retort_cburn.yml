@@ -996,16 +996,6 @@ entities:
     - type: Transform
       pos: -0.48319608,-0.39818567
       parent: 1
-    - type: Bin
-      items:
-      - 153
-    - type: ContainerContainer
-      containers:
-        bin-container: !type:Container
-          showEnts: False
-          occludes: True
-          ents:
-          - 153
     - type: Physics
       angularDamping: 0
       linearDamping: 0
@@ -1242,11 +1232,11 @@ entities:
   - uid: 153
     components:
     - type: Transform
-      parent: 152
+      pos: -0.48319608,-0.39818567
+      parent: 1
     - type: Physics
       angularDamping: 0
       linearDamping: 0
-      canCollide: False
 - proto: GravityGeneratorMini
   entities:
   - uid: 170

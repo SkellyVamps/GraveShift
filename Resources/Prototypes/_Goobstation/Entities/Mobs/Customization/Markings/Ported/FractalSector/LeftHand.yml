@@ -3,8 +3,7 @@
 - type: marking
   id: AurelianVoxRoboticHandLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/aurelian_markings.rsi
@@ -13,8 +12,7 @@
 - type: marking
   id: AurelianVoxScutesArmsLeft
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   canBeDisplaced: false
   coloring:
     default:

@@ -3,6 +3,7 @@ using Content.Goobstation.Shared.DropPod;
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Spawners.Components;
 using Content.Server.StationEvents.Events;
+using Content.Shared.StationEvents.Events;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Random.Helpers;
@@ -10,6 +11,7 @@ using Content.Shared.Roles;
 using Content.Shared.Station.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
+using Content.Shared.Spawners.Components;
 
 namespace Content.Goobstation.Server.StationEvents.DropPod;
 
@@ -20,13 +22,11 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    protected override void Started(EntityUid uid,
-        DepartmentDropPodRuleComponent component,
-        GameRuleComponent gameRule,
-        GameRuleStartedEvent args)
+    protected override void Started(Entity<DepartmentDropPodRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, component, gameRule, args);
+        base.Started(rule, ref args);
 
+        var (_, component, _) = rule;
         if (!TryGetRandomStation(out var station)
             || !TryComp<StationDataComponent>(station, out var stationData)
             || !TryFindTarget(component, stationData, out var coordinates)
@@ -43,7 +43,7 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
 
         var jobs = component.TargetJobs.Count > 0
             ? component.TargetJobs.ToHashSet()
-            : PrototypeManager.Index(component.Department).Roles.ToHashSet();
+            : ProtoMan.Index(component.Department).Roles.ToHashSet();
 
         var grids = new HashSet<EntityUid>(station.Grids);
         var candidates = new List<EntityCoordinates>();
@@ -71,8 +71,8 @@ public sealed partial class DepartmentDropPodRuleSystem : StationEventSystem<Dep
             return;
 
         var speaker = SpawnAtPosition(component.Speaker, coordinates);
-        var first = Loc.GetString(RobustRandom.Pick(PrototypeManager.Index(component.FirstNames)));
-        var last = Loc.GetString(RobustRandom.Pick(PrototypeManager.Index(component.LastNames)));
+        var first = Loc.GetString(RobustRandom.Pick(ProtoMan.Index(component.FirstNames)));
+        var last = Loc.GetString(RobustRandom.Pick(ProtoMan.Index(component.LastNames)));
         _metaData.SetEntityName(speaker, Loc.GetString(component.SpeakerName, ("first", first), ("last", last)));
 
         var message = Loc.GetString(RobustRandom.Pick(component.Messages),

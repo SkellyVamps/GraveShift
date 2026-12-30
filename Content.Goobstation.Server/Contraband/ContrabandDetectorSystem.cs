@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.DeviceLinking.Systems;
+using Content.Shared.DeviceLinking;
+using Content.Shared.DeviceLinking.Systems;
 using Robust.Shared.Timing;
 using Robust.Shared.Physics.Events;
 using Content.Goobstation.Shared.Contraband;
 using Content.Server.Power.EntitySystems;
 using Robust.Server.Audio;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Goobstation.Server.Contraband;
@@ -17,6 +19,8 @@ public sealed partial class ContrabandDetectorSystem : SharedContrabandDetectorS
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
+
+    private static readonly ProtoId<SourcePortPrototype> DetectedPort = "SignalContrabandDetected";
 
     public override void Initialize()
     {
@@ -50,13 +54,13 @@ public sealed partial class ContrabandDetectorSystem : SharedContrabandDetectorS
         if (isDetected)
         {
             _audioSystem.PlayPvs(component.Detect, uid);
-            _deviceLink.SendSignal(uid, "SignalContrabandDetected", true);
+            _deviceLink.SendSignal(uid, DetectedPort, true);
             component.State = ContrabandDetectorState.Alarm;
         }
         else
         {
             _audioSystem.PlayPvs(component.NoDetect, uid);
-            _deviceLink.SendSignal(uid, "SignalContrabandDetected", false);
+            _deviceLink.SendSignal(uid, DetectedPort, false);
             component.State = ContrabandDetectorState.Scan;
         }
 

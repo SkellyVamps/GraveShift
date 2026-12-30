@@ -32,7 +32,7 @@ namespace Content.Shared.Construction.Prototypes
         [IdDataField]
         public string ID { get; private set; } = default!;
 
-        [DataField("start")]
+        [DataField]
         public string? Start { get; private set; } = "start"; // Goobstation - fuck you chuds
 
         [DataField("graph", priority: 0)]

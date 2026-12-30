@@ -19,8 +19,21 @@ public abstract class SharedCosmicGlyphSystem : EntitySystem
     {
         if (_cosmicCult.EntityIsCultist(args.Examiner))
         {
-            args.PushMarkup(Loc.GetString("cosmic-examine-glyph-cultcount", ("COUNT", uid.Comp.RequiredCultists)));
+            args.PushMarkup(Loc.GetString("cosmic-examine-glyph-cultcount", ("COUNT", GetRequiredCultists(uid, args.Examiner))));
         }
+    }
+
+    /// <summary>
+    /// GraveShift - how many cultists the glyph needs to be started by this cultist: fewer for a leader who is alone.
+    /// Both starting and examining the glyph ask this.
+    /// </summary>
+    public int GetRequiredCultists(Entity<CosmicGlyphComponent> glyph, EntityUid user)
+    {
+        var required = glyph.Comp.RequiredCultists;
+        if (TryComp<LoneCosmicCultLeadComponent>(user, out var lead))
+            required = Math.Max(required - lead.CultAbilityDeduction, 1);
+
+        return required;
     }
 
     public void EraseGlyph(EntityUid ent)

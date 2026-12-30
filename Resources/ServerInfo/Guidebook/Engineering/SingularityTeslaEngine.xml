@@ -91,7 +91,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </Box>
 
   Then use a screwdriver to screw back the panels.
-  [color=#a4885c]Scan parts[/color] using the PA control computer to check if it's operational (the PA will not function if you do not scan it!).
+  The PA control computer detects the assembled parts on its own. If it does not, use [color=#a4885c]Scan Parts[/color] on the computer as a backup.
   If it shows up as incomplete, examine what's missing.
 
   <Box>

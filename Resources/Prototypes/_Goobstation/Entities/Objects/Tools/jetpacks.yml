@@ -15,7 +15,7 @@
     slots:
       - suitStorage
   - type: GasTank
-    outputPressure: 1
+    releasePressure: 1
     air:
       volume: 1000
       temperature: 1
@@ -62,7 +62,7 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 18
+    releasePressure: 18
     air:
       volume: 5
       temperature: 293.15

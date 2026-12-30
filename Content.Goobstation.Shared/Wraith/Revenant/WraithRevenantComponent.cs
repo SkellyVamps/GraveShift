@@ -14,6 +14,12 @@ public sealed partial class WraithRevenantComponent : Component
     [ViewVariables, AutoNetworkedField]
     public DamageSpecifier? OldDamageSpecifier;
 
+    /// <summary>
+    /// GraveShift - how long the body's own healing paused after damage.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public TimeSpan OldIntervalHalt;
+
     [ViewVariables, AutoNetworkedField]
     public bool HadPassive;
 }

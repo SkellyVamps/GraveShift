@@ -1,0 +1,9 @@
+How the client draws the markings of the kind Groin. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on IPC Unsexed, starts with skin: over Groin _EinsteinEngines/Mobs/Species/IPC/parts.rsi, colours 1
+MobIPCGroinDefault: groin_m
+MobIPCGroinFemaleDefault: groin_f
+
+== on Yowie Male, starts with white: over Groin _Goobstation/Mobs/Customization/yowie_fur.rsi, colours 1
+YowieFurGroin: yowie_fur_groin

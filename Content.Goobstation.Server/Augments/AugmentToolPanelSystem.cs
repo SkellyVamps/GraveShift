@@ -1,5 +1,6 @@
 using Content.Goobstation.Shared.Augments;
 using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Item.ItemToggle;
@@ -13,6 +14,7 @@ public sealed partial class AugmentToolPanelSystem : SharedAugmentToolPanelSyste
     [Dependency] private AugmentPowerCellSystem _augmentPowerCell = default!;
     [Dependency] private AugmentSystem _augment = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private SharedBodySystem _body = default!; // GraveShift
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
@@ -58,9 +60,10 @@ public sealed partial class AugmentToolPanelSystem : SharedAugmentToolPanelSyste
         if (!_handsQuery.TryComp(body, out var handsComp))
             return;
 
-        // organs get parented to the body part
         // the arm's symmetry is the same as the hand
-        var partUid = Transform(augment).ParentUid;
+        if (_body.GetParentPartOrNull(augment) is not { } partUid) // GraveShift
+            return;
+
         var part = _partQuery.Comp(partUid);
         var location = part.Symmetry switch
         {

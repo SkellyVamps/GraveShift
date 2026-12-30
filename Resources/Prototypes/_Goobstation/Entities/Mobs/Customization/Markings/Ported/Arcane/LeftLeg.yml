@@ -3,8 +3,7 @@
 - type: marking
   id: AndroidDefaultLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi
     state: l_leg
@@ -12,8 +11,7 @@
 - type: marking
   id: AndroidScrapLegLeft
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -26,8 +24,7 @@
 - type: marking
   id: AndroidSyntLegLeft
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -40,8 +37,7 @@
 - type: marking
   id: BS2LLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: bs2ipc_l_leg
@@ -49,8 +45,7 @@
 - type: marking
   id: BSHLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: bshipc_l_leg
@@ -58,8 +53,7 @@
 - type: marking
   id: CyberlimbLLegMorpheus
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -72,8 +66,7 @@
 - type: marking
   id: CyberlimbLLegNanotrasen
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -86,8 +79,7 @@
 - type: marking
   id: CyberlimbLLegXion
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -100,8 +92,7 @@
 - type: marking
   id: CyberlimbLLegZenghu
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -114,8 +105,7 @@
 - type: marking
   id: HI2LLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: hi2ipc_l_leg
@@ -123,8 +113,7 @@
 - type: marking
   id: IPCLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: ipc_l_leg
@@ -132,8 +121,7 @@
 - type: marking
   id: IPSLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: ips_l_leg
@@ -141,8 +129,7 @@
 - type: marking
   id: PawsitronsLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: pawsitrons_l_leg
@@ -150,8 +137,7 @@
 - type: marking
   id: SGMLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: sgmipc_l_leg
@@ -159,8 +145,7 @@
 - type: marking
   id: SteampunkLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: staripc_l_leg
@@ -168,8 +153,7 @@
 - type: marking
   id: WTMLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: wtmipc_l_leg
@@ -177,8 +161,7 @@
 - type: marking
   id: XM2LLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: xm2ipc_l_leg
@@ -186,8 +169,7 @@
 - type: marking
   id: ZHPLLeg
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: zhpipc_l_leg

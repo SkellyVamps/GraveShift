@@ -1,3 +1,4 @@
+using Content.Shared.Body; // GraveShift
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
@@ -33,7 +34,7 @@ public sealed partial class SynthBatterySystem : EntitySystem
     {
         synth = default;
 
-        if (!TryComp(cell, out OrganComponent? organ)
+        if (!TryComp(cell, out SurgicalOrganComponent? organ)
             || organ.Body is not { } body
             || !TryComp(body, out SynthBatteryComponent? synthBattery))
             return false;

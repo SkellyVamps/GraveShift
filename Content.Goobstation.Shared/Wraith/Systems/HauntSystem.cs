@@ -4,19 +4,19 @@ using Content.Goobstation.Shared.Wraith.WraithPoints;
 using Content.Shared.Interaction;
 using Robust.Shared.Timing;
 using Content.Shared.Actions;
+using Content.Shared.Eye.Blinding.Components; // GraveShift
 using Content.Shared.Flash.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Revenant.Components;
-using Content.Shared.StatusEffect;
 
 namespace Content.Goobstation.Shared.Wraith.Systems;
 //Partially ported from Impstation
 public sealed partial class HauntSystem : EntitySystem
 {
     [Dependency] private SharedInteractionSystem _interact = default!;
-    [Dependency] private StatusEffectsSystem _statusEffectsOld = default!;
+    [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsNew = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WraithPointsSystem _wraithPointsSystem = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -28,7 +28,7 @@ public sealed partial class HauntSystem : EntitySystem
     private EntityQuery<WraithAbsorbableComponent> _wraithAbsorbableQuery;
 
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoid = new();
-    private readonly HashSet<Entity<StatusEffectsComponent>> _statusEffects = new();
+    private readonly HashSet<Entity<BlindableComponent>> _flashTargets = new(); // GraveShift
     public override void Initialize()
     {
         base.Initialize();
@@ -97,7 +97,7 @@ public sealed partial class HauntSystem : EntitySystem
     {
         if (ent.Comp.Active)
         {
-            _statusEffectsOld.TryRemoveStatusEffect(ent.Owner, ent.Comp.CorporealEffect);
+            _statusEffectsNew.TryRemoveStatusEffect(ent.Owner, ent.Comp.CorporealEffect); // GraveShift
             _wraithPointsSystem.SetWpRate(ent.Comp.OriginalWpRegen, ent.Owner);
             ent.Comp.Active = false;
             ent.Comp.WpBoostActive = false;
@@ -107,19 +107,22 @@ public sealed partial class HauntSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupClient(Loc.GetString("wraith-haunt-show"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+        _popupSystem.PopupEntity(Loc.GetString("wraith-haunt-show"), ent.Owner, ent.Owner, PopupType.MediumCaution);
         // flash people nearby
 
-        _statusEffects.Clear();
-        _lookup.GetEntitiesInRange(Transform(ent.Owner).Coordinates, 3f, _statusEffects);
-        foreach (var entity in _statusEffects)
-            _statusEffectsOld.TryAddStatusEffect<FlashedComponent>(entity,
-                ent.Comp.FlashedId,
-                ent.Comp.HauntFlashDuration,
-                true);
+        // GraveShift - everyone who can be flashed, not only those who had a status effect before
+        _flashTargets.Clear();
+        _lookup.GetEntitiesInRange(Transform(ent.Owner).Coordinates, 3f, _flashTargets);
+        foreach (var entity in _flashTargets)
+        {
+            if (entity.Owner == ent.Owner)
+                continue;
+
+            _statusEffectsNew.TryUpdateStatusEffectDuration(entity, ent.Comp.FlashedId, ent.Comp.HauntFlashDuration); // Goob - new-style flash
+        }
 
         // we don't have corporeal so add it
-        _statusEffectsOld.TryAddStatusEffect<CorporealComponent>(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration, true);
+        _statusEffectsNew.TryUpdateStatusEffectDuration(ent.Owner, ent.Comp.CorporealEffect, ent.Comp.HauntCorporealDuration); // GraveShift
 
         // set original rate for resetting it after boost
         ent.Comp.OriginalWpRegen = _wraithPointsSystem.GetCurrentWpRate(ent.Owner);

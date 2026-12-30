@@ -27,9 +27,6 @@ self.onmessage = event => {
         audioPort = message.port;
         audioPort.onmessage = frame => sendFrame(frame.data.flags, frame.data.payload);
         pushTransmit();
-    } else if (message.type === "send") {
-        if (socket && ready)
-            socket.send(message.text);
     } else if (message.type === "start") {
         candidates = message.candidates;
         token = message.token;
@@ -47,6 +44,8 @@ function pushTransmit() {
         type: "config",
         allowed: ready && !!state && (state.inGame || state.lobby) && !state.muted && !state.selfMuted,
         pushToTalk: !!(state && state.pushToTalk),
+        // GraveShift - the player tries a character's voice in the game, and only they hear it
+        preview: !!(state && state.preview),
     });
 }
 

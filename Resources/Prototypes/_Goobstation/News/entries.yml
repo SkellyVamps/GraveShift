@@ -18,36 +18,11 @@
   summary: news-patreon-summary
   document: /ServerInfo/_Goobstation/News/PatreonSupport.xml
   card: /ServerInfo/_Goobstation/News/PatreonSupportCard.xml
+  conditions: # GraveShift - only shown once there is a Patreon link
+  - !type:PatreonLinkSet
   popup:
     frequency: Days
     days: 7
 
-- type: newsEntry
-  id: SigmaNoTokens
-  title: news-sigma-no-tokens-title
-  summary: news-sigma-no-tokens-summary
-  date: 2026-10-26
-  document: /ServerInfo/_Goobstation/News/SigmaNoTokens.xml
-
-- type: newsEntry
-  id: NewLobby
-  title: news-new-lobby-title
-  summary: news-new-lobby-summary
-  date: 2026-10-27
-  document: /ServerInfo/_Goobstation/News/NewLobby.xml
-
-- type: newsEntry
-  id: NewMarkings
-  title: news-new-markings-title
-  summary: news-new-markings-summary
-  date: 2026-10-28
-  document: /ServerInfo/_Goobstation/News/NewMarkings.xml
-
-- type: newsEntry
-  id: GameDirectorRework
-  title: news-game-director-title
-  summary: news-game-director-summary
-  date: 2026-10-29
-  document: /ServerInfo/_Goobstation/News/GameDirectorRework.xml
-  popup:
-    frequency: Once
+# GraveShift - Goob's own dated posts (SigmaNoTokens, NewLobby, NewMarkings, GameDirectorRework) are about Goob's servers and
+# are not listed. Their texts are still in /ServerInfo/_Goobstation/News.

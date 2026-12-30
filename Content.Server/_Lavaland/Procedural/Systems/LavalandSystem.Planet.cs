@@ -3,6 +3,7 @@
 using System.Numerics;
 using Content.Server._Lavaland.Biome;
 using Content.Server.Atmos.Components;
+using Content.Shared.Atmos.Components; // GraveShift - MapAtmosphereComponent moved to Shared
 using Content.Shared._Lavaland.Procedural.Components;
 using Content.Shared._Lavaland.Procedural.Prototypes;
 using Content.Shared.Gravity;

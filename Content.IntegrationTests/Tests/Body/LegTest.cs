@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
 using System.Numerics;
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Components;
@@ -20,10 +21,9 @@ namespace Content.IntegrationTests.Tests.Body
 - type: entity
   name: HumanBodyAndAppearanceDummy
   id: HumanBodyAndAppearanceDummy
+  parent: InitialBodyHuman # GraveShift
   components:
   - type: Appearance
-  - type: Body
-    prototype: Human
   - type: StandingState
 ";
 
@@ -47,7 +47,7 @@ namespace Content.IntegrationTests.Tests.Body
             {
                 BodyComponent body = null;
 
-                human = entityManager.SpawnEntity("HumanBodyAndAppearanceDummy",
+                human = entityManager.Spawn("HumanBodyAndAppearanceDummy",
                     new MapCoordinates(Vector2.Zero, map.MapId));
 
                 Assert.Multiple(() =>
@@ -58,7 +58,7 @@ namespace Content.IntegrationTests.Tests.Body
 
                 Assert.That(!appearanceSystem.TryGetData(human, RotationVisuals.RotationState, out RotationState _, appearance));
 
-                var bodySystem = entityManager.System<BodySystem>();
+                var bodySystem = entityManager.System<ServerSurgicalBodySystem>();
                 var legs = bodySystem.GetBodyChildrenOfType(human, BodyPartType.Leg, body);
 
                 foreach (var leg in legs)

@@ -1,5 +1,6 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Content.Server._GraveShift.Discord; // GraveShift
 using Content.Shared.CCVar;
 using NetCord;
 using NetCord.Gateway;
@@ -40,10 +41,10 @@ public sealed class CommandReceivedEventArgs
 /// <summary>
 /// Handles the connection to Discord and provides methods to interact with it.
 /// </summary>
-public sealed class DiscordLink : IPostInjectInit
+public sealed partial class DiscordLink : IPostInjectInit
 {
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
 
     /// <summary>
     ///    The Discord client. This is null if the bot is not connected.
@@ -62,7 +63,7 @@ public sealed class DiscordLink : IPostInjectInit
     /// <summary>
     /// If the bot is currently connected to Discord.
     /// </summary>
-    public bool IsConnected => _client != null;
+    public bool IsConnected => State == ClerkState.Ready; // GraveShift - was true as soon as there was a client, see DiscordLink.Clerk.cs
 
     #region Events
 
@@ -116,6 +117,7 @@ public sealed class DiscordLink : IPostInjectInit
                              | GatewayIntents.MessageContent
                              | GatewayIntents.DirectMessages,
             Logger = new DiscordSawmillLogger(_sawmillLog),
+            RestClientConfiguration = new RestClientConfiguration { Logger = new NetCordRestLogger(_sawmillLog) }, // GraveShift - the other one logs keys
         });
         _client.MessageCreate += OnCommandReceivedInternal;
         _client.MessageCreate += OnMessageReceivedInternal;
@@ -124,24 +126,7 @@ public sealed class DiscordLink : IPostInjectInit
         // Since you cannot change the token while the server is running / the DiscordLink is initialized,
         // we can just set the token without updating it every time the cvar changes.
 
-        _client.Ready += _ =>
-        {
-            _sawmill.Info("Discord client ready.");
-            return default;
-        };
-
-        Task.Run(async () =>
-        {
-            try
-            {
-                await _client.StartAsync();
-                _sawmill.Info("Connected to Discord.");
-            }
-            catch (Exception e)
-            {
-                _sawmill.Error("Failed to connect to Discord!", e);
-            }
-        });
+        StartClerk(_client); // GraveShift - one try to connect became many, see DiscordLink.Clerk.cs
     }
 
     public async Task Shutdown()
@@ -149,6 +134,7 @@ public sealed class DiscordLink : IPostInjectInit
         if (_client != null)
         {
             _sawmill.Info("Disconnecting from Discord.");
+            StopClerk(); // GraveShift
 
             // Unsubscribe from the events.
             _client.MessageCreate -= OnCommandReceivedInternal;
@@ -181,6 +167,10 @@ public sealed class DiscordLink : IPostInjectInit
 
     private ValueTask OnCommandReceivedInternal(Message message)
     {
+        // GraveShift - nothing from other Discord servers and no private messages
+        if (!IsOurs(message))
+            return ValueTask.CompletedTask;
+
         var content = message.Content;
         // If the message doesn't start with the bot prefix, ignore it.
         if (!content.StartsWith(BotPrefix))
@@ -219,7 +209,8 @@ public sealed class DiscordLink : IPostInjectInit
 
     private ValueTask OnMessageReceivedInternal(Message message)
     {
-        OnMessageReceived?.Invoke(message);
+        if (IsOurs(message)) // GraveShift - nothing from other Discord servers and no private messages
+            OnMessageReceived?.Invoke(message);
         return ValueTask.CompletedTask;
     }
 

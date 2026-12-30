@@ -1,0 +1,424 @@
+The looks of Shadowkin. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #7F55AAFF
+Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_m, #7F55AAFF
+Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi eyes, #1EC864FF
+RArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #7F55AAFF
+LArm: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #7F55AAFF
+RLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
+LLeg: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
+unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+StencilMask: empty
+LFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
+RFoot: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #7F55AAFF
+socks: empty
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #7F55AAFF
+RHand: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #7F55AAFF
+Handcuffs: empty
+id: empty
+gloves: empty
+shoes: empty
+ears: empty
+innerBelt: empty
+innerNeck: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+neck: empty
+back: empty
+TailOversuit: empty
+Face: empty
+FacialHair: empty
+Hair: empty
+HeadSide: empty
+HeadTop: empty
+EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
+mask: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Tail: empty
+TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_f, #7F55AAFF
+~ Chest: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi chest_f, #7F55AAFF
+~ Head: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_f, #7F55AAFF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ArmDollJointsTattooLeft - kind LeftArm, over LArm (compared with: Male, bare)
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
+
+== marking ArmDollJointsTattooRight - kind RightArm, over RArm (compared with: Male, bare)
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
+
+== marking BodyShadekinArrow - kind Overlay, over LLeg (compared with: Male, bare)
++ BodyShadekinArrow-body_arrow: _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi body_arrow, #AA1111FF [over LLeg]
+
+== marking BodyShadekinNeck - kind Chest, over Chest (compared with: Male, bare)
++ BodyShadekinNeck-body_neck: _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi body_neck, #AA1111FF [over Chest]
+
+== marking EarsCatNormal - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
++ EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF [over HeadTop]
++ EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_ADJ_primary]
++ EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF [over EarsCatNormal-m_ears_catnormal_ADJ_secondary]
++ EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_FRONT_primary]
+
+== marking FootDollJointsTattooLeft - kind LeftFoot, over LFoot (compared with: Male, bare)
++ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF [over LFoot]
+
+== marking FootDollJointsTattooRight - kind RightFoot, over RFoot (compared with: Male, bare)
++ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF [over RFoot]
+
+== marking HandBraceletLeft - kind LeftHand, over LHand (compared with: Male, bare)
++ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF [over LHand]
+
+== marking HandBraceletRight - kind RightHand, over RHand (compared with: Male, bare)
++ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF [over RHand]
+
+== marking HumanoidEyebags - kind Head, over Head (compared with: Male, bare)
++ HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebags, #AA1111FF [over Head]
+
+== marking LegDollJointsTattooLeft - kind LeftLeg, over LLeg (compared with: Male, bare)
++ LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF [over LLeg]
+
+== marking LegDollJointsTattooRight - kind RightLeg, over RLeg (compared with: Male, bare)
++ LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF [over RLeg]
+
+== marking PiercingLeftEar - kind Overlay, over HeadSide (compared with: Male, bare)
++ PiercingLeftEar-piercing_left_ear: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/piercing.rsi piercing_left_ear, #7F55AAFF [over HeadSide]
+
+== marking TailShadowkin - forced colours, kind Tail, over Tail (compared with: Male, bare)
+no difference
+
+== marking TattooEyeLeftGlowy - kind Head, over Eyes, shader unshaded (compared with: Male, bare)
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
+
+== marking UndershirtDefaultF - kind UndergarmentTop, over UndergarmentTop (compared with: Female, bare)
++ UndershirtDefaultF-undershirtf: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/undergarmenttop.rsi undershirtf, #AA1111FF [over UndergarmentTop]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ BodyShadekinNeck-body_neck: _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi body_neck, #AA1111FF [over Chest]
++ HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebags, #AA1111FF [over Head]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
++ LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF [over RLeg]
++ LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF [over LLeg]
++ BodyShadekinArrow-body_arrow: _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi body_arrow, #AA1111FF [over LegDollJointsTattooLeft-doll]
++ FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF [over LFoot]
++ FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF [over RFoot]
++ HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF [over LHand]
++ HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF [over RHand]
+- EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
++ EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF [over HeadTop]
++ EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_ADJ_primary]
++ EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF [over EarsCatNormal-m_ears_catnormal_ADJ_secondary]
++ EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_FRONT_primary]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- BodyShadekinArrow-body_arrow: _ADT/Mobs/Customization/Shadekin/shadekin_overlay.rsi body_arrow, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
+
+== severed with the groin: GroinShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_f, #7F55AAFF
+TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
+
+== severed with the groin: RightLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
+
+== severed with the groin: RightFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #7F55AAFF
+
+== severed with the groin: LeftLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
+
+== severed with the groin: LeftFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+- EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
+
+== severed with the head: HeadShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_f, #7F55AAFF
+EarsShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/ears.rsi shadowkin, #7F55AAFF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ LLeg: empty
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+- TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
+
+== severed with the groin: GroinShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi groin_m, #7F55AAFF
+TailShadowkin-shadowkin: _EinsteinEngines/Mobs/Customization/Shadowkin/tails64x32.rsi shadowkin, #7F55AAFF
+
+== severed with the groin: RightLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
+LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+
+== severed with the groin: RightFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the groin: LeftLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
+LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+
+== severed with the groin: LeftFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebags, #AA1111FF
+~ Eyes: empty
+- EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF
+- EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF
+- EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF
+- EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF
+
+== severed with the head: HeadShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi head_m, #7F55AAFF
+EarsCatNormal-m_ears_catnormal_ADJ_primary: colours not compared
+EarsCatNormal-m_ears_catnormal_ADJ_secondary: colours not compared
+EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF
+EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF
+HumanoidEyebags-eyebags: _Impstation/Mobs/Customization/Humanoid/head.rsi eyebags, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: empty
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== severed with the left arm: LeftArmShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_arm, #7F55AAFF
+ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+
+== severed with the left arm: LeftHandShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #7F55AAFF
+HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== severed with the left foot: LeftFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== severed with the left hand: LeftHandShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_hand, #7F55AAFF
+HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: empty
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== severed with the left leg: LeftLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_leg, #7F55AAFF
+LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+
+== severed with the left leg: LeftFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi l_foot, #7F55AAFF
+FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: empty
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== severed with the right arm: RightArmShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_arm, #7F55AAFF
+ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+
+== severed with the right arm: RightHandShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #7F55AAFF
+HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the right foot: RightFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== severed with the right hand: RightHandShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_hand, #7F55AAFF
+HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ RFoot: empty
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== severed with the right leg: RightLegShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_leg, #7F55AAFF
+LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+
+== severed with the right leg: RightFootShadowkin
+limb: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi r_foot, #7F55AAFF
+FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- HandBraceletLeft-bracelet: _Impstation/Mobs/Customization/Humanoid/lhand.rsi bracelet, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- LegDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lleg.rsi doll, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- FootDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/lfoot.rsi doll, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- HandBraceletRight-bracelet: _Impstation/Mobs/Customization/Humanoid/rhand.rsi bracelet, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- LegDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rleg.rsi doll, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- FootDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rfoot.rsi doll, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.77 x 0.8 (hitbox 0.275, zoom 1), usual 0.85 x 0.85 (hitbox 0.298, zoom 1), largest 1.15 x 1.15 (hitbox 0.402, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

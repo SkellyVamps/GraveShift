@@ -9,7 +9,7 @@ public sealed partial class ModInjectModuleSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedStunSystem _stun = default!;
 
     [SubscribeLocalEvent]

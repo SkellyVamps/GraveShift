@@ -1,0 +1,28 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Stands in for every program that changes files (links to it: mv, sync, ...). KILL_AT=n: at the n-th call everything is killed,
+# before or after the call (KILL_WHEN). KILL_SIGNAL=INT: everything gets Stop instead, and then the programs that only read count too.
+# SYNC_FAILS=path: flushing that path reports an error. The file "stamp" in the folder of the test is the time for names of copies.
+name=${0##*/}
+[[ $name == date && $2 == *' seconds' && -e $TEST/stamp ]] && set -- -u -d "$(<"$TEST/stamp") UTC $2" "$3"
+case $name in awk | cut | date | flock | grep | gzip | sed | sha256sum | tail | tr) [[ $KILL_SIGNAL ]] || exec "/bin/$name" "$@" ;; esac
+hit() { # the game may already have run at this point
+    printf '%s %s\n' "$name" "$*" >"$TEST/killed"
+    [[ -e $TEST/server/runs ]] && : >"$TEST/killed-late"
+    kill -s "${KILL_SIGNAL:-KILL}" 0
+}
+if [[ $KILL_AT ]]; then
+    exec 8>>"$TEST/step.lock"
+    /usr/bin/flock 8
+    number=$(($(/bin/cat "$TEST/step" 2>/dev/null || echo 0) + 1))
+    echo "$number" >"$TEST/step"
+    exec 8>&-
+    [[ $number == "$KILL_AT" && $KILL_WHEN == before ]] && hit "$@"
+else
+    printf '%s %s\n' "$name" "$*" >>"$TEST/steps"
+fi
+"/bin/$name" "$@"
+code=$?
+[[ $KILL_AT && $number == "$KILL_AT" ]] && hit "$@"
+[[ $name == sync && $SYNC_FAILS && $1 == "$SYNC_FAILS" ]] && exit 1
+exit "$code"

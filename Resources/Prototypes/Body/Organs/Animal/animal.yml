@@ -5,25 +5,24 @@
   parent: BaseItem
   abstract: true
   components:
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 65
     integrity: 65
     integrityThresholds:
       Normal: 65
       Damaged: 30
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
   - type: StaticPrice
     price: 50
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrganFlesh
   - type: FlavorProfile
     flavors:
       - chicken # everything kinda tastes like chicken
@@ -52,7 +51,7 @@
     layers:
     - state: lung-l
     - state: lung-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs # Shitmed
     intCap: 85 # animal lungs are less tuff than human's one
     integrity: 85
@@ -69,16 +68,10 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
     - Meat
@@ -96,7 +89,7 @@
   components:
   - type: Sprite
     state: stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: stomach # Shitmed
     intCap: 140
     integrity: 140
@@ -104,15 +97,10 @@
       Normal: 140
       Damaged: 80
       Destroyed: 0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 40
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach40
+    - SolutionOrganFlesh
   - type: Stomach
   - type: Metabolizer
     maxPoisonsProcessable: 3
@@ -134,15 +122,10 @@
   parent: OrganAnimalStomach
   categories: [ HideSpawnMenu ]
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 30
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach30
+    - SolutionOrganFlesh
   - type: Item
     size: Small
     heldPrefix: stomach
@@ -155,7 +138,7 @@
   components:
   - type: Sprite
     state: liver
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: liver # Shitmed
     intCap: 85
     integrity: 85
@@ -186,7 +169,7 @@
   components:
   - type: Sprite
     state: heart-on
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: heart # Shitmed
     intCap: 70
     integrity: 70
@@ -221,7 +204,7 @@
     layers:
     - state: kidney-l
     - state: kidney-r
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: kidneys # Shitmed
     intCap: 85
     integrity: 85

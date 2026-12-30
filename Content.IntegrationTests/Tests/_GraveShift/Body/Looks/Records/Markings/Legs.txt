@@ -1,0 +1,156 @@
+How the client draws the markings of the kind Legs. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Feroxi Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingDatasharkLLeg: datashark_l_leg
+
+== on Feroxi Male, starts with hair: over RLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingDatasharkRLeg: datashark_r_leg
+
+== on Feroxi Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiLLegStripesBlitz: feroxi-Lleg-stripes-blitz
+FeroxiLLegStripesTiger: feroxi-Lleg-stripes-tiger
+
+== on Feroxi Male, starts with skin: over RLeg _Goobstation/Mobs/Customization/Feroxi/body_markings.rsi, colours 1
+FeroxiRLegStripesBlitz: feroxi-Rleg-stripes-blitz
+FeroxiRLegStripesTiger: feroxi-Rleg-stripes-tiger
+
+== on Harpy Male, starts with hair: over LLeg _DV/Mobs/Customization/Harpy/harpy_legs.rsi, colours 1
+HarpyLegsDefault: thighs
+
+== on Harpy Male, starts with hair: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingCorvidLLeg: corvid_l_leg
+WFMeridianMarkingHawkLLeg: hawk_l_leg
+WFMeridianMarkingHawkTalonLLeg: hawk_talon_l_leg
+
+== on Harpy Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingHarpyLowerLegsLLeg: harpy_lower_legs_l_leg
+WFMeridianMarkingHarpyUpperLegsLLeg: harpy_upper_legs_l_leg
+
+== on Harpy Male, starts with skin: over RFoot _DV/Mobs/Customization/Harpy/harpy_legs.rsi, colours 1 2
+HarpyFeetDefault: feet, talons
+
+== on Harpy Male, starts with skin: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingHarpyClawsRFoot: harpy_claws_r_foot
+
+== on Harpy Male, starts with white: over RFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingHarpyLowerLegsRFoot: harpy_lower_legs_r_foot
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerLeftLeg: hydrakin_leg_enforcer_L
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraLeftLeg: hydra_seer_leg_left
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticLeftLeg: hydrakin_leg_mystic_L
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelLeftLeg: hydrakin_leg_rebel_L
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalLeftLeg: hydrakin_leg_tribal_L
+
+== on Hydrakin Unsexed, starts with skin: over LLeg _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoLeftLeg: leg_left
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydrakin_enforcer.rsi, colours 1
+HydrakinEnforcerRightLeg: hydrakin_leg_enforcer_R
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydrakin_hydraseer.rsi, colours 1
+HydrakinHydraRightLeg: hydra_seer_leg_right
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydrakin_mystic.rsi, colours 1
+HydrakinMysticRightLeg: hydrakin_leg_mystic_R
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydrakin_rebel.rsi, colours 1
+HydrakinRebelRightLeg: hydrakin_leg_rebel_R
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydrakin_tribal.rsi, colours 1
+HydrakinTribalRightLeg: hydrakin_leg_tribal_R
+
+== on Hydrakin Unsexed, starts with skin: over RLeg _Obelisk/Mobs/Customization/hydraproto_parts.rsi, colours 1
+HydrakinProtoRightLeg: leg_right
+
+== on Moth Male, starts with #7FA954FF: over LFoot _Impstation/Mobs/Customization/Moth/lfoot.rsi, colours 1
+FootChimeraLeftMoth: chimera
+
+== on Moth Male, starts with #7FA954FF: over LLeg _Impstation/Mobs/Customization/Moth/lleg.rsi, colours 1
+LegChimeraLeftMoth: chimera
+
+== on Moth Male, starts with #E4E4E4FF: over LFoot _Impstation/Mobs/Customization/Moth/lfoot.rsi, colours 1
+FootProstheticLeftMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over LLeg _Impstation/Mobs/Customization/Moth/lleg.rsi, colours 1
+LegProstheticLeftMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over RFoot _Impstation/Mobs/Customization/Moth/rfoot.rsi, colours 1
+FootProstheticRightMoth: prosthetic
+
+== on Moth Male, starts with #E4E4E4FF: over RLeg _Impstation/Mobs/Customization/Moth/rleg.rsi, colours 1
+LegProstheticRightMoth: prosthetic
+
+== on Moth Male, starts with skin: over LLeg Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothLLegCharred: charred_l_leg
+MothLLegDeathhead: deathhead_l_leg
+MothLLegFan: fan_l_leg
+MothLLegFirewatch: firewatch_l_leg
+MothLLegGothic: gothic_l_leg
+MothLLegJungle: jungle_l_leg
+MothLLegMoonfly: moonfly_l_leg
+MothLLegOakworm: oakworm_l_leg
+MothLLegPointy: pointy_l_leg
+MothLLegRagged: ragged_l_leg
+MothLLegRoyal: royal_l_leg
+MothLLegWhitefly: whitefly_l_leg
+MothLLegWitchwing: witchwing_l_leg
+
+== on Moth Male, starts with skin: over LLeg _Impstation/Mobs/Customization/Moth/lleg.rsi, colours 1
+LegTwistingLeftMoth: twisting
+
+== on Moth Male, starts with skin: over RLeg Mobs/Customization/Moth/moth_parts.rsi, colours 1
+MothRLegCharred: charred_r_leg
+MothRLegDeathhead: deathhead_r_leg
+MothRLegFan: fan_r_leg
+MothRLegFirewatch: firewatch_r_leg
+MothRLegGothic: gothic_r_leg
+MothRLegJungle: jungle_r_leg
+MothRLegMoonfly: moonfly_r_leg
+MothRLegOakworm: oakworm_r_leg
+MothRLegPointy: pointy_r_leg
+MothRLegRagged: ragged_r_leg
+MothRLegRoyal: royal_r_leg
+MothRLegWhitefly: whitefly_r_leg
+MothRLegWitchwing: witchwing_r_leg
+
+== on Moth Male, starts with skin: over RLeg _Impstation/Mobs/Customization/Moth/rleg.rsi, colours 1
+LegTwistingRightMoth: twisting
+
+== on Moth Male, starts with white: over LFoot _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingWitchwingGrayscaleLFoot: witchwing_grayscale_l_foot
+
+== on Moth Male, starts with white: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingWitchwingGrayscaleLLeg: witchwing_grayscale_l_leg
+
+== on Moth Male, starts with white: over RLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi, colours 1
+WFMeridianMarkingWitchwingGrayscaleRLeg: witchwing_grayscale_r_leg
+
+== on Synth Male, starts with skin: over LFoot _Afterlight/Mobs/Customization/Synth/feet.rsi, colours 1
+SynthLFootToes: toes_l
+
+== on Synth Male, starts with skin: over LLeg _Afterlight/Mobs/Customization/Synth/legs.rsi, colours 1
+SynthLLegLight: leg_light_l
+
+== on Synth Male, starts with skin: over LLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi, colours 1
+SynthLLegCore: leg_core_l
+SynthLLegStreak: leg_streak_l
+
+== on Synth Male, starts with skin: over RFoot _Afterlight/Mobs/Customization/Synth/feet.rsi, colours 1
+SynthRFootToes: toes_r
+
+== on Synth Male, starts with skin: over RLeg _Afterlight/Mobs/Customization/Synth/legs.rsi, colours 1
+SynthRLegLight: leg_light_r
+
+== on Synth Male, starts with skin: over RLeg _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi, colours 1
+SynthRLegCore: leg_core_r
+SynthRLegStreak: leg_streak_r

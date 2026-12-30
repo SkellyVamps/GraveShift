@@ -210,10 +210,8 @@ marking-VulpStripes2 = Vulpkanin Stripes 2
 marking-VulpStripes2-stripes_2 = Stripes
 
 marking-VulpTailVulp = Vulpkanin
-marking-VulpTailVulp-vulp_FRONT = vulp FRONT
-marking-VulpTailVulp-vulp-tip_FRONT = vulp tip FRONT
-marking-VulpTailVulp-vulp_BEHIND = vulp BEHIND
-marking-VulpTailVulp-vulp-tip_BEHIND = vulp tip BEHIND
+marking-VulpTailVulp-vulp = Vulpkanin tail (base)
+marking-VulpTailVulp-vulp-tip = Vulpkanin tail (tip)
 
 marking-VulpVulpine = Vulpkanin Nose
 marking-VulpVulpine-vulpine = Nose

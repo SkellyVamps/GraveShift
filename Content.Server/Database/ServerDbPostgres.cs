@@ -10,8 +10,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.IP;
+using Content.Server._GraveShift.Database; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Database;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
@@ -32,8 +34,10 @@ namespace Content.Server.Database
             string connectionString,
             IConfigurationManager cfg,
             ISawmill opsLog,
-            ISawmill notifyLog)
-            : base(opsLog)
+            ISawmill notifyLog,
+            MarkingManager markings, // GraveShift
+            DatabaseGate? gate = null) // GraveShift
+            : base(opsLog, markings) // GraveShift
         {
             var concurrency = cfg.GetCVar(CCVars.DatabasePgConcurrency);
 
@@ -41,12 +45,13 @@ namespace Content.Server.Database
             _notifyLog = notifyLog;
             _prefsSemaphore = new SemaphoreSlim(concurrency, concurrency);
 
+            gate ??= new DatabaseGate(opsLog); // GraveShift
             _dbReadyTask = Task.Run(async () =>
             {
                 await using var ctx = new PostgresServerDbContext(_options);
                 try
                 {
-                    await ctx.Database.MigrateAsync();
+                    await gate.Migrate(ctx); // GraveShift: checks the database first
                 }
                 finally
                 {
@@ -56,7 +61,27 @@ namespace Content.Server.Database
 
             cfg.OnValueChanged(CCVars.DatabasePgFakeLag, v => _msLag = v, true);
 
-            InitNotificationListener(connectionString);
+            // GraveShift: while the server waits for its database, the listener would only fill the console with errors.
+            if (gate.Waits)
+                _dbReadyTask.ContinueWith(_ => InitNotificationListener(connectionString), TaskContinuationOptions.OnlyOnRanToCompletion);
+            else
+                InitNotificationListener(connectionString);
+        }
+
+        protected override Task UpsertIPIntelCacheCore(
+            ServerDbContext db,
+            DateTime time,
+            IPAddress ip,
+            float score)
+        {
+            return db.Database.ExecuteSqlAsync($"""
+                INSERT INTO ipintel_cache (address, time, score)
+                VALUES ({ip}, {time}, {score})
+                ON CONFLICT (address) DO UPDATE
+                SET
+                    time = EXCLUDED.time,
+                    score = EXCLUDED.score;
+                """);
         }
 
         #region Ban
@@ -395,7 +420,17 @@ WHERE to_tsvector('english'::regconfig, a.message) @@ websearch_to_tsquery('engl
             await _prefsSemaphore.WaitAsync(cancel);
 
             if (_msLag > 0)
-                await Task.Delay(_msLag, cancel);
+            {
+                try
+                {
+                    await Task.Delay(_msLag, cancel);
+                }
+                catch
+                {
+                    _prefsSemaphore.Release();
+                    throw;
+                }
+            }
 
             return new DbGuardImpl(this, new PostgresServerDbContext(_options));
         }

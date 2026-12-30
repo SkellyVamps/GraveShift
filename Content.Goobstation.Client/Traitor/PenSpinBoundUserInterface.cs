@@ -39,14 +39,4 @@ public sealed class PenSpinBoundUserInterface : BoundUserInterface
     {
         SendPredictedMessage(new PenSpinSubmitDegreeMessage(degree));
     }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            _menu?.Dispose();
-        }
-    }
 }

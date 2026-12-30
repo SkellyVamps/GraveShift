@@ -74,6 +74,7 @@ public sealed partial class ObraDinnHologramSystem : EntitySystem
         RemCompDeferred<MobMoverComponent>(ent);
         RemCompDeferred<CarriableComponent>(ent);
         RemCompDeferred<HasJobIconsComponent>(ent);
+        RemCompDeferred<Content.Shared.StatusIcon.Components.JobStatusComponent>(ent); // GraveShift - upstream job icon component
         RemCompDeferred<MobStateComponent>(ent);
     }
 

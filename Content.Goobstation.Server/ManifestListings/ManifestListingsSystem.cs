@@ -134,13 +134,8 @@ public sealed partial class ManifestListingsSystem : EntitySystem
                     {
                         if (data.ProductEntity != null)
                             sprite = data.ProductEntity.Value;
-                        else if (data.ProductAction != null && TryGetActionIcon(data.ProductAction.Value,
-                                     out var actionSprite,
-                                     out var actionState))
-                        {
-                            sprite = actionSprite;
-                            state = actionState;
-                        }
+                        else if (data.ProductAction != null) // Goob - action icons are a Sprite on the action entity now, show it like an entity
+                            sprite = data.ProductAction.Value;
                         else
                             sprite = ent.Comp.DefaultTexture.TexturePath.ToString();
 
@@ -203,31 +198,5 @@ public sealed partial class ManifestListingsSystem : EntitySystem
         sb.AppendLine();
         sb.AppendLine(sb2.ToString());
         args.Text += sb.ToString();
-    }
-
-    private bool TryGetActionIcon(EntProtoId proto, out string sprite, out string state)
-    {
-        sprite = "";
-        state = "";
-
-        if (!_proto.Index(proto).TryGetComponent("Action", out ActionComponent? actionComp) || actionComp.Icon == null)
-            return false;
-
-        switch (actionComp.Icon)
-        {
-            case SpriteSpecifier.Texture tex:
-            {
-                sprite = tex.TexturePath.ToString();
-                if (!sprite.StartsWith("/Textures/"))
-                    sprite = $"/Textures/{sprite}";
-                return true;
-            }
-            case SpriteSpecifier.Rsi rsi:
-                sprite = rsi.RsiPath.ToString();
-                state = rsi.RsiState;
-                return true;
-            default:
-                return false;
-        }
     }
 }

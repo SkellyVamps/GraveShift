@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Goobstation.UIKit._GraveShift.RichText; // GraveShift
 using Content.Goobstation.UIKit.UserInterface.Chat;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.RichText;
 using Robust.Shared.Prototypes;
@@ -12,7 +12,7 @@ namespace Content.Goobstation.Client.Chat;
 public sealed partial class TextShaderTag : IMarkupTagHandler
 {
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private MarkupTagManager _tagManager = default!; // GraveShift
 
     public string Name => "textshader";
 
@@ -45,12 +45,8 @@ public sealed partial class TextShaderTag : IMarkupTagHandler
         if (node.Attributes.TryGetValue("size", out var sizeParameter))
             size = (int) (sizeParameter.LongValue ?? size);
 
-        if (!_proto.TryIndex<FontPrototype>(font, out var prototype))
-            prototype = _proto.Index<FontPrototype>(FontTag.DefaultFont);
-
-        var fontResource = _cache.GetResource<FontResource>(prototype.Path);
-
-        label.FontOverride = new VectorFont(fontResource, size);
+        // GraveShift - font prototypes are obsolete. An unknown font still gives the default one.
+        label.FontOverride = _tagManager.GetFont(font, size);
 
         control = label;
         return true;

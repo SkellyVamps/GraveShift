@@ -19,6 +19,7 @@
         Blunt: 0.50 #per second, scales with pressure and other constants.
         Heat: 0.1
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     splitBehavior: SplitEnsureAllDamagedAndOrganic # Goob
     allowedStates:
      - Alive
@@ -31,9 +32,7 @@
   - type: Fingerprint
   - type: Blindable
   # Other
-  - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 42
+  - type: Temperature # GraveShift - official's body heat capacity (3000 J/(kg*K), the default)
   - type: TemperatureDamage
     heatDamageThreshold: 325
     coldDamageThreshold: 260
@@ -57,7 +56,6 @@
     normalBodyTemperature: 310.15
     thermalRegulationTemperatureThreshold: 2
   - type: Butcherable
-    butcheringType: Spike # TODO human.
     spawned:
       - id: FoodMeat
         amount: 5

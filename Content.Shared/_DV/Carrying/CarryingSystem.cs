@@ -253,7 +253,7 @@ public sealed class CarryingSystem : EntitySystem
 
         if (length.TotalSeconds >= 9f)
         {
-            _popup.PopupClient(Loc.GetString("carry-too-heavy"), carried, carrier, PopupType.SmallCaution);
+            _popup.PopupEntity(Loc.GetString("carry-too-heavy"), carried, carrier, PopupType.SmallCaution);
             return;
         }
 
@@ -340,7 +340,7 @@ public sealed class CarryingSystem : EntitySystem
         RemComp<BeingCarriedComponent>(carried);
         RemComp<KnockedDownComponent>(carried); // TODO SHITMED: make sure this doesnt let you make someone with no legs walk
         _actionBlocker.UpdateCanMove(carried);
-        Transform(carried).AttachToGridOrMap();
+        _transform.AttachToGridOrMap(carried);
         _standingState.Stand(carried);
     }
 

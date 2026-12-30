@@ -103,3 +103,17 @@ guide-entry-sop-janitor = Janitor
 guide-entry-sop-librarian = Librarian
 guide-entry-sop-mime = Mime
 guide-entry-sop-reporter = Reporter
+
+# GraveShift - guidebook entry names became localization keys upstream
+guide-entry-rules-c0 = C0
+guide-entry-gang-wars = Gang Wars
+guide-entry-slaughter-demon = Slaughter Demon
+guide-entry-conditions = Antag Revealing Conditions
+guide-entry-slasher = Slasher
+guide-entry-slasher-boogeyman = Slasher: Boogeyman
+guide-entry-bingle = Bingle
+guide-entry-changelings-abilities = Changeling Abilities
+guide-entry-devil = Devil
+guide-entry-devil-clauses = Devil Clauses
+guide-entry-corporate-agents = Corporate Agents
+guide-entry-xenobiology = Xenobiology

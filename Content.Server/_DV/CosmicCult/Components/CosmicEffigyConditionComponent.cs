@@ -14,4 +14,10 @@ public sealed partial class CosmicEffigyConditionComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? Blacklist;
+
+    /// <summary>
+    /// GraveShift - warp points must match this to be effigy targets, like upstream ninja (#40758).
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? Whitelist;
 }

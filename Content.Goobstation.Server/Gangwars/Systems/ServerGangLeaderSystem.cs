@@ -1,3 +1,4 @@
+using Content.Shared.Antag;
 using Content.Goobstation.Server.Gangwars.Roles;
 using Content.Goobstation.Shared.Gangwars.Components;
 using Content.Goobstation.Shared.Gangwars.Events;
@@ -8,6 +9,7 @@ using Content.Server.Roles;
 using Content.Shared.Mind;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
+using Content.Shared.Roles;
 
 namespace Content.Goobstation.Server.Gangwars.Systems;
 
@@ -65,5 +67,3 @@ public sealed partial class ServerGangLeaderSystem : EntitySystem
         }
     }
 }
-
-

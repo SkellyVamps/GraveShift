@@ -8,8 +8,11 @@ namespace Content.Shared.Interaction.Events;
 /// <remarks>
 ///     This is currently used by the forensics and disease systems to perform on-contact interactions.
 /// </remarks>
-public sealed class ContactInteractionEvent : HandledEntityEventArgs
+public sealed class ContactInteractionEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     public EntityUid Other;
 
     public ContactInteractionEvent(EntityUid other)

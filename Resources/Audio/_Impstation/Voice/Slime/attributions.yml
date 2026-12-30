@@ -2,7 +2,7 @@
 
 - files: ["s_bubble.ogg"]
   license: "CC-BY-4.0"
-  copyright: "Audiolarx on freesound.org. Shortened and cut by lewcc."
+  copyright: "Audiolarx on freesound.org. Shortened and cut by lewcc. Converted to mono for GraveShift."
   source: "https://freesound.org/people/audiolarx/sounds/263945/"
 
 - files: ["s_pop.ogg"]

@@ -1,13 +1,11 @@
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.Body.Systems;
 using Content.Shared.Interaction.Events;
-using Robust.Shared.Containers;
 
 namespace Content.Goobstation.Shared.Body;
 
 public sealed partial class OrganInsertOnUseSystem : EntitySystem
 {
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedBodySystem _body = default!;
 
     public override void Initialize()
@@ -29,16 +27,15 @@ public sealed partial class OrganInsertOnUseSystem : EntitySystem
         args.Handled = true;
         foreach (var (uid, component) in _body.GetBodyChildrenOfType(args.User, ent.Comp.PartType))
         {
+            // GraveShift: the body system knows where organs are
             if (!component.Organs.TryGetValue(ent.Comp.SlotId, out var organSlot) ||
-                !_container.TryGetContainer(uid,
-                    SharedBodySystem.GetOrganContainerId(organSlot.Id),
-                    out var container) || container is not ContainerSlot slot)
+                !_body.TryGetOrganSlotContent(uid, organSlot.Id, out var organ))
                 continue;
 
-            if (slot.ContainedEntity != null && !_body.TryRemoveOrgan(slot.ContainedEntity.Value))
+            if (organ != null && !_body.TryRemoveOrgan(organ.Value))
                 continue;
 
-            if (!_container.Insert(ent.Owner, slot, force: true))
+            if (!_body.ForceInsertOrgan(uid, ent.Owner, organSlot.Id))
                 continue;
 
             return;

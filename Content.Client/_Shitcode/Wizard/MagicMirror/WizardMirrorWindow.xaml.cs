@@ -53,6 +53,8 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
 
     private bool _isDirty;
 
+    private readonly MarkingsViewModel _markingsModel = new(); // GraveShift
+
     public WizardMirrorWindow()
     {
         IoCManager.InjectDependencies(this);
@@ -110,7 +112,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
         {
             SpeciesButton.SelectId(args.Id);
             SetSpecies(_species[args.Id].ID);
-            UpdateHairPickers();
             OnSkinColorOnValueChanged();
         };
 
@@ -129,125 +130,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
 
         #endregion
 
-        #region Hair
-
-        HairStylePicker.OnMarkingSelect += newStyle =>
-        {
-            if (Profile is null)
-                return;
-            ClearMarking(Profile.Appearance.HairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithHairStyleName(newStyle.id));
-            ReloadPreview();
-        };
-
-        HairStylePicker.OnColorChanged += newColor =>
-        {
-            if (Profile is null)
-                return;
-            ClearMarking(Profile.Appearance.HairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithHairColor(newColor.marking.MarkingColors[0]));
-            UpdateCMarkingsHair();
-            ReloadPreview();
-        };
-
-        FacialHairPicker.OnMarkingSelect += newStyle =>
-        {
-            if (Profile is null)
-                return;
-
-            ClearMarking(Profile.Appearance.FacialHairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithFacialHairStyleName(newStyle.id));
-            ReloadPreview();
-        };
-
-        FacialHairPicker.OnColorChanged += newColor =>
-        {
-            if (Profile is null)
-                return;
-            ClearMarking(Profile.Appearance.FacialHairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithFacialHairColor(newColor.marking.MarkingColors[0]));
-            UpdateCMarkingsFacialHair();
-            ReloadPreview();
-        };
-
-        HairStylePicker.OnSlotRemove += _ =>
-        {
-            if (Profile is null)
-                return;
-            ClearMarking(Profile.Appearance.HairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithHairStyleName(HairStyles.DefaultHairStyle)
-            );
-            UpdateHairPickers();
-            UpdateCMarkingsHair();
-            ReloadPreview();
-        };
-
-        FacialHairPicker.OnSlotRemove += _ =>
-        {
-            if (Profile is null)
-                return;
-            ClearMarking(Profile.Appearance.FacialHairStyleId);
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithFacialHairStyleName(HairStyles.DefaultFacialHairStyle)
-            );
-            UpdateHairPickers();
-            UpdateCMarkingsFacialHair();
-            ReloadPreview();
-        };
-
-        HairStylePicker.OnSlotAdd += delegate
-        {
-            if (Profile is null)
-                return;
-
-            var hair = _markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.Hair, Profile.Species)
-                .Keys
-                .FirstOrDefault();
-
-            if (string.IsNullOrEmpty(hair))
-                return;
-
-            ClearMarking(Profile.Appearance.HairStyleId);
-
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithHairStyleName(hair)
-            );
-
-            UpdateHairPickers();
-            UpdateCMarkingsHair();
-            ReloadPreview();
-        };
-
-        FacialHairPicker.OnSlotAdd += delegate
-        {
-            if (Profile is null)
-                return;
-
-            var hair = _markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.FacialHair, Profile.Species)
-                .Keys
-                .FirstOrDefault();
-
-            if (string.IsNullOrEmpty(hair))
-                return;
-
-            ClearMarking(Profile.Appearance.FacialHairStyleId);
-
-            Profile = Profile.WithCharacterAppearance(
-                Profile.Appearance.WithFacialHairStyleName(hair)
-            );
-
-            UpdateHairPickers();
-            UpdateCMarkingsFacialHair();
-            ReloadPreview();
-        };
-
-        #endregion Hair
-
         #region Eyes
 
         EyeColorPicker.OnEyeColorPicked += newColor =>
@@ -256,7 +138,7 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
                 return;
             Profile = Profile.WithCharacterAppearance(
                 Profile.Appearance.WithEyeColor(newColor));
-            Markings.CurrentEyeColor = Profile.Appearance.EyeColor;
+            _markingsModel.SetOrganEyeColor(newColor); // GraveShift
             ReloadProfilePreview();
         };
 
@@ -266,12 +148,12 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
 
         #region Markings
 
-        TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-markings-tab"));
+        TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-hair-markings-tab")); // GraveShift
 
-        Markings.OnMarkingAdded += OnMarkingChange;
-        Markings.OnMarkingRemoved += OnMarkingChange;
-        Markings.OnMarkingColorChange += OnMarkingChange;
-        Markings.OnMarkingRankChange += OnMarkingChange;
+        // GraveShift start
+        Markings.SetModel(_markingsModel);
+        _markingsModel.MarkingsChanged += (_, _) => OnMarkingsChanged();
+        // GraveShift end
 
         #endregion Markings
 
@@ -293,11 +175,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
         #endregion Left
 
         IsDirty = false;
-    }
-
-    private void ClearMarking(string id)
-    {
-        Profile?.Appearance.Markings.RemoveAll(x => x.MarkingId == id);
     }
 
     /// <summary>
@@ -367,6 +244,7 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
             return;
 
         PreviewDummy = _controller.LoadProfileEntity(Profile, null, false);
+        _entManager.System<HumanoidAppearanceSystem>().LoadLooksInAnyColor(PreviewDummy, Profile); // GraveShift - as the server does it
         SpriteView.SetEntity(PreviewDummy);
         _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
 
@@ -389,10 +267,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
         UpdateEyePickers();
         UpdateSaveButton();
         UpdateMarkings();
-        UpdateHairPickers();
-        UpdateCMarkingsHair();
-        UpdateCMarkingsFacialHair();
-
         RefreshSpecies();
         ReloadPreview();
     }
@@ -407,21 +281,10 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
             return;
 
         _entManager.System<HumanoidAppearanceSystem>().LoadProfile(PreviewDummy, Profile);
+        _entManager.System<HumanoidAppearanceSystem>().LoadLooksInAnyColor(PreviewDummy, Profile); // GraveShift - as the server does it
 
         // Check and set the dirty flag to enable the save/reset buttons as appropriate.
         SetDirty();
-    }
-
-    private void OnMarkingChange(MarkingSet markings)
-    {
-        if (Profile is null)
-            return;
-
-        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(markings.GetForwardEnumerator()
-            .Where(x => x.MarkingId != Profile.Appearance.HairStyleId &&
-                        x.MarkingId != Profile.Appearance.FacialHairStyleId)
-            .ToList()));
-        ReloadProfilePreview();
     }
 
     // Allow all the possible skin colors
@@ -436,8 +299,8 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
             RgbSkinColorContainer.Visible = true;
         }
 
-        Markings.CurrentSkinColor = _rgbSkinColorSelector.Color;
         Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(_rgbSkinColorSelector.Color));
+        _markingsModel.SetOrganSkinColor(_rgbSkinColorSelector.Color); // GraveShift
 
         ReloadProfilePreview();
     }
@@ -473,7 +336,11 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
         }
 
         UpdateGenderControls();
-        Markings.SetSex(newSex);
+        // GraveShift start - what the new sex can't have goes
+        _markingsModel.SetOrganSexes(newSex);
+        _markingsModel.ValidateMarkings();
+        OnMarkingsChanged();
+        // GraveShift end
         ReloadPreview();
     }
 
@@ -487,7 +354,11 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
     {
         Profile = Profile?.WithSpecies(newSpecies);
         OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
-        Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
+        // GraveShift
+        if (Profile != null)
+            Profile = Profile.WithCharacterAppearance(_markingManager.Looks.WithNewSpecies(Profile.Appearance, newSpecies, Profile.Sex, true));
+
+        UpdateMarkings(); // GraveShift
         UpdateSexControls(); // update sex for new species
         ReloadPreview();
     }
@@ -576,12 +447,21 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
             return;
         }
 
-        Markings.SetData(Profile.Appearance.Markings,
-            Profile.Species,
-            Profile.Sex,
-            Profile.Appearance.SkinColor,
-            Profile.Appearance.EyeColor
-        );
+        // GraveShift start
+        _markingsModel.OrganProfileData = _markingManager.GetProfileData(Profile.Species, Profile.Sex, Profile.Appearance.SkinColor, Profile.Appearance.EyeColor);
+        _markingsModel.OrganData = _markingManager.GetMarkingData(Profile.Species);
+        _markingsModel.Markings = Profile.Appearance.Markings;
+        // GraveShift end
+    }
+
+    // GraveShift
+    private void OnMarkingsChanged()
+    {
+        if (Profile == null)
+            return;
+
+        Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(HumanoidCharacterAppearance.CopyMarkings(_markingsModel.Markings)));
+        ReloadProfilePreview();
     }
 
     private void UpdateGenderControls()
@@ -594,106 +474,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
         PronounsButton.SelectId((int) Profile.Gender);
     }
 
-    private void UpdateHairPickers()
-    {
-        if (Profile == null)
-        {
-            return;
-        }
-
-        var hairMarking = Profile.Appearance.HairStyleId switch
-        {
-            "HairBald" => new List<Marking>(),
-            _ => new() { new(Profile.Appearance.HairStyleId, new List<Color>() { Profile.Appearance.HairColor }) },
-        };
-
-        var facialHairMarking = Profile.Appearance.FacialHairStyleId switch
-        {
-            "FacialHairShaved" => new List<Marking>(),
-            _ => new()
-            {
-                new(Profile.Appearance.FacialHairStyleId, new List<Color>() { Profile.Appearance.FacialHairColor })
-            },
-        };
-
-        HairStylePicker.UpdateData(
-            hairMarking,
-            Profile.Species,
-            1);
-        FacialHairPicker.UpdateData(
-            facialHairMarking,
-            Profile.Species,
-            1);
-    }
-
-    private void UpdateCMarkingsHair()
-    {
-        if (Profile == null)
-        {
-            return;
-        }
-
-        // hair color
-        Color? hairColor = null;
-        if (Profile.Appearance.HairStyleId != HairStyles.DefaultHairStyle &&
-            _markingManager.Markings.TryGetValue(Profile.Appearance.HairStyleId, out var hairProto)
-           )
-        {
-            if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, hairProto, _prototypeManager))
-            {
-                hairColor = _markingManager.MustMatchSkin(Profile.Species,
-                    HumanoidVisualLayers.Hair,
-                    out var _,
-                    _prototypeManager)
-                    ? Profile.Appearance.SkinColor
-                    : Profile.Appearance.HairColor;
-            }
-        }
-
-        if (hairColor != null)
-        {
-            Markings.HairMarking = new(Profile.Appearance.HairStyleId, new List<Color>() { hairColor.Value });
-        }
-        else
-        {
-            Markings.HairMarking = null;
-        }
-    }
-
-    private void UpdateCMarkingsFacialHair()
-    {
-        if (Profile == null)
-        {
-            return;
-        }
-
-        // facial hair color
-        Color? facialHairColor = null;
-        if (Profile.Appearance.FacialHairStyleId != HairStyles.DefaultFacialHairStyle &&
-            _markingManager.Markings.TryGetValue(Profile.Appearance.FacialHairStyleId, out var facialHairProto))
-        {
-            if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, facialHairProto, _prototypeManager))
-            {
-                facialHairColor = _markingManager.MustMatchSkin(Profile.Species,
-                    HumanoidVisualLayers.Hair,
-                    out var _,
-                    _prototypeManager)
-                    ? Profile.Appearance.SkinColor
-                    : Profile.Appearance.FacialHairColor;
-            }
-        }
-
-        if (facialHairColor != null)
-        {
-            Markings.FacialHairMarking = new(Profile.Appearance.FacialHairStyleId,
-                new List<Color>() { facialHairColor.Value });
-        }
-        else
-        {
-            Markings.FacialHairMarking = null;
-        }
-    }
-
     private void UpdateEyePickers()
     {
         if (Profile == null)
@@ -701,7 +481,6 @@ public sealed partial class WizardMirrorWindow : DefaultWindow
             return;
         }
 
-        Markings.CurrentEyeColor = Profile.Appearance.EyeColor;
         EyeColorPicker.SetData(Profile.Appearance.EyeColor);
     }
 

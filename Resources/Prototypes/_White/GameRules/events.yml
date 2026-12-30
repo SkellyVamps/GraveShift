@@ -2,6 +2,8 @@
   parent: BaseGameRule
   id: XenomorphsInfestation
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 100
   - type: StationEvent
     weight: 1
     duration: null
@@ -28,13 +30,11 @@
     - XenomorphSurviveObjective
   - type: AntagSelection
     agentName: xenomorph-round-end-agent-name
-    definitions:
-    - spawnerPrototype: SpawnPointGhostXenomorph
-      min: 2
-      max: 4
-      pickPlayer: false
-      briefing:
-        text: xenomorph-role-greeting
-        color: "#8c3986"
-      mindRoles:
-      - MindRoleXenomorph
+    selectionTime: Never
+    antags:
+    - !type:LinearAntagCount
+      proto: Xenomorph
+      playerRatio: 10
+      range:
+        min: 2
+        max: 4

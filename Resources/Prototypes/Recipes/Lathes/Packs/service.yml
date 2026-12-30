@@ -6,6 +6,7 @@
   recipes:
   - Bucket
   - Ashtray
+  - DrinkBottlePlasticSmall
   - DrinkMug
   - DrinkMugMetal
   - DrinkGlass
@@ -41,6 +42,16 @@
   - SodaDispenserMachineCircuitboard
   - SmartFridgeCircuitboard
 
+- type: latheRecipePack
+  id: HydroponicsStatic
+  recipes:
+  - HydroponicsToolMiniHoe
+  - HydroponicsToolScythe
+  - HydroponicsToolHatchet
+  - HydroponicsToolSpade
+  - HydroponicsToolClippers
+  - PlantAnalyzer
+
 ## Dynamic
 
 - type: latheRecipePack
@@ -50,6 +61,17 @@
   - WeaponSprayNozzle
   - ClothingBackpackWaterTank
   - MegaSprayBottle
+  - TrashBagHolding
+  - BoxLighttube
+  - BoxExteriorLighttube
+  - BoxLedLighttube
+  - BoxSodiumLighttube
+  - BoxLightbulb
+  - BoxDimLightbulb
+  - BoxWarmLightbulb
+  - BoxLedLightbulb
+  - BoxLightMixed
+  - BoxLedLightMixed
 
 - type: latheRecipePack
   id: Instruments

@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 using Content.Server._DV.CosmicCult.Components;
-using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Religion; // Goobstation - Bible
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
@@ -111,7 +111,7 @@ public sealed class CosmicBlankSystem : EntitySystem
         args.Handled = true;
 
         if (!TryComp<MindContainerComponent>(target, out var mindContainer)
-            || !mindContainer.HasMind)
+            || mindContainer.Mind is not { } mindEnt) // GraveShift - HasMind no longer proves non-null
             return;
 
         EnsureComp<CosmicBlankComponent>(target);
@@ -121,7 +121,6 @@ public sealed class CosmicBlankSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("cosmicability-blank-success",
             ("target", Identity.Entity(target, EntityManager))), uid, uid);
         var tgtpos = Transform(target).Coordinates;
-        var mindEnt = mindContainer.Mind.Value;
         var mind = Comp<MindComponent>(mindEnt);
         var comp = uid.Comp;
         mind.PreventGhosting = true;
@@ -134,10 +133,10 @@ public sealed class CosmicBlankSystem : EntitySystem
             return;
 
         _audio.PlayPvs(comp.BlankSFX, uid, AudioParams.Default.WithVolume(6f));
-        Spawn(comp.BlankVFX, tgtpos);
+        SpawnAttachedTo(comp.BlankVFX, tgtpos);
         var newSpawn = _random.Pick(spawnPoints);
         var spawnTgt = Transform(newSpawn.Uid).Coordinates;
-        var mobUid = Spawn(comp.SpawnWisp, spawnTgt);
+        var mobUid = SpawnAttachedTo(comp.SpawnWisp, spawnTgt);
         EnsureComp<InVoidComponent>(mobUid, out var inVoid);
         inVoid.OriginalBody = target;
         inVoid.ExitVoidTime = _timing.CurTime + comp.CosmicBlankDuration;
@@ -148,7 +147,7 @@ public sealed class CosmicBlankSystem : EntitySystem
         _color.RaiseEffect(Color.CadetBlue,
             new List<EntityUid>() { target },
             Filter.Pvs(target, entityManager: EntityManager));
-        Spawn(comp.BlankVFX, spawnTgt);
+        SpawnAttachedTo(comp.BlankVFX, spawnTgt);
         _cult.MalignEcho(uid);
     }
 }

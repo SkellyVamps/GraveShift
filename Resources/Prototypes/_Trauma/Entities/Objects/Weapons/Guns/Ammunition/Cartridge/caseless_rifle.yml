@@ -14,14 +14,9 @@
       map: [ "enum.AmmoVisualLayers.Tip" ]
       color: "#49cece"
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        reagents:
-        - ReagentId: Nocturine
-          Quantity: 2.5
-        - ReagentId: MuteToxin
-          Quantity: 1
+    - SolutionCartridgeTranquilizer
   - type: SolutionTransfer
     maxTransferAmount: 3.5
 
@@ -41,11 +36,8 @@
       map: [ "enum.AmmoVisualLayers.Tip" ]
       color: "#5f959c"
   - type: ChemicalAmmo
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      ammo:
-        reagents:
-        - ReagentId: Lexorin
-          Quantity: 1.5
+    - SolutionCartridgePoison
   - type: SolutionTransfer
     maxTransferAmount: 1.5

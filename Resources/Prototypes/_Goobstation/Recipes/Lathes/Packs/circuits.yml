@@ -17,6 +17,7 @@
   recipes:
   - StationRadioCircuitboard
   - PhotocopierMachineCircuitboard
+  - GraveShiftDocumentPrinterMachineCircuitboard # GraveShift - document printer
 
 - type: latheRecipePack
   id: CargoBoardsStaticGoob

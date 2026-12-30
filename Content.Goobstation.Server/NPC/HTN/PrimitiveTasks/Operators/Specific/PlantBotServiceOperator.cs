@@ -1,19 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Silicon.Bots;
-using Content.Server.Botany.Components;
-using Content.Server.Botany.Systems;
+using Content.Shared.Botany.Components; // Goob - botany refactor (#44576): trays are PlantTrayComponent
+using Content.Shared.Botany.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks;
 using Content.Shared.Chat;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
 using Content.Shared.Emag.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
-using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 
@@ -24,13 +21,12 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
-    private ChatSystem _chat = default!;
-    private SharedAudioSystem _audio = default!;
-    private SharedInteractionSystem _interaction = default!;
-    private SharedPopupSystem _popup = default!;
-    private PlantHolderSystem _plantHolderSystem = default!;
-    private DamageableSystem _damageableSystem = default!;
-    private TagSystem _tagSystem = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private PlantTraySystem _plantTraySystem = default!; // Goob - was the old server PlantHolderSystem
+    [Dependency] private PlantHolderSystem _plantHolderSystem = default!;
 
     public const float RequiredWaterLevelToService = 80f;
     public const float RequiredWeedsAmountToWeed = 1f;
@@ -43,17 +39,6 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
     /// </summary>
     [DataField(required: true)]
     public string TargetKey = string.Empty;
-
-    public override void Initialize(IEntitySystemManager sysManager)
-    {
-        base.Initialize(sysManager);
-
-        _chat = sysManager.GetEntitySystem<ChatSystem>();
-        _audio = sysManager.GetEntitySystem<SharedAudioSystem>();
-        _interaction = sysManager.GetEntitySystem<SharedInteractionSystem>();
-        _popup = sysManager.GetEntitySystem<SharedPopupSystem>();
-        _plantHolderSystem = sysManager.GetEntitySystem<PlantHolderSystem>();
-    }
 
     public override void TaskShutdown(NPCBlackboard blackboard, HTNOperatorStatus status)
     {
@@ -69,27 +54,27 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
             return HTNOperatorStatus.Failed;
 
         if (!_entMan.TryGetComponent<PlantbotComponent>(owner, out var botComp)
-            || !_entMan.TryGetComponent<PlantHolderComponent>(target, out var plantHolderComponent)
+            || !_entMan.TryGetComponent<PlantTrayComponent>(target, out var plantHolderComponent) // Goob - tray component after the botany refactor
             || !_interaction.InRangeUnobstructed(owner, target)
-            || (plantHolderComponent is { WaterLevel: >= RequiredWaterLevelToService, WeedLevel: <= RequiredWeedsAmountToWeed } && (!_entMan.HasComponent<EmaggedComponent>(owner) || plantHolderComponent.Dead || plantHolderComponent.WaterLevel <= 0f)))
+            || (plantHolderComponent is { WaterLevel: >= RequiredWaterLevelToService, WeedLevel: <= RequiredWeedsAmountToWeed } && (!_entMan.HasComponent<EmaggedComponent>(owner) || IsPlantDead((target, plantHolderComponent)) || plantHolderComponent.WaterLevel <= 0f)))
             return HTNOperatorStatus.Failed;
 
         if (botComp.IsEmagged)
         {
-            _plantHolderSystem.AdjustWater(target, -WaterTransferAmount);
+            _plantTraySystem.AdjustWater((target, plantHolderComponent), -WaterTransferAmount);
             _audio.PlayPvs(botComp.RemoveWaterSound, target);
         }
         else
         {
             if (plantHolderComponent.WaterLevel <= RequiredWaterLevelToService)
             {
-                _plantHolderSystem.AdjustWater(target, 10);
+                _plantTraySystem.AdjustWater((target, plantHolderComponent), 10);
                 _audio.PlayPvs(botComp.WaterSound, target);
                 _chat.TrySendInGameICMessage(owner, Loc.GetString("plantbot-add-water"), InGameICChatType.Speak, hideChat: true, hideLog: true);
             }
             else if (plantHolderComponent.WeedLevel >= RequiredWeedsAmountToWeed)
             {
-                plantHolderComponent.WeedLevel -= WeedsRemovedAmount;
+                _plantTraySystem.AdjustWeed((target, plantHolderComponent), -WeedsRemovedAmount); // Goob - PlantTrayComponent is access-restricted
                 _audio.PlayPvs(botComp.WeedSound, target);
                 _chat.TrySendInGameICMessage(owner, Loc.GetString("plantbot-remove-weeds"), InGameICChatType.Speak, hideChat: true, hideLog: true);
             }
@@ -98,5 +83,11 @@ public sealed partial class PlantbotServiceOperator : HTNOperator
         }
 
         return HTNOperatorStatus.Finished;
+    }
+
+    // Goob - "Dead" moved from the tray to the plant entity in the botany refactor
+    private bool IsPlantDead(Entity<PlantTrayComponent> tray)
+    {
+        return _plantTraySystem.TryGetPlant(tray.AsNullable(), out var plant) && _plantHolderSystem.IsDead(plant.Value);
     }
 }

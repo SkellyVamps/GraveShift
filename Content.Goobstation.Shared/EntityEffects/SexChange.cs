@@ -24,7 +24,7 @@ public sealed partial class SexChangeSystem : EntityEffectSystem<HumanoidAppeara
             return;
         }
 
-        if (entity.Comp.Sex != Sex.Unsexed)
+        if (_humanoid.GetSex(uid) != Sex.Unsexed) // GraveShift
             _goobHumanoid.SwapSex(uid);
     }
 }

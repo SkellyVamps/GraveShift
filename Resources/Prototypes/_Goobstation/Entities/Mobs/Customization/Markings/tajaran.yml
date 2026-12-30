@@ -5,8 +5,7 @@
   id: TajaranTailRetro
   wagging: TajaranTailAnim
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/tails.rsi
     state: tail
@@ -14,8 +13,7 @@
 - type: marking
   id: TajaranTailAnim
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/tails.rsi
     state: tail_anim
@@ -24,8 +22,7 @@
   id: TajaranTailRetroRings
   wagging: TajaranTailAnimRings
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/tails.rsi
     state: tail
@@ -35,8 +32,7 @@
 - type: marking
   id: TajaranTailAnimRings
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/tails.rsi
     state: tail_anim
@@ -48,8 +44,7 @@
 - type: marking
   id: TajaranEarsRetro
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/ears.rsi
     state: ears
@@ -57,8 +52,7 @@
 - type: marking
   id: TajaranEarsSeparate
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/ears.rsi
     state: outears
@@ -68,8 +62,7 @@
 - type: marking
   id: TajaranEarsRetroNear
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/ears.rsi
     state: ears_near
@@ -77,8 +70,7 @@
 - type: marking
   id: TajaranEarsSeparateNear
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/ears.rsi
     state: outears_near
@@ -90,8 +82,7 @@
 - type: marking
   id: TajaranHeadNose
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: nose
@@ -99,8 +90,7 @@
 - type: marking
   id: TajaranHeadMuzzle
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: muzzle
@@ -108,8 +98,7 @@
 - type: marking
   id: TajaranHeadMuzzleLarge
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: muzzle_large
@@ -117,8 +106,7 @@
 - type: marking
   id: TajaranHeadPoints
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: points
@@ -126,8 +114,7 @@
 - type: marking
   id: TajaranHeadTiger
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: tiger_face
@@ -135,8 +122,7 @@
 - type: marking
   id: TajaranHeadTigerAlt
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: tiger_head
@@ -144,8 +130,7 @@
 - type: marking
   id: TajaranHeadPatches
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/head.rsi
     state: patch
@@ -155,8 +140,7 @@
 - type: marking
   id: TajaranTorsoBelly
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/torso.rsi
     state: belly
@@ -164,8 +148,7 @@
 - type: marking
   id: TajaranTorsoCrest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/torso.rsi
     state: crest
@@ -173,8 +156,7 @@
 - type: marking
   id: TajaranTorsoFullBelly
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/torso.rsi
     state: fullbelly
@@ -185,7 +167,7 @@
   id: TajaranOverlayPatch
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/overlays.rsi
     state: patch
@@ -194,7 +176,7 @@
   id: TajaranOverlayPoints
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/overlays.rsi
     state: points
@@ -204,8 +186,7 @@
 - type: marking
   id: TajaranEarsBasic
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: basic_outer
@@ -215,8 +196,7 @@
 - type: marking
   id: TajaranEarsCurled
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: curled_outer
@@ -226,8 +206,7 @@
 - type: marking
   id: TajaranEarsDroopy
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: droopy_outer
@@ -237,8 +216,7 @@
 - type: marking
   id: TajaranEarsFuzzy
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: basic_outer
@@ -248,8 +226,7 @@
 - type: marking
   id: TajaranEarsStubby
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: stubby_outer
@@ -259,8 +236,7 @@
 - type: marking
   id: TajaranEarsTall
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: tall_outer
@@ -272,8 +248,7 @@
 - type: marking
   id: TajaranEarsTorn
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: torn_outer
@@ -283,8 +258,7 @@
 - type: marking
   id: TajaranEarsWide
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi
     state: wide_outer
@@ -294,8 +268,7 @@
 - type: marking
   id: TajaranLeopardChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -310,8 +283,7 @@
 - type: marking
   id: TajaranLeopardAltChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -326,8 +298,7 @@
 - type: marking
   id: TajaranLeopardLArm
   bodyPart: LArm
-  markingCategory: LeftArm
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -342,8 +313,7 @@
 - type: marking
   id: TajaranLeopardRArm
   bodyPart: RArm
-  markingCategory: RightArm
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -358,8 +328,7 @@
 - type: marking
   id: TajaranLeopardLHand
   bodyPart: LHand
-  markingCategory: LeftHand
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -374,8 +343,7 @@
 - type: marking
   id: TajaranLeopardRHand
   bodyPart: RHand
-  markingCategory: RightHand
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:

@@ -6,12 +6,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh

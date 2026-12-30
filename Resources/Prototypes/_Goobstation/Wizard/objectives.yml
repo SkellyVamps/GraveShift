@@ -7,9 +7,9 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-wizard-federation
+    issuer: WizardFederation
     icon:
-      sprite: Clothing/Head/Hats/wizardhat.rsi
+      sprite: Clothing/Head/Hats/wizard_blue.rsi
       state: icon
 
 - type: entity

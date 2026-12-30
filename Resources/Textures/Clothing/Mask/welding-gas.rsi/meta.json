@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6f5ca45e3ac06b30fb1957042214a888d8c01722. Inhands, worn sprites, and vox sprites created by EmoGarbage404 (github), -Reptilian sprite by Zethine / @synthetic_086 (discord) at Goobstation, equipped-MASK-feroxi by RedTerror. hydrakin sprite by Zethine / @synthetic_086 (discord). Synth states from Afterlight.",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6f5ca45e3ac06b30fb1957042214a888d8c01722. Inhands, worn sprites, vox sprites created by EmoGarbage404 (github), and vulpkanin sprites by jckspjf (github); Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/6f5ca45e3ac06b30fb1957042214a888d8c01722. Inhands, worn sprites, and vox sprites created by EmoGarbage404 (github), -Reptilian sprite by Zethine / @synthetic_086 (discord) at Goobstation, equipped-MASK-feroxi by RedTerror. hydrakin sprite by Zethine / @synthetic_086 (discord). Synth states from Afterlight.",
     "size": {
         "x": 32,
         "y": 32
@@ -30,11 +30,11 @@
             "directions": 4
         },
         {
-            "name": "equipped-MASK-reptilian",
+            "name": "equipped-MASK-vulpkanin",
             "directions": 4
         },
         {
-            "name": "up-equipped-MASK-reptilian",
+            "name": "up-equipped-MASK-vulpkanin",
             "directions": 4
         },
         {
@@ -54,11 +54,11 @@
             "directions": 4
         },
         {
-            "name": "up-equipped-MASK-vulpkanin",
+            "name": "equipped-MASK-reptilian",
             "directions": 4
         },
         {
-            "name": "equipped-MASK-vulpkanin",
+            "name": "up-equipped-MASK-reptilian",
             "directions": 4
         },
         {

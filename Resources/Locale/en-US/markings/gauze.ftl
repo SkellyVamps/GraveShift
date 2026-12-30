@@ -99,7 +99,7 @@ marking-GauzeMothUpperArmLeft-gauze_moth_upperarm_l = Insectoid Gauze Forearm Wr
 marking-GauzeMothUpperArmLeft = Insectoid Gauze Forearm Wrap (Left)
 
 marking-GauzeMothUpperLegRight-gauze_moth_upperleg_r = Insectoid Gauze Thigh Wrap (Right)
-marking-GauzeMothUpperLegRight = Insectoid Insectoid Gauze Thigh Wrap (Right)
+marking-GauzeMothUpperLegRight = Insectoid Gauze Thigh Wrap (Right)
 
 marking-GauzeMothUpperLegLeft-gauze_moth_upperleg_l = Insectoid Gauze Thigh Wrap (Left)
 marking-GauzeMothUpperLegLeft = Insectoid Gauze Thigh Wrap (Left)
@@ -109,4 +109,3 @@ marking-GauzeMothLowerLegRight = Insectoid Gauze Shin Wrap (Right)
 
 marking-GauzeMothLowerLegLeft-gauze_moth_lowerleg_l = Insectoid Gauze Shin Wrap (Left)
 marking-GauzeMothLowerLegLeft = Insectoid Gauze Shin Wrap (Left)
-

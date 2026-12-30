@@ -3,7 +3,7 @@
 
   [color=#ac3a0d]An elite agent sent to infiltrate and complete missions onboard various stations.[/color]
 
-  Only select command members can become corporate agents: the Quartermaster, Chief Engineer, and Research Director.
+  Only heads of staff can become corporate agents: the Quartermaster, Chief Engineer, Research Director, Chief Medical Officer, Head of Personnel and Head of Security. The Captain, Blueshield and Nanotrasen Representative cannot.
   <Box>
     <GuideEntityEmbed Entity="PosterLegitEnlist" Caption="Enlist now!"/>
   </Box>

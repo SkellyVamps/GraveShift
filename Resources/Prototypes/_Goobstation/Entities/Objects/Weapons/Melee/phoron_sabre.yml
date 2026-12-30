@@ -68,6 +68,9 @@
         variation: 0.250
         volume: -2
 
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Ignition # inherited from BaseMeleeWeaponEnergy
+    - Slicing # GraveShift - was Sharp
   - type: Execution # Off with his head!
     doAfterDuration: 4.0

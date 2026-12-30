@@ -9,8 +9,11 @@ namespace Content.Shared.DoAfter;
 /// </summary>
 [Serializable, NetSerializable]
 [ImplicitDataDefinitionForInheritors]
-public abstract partial class DoAfterEvent : HandledEntityEventArgs
+public abstract partial class DoAfterEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     /// <summary>
     ///     The do after that triggered this event. This will be set by the do after system before the event is raised.
     /// </summary>
@@ -64,19 +67,18 @@ public abstract partial class SimpleDoAfterEvent : DoAfterEvent
     public override DoAfterEvent Clone() => this;
 }
 
-// Placeholder for obsolete async do afters
-[Serializable, NetSerializable]
-[Obsolete("Dont use async DoAfters")]
-public sealed partial class AwaitedDoAfterEvent : SimpleDoAfterEvent
-{
-}
-
 /// <summary>
 ///     This event will optionally get raised every tick while a do-after is in progress to check whether the do-after
 ///     should be canceled.
 /// </summary>
-public sealed partial class DoAfterAttemptEvent<TEvent> : CancellableEntityEventArgs where TEvent : DoAfterEvent
+public sealed partial class DoAfterAttemptEvent<TEvent> : EntityEventArgs, ICancellableEvent where TEvent : DoAfterEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     /// <summary>
     ///     The do after that triggered this event.
     /// </summary>

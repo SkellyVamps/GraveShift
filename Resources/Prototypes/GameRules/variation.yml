@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Base
 
+# Base
+
 - type: entity
-  id: BaseVariationPass
-  parent: BaseGameRule
   abstract: true
+  parent: BaseSilentGameRule
+  id: BaseVariationPass
   components:
   - type: StationVariationPassRule
 

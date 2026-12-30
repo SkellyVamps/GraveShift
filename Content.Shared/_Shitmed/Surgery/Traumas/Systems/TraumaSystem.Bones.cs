@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared._Shitmed.DoAfter;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -47,7 +49,8 @@ public partial class TraumaSystem
             ? bodyComp.PartType.ToString().ToLower()
             : bodyComp.ParentSlot.Value.Id;
 
-        _popup.PopupClient(Loc.GetString($"popup-trauma-BoneDamage-{args.NewSeverity.ToString()}", ("part", part)),
+        _popup.PopupEntity(Loc.GetString($"popup-trauma-BoneDamage-{args.NewSeverity.ToString()}", ("part", part)),
+            bodyComp.Body.Value,
             bodyComp.Body.Value,
             PopupType.SmallCaution);
 
@@ -216,7 +219,7 @@ public partial class TraumaSystem
 
         bool hasBrokenBones = false;
 
-        var rootPart = bodyComp.RootContainer?.ContainedEntity;
+        var rootPart = _body.GetRootPartOrNull((body, bodyComp)); // GraveShift
         if (rootPart.HasValue)
         {
             foreach (var (_, woundable) in _wound.GetAllWoundableChildren(rootPart.Value))
@@ -281,7 +284,7 @@ public partial class TraumaSystem
     }
 
 
-    private void ProcessLegsState(EntityUid body, BodyComponent? bodyComp = null)
+    private void ProcessLegsState(EntityUid body, SurgicalBodyComponent? bodyComp = null) // GraveShift
     {
         if (!Resolve(body, ref bodyComp) || bodyComp.RequiredLegs <= 0)
             return;

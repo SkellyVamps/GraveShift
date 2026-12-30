@@ -5,9 +5,7 @@
   id: WallHierophantArena
   name: hierophant wall
   components:
-  - type: Tag
-    tags:
-      - Wall
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: Sprite
     sprite: _Lavaland/Structures/Walls/hierophant.rsi
   - type: Icon
@@ -15,7 +13,10 @@
   - type: Destructible
   - type: IconSmooth
     key: walls
-    base: hierophant
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ walls, walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: hierophant
   - type: SyncSprite
   - type: PointLight
     radius: 5.0
@@ -31,9 +32,7 @@
   name: hierophant field
   description: "Keeps the salvager in and... Why are you looking at this in a middle of a fight? You have nothing to do?!"
   components:
-  - type: Tag
-    tags:
-      - Wall
+  - type: Wall # GraveShift - official replaced the Wall tag with WallComponent
   - type: Sprite
     sprite: _Lavaland/Structures/Walls/hierophant_temp.rsi
   - type: Icon
@@ -41,8 +40,11 @@
   - type: Destructible
   - type: IconSmooth
     key: hierofield
-    base: hierotemp
-    shader: unshaded
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ hierofield ]
+      base: hierotemp
+      shader: unshaded
   - type: Occluder
     enabled: false
   - type: RustRequiresPathStage
@@ -60,7 +62,10 @@
     sprite: Structures/Walls/necropolis.rsi
   - type: IconSmooth
     key: walls
-    base: necropolis
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ walls, walls-material, walls-marble, walls-exo, walls-shuttle, walls-plastitanium, windows, windows-reinf, windows-tinted, windows-plasma, windows-plasma-reinf, windows-uranium, windows-uranium-reinf, windows-exo, windows-shuttle, windows-plastitanium, windows-regal, grilles, doors ]
+      base: necropolis
   - type: Destructible
   - type: RustRequiresPathStage
     pathStage: 11 # Can't rust

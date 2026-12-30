@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Goobstation smites, converted to official's prototype form (#45550).
+- type: adminVerb
+  id: AdminSmiteIceCube
+  categoryPrototype: Smite
+  name: admin-smite-ice-cube-name
+  description: admin-smite-ice-cube-description
+  icon:
+    sprite: _Goobstation/Wizard/Effects/effects.rsi
+    state: ice_cube
+  whitelist:
+    components:
+    - Temperature
+  effects:
+  - !type:AddComponents
+    components:
+    - type: IceCube

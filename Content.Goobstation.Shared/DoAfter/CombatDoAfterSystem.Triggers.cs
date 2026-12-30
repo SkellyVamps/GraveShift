@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using Content.Goobstation.Common.DoAfter;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -96,9 +97,10 @@ public sealed partial class CombatDoAfterSystem
         if (ent.Comp.Trigger is not CombatDoAfterMeleeHitEvent hitEvent)
             return;
 
-        if (CheckDoAfter(ent, args.User, args.HitEntities))
+        var hitList = args.HitEntities.ToList(); // GraveShift: official made HitEntities a set
+        if (CheckDoAfter(ent, args.User, hitList))
         {
-            hitEvent.Targets = args.HitEntities;
+            hitEvent.Targets = hitList;
             hitEvent.BonusDamage = new();
             RaiseLocalEvent(ent, (object) hitEvent);
             args.BonusDamage = hitEvent.BonusDamage;

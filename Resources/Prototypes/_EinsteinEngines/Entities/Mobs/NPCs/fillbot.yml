@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: MobSiliconBase
+  parent: [ InitialBodySiliconHand, MobSiliconBase ] # GraveShift
   id: MobFillBot
   name: fillbot
   description: It picks up things and puts them somewhere else.
@@ -27,7 +27,7 @@
     showInHands: false
   - type: ComplexInteraction
   - type: Body
-    prototype: SiliconHand
+  - type: SurgicalBody # GraveShift
     requiredLegs: 0
   - type: Fixtures
     fixtures:

@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.CCVar;
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Server.Player;
 using Robust.Server.ServerStatus;
@@ -16,7 +17,7 @@ using Robust.Shared.Network;
 
 namespace Content.Goobstation.Server.VoiceChat;
 
-public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, bool VoiceChanger, string? Radio, bool Lobby = false, bool SelfMuted = false);
+public readonly record struct VoiceWebState(string Name, bool InGame, bool CanSpeak, bool Muted, bool PushToTalk, bool Broadcasting, string? Radio, bool Lobby = false, bool SelfMuted = false, bool Preview = false); // GraveShift - Preview: they listen to a character's voice, so the page opens the microphone. The voice changer is picked in the game now
 
 public sealed partial class VoiceChatManager
 {
@@ -37,6 +38,8 @@ public sealed partial class VoiceChatManager
     private readonly Dictionary<NetUserId, string> _userTokens = new();
     private readonly HashSet<NetUserId> _hearSelf = new();
     private readonly HashSet<NetUserId> _notReceiving = new();
+    private readonly HashSet<NetUserId> _primaryOff = new(); // GraveShift
+    private readonly HashSet<NetUserId> _secondaryOff = new(); // GraveShift
     private readonly Dictionary<NetUserId, HashSet<string>> _mutedChannels = new();
     private readonly Dictionary<NetUserId, HashSet<ushort>> _mutedSpeakers = new();
     private readonly Dictionary<string, (byte[] Data, string ContentType)> _files = new();
@@ -49,7 +52,9 @@ public sealed partial class VoiceChatManager
     private volatile int _webSocketPort;
 
     public event Action<NetUserId, bool, bool>? PushToTalkReceived;
+    public event Action<NetUserId, bool>? SecondaryPushToTalkReceived; // GraveShift
     public event Action<NetUserId, bool>? MicMuteReceived;
+    public event Action<NetUserId, VoiceTalkMode>? TalkModeReceived; // GraveShift
 
     public void Initialize()
     {
@@ -62,8 +67,10 @@ public sealed partial class VoiceChatManager
         _net.RegisterNetMessage<MsgVoiceStatus>();
         _net.RegisterNetMessage<MsgVoiceSpeakerInfo>();
         _net.RegisterNetMessage<MsgVoiceSelf>();
-        _net.RegisterNetMessage<MsgVoicePushToTalk>(message => PushToTalkReceived?.Invoke(message.MsgChannel.UserId, message.Pressed, message.Radio));
+        _net.RegisterNetMessage<MsgVoicePushToTalk>(OnPushToTalk); // GraveShift
         _net.RegisterNetMessage<MsgVoiceMicMute>(message => MicMuteReceived?.Invoke(message.MsgChannel.UserId, message.Muted));
+        _net.RegisterNetMessage<MsgVoiceTalkMode>(OnTalkMode); // GraveShift
+        _net.RegisterNetMessage<MsgVoiceSpeakerReal>(); // GraveShift
         _net.Disconnect += OnDisconnect;
 
         LoadWebFiles();
@@ -81,6 +88,22 @@ public sealed partial class VoiceChatManager
         _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, OnEnabledChanged);
         _net.Disconnect -= OnDisconnect;
         StopServer();
+    }
+
+    // GraveShift - the secondary channel has a key of its own. There is no secondary key without a radio.
+    private void OnPushToTalk(MsgVoicePushToTalk message)
+    {
+        if (!message.Secondary)
+            PushToTalkReceived?.Invoke(message.MsgChannel.UserId, message.Pressed, message.Radio);
+        else if (message.Radio)
+            SecondaryPushToTalkReceived?.Invoke(message.MsgChannel.UserId, message.Pressed);
+    }
+
+    // GraveShift - the byte comes from the client, so check it; the user comes from the connection, never the payload
+    private void OnTalkMode(MsgVoiceTalkMode message)
+    {
+        if (Enum.IsDefined(message.Mode))
+            TalkModeReceived?.Invoke(message.MsgChannel.UserId, message.Mode);
     }
 
     public bool TryDequeueEvent(out VoiceWebEvent ev)
@@ -107,6 +130,14 @@ public sealed partial class VoiceChatManager
         return !_notReceiving.Contains(user);
     }
 
+    /// <summary>
+    /// GraveShift - false if the player has turned the ear of this slot off.
+    /// </summary>
+    public bool HearsSlot(NetUserId user, VoiceRadioSlot slot)
+    {
+        return !(slot == VoiceRadioSlot.Secondary ? _secondaryOff : _primaryOff).Contains(user);
+    }
+
     public bool IsRadioChannelMuted(NetUserId user, string channel)
     {
         return _mutedChannels.TryGetValue(user, out var muted) && muted.Contains(channel);
@@ -129,9 +160,9 @@ public sealed partial class VoiceChatManager
             pushToTalk = state.PushToTalk,
             selfMuted = state.SelfMuted,
             broadcasting = state.Broadcasting,
-            voiceChanger = state.VoiceChanger,
             radio = state.Radio,
             lobby = state.Lobby,
+            preview = state.Preview, // GraveShift
         }, JsonOptions));
     }
 
@@ -292,6 +323,21 @@ public sealed partial class VoiceChatManager
         else
             _notReceiving.Add(user);
 
+        // GraveShift start
+        if (message.PrimaryOff)
+            _primaryOff.Add(user);
+        else
+            _primaryOff.Remove(user);
+
+        if (message.SecondaryOff)
+            _secondaryOff.Add(user);
+        else
+            _secondaryOff.Remove(user);
+
+        // No channel has a name this long, so do not keep it.
+        message.MutedChannels.RemoveAll(channel => channel.Length > VoiceChannels.MaxIdLength);
+        // GraveShift end
+
         if (message.MutedChannels.Count == 0)
             _mutedChannels.Remove(user);
         else
@@ -314,6 +360,8 @@ public sealed partial class VoiceChatManager
 
         _hearSelf.Remove(args.Channel.UserId);
         _notReceiving.Remove(args.Channel.UserId);
+        _primaryOff.Remove(args.Channel.UserId); // GraveShift
+        _secondaryOff.Remove(args.Channel.UserId); // GraveShift
         _mutedChannels.Remove(args.Channel.UserId);
         _mutedSpeakers.Remove(args.Channel.UserId);
     }

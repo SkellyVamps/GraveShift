@@ -5,10 +5,9 @@
   parent: Cigarette
   name: cigarette
   components:
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 10
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 15 # GraveShift - was 10, below the 15u it inherits from the base cigarette
   - type: RefillableSolution # it would make more sense for all cigerattes to work like this.
     solution: smokable
 
@@ -20,10 +19,9 @@
   components:
   - type: Cigar
     selfIgniting: true
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 20
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
   - type: Tag
     tags:
       - Trash
@@ -52,11 +50,10 @@
   components:
   - type: Cigar
     selfIgniting: true
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 20
-        canReact: false
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 20
+      canReact: false
   - type: Tag
     tags:
       - Trash

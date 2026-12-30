@@ -14,7 +14,6 @@ namespace Content.Server._Goobstation.Antag
     {
         [Dependency] private readonly IServerDbManager _db = default!;
         [Dependency] private readonly ITaskManager _task = default!;
-        [Dependency] private readonly IPlayerManager _player = default!;
         private readonly List<Task> _pendingSaveTasks = new();
         private ISawmill _sawmill = default!;
 

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# A headset or built-in radio with one of these channels can disguise the voice of whoever carries it.
+- type: voiceDisguiserChannels
+  id: Default
+  channels:
+  - Syndicate
+  - Gang
+  - CosmicRadio
+  - Xenoborg
+  - Mothership

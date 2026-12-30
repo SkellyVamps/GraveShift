@@ -32,10 +32,10 @@ public sealed class BlobbernautVisualizerSystem : VisualizerSystem<BlobbernautCo
 
         foreach (var key in Layers)
         {
-            if (!sprite.LayerMapTryGet(key, out _))
+            if (!SpriteSystem.LayerMapTryGet((id, sprite), key, out _, false))
                 continue;
 
-            sprite.LayerSetColor(key, blobbernaut.Color);
+            SpriteSystem.LayerSetColor((id, sprite), key, blobbernaut.Color);
         }
     }
 

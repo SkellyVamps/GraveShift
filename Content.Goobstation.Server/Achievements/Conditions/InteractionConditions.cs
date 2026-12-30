@@ -1,9 +1,10 @@
-using Content.Server.Disposal.Unit;
+using Content.Shared.Disposal.Unit;
 using Content.Server.Holiday.Christmas;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Events;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Destructible;
 using Content.Shared.Doors.Components;
@@ -135,7 +136,7 @@ public sealed partial class HarmBatonConditionSystem : AchievementConditionSyste
 
     private void OnAttacked(Entity<HumanoidAppearanceComponent> ent, ref AttackedEvent args)
     {
-        if (args.User == ent.Owner || !HasComp<StunbatonComponent>(args.Used) || _toggle.IsActivated(args.Used))
+        if (args.User == ent.Owner || !HasComp<StaminaDamageOnHitRequiresToggleComponent>(args.Used) || _toggle.IsActivated(args.Used))
             return;
 
         ProgressAll(args.User);

@@ -1,0 +1,43 @@
+# Effects that reagents, structures and interaction verbs name but that no entity can get, so they never do anything.
+# They keep the guidebook text and the chances of random effects as they were. Letting one of them work changes
+# balance: ask the owner first. Do not add them to the allowed list of a StatusEffectReceiver.
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectStun
+  name: stunning
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectKnockedDown
+  name: knockdown
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectDrunk
+  name: drunkenness
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectAdrenaline
+  name: adrenaline
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectDrowsiness
+  name: drowsiness
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectRadiationProtection
+  name: radiation protection
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectSeeingRainbows
+  name: hallucinations
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectStaminaModifier
+  name: modified stamina

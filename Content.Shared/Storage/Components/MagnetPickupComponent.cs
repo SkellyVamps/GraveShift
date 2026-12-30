@@ -2,7 +2,6 @@
 
 using Robust.Shared.GameStates;
 using Content.Shared.Inventory;
-using Robust.Shared.GameStates;
 
 namespace Content.Shared.Storage.Components;
 
@@ -25,6 +24,19 @@ public sealed partial class MagnetPickupComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField]
     [AutoNetworkedField]
     public bool ForcePickup = true;
+
+    // GraveShift - official's cyborg magnet options. SlotFlags defaults to null here (Goob uses ForcePickup instead of a slot requirement).
+    /// <summary>
+    /// What container slot the magnet needs to be in to work. Null means no slot requirement.
+    /// </summary>
+    [DataField]
+    public SlotFlags? SlotFlags;
+
+    /// <summary>
+    /// If true, the magnet only works while held in the holder's active hand (cyborg modules).
+    /// </summary>
+    [DataField]
+    public bool RequireActiveHand;
 
     [ViewVariables(VVAccess.ReadWrite), DataField("range")]
     public float Range = 1f;

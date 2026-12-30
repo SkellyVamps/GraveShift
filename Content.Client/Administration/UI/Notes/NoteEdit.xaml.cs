@@ -16,8 +16,8 @@ namespace Content.Client.Administration.UI.Notes;
 [GenerateTypedNameReferences]
 public sealed partial class NoteEdit : FancyWindow
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IClientConsoleHost _console = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IClientConsoleHost _console = default!;
 
     public event Action<int, NoteType, string, NoteSeverity?, bool, DateTime?>? SubmitPressed;
 
@@ -275,23 +275,5 @@ public sealed partial class NoteEdit : FancyWindow
         ExpiryTime = result.ToUniversalTime();
         ExpiryLineEdit.ModulateSelfOverride = null;
         return true;
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing)
-        {
-            return;
-        }
-
-        PermanentCheckBox.OnPressed -= OnPermanentPressed;
-        SecretCheckBox.OnPressed -= OnSecretPressed;
-        SubmitButton.OnPressed -= OnSubmitButtonPressed;
-        SubmitButton.OnMouseEntered -= OnSubmitButtonMouseEntered;
-        SubmitButton.OnMouseExited -= OnSubmitButtonMouseExited;
-
-        SubmitPressed = null;
     }
 }

@@ -1,0 +1,332 @@
+# Welcome to the example configuration file for Space Station 14!
+# If you are in a watchdog environment, please create config.toml in your instance's root directory instead of editing this.
+# If you are in a development environment, ensure you are editing /bin/Content.Server/server_config.toml. Be aware that this file may be overwritten on build.
+
+# This configuration file contains **some popular** options most often changed by sandboxers and server hosts, along with a description of what they do.
+# Look at the end of the file for a list of all options available if it's not listed here.
+
+[net]
+# The ticks per second the server runs at.
+# Lower values mean less load on the server, but also less responsiveness.
+# Higher values mean more load, but also more responsiveness.
+# 30 is what most servers on the hub use and going higher has minimal effect.
+tickrate = 30
+# The port the server will bind to. 1212 is the default port for Space Station 14.
+port = 1212
+# Attempt to automatically forward the port using UPnP. Change to true to enable.
+# If it doesn't work, please follow the instructions here: https://docs.spacestation14.com/en/server-hosting/port-forwarding.html
+upnp = false
+# The maximum number of players that can connect to the server. (Including admins)
+# Look at the game section for the soft max players setting. Which is what is displayed in the server list.
+max_connections = 256
+
+[game]
+# Name of the server. This is what will be displayed in the server list and lobby.
+hostname = "The Grave Yard Shift"
+# Description of the server. This is what will be displayed in the server list.
+desc = "The last crew on a station that should already be dead. Keep the lights on."
+# The maximum number of players that can connect to the server. (Exluding admins)
+soft_max_players = 30
+# Controls the lobby timer in seconds.
+lobbyduration = 150
+# Should roles be restricted based on time?
+role_timers = true
+# Check connecting player ip against the IPIntel API (aka stop VPN/Proxy connections). Useful for hosts.
+# Read more here https://getipintel.net/
+ipintel_enabled = false
+# Required contact email to use IPIntel.
+ipintel_contact_email = ""
+# IPIntel score to reject connections.
+ipintel_bad_rating = 0.95
+
+[ic]
+# Allows visibility and editing of flavor text (character descriptions)
+flavor_text = false
+
+[admin]
+# Channel that is connected with admin chat by the Night Clerk, see [discord]. Only staff may see this channel!
+chat_discord_channel_id = ""
+# Should players be able to see their own notes?
+see_own_notes = false
+# Should admins count towards the max players count?
+# Explanation: 9 players, 2 admins. Server list shows 11/10 players. But those 2 admins are subtracted from the max players.
+# So someone who is not an admin can join, since technically the server is at 9/10 players.
+admins_count_for_max_players = false
+# Should admins be displayed on the player count? Just subtracts active admins from the player count. This is hub rule safe.
+admins_count_in_playercount = false
+
+[server]
+# Change this to have the changelog and rules "last seen" date stored separately from other servers.
+id = "GraveShift"
+
+[graveshift.roleplay]
+# Roleplay level of the server. The lobby and the top of the rules show it to players.
+# "light" or "medium" for always the same level, "schedule" for medium between the two times below and light otherwise.
+# The level is set when the lobby of a new round opens, so rules never change during a round and changes here count from the next one.
+# If that lobby opened on an empty server, the time at which its first player comes in counts.
+level = "schedule"
+# When medium roleplay starts and ends every week while on schedule: a full English day and a time, "18:00" or "6:00 PM".
+medium_start = "Friday 18:00"
+medium_end = "Monday 00:00"
+# The time zone of those two times. The same names work on Windows and Linux, for example "Europe/London".
+# UTC is used, with an error in the log, if the name is not known.
+time_zone = "America/New_York"
+
+# New versions of the server. When this is switched on, the server looks for new releases on GitHub, and installs one after a round
+# once somebody with the right "Server" has approved it. It only works if the server is started with "bash start.sh" and comes from one
+# of our releases.
+[graveshift.update]
+watch = false
+# Address of a Discord webhook in a staff channel that is used for nothing else. The server says there what became of an update, and
+# whether it stays off. Without a working one, no update can be approved. It is like a password: never share it.
+webhook = ""
+# How many MB the panel allows for the server folder. Pelican can write the number here before each start.
+# -1 = unknown, then no update can be approved. 0 = no limit.
+disk_limit_mb = -1
+# How many minutes the server must be empty before it restarts for an approved update.
+empty_minutes = 5
+# How fast a new version is downloaded, so that players don't notice it. 0 = no limit.
+download_kb_per_second = 8192
+
+[voice]
+# These are only some of the settings of voice chat. The others start with "voice." too.
+# Which radio channels of the living ghosts hear in voice chat. A change counts at once.
+#   "all": every channel.
+#   "alive": the channels their own radio had when they died. Those who only watch the round hear none.
+#   "none": no channel.
+# Ghosts always hear voices and loudspeakers near them, and always have a voice channel of their own that reaches all
+# the dead. Admin ghosts hear every channel whatever is set here. Radio messages that are typed are not affected.
+ghost_channels = "all"
+# Whether characters can have a voice of their own in voice chat: the player's voice, changed as they chose, with a light
+# touch of the species. When false, everyone is heard with their real voice at once. What players chose is kept.
+character_voices = true
+# How far a character's pitch may be from the player's own, in semitones, from 0 to 4. Disguisers go further than that.
+character_max_pitch = 4.0
+# How far the size of a character's voice may be from the player's own, in semitones, from 0 to 3.
+# When a limit is lowered, stronger voices are cut down to it at once, and for good when the character is next loaded or saved.
+character_max_formant = 3.0
+
+[events]
+# Controls if the game should run station events. (Meteors, Sleeper Syndicates, etc.)
+enabled = true
+
+[shuttle]
+# Should the emergency shuttle be allowed to launch early by command staff?
+emergency_early_launch_allowed = false
+# Time in minutes after round start to auto-call the emergency shuttle. Set to zero to disable.
+auto_call_time = 90
+
+[console]
+# If this is true, people connecting from this computer will automatically be elevated to full admin privileges.
+# Make sure to disable this if you are running a public server, especially if you are using a tunneling service.
+loginlocal = true
+# A player username that will be automatically elevated to full admin privileges on join.
+# Please only use this to give yourself admin privileges temporarily.
+# For a more permanent solution, use the permissions pannel in the game. (F7 -> Permissions Pannel, or `permissions` in the client console)
+login_host_user = ""
+
+[whitelist]
+# If this is true, only players on the whitelist will be able to connect to the server.
+# Use the whitelistadd and whitelistremove commands to manage the whitelist.
+enabled = false
+
+[chat]
+# Message of the day. This is displayed to players when they connect to the server.
+# Type your message between the quotes.
+motd = ""
+
+[hub]
+# Set to true to show this server on the public server list
+# Before enabling this, read: https://docs.spacestation14.com/en/community/space-wizards-hub-rules.html
+# By advertising your server, you agree to follow the rules of the hub.
+advertise = false
+# Comma-separated list of tags, useful for categorizing your server. For a list of standard tags, see the link below.
+# https://docs.spacestation14.com/en/robust-toolbox/server-http-api.html?highlight=http#standard-tags
+# The roleplay tag (rp:low or rp:med) is added by itself and follows the roleplay level of the round, so leave it out here.
+tags = ""
+# Comma-separated list of URLs of hub servers to advertise to.
+hub_urls = "https://hub.spacestation14.com/"
+# URL of your server. Fill this in if you have a domain name,
+# want to use HTTPS (with a reverse proxy), or other advanced scenarios.
+# Must be in the form of an ss14:// or ss14s:// URI pointing to the status API.
+# Example: ss14://mydomain.com
+server_url = ""
+
+[status]
+# This is the address of the SS14 server as the launcher uses it.
+# This is only needed if you're proxying the status HTTP server.
+# By default, the launcher will assume the address and port match that of the status server.
+# Example: udp://mydomain.com:1212
+connectaddress = ""
+# IP addresses, with commas between them, whose questions for the status are left out of the log. Meant for a monitor such as Uptime Kuma.
+# Behind a reverse proxy everybody has the address of the proxy.
+quiet_addresses = ""
+
+[infolinks]
+# Links to be displayed in the launcher.
+discord = "https://discord.gg/G83hjqjx3x"
+forum = ""
+github = "https://github.com/SkellyVamps/GraveShift"
+website = ""
+wiki = ""
+patreon = ""
+bug_report = "https://discord.gg/G83hjqjx3x"
+appeal = "https://discord.gg/G83hjqjx3x"
+telegram = ""
+
+[discord]
+# Discord webhook to send ahelp messages to.
+ahelp_webhook = ""
+# Discord webhook to send round restart messages to.
+round_update_webhook = ""
+# Discord webhook to announce when new rounds change to light or medium roleplay. It is sent when that time comes, also while
+# the server is empty. If the server was off at that moment, it is sent after the next start.
+rp_update_webhook = ""
+# Your own messages for that webhook, up to 2000 characters. Leave them empty to use the built-in ones.
+# Discord formatting, emoji and role mentions such as <@&123456789> work, and "\n" starts a new line.
+# {next} becomes the time of the next change, which everyone sees in their own time zone.
+# {round} becomes "The current round stays light roleplay until it is over." and disappears when no such round is running.
+# Example: rp_medium_message = "**Medium roleplay starts now!**\nBack to light on {next}. {round}"
+rp_light_message = ""
+rp_medium_message = ""
+# Number of the role that is pinged when the round ends. With the Night Clerk it is the role that is pinged for a new lobby.
+# If it is empty, the Night Clerk uses a role of its own, "New Lobby".
+round_end_role = ""
+# Number of the staff role that is pinged when a player asks for help and no admin is active in the game. Empty for no ping.
+on_call_ping = ""
+# More Discord webhooks. Take away the # in front of a line to use it.
+# Ahelp messages that no admin has answered.
+#on_call_webhook = ""
+# Custom votes that admins start, and votes to kick a player.
+#vote_webhook = ""
+#votekick_webhook = ""
+# The event log of the admins.
+#event_webhook = ""
+# Players on the watchlist who connect.
+#watchlist_connection_webhook = ""
+# News articles of the station, sent at the end of the round.
+#news_webhook = ""
+# Two more have sections of their own: "discord_webhook" under [ragequit] and under [stationreport].
+
+# The Night Clerk, the Discord bot of this server. Docs/discord-bot-setup.md explains step by step how to set it up.
+# To get the number of a server, channel or role: switch on "Developer Mode" in Discord under Advanced, then right-click it.
+# The bot's token. It is like a password: write it only into the config file on your server, and never share that file.
+# Without a token there is no bot.
+token = ""
+# Number of your Discord server.
+guild_id = ""
+# Channel in which the bot writes down every staff command and its own faults. Without it, staff can't act from Discord.
+staff_log_channel_id = ""
+# Channels in which staff commands work, with commas between them. If this is empty, they work nowhere. The bot posts the staff menu in each.
+staff_command_channel_ids = ""
+# Whether staff can act on the game and look up players from Discord. The command "clerkstop" stops it too, also over a restart: it makes
+# the file "clerk-stopped" in the data folder of the server, and as long as that is there, "true" here changes nothing. "clerkstart" ends it.
+staff_actions = true
+# How much one staff member can do from Discord in an hour. It limits the damage if somebody's Discord account is stolen. A restart of the
+# server does not start the hour anew. Nothing of this counts in the game. 0 for no limit.
+# Bans, role bans and kicks together:
+staff_actions_per_hour = 5
+# Lifted bans:
+staff_unbans_per_hour = 5
+# Ending or restarting the round:
+staff_restarts_per_hour = 3
+# Discord numbers of the owners of the server, with commas between them. These limits don't hold for them, and neither do the rules about
+# staff of the same rank and about their own bans. They still need their rights in the game. "clerkstop" stops them too.
+owner_ids = ""
+# Channel with the message through which players link their accounts. If this is empty, the bot posts no such message.
+link_channel_id = ""
+# How many minutes a code from the lobby can be used.
+link_code_minutes = 30
+# Grave Coins for linking, once for each person. 0 for none.
+link_reward = 500
+# How many hours a player must have played on this server before they get these coins. Linking works at any time. 0 pays at once.
+link_reward_hours = 5
+# How many days players wait after they unlinked themselves until they can do it again.
+unlink_days = 30
+# Channel for admin help. Each conversation gets a thread, and what staff write there goes to the player. Only staff may see this channel!
+# While the bot is online, the webhooks for admin help above stay silent. They step in when it is away.
+ahelp_channel_id = ""
+# How many minutes after the end of the round these conversations are closed. The next lobby closes them in any case.
+ahelp_close_minutes = 30
+# Channel with one message for each round, and a thread in which people chat with the lobby before and after the round.
+# While the bot is online, "round_update_webhook" stays silent.
+round_channel_id = ""
+# How many minutes must lie between two pings for a new lobby.
+lobby_ping_minutes = 30
+# Channel in which the bot says who has earned the highest role of a department or qualified for a command job. If this is empty,
+# there are no such messages, but the bot still hands out the roles.
+standing_channel_id = ""
+# Ban appeals. They work only when all three channels are set. Until then there is no button, no code on the ban screen and no post.
+# Channel with the button for appeals, for example the same as link_channel_id.
+appeal_channel_id = ""
+# Forum with a public post for each appeal. It must be a forum, not a text channel.
+appeal_forum_id = ""
+# Channel for the details of each appeal and the buttons with which staff decide. Only staff may see this channel!
+appeal_staff_channel_id = ""
+# How many days somebody waits after a denied appeal until the next one. A server ban without an end allows only one appeal.
+appeal_wait_days = 30
+# How many hours a code from the ban screen can be used. It is for players who never linked their account.
+appeal_code_hours = 24
+# Channel in which the bot shows new versions of the server to staff, with a button to install them, see [graveshift.update]. Only staff may
+# see this channel! If this is empty, there are no such messages, and the command "serverupdate" still works.
+update_channel_id = ""
+# Patron perks through Discord. As long as all five role numbers are empty, the bot gives no perks to anybody, boosters neither.
+# Numbers of the Discord roles that bring a patron level in the game, from the lowest level to the highest. Whoever has several gets the
+# best one. The linked main account gets the perks.
+patron_role_ember = ""
+patron_role_lantern = ""
+patron_role_floodlight = ""
+patron_role_beacon = ""
+patron_role_lighthouse = ""
+# Whether people who boost your Discord server get the lowest level, Ember. This needs at least one of the numbers above. If you have no
+# patron roles, put the number of the role that Discord gives to boosters into patron_role_ember.
+booster_perks = true
+# How many days the perks go on after somebody has lost the role, unlinked or left the Discord server. What they chose is kept after that.
+# Levels that were given in the game with "patron:set" never end by themselves.
+patron_grace_days = 7
+# Admin chat has its setting under [admin].
+
+[rmc]
+# Address of the Discord channel in which players link their accounts, in full: "https://discord.com/channels/..."
+# As long as this is empty, the game hides its "Link Discord Account" buttons.
+discord_account_linking_message_link = ""
+
+[adminlogs]
+# Name of the server within the admin logs.
+# Recommended to be set to something unique between your servers if you have multiple to help with identifying them.
+# Also used in some places to get the server name in a server family.
+server_name = "unknown"
+
+[database]
+# The database engine to use. Either "sqlite" or "postgres".
+engine = "sqlite"
+
+# PostgreSQL database information. Ignored if engine is not "postgres".
+pg_host = "localhost"
+pg_port = 5432
+pg_username = "postgres"
+pg_password = ""
+pg_database = "ss14"
+# GraveShift: how the connection to PostgreSQL is encrypted, also for the copies before updates.
+#   "prefer": if the database offers it. Otherwise everything is sent openly.
+#   "require": always. It does not check who answers.
+#   "verify-full": always, and the certificate of the database has to be right for "pg_host".
+graveshift_ssl_mode = "prefer"
+# For "verify-full": the file with the certificate that has signed the one of the database. Empty = those that the system trusts.
+graveshift_ssl_root_certificate = ""
+# GraveShift: the server refuses to start on a PostgreSQL database that a newer version has already changed. true switches this check
+# off. Only if you know that both versions fit together.
+graveshift_allow_newer = false
+
+[log]
+# Level of logging to display. 0 = verbose, 1 = debug, 2 = info, 3 = warnings, 4 = errors, 5 = fatal
+level = 2
+# Write logs to disk? True to enable, false to disable.
+enabled = false
+
+# For a full list of options, you can view the code where all CVars are defined:
+# Robust Toolbox CVars: https://github.com/space-wizards/RobustToolbox/blob/master/Robust.Shared/CVars.cs
+# Space Station 14 specific CVars: https://github.com/space-wizards/space-station-14/tree/master/Content.Shared/CCVar
+
+# More information on working with the config file can be found here:
+# https://docs.spacestation14.com/en/general-development/tips/config-file-reference.html

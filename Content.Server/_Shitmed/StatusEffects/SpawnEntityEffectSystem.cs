@@ -32,7 +32,7 @@ public sealed class SpawnEntityEffectSystem : EntitySystem
         }
         else
         {
-            entity = Spawn(component.EntityPrototype, Transform(uid).Coordinates);
+            entity = SpawnAttachedTo(component.EntityPrototype, Transform(uid).Coordinates);
         }
 
         if (component.IsFriendly)

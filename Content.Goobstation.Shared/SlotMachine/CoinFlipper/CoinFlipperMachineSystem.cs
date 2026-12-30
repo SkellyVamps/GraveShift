@@ -43,7 +43,7 @@ public sealed partial class CoinFlipperMachineSystem : EntitySystem
         if (!_itemSlots.TryGetSlot(ent.Owner, "money", out var slot)
             || slot.Item is not { } item)
         {
-            _popupSystem.PopupPredicted(Loc.GetString("slotmachine-no-money"), ent.Owner, args.User); // No Money
+            _popupSystem.PopupEntity(Loc.GetString("slotmachine-no-money"), ent.Owner); // No Money
             return;
         }
 
@@ -59,7 +59,7 @@ public sealed partial class CoinFlipperMachineSystem : EntitySystem
         if (TryComp<StackComponent>(item, out var stack))
         {
             ent.Comp.PrizeAmount = _stackSystem.GetCount(item);
-            PredictedDel(item);
+            Del(item);
         }
 
         ent.Comp.IsSpinning = true;

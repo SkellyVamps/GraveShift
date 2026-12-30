@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="using:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'graveshift-document-printer-window-title'}"
+                      Resizable="True"
+                      SetSize="620 480"
+                      MinSize="520 380">
+    <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True" HorizontalExpand="True">
+        <!-- Paper gauge -->
+        <Label Name="PaperLabel" HorizontalAlignment="Right" Margin="0 0 0 4"/>
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
+            <!-- Departments (buttons added by C# code) -->
+            <ScrollContainer MinWidth="180" VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="CategoryContainer" Orientation="Vertical" HorizontalExpand="True"/>
+            </ScrollContainer>
+            <!-- Forms of the chosen department -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="8 0 0 0">
+                <LineEdit Name="SearchBar"
+                          PlaceHolder="{Loc 'graveshift-document-printer-search-placeholder'}"
+                          HorizontalExpand="True"
+                          Margin="0 0 0 4"/>
+                <ItemList Name="FormList" SelectMode="Single" VerticalExpand="True" HorizontalExpand="True"/>
+                <RichTextLabel Name="DescriptionLabel" MinHeight="40" Margin="0 6 0 4"/>
+                <CheckBox Name="FillFromIdBox" Text="{Loc 'graveshift-document-printer-fill-from-id'}"/>
+                <Label Name="IdLabel" Margin="0 2 0 4"/>
+                <Button Name="PrintButton" HorizontalAlignment="Right" MinWidth="180"/>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

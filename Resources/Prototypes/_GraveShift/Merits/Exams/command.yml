@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Command exam, for the Captain, Head of Personnel and station AI.
+# To change it, edit this file: every question stands with its answers. "right" is the right answer and "wrong" the three
+# wrong ones; the game shuffles them. How to edit: Docs/editing-exams.md.
+
+- type: meritExam
+  id: Default
+  name: Command exam
+  questionsPerAttempt: 10
+  passMark: 8
+  questions:
+
+  - id: succession
+    question: "The Captain is lost for good. Who is first in line to become Acting Captain?"
+    right: "The Head of Personnel"
+    wrong:
+    - "The Head of Security"
+    - "The Nanotrasen Representative"
+    - "Whoever reaches the bridge first"
+
+  - id: vip-command
+    question: "May the Nanotrasen Representative or the Blueshield Officer take command of the station?"
+    right: "No. They never hold a command position here"
+    wrong:
+    - "Yes, whenever there is no Captain"
+    - "Only the Blueshield Officer, and only on red alert"
+    - "Yes, if the heads vote for it"
+
+  - id: succession-skip
+    question: "You are next in line for Acting Captain but do not want the post. What applies?"
+    right: "You may decline, with a valid reason, and the next in line is asked"
+    wrong:
+    - "You must accept; the list cannot be skipped"
+    - "You pick anyone you like to take your place"
+    - "The post stays empty until Central Command sends a Captain"
+
+  - id: acting-title
+    question: "With no Chief Engineer aboard, an engineer is promoted to lead Engineering. What is their title?"
+    right: "Acting Chief Engineer"
+    wrong:
+    - "Chief Engineer"
+    - "Senior Engineer"
+    - "Their old title; only the access changes"
+
+  - id: acting-who
+    question: "Who should be appointed Acting Head of a department that has no head?"
+    right: "A member of that department"
+    wrong:
+    - "A Security Officer, to keep order"
+    - "The Nanotrasen Representative"
+    - "The first crew member who asks"
+
+  - id: acting-approval
+    question: "Who approves a promotion to Acting Head of a department?"
+    right: "The Captain or Acting Captain"
+    wrong:
+    - "The Head of Personnel alone, since they print the ID"
+    - "A vote of the department"
+    - "Nobody; the most senior member simply takes over"
+
+  - id: vip-promote
+    question: "Can the Captain promote a crew member to Nanotrasen Representative or Blueshield Officer?"
+    right: "Not without authorisation from Central Command"
+    wrong:
+    - "Yes, the Captain may fill any post on the station"
+    - "Yes, if the Head of Personnel agrees"
+    - "Only when the post has been empty for the whole shift"
+
+  - id: new-command
+    question: "Someone is newly hired into Security or Command. What should happen before they start?"
+    right: "They are mindshielded and checked for implants and contraband"
+    wrong:
+    - "They are issued a weapon from the armoury"
+    - "They are announced over the station's communications console"
+    - "Nothing; the new ID is all they need"
+
+  - id: captain-security
+    question: "A Captain spends the shift patrolling and making arrests like an officer. Is that correct conduct?"
+    right: "No. The Captain manages the station; acting as Security without good reason can cost them the post"
+    wrong:
+    - "Yes. The Captain is the highest-ranking security officer"
+    - "Yes, as long as the Head of Security is told"
+    - "Only on green alert"
+
+  - id: disk
+    question: "Where does the nuclear authentication disk belong?"
+    right: "On the Captain's person, at all times"
+    wrong:
+    - "Locked in the vault"
+    - "With the Head of Security"
+    - "In the Captain's locker"
+
+  - id: captain-leave
+    question: "When may the Captain leave the station?"
+    right: "Only with specific permission from Central Command"
+    wrong:
+    - "Whenever the Head of Personnel is left in charge"
+    - "For salvage trips, if they carry a radio"
+    - "Never, under any circumstances"
+
+  - id: local-first
+    question: "Two heads are in a dispute that is disrupting the shift. What does the Captain do first?"
+    right: "Try to settle it on the station before involving Central Command"
+    wrong:
+    - "Fax Central Command at once and wait"
+    - "Dismiss both heads"
+    - "Call the evacuation shuttle"
+
+  - id: hop-access
+    question: "A scientist asks the Head of Personnel for access to Engineering. What is needed?"
+    right: "The Chief Engineer's authorisation"
+    wrong:
+    - "Nothing; access is the Head of Personnel's to give"
+    - "The Research Director's authorisation"
+    - "A fee paid into the station account"
+
+  - id: hop-security
+    question: "No Head of Security is aboard. Who may authorise a transfer into Security?"
+    right: "The Captain or the Warden"
+    wrong:
+    - "The Head of Personnel, on their own judgement"
+    - "Any Security Officer"
+    - "Nobody until a Head of Security arrives"
+
+  - id: hop-captain-access
+    question: "Who may the Head of Personnel give Captain-level access?"
+    right: "Only the Acting Captain"
+    wrong:
+    - "Any head of staff who asks"
+    - "Themselves, for emergencies"
+    - "The Blueshield Officer"
+
+  - id: dismiss-id
+    question: "A crew member is fully dismissed. What happens to their ID?"
+    right: "It is marked Terminated and cut down to maintenance access"
+    wrong:
+    - "It is destroyed and they get none"
+    - "Nothing; they are simply told to stop working"
+    - "It keeps its access but loses the job title"
+
+  - id: dismiss-who
+    question: "Who authorises a dismissal or demotion in ordinary circumstances?"
+    right: "The relevant head of staff or the Captain"
+    wrong:
+    - "Any two members of the department"
+    - "Security, after an arrest"
+    - "The Head of Personnel alone"
+
+  - id: heads-arrest
+    question: "A head who is not the Head of Security is attacked and overpowers the attacker. What may they do?"
+    right: "Detain the attacker and hand them to Security; sentencing is not theirs"
+    wrong:
+    - "Set a brig time themselves"
+    - "Nothing; only Security may restrain anyone"
+    - "Search the whole department for accomplices"
+
+  - id: ce-first
+    question: "The shift has just started and you are Chief Engineer. What comes before anything else?"
+    right: "Getting the station's engine set up and supplying power"
+    wrong:
+    - "Handing out building permits"
+    - "Setting up atmospherics yourself"
+    - "Taking the fire axe out of its case"
+
+  - id: cmo-mixtures
+    question: "A chemist wants to make an explosive mixture. When may the Chief Medical Officer allow it?"
+    right: "With the Captain's consent, or in a clear and urgent danger to the station"
+    wrong:
+    - "Whenever the chemist promises to be careful"
+    - "Never, whatever the situation"
+    - "If Science asks for it in writing"
+
+  - id: qm-weapons
+    question: "On a quiet shift someone asks Cargo to order Security weapons. Whose permission does the Quartermaster need?"
+    right: "The Head of Security's or the Captain's"
+    wrong:
+    - "None; the Quartermaster decides all orders"
+    - "The Head of Personnel's"
+    - "The person paying for it"
+
+  - id: rd-laws
+    question: "The Research Director wants to change the station AI's laws. What approval is needed?"
+    right: "The Captain's and another head's; the Captain's alone if there is no other head"
+    wrong:
+    - "None; the AI belongs to Science"
+    - "The AI's own agreement"
+    - "A majority of the Science department"
+
+  - id: hos-overrule
+    question: "May the Head of Security overrule the Captain?"
+    right: "Only when the Captain's decision plainly breaks procedure or Space Law, and Central Command is then told"
+    wrong:
+    - "Always, in matters of security"
+    - "Never, whatever the order"
+    - "Only on red alert"
+
+  - id: early-launch
+    question: "When may the evacuation shuttle be launched early?"
+    right: "Only when there is an immediate threat to the shuttle itself"
+    wrong:
+    - "As soon as all heads are aboard"
+    - "When most of the crew ask for it"
+    - "Whenever the Captain is tired of waiting"
+
+  - id: record-scope
+    question: "You are Chief Engineer and saw outstanding work by a doctor. How can it earn them standing points?"
+    right: "Tell the Captain, the Head of Personnel or the Chief Medical Officer; you can only change the points of Engineering"
+    wrong:
+    - "Award the points yourself; any head may reward anyone"
+    - "Print a commendation form; the paper counts as points"
+    - "It cannot; only the AI changes points"

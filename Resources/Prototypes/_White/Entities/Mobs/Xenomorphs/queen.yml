@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorphAdult
+  parent: [ InitialBodyXenomorphQueen, BaseMobXenomorphAdult ] # GraveShift
   id: BaseMobXenomorphQueen
   name: xenomorph queen
   description: The highest individual, the central element and mother of the Hive. The destruction of the Queen in most cases means the collapse of the Hive.
@@ -31,7 +31,7 @@
   #  - ActionSpawnResinWeedNode
   #  - ActionSpawnXenomorphEgg
   - type: Body
-    prototype: XenomorphQueen
+  - type: SurgicalBody # GraveShift
   - type: TypingIndicator
     proto: alien_royal
   - type: Fixtures

@@ -29,11 +29,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         Text="{Loc 'character-setup-gui-back-to-lobby'}"
                         StyleClasses="HullPlate" />
             </BoxContainer>
-            <PanelContainer StyleClasses="HullInset">
-                <hull:ScrollStrip Margin="4" HorizontalExpand="True">
-                    <BoxContainer Name="Characters" Orientation="Horizontal" SeparationOverride="6" Margin="0 0 0 4" />
-                </hull:ScrollStrip>
-            </PanelContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <PanelContainer StyleClasses="HullInset" HorizontalExpand="True">
+                    <hull:ScrollStrip Margin="4" HorizontalExpand="True">
+                        <BoxContainer Name="Characters" Orientation="Horizontal" SeparationOverride="6" Margin="0 0 0 4" />
+                    </hull:ScrollStrip>
+                </PanelContainer>
+                <!-- Official: holds the lobby's join round panel (ready/observe) while character setup is open -->
+                <Control Name="JoinRoundStripeBack" VerticalAlignment="Center" />
+            </BoxContainer>
             <BoxContainer Name="CharEditor" HorizontalExpand="True" VerticalExpand="True" />
         </BoxContainer>
     </hull:HullPanel>

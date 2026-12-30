@@ -7,6 +7,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Chat;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -32,14 +33,14 @@ public sealed partial class HailerSystem : EntitySystem
     {
         if (args.SlotFlags == SlotFlags.MASK)
         {
-            _actionsSystem.AddAction(args.Equipee, ref component.HailActionEntity, component.HailerAction, args.Equipee);
+            _actionsSystem.AddAction(args.EquipTarget, ref component.HailActionEntity, component.HailerAction, args.EquipTarget);
         }
     }
     private void OnGotUnequipped(EntityUid uid, HailerComponent component, GotUnequippedEvent args)
     {
         if (args.SlotFlags == SlotFlags.MASK)
         {
-            _actionsSystem.RemoveAction(args.Equipee, component.HailActionEntity);
+            _actionsSystem.RemoveAction(args.EquipTarget, component.HailActionEntity);
         }
     }
     string[] _sounds = [
@@ -68,7 +69,7 @@ public sealed partial class HailerSystem : EntitySystem
             }
         }
         int rInt = (int) _random.NextDouble(0, _sounds.Length);
-        _audio.PlayPvs(_sounds[rInt], uid);
+        _audio.PlayPvs(new ResolvedPathSpecifier(_sounds[rInt]), uid);
         _delays[uid] = _timing.CurTime.Add(_fixed_delay);
         _chat.TrySendInGameICMessage(uid, Loc.GetString("hail-" + rInt), InGameICChatType.Speak, ChatTransmitRange.GhostRangeLimit, nameOverride: Name(uid) + "(SecMask)", checkRadioPrefix: false);
     }

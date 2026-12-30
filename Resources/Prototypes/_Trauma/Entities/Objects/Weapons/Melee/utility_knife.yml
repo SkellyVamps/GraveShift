@@ -3,10 +3,9 @@
   id: UtilityKnifeReagent
   suffix: Reagent
   components:
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      melee:
-        maxVol: 10
+    - SolutionMelee10
   - type: MeleeChemicalInjector
     transferAmount: 5
     solution: melee

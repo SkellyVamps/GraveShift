@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorphAdult
+  parent: [ InitialBodyXenomorphSentinel, BaseMobXenomorphAdult ] # GraveShift
   id: BaseMobXenomorphSentinel
   name: xenomorph sentinel
   description: A specialized specimen designed to hit targets at a distance. Particularly dangerous in narrow corridors and confined spaces.
@@ -26,7 +26,7 @@
   - type: VentCrawler
   - type: Cuffable
   - type: Body
-    prototype: XenomorphSentinel
+  - type: SurgicalBody # GraveShift
   - type: MobThresholds
     thresholds:
       0: Alive

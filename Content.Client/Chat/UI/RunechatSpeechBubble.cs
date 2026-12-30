@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Text;
 using Content.Goobstation.Common.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.IdentityManagement;
@@ -38,6 +39,21 @@ public sealed class RunechatSpeechBubble : SpeechBubble
         };
     }
 
+    /// <summary>
+    /// GraveShift: the name the speaker goes by in this message. It is sent as a text link, which removing the markup would remove as well.
+    /// </summary>
+    public static string GetSpeakerName(ChatMessage message)
+    {
+        var name = new StringBuilder();
+        foreach (var node in FormattedMessage.FromMarkupPermissive(SharedChatSystem.GetStringInsideTag(message, "BubbleHeader")))
+        {
+            if (node.Name is null or "textlink" && node.Value.TryGetString(out var text))
+                name.Append(text);
+        }
+
+        return name.ToString().Trim();
+    }
+
     protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null)
     {
         _timing = IoCManager.Resolve<IGameTiming>();
@@ -53,7 +69,7 @@ public sealed class RunechatSpeechBubble : SpeechBubble
             _ => SpeechType.Say,
         };
 
-        var header = FormattedMessage.RemoveMarkupPermissive(SharedChatSystem.GetStringInsideTag(message, "BubbleHeader")).Trim();
+        var header = GetSpeakerName(message); // GraveShift
         if (header.Length == 0 && entMan.EntityExists(sender))
             header = Identity.Name(sender, entMan);
 

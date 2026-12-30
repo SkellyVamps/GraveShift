@@ -4,6 +4,7 @@
   save: false
   name: Urist McAlien
   parent:
+  - InitialBodyAbductor # GraveShift
   - MobBloodstream
   - MobFlammable
   - BaseMobSpecies
@@ -15,14 +16,13 @@
   - type: Absorbable # BLOOD FOR THE BLOOD GOD
   # - type: GlorpAccent # GoobStation - Glorpshit # Removed for EE - Languages
   - type: HumanoidAppearance
-    species: Abductor
   - type: Icon
     sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
     state: full
   - type: Fingerprint
   - type: Blindable
   - type: Body
-    prototype: Abductor
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: FireVisuals
     alternateState: Standing
@@ -70,9 +70,8 @@
   - type: Grabbable #goob
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyAbductor, BaseSpeciesDummy ] # GraveShift
   id: MobAbductorDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Abductor

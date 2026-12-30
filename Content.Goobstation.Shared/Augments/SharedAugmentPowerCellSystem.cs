@@ -37,7 +37,7 @@ public abstract partial class SharedAugmentPowerCellSystem : CommonAugmentPowerC
         if (Augment.GetBody(ent) is not {} body)
             return;
 
-        if (args.Enabled && _powerCell.HasDrawCharge(ent.Owner, draw.Owner))
+        if (args.Enabled && _powerCell.HasDrawCharge(ent.Owner, ent.Owner))
         {
             var ev = new AugmentGainedPowerEvent(body);
             Augment.RelayEvent(body, ref ev);

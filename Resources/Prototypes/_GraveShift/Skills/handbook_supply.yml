@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Where handbooks come from: bookshelves (Catalog/Fills/Books/bookshelf.yml), this crate from cargo, and the bag of the
+# Librarian (Roles/Jobs/Service/librarian.yml).
+
+# One random handbook.
+- type: entityTable
+  id: CrewSkillHandbookTable
+  table: !type:GroupSelector
+    children:
+    - id: CrewSkillHandbookMarksmanship
+    - id: CrewSkillHandbookHelm
+    - id: CrewSkillHandbookWirecraft
+    - id: CrewSkillHandbookStationSystems
+    - id: CrewSkillHandbookCompounding
+    - id: CrewSkillHandbookScalpelWork
+    - id: CrewSkillHandbookLabWork
+    - id: CrewSkillHandbookWorkmanship
+    - id: CrewSkillHandbookPatientCare
+    - id: CrewSkillHandbookGalleyCraft
+    - id: CrewSkillHandbookGreenThumb
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateCrewSkillHandbooks
+  name: handbooks crate
+  description: Contains one handbook for every crew skill.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: CrewSkillHandbookMarksmanship
+        - id: CrewSkillHandbookHelm
+        - id: CrewSkillHandbookWirecraft
+        - id: CrewSkillHandbookStationSystems
+        - id: CrewSkillHandbookCompounding
+        - id: CrewSkillHandbookScalpelWork
+        - id: CrewSkillHandbookLabWork
+        - id: CrewSkillHandbookWorkmanship
+        - id: CrewSkillHandbookPatientCare
+        - id: CrewSkillHandbookGalleyCraft
+        - id: CrewSkillHandbookGreenThumb
+
+- type: cargoProduct
+  id: CrewSkillHandbooks
+  icon:
+    sprite: Objects/Misc/books.rsi
+    state: book_icon
+  product: CrateCrewSkillHandbooks
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

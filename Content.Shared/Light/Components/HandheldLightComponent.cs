@@ -15,9 +15,19 @@ public sealed partial class HandheldLightComponent : Component
     [DataField]
     public bool Activated;
 
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("wattage")]
-    public float Wattage { get; set; } = .8f;
+    /// <summary>
+    /// How much joules will be drained from the powercell slot entity every update
+    /// </summary>
+    [DataField]
+    public float Wattage = .8f;
+
+    /// <summary>
+    /// Joules amount for the charge fraction calculation (fraction = currentCharge / maxCharge)
+    /// By default equal to the small powercell max charge
+    /// Not using max charge of the battery itself because it ties batteries to their percentage and makes batteries with bigger max charge worse to use.
+    /// </summary>
+    [DataField]
+    public float ChargeAmount = 360f;
 
     [DataField("turnOnSound")]
     public SoundSpecifier TurnOnSound = new SoundPathSpecifier("/Audio/Items/flashlight_on.ogg");
@@ -50,9 +60,6 @@ public sealed partial class HandheldLightComponent : Component
 
     [DataField("toggleActionEntity")]
     public EntityUid? ToggleActionEntity;
-
-    [DataField]
-    public EntityUid? SelfToggleActionEntity;
 
     public const int StatusLevels = 6;
 

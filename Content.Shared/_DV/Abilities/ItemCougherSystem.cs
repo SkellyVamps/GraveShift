@@ -7,7 +7,6 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Abilities;
@@ -15,7 +14,6 @@ namespace Content.Shared._DV.Abilities;
 public sealed class ItemCougherSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
@@ -65,17 +63,17 @@ public sealed class ItemCougherSystem : EntitySystem
             && TryComp<MaskComponent>(maskUid, out var mask)
             && !mask.IsToggled)
         {
-            _popup.PopupClient(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
+            _popup.PopupEntity(Loc.GetString("item-cougher-mask", ("mask", maskUid)), ent, ent);
             return;
         }
 
         var msg = Loc.GetString(ent.Comp.CoughPopup, ("name", Identity.Entity(ent, EntityManager)));
-        _popup.PopupPredicted(msg, ent, ent);
+        _popup.PopupEntity(msg, ent);
         _audio.PlayPredicted(ent.Comp.Sound, ent, ent);
 
-        var path = _audio.GetSound(ent.Comp.Sound);
+        var sound = _audio.ResolveSound(ent.Comp.Sound);
         var coughing = EnsureComp<CoughingUpItemComponent>(ent);
-        coughing.NextCough = _timing.CurTime + _audio.GetAudioLength(path);
+        coughing.NextCough = _timing.CurTime + _audio.GetAudioLength(sound);
         args.Handled = true;
 
         // disable it until another system calls EnableAction

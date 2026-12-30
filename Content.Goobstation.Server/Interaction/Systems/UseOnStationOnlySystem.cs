@@ -4,6 +4,7 @@ using Content.Goobstation.Common.Interactions;
 using Content.Goobstation.Server.Interaction.Components;
 using Content.Server.Popups;
 using Content.Server.Station.Systems;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.Interaction.Systems;
 

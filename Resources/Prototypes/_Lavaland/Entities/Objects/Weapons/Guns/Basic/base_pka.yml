@@ -3,6 +3,7 @@
   abstract: true
   parent: BaseItem
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
   - type: Item

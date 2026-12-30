@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The crew skills. Which job starts with which level is in job_skills.yml, what a level changes in skill_effects.yml.
+# "everyday: true" means that nobody starts below Familiar in it. "order" is the place in lists.
+
+- type: crewSkill
+  id: Marksmanship
+  name: crew-skill-marksmanship-name
+  description: crew-skill-marksmanship-description
+  notice: crew-skill-marksmanship-notice
+  order: 10
+
+- type: crewSkill
+  id: Helm
+  name: crew-skill-helm-name
+  description: crew-skill-helm-description
+  notice: crew-skill-helm-notice
+  order: 20
+
+- type: crewSkill
+  id: Wirecraft
+  name: crew-skill-wirecraft-name
+  description: crew-skill-wirecraft-description
+  notice: crew-skill-wirecraft-notice
+  order: 30
+
+- type: crewSkill
+  id: StationSystems
+  name: crew-skill-station-systems-name
+  description: crew-skill-station-systems-description
+  notice: crew-skill-station-systems-notice
+  order: 40
+
+- type: crewSkill
+  id: Compounding
+  name: crew-skill-compounding-name
+  description: crew-skill-compounding-description
+  notice: crew-skill-compounding-notice
+  order: 50
+
+- type: crewSkill
+  id: ScalpelWork
+  name: crew-skill-scalpel-work-name
+  description: crew-skill-scalpel-work-description
+  order: 60
+
+- type: crewSkill
+  id: LabWork
+  name: crew-skill-lab-work-name
+  description: crew-skill-lab-work-description
+  notice: crew-skill-lab-work-notice
+  order: 70
+
+- type: crewSkill
+  id: Workmanship
+  name: crew-skill-workmanship-name
+  description: crew-skill-workmanship-description
+  everyday: true
+  order: 80
+
+- type: crewSkill
+  id: PatientCare
+  name: crew-skill-patient-care-name
+  description: crew-skill-patient-care-description
+  everyday: true
+  order: 90
+
+- type: crewSkill
+  id: GalleyCraft
+  name: crew-skill-galley-craft-name
+  description: crew-skill-galley-craft-description
+  everyday: true
+  order: 100
+
+- type: crewSkill
+  id: GreenThumb
+  name: crew-skill-green-thumb-name
+  description: crew-skill-green-thumb-description
+  everyday: true
+  order: 110

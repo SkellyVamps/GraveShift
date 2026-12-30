@@ -13,8 +13,7 @@
   - type: Item
     size: Normal
   - type: TemperatureProtection
-    heatingCoefficient: 1.1
-    coolingCoefficient: 0.5
+    coefficient: 0.5 # GraveShift - official merged heating/cooling into one value (was heating 1.1, cooling 0.5; kept the better one)
 
 - type: entity
   parent: ClothingNeckPonchoBlack

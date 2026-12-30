@@ -12,7 +12,7 @@
   - type: Item
     sprite: _Goobstation/Objects/Devices/unique_teleporters.rsi
   - type: UseOnStationOnly
-  - type: SpawnItemsOnUse
+  - type: SpawnTableOnUse
     sound: /Audio/Items/Mining/fultext_launch.ogg
 
 - type: entity
@@ -23,9 +23,9 @@
   components:
   - type: Sprite
     state: bso
-  - type: SpawnItemsOnUse
-    items: 
-    - id: UniqueLockerBlueshieldOfficerFilled
+  - type: SpawnTableOnUse
+    table:
+      id: UniqueLockerBlueshieldOfficerFilled
 
 - type: entity
   parent: BlueshieldOfficerLockerTeleporter
@@ -47,9 +47,9 @@
   components:
   - type: Sprite
     state: ntr
-  - type: SpawnItemsOnUse
-    items: 
-    - id: UniqueLockerNanorepFilled
+  - type: SpawnTableOnUse
+    table:
+      id: UniqueLockerNanorepFilled
 
 - type: entity
   parent: NanorepLockerTeleporter

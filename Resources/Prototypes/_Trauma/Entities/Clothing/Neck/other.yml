@@ -67,6 +67,7 @@
   - type: TelecomExempt
   - type: RadioMicrophone
     broadcastChannel: RadioShow
+    frequency: 1450 # GraveShift - that of the channel
     listenRange: 1
     enabled: false
     toggleOnInteract: true

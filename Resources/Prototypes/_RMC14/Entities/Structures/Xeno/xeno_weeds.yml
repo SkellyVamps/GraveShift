@@ -31,8 +31,11 @@
     - state: weed0
   - type: IconSmooth
     key: cm_xeno_weeds
-    base: weed_dir
-    mode: CardinalFlags
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:DirectionSpriteSmoothing
+      mask: [ cm_xeno_weeds ]
+      base: weed_dir
+      index: 1 # above the base weed layer, below the node layer of the Source variants
   - type: RandomSprite
     available:
     - 0:
@@ -136,8 +139,10 @@
     drawdepth: Objects
   - type: IconSmooth
     key: cm_xeno_weeds_walls
-    base: weedwall
-    mode: Corners
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ cm_xeno_weeds_walls ]
+      base: weedwall
   - type: Damageable
     damageContainer: Biological
   - type: Destructible

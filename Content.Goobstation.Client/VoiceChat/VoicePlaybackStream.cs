@@ -1,4 +1,6 @@
 using System.Numerics;
+using Content.Goobstation.Client._GraveShift.VoiceChat; // GraveShift
+using Content.Goobstation.Shared._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Shared.VoiceChat;
 using Robust.Client.Audio;
 using Robust.Shared.Audio.Sources;
@@ -13,7 +15,8 @@ public readonly record struct VoicePlaybackParams(
     float MaxDistance,
     float Boost,
     bool Global,
-    float Audibility);
+    float Audibility,
+    VoiceEar Ear = VoiceEar.Both); // GraveShift - only for global sounds
 
 public sealed class VoicePlaybackStream : IDisposable
 {
@@ -51,6 +54,7 @@ public sealed class VoicePlaybackStream : IDisposable
 
     private short[] _pcm = new short[SampleRate];
     private short[] _chunkBuffer = new short[SampleRate];
+    private short[] _stereoBuffer = Array.Empty<short>(); // GraveShift
     private long _pcmStart;
     private int _pcmLength;
     private long _scheduledUntil;
@@ -70,6 +74,9 @@ public sealed class VoicePlaybackStream : IDisposable
     public VoiceRoute Route;
     public bool Global;
     public float Range;
+    public Vector2? FallbackPosition; // GraveShift
+    public VoiceAcoustic? Acoustic; // GraveShift
+    public float SpeakerVolume = 1f; // GraveShift - of the radio speaker it comes out of
     public TimeSpan LastActivity;
     public VoiceLevels Levels;
     public float Activity;
@@ -184,7 +191,7 @@ public sealed class VoicePlaybackStream : IDisposable
 
         foreach (var chunk in _playing)
         {
-            Apply(chunk.Source);
+            Apply(chunk); // GraveShift
         }
 
         Schedule(now);
@@ -252,7 +259,7 @@ public sealed class VoicePlaybackStream : IDisposable
 
     private void Play(Chunk chunk, long offsetSamples)
     {
-        Apply(chunk.Source);
+        Apply(chunk); // GraveShift
         chunk.Source.RolloffFactor = 1f;
         chunk.Source.ReferenceDistance = _params.ReferenceDistance;
         chunk.Source.MaxDistance = _params.MaxDistance;
@@ -285,7 +292,15 @@ public sealed class VoicePlaybackStream : IDisposable
             _chunkBuffer[i] = (short) Math.Clamp(value, short.MinValue, short.MaxValue);
         }
 
-        var stream = _audioManager.LoadAudioRaw(new ReadOnlySpan<short>(_chunkBuffer, 0, length), 1, SampleRate);
+        // GraveShift start: a voice for one ear gets two channels, one of them silent
+        var stereo = _params.Global && VoiceEarAudio.IsOneEar(_params.Ear);
+        if (stereo)
+            FillStereo(length);
+
+        var stream = stereo
+            ? _audioManager.LoadAudioRaw(new ReadOnlySpan<short>(_stereoBuffer, 0, length * 2), 2, SampleRate)
+            : _audioManager.LoadAudioRaw(new ReadOnlySpan<short>(_chunkBuffer, 0, length), 1, SampleRate);
+        // GraveShift end
         var source = _audioManager.CreateAudioSource(stream);
         if (source == null)
         {
@@ -293,7 +308,16 @@ public sealed class VoicePlaybackStream : IDisposable
             return null;
         }
 
-        return new Chunk(stream, source, start, end, length >= LinkableSamples);
+        return new Chunk(stream, source, start, end, length >= LinkableSamples, stereo); // GraveShift
+    }
+
+    // GraveShift - does not return the span: the client's sandbox refuses methods that do
+    private void FillStereo(int length)
+    {
+        if (_stereoBuffer.Length < length * 2)
+            _stereoBuffer = new short[_chunkBuffer.Length * 2];
+
+        VoiceEarAudio.ToStereo(new ReadOnlySpan<short>(_chunkBuffer, 0, length), _params.Ear, _stereoBuffer);
     }
 
     private static float HeadGain(int index, bool hold)
@@ -315,10 +339,12 @@ public sealed class VoicePlaybackStream : IDisposable
         return fromEnd < 0 ? 1f : 1f - (fromEnd + 0.5f) / RampSamples;
     }
 
-    private void Apply(IAudioSource source)
+    private void Apply(Chunk chunk) // GraveShift - was the source
     {
+        var source = chunk.Source; // GraveShift
         source.Global = _params.Global;
-        source.Position = _params.Position;
+        if (!chunk.Stereo) // GraveShift - a sound with two channels has no position, and setting one is an error
+            source.Position = _params.Position;
         source.Gain = _params.Gain;
         source.Occlusion = _params.Occlusion;
     }
@@ -434,13 +460,14 @@ public sealed class VoicePlaybackStream : IDisposable
         return (short) (a - b);
     }
 
-    private sealed class Chunk(AudioStream stream, IAudioSource source, long start, long end, bool linkable) : IDisposable
+    private sealed class Chunk(AudioStream stream, IAudioSource source, long start, long end, bool linkable, bool stereo) : IDisposable // GraveShift - stereo
     {
         public readonly AudioStream Stream = stream;
         public readonly IAudioSource Source = source;
         public readonly long Start = start;
         public readonly long End = end;
         public readonly bool Linkable = linkable;
+        public readonly bool Stereo = stereo; // GraveShift
         public bool Disposed;
 
         public void Dispose()

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared._GraveShift.StatusIcon; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator; // Goobstation
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Components; // Goobstation
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.Events; // Goobstation
@@ -113,7 +114,7 @@ public sealed partial class IntrinsicVoiceModulatorSystem : EntitySystem
     private void OnJobIconChanged(Entity<IntrinsicVoiceModulatorComponent> ent, ref IntrinsicVoiceModulatorJobIconChangedMessage args)
     {
         if (!_proto.TryIndex(args.JobIconProtoId, out var proto)
-            || !proto.AllowSelection)
+            || !SelectableJobIcons.IsSelectable(_proto, proto.ID)) // GraveShift - Goob's AllowSelection was replaced by job icon groups upstream
             return;
 
         ent.Comp.JobIconProtoId = proto.ID;

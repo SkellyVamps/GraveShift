@@ -43,9 +43,9 @@
         progressModifier: -0.15 # extremely strong antiviral
   tileReactions:
   - !type:CleanTileReaction
-    cleanCost: 0.13
+    cleanCost: 0.01
   - !type:CleanDecalsReaction
-    cleanCost: 0.13
+    cleanCost: 0.01
 
 - type: reagent
   id: SpaceCleaner
@@ -60,8 +60,10 @@
   boilingPoint: 147.0 # Made this up, loosely based on bleach
   meltingPoint: -11.0
   tileReactions:
-    - !type:CleanTileReaction {}
-    - !type:CleanDecalsReaction {}
+    - !type:CleanTileReaction
+      cleanCost: 0.1
+    - !type:CleanDecalsReaction
+      cleanCost: 0.1
 
 - type: reagent
   id: SoapReagent
@@ -74,6 +76,9 @@
   recognizable: true
   boilingPoint: 100.0
   meltingPoint: 60.0
+  slipData:
+    requiredSlipSpeed: 3.5
+  friction: 0.3 # Slightly less friction than water, but not as bad as space lube
   metabolisms:
     Food:
       effects:
@@ -153,9 +158,8 @@
         type: Add
     Drink:
       effects:
-      - !type:GenericStatusEffect
-        key: Muted
-        component: Muted
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMuted
         time: 5
   footstepSound:
     collection: FootstepSlime

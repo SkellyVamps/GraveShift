@@ -51,6 +51,8 @@ namespace Content.Server.Database
         public DbSet<RoleWhitelist> RoleWhitelists { get; set; } = null!;
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
+        public DbSet<CustomVoteLog> CustomVoteLog { get; set; } = null!;
+        public DbSet<CustomVoteLogOption> CustomVoteLogOption { get; set; } = null!;
 
         // RMC14
         public DbSet<RMCDiscordAccount> RMCDiscordAccounts { get; set; } = default!;
@@ -315,6 +317,7 @@ namespace Content.Server.Database
 
             ModelBan.OnModelCreating(modelBuilder);
             GoobOnModelCreating(modelBuilder); // Goob
+            GraveShiftOnModelCreating(modelBuilder); // GraveShift - merits ledger
 
             // RMC14
             modelBuilder.Entity<RMCLinkedAccount>()
@@ -326,9 +329,9 @@ namespace Content.Server.Database
 
             modelBuilder.Entity<RMCLinkedAccount>()
                 .HasOne(l => l.Discord)
-                .WithOne(d => d.LinkedAccount)
-                .HasForeignKey<RMCLinkedAccount>(l => l.DiscordId)
-                .HasPrincipalKey<RMCDiscordAccount>(d => d.Id)
+                .WithMany(d => d.LinkedAccounts) // GraveShift - several accounts, see Model.GraveShift.Discord.cs
+                .HasForeignKey(l => l.DiscordId) // GraveShift
+                .HasPrincipalKey(d => d.Id) // GraveShift
                 .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<RMCPatron>()
@@ -423,6 +426,7 @@ namespace Content.Server.Database
             modelBuilder.Entity<PollSeen>()
                 .HasIndex(s => new { s.PollId, s.PlayerUserId })
                 .IsUnique();
+            ModelCustomVoteLog.OnModelCreating(modelBuilder);
         }
 
         public virtual IQueryable<AdminLog> SearchLogs(IQueryable<AdminLog> query, string searchText)
@@ -456,11 +460,27 @@ namespace Content.Server.Database
         public string FlavorText { get; set; } = null!;
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
+        public string? Voice { get; set; } = null!; // If null, the voice gets defaulted to the sex associated value
         public string Gender { get; set; } = null!;
         public string Species { get; set; } = null!;
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public string BarkVoice { get; set; } = null!; // Goob Station - Barks
+        // GraveShift start - the character's voice in voice chat. All 0 and false is the player's real voice.
+        public float VoicePitch { get; set; }
+        public float VoiceFormant { get; set; }
+        public float VoiceBrightness { get; set; }
+        public float VoiceRoughness { get; set; }
+        public float VoiceBreathiness { get; set; }
+        public float VoiceNasality { get; set; }
+        public float VoiceTremble { get; set; }
+        public bool VoiceSpeciesEffect { get; set; }
+        // GraveShift end
+        // GraveShift start - official's column for looks, and what the old ones held before the first save in official's form.
+        // See SavedLooks. The old ones are still written, for the version before.
+        [Column(TypeName = "jsonb")] public JsonDocument? OrganMarkings { get; set; } = null!;
+        [Column(TypeName = "jsonb")] public JsonDocument? OldLooks { get; set; }
+        // GraveShift end
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;
@@ -734,6 +754,8 @@ namespace Content.Server.Database
 
         public List<AdminLog> AdminLogs { get; set; } = default!;
 
+        public List<CustomVoteLog> CustomVoteLogs { get; set; } = default!;
+
         [ForeignKey("Server")] public int ServerId { get; set; }
         public Server Server { get; set; } = default!;
     }
@@ -925,6 +947,7 @@ namespace Content.Server.Database
     }
 
     [Table("uploaded_resource_log")]
+    [Index(nameof(Date))]
     public sealed class UploadedResourceLog
     {
         [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]

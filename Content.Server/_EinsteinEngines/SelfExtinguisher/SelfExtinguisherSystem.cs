@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using Content.Server._EinsteinEngines.Atmos.Components;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -10,7 +11,6 @@ using Content.Shared.Effects;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared._EinsteinEngines.SelfExtinguisher;
-using Content.Shared.Atmos.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
@@ -101,13 +101,13 @@ public sealed partial class SelfExtinguisherSystem : SharedSelfExtinguisherSyste
             return;
         }
 
-        _flammable.Extinguish(target, flammable);
+        _flammable.TryExtinguish((target, flammable));
         _color.RaiseEffect(_extinguishColor, [target], Filter.Pvs(target, entityManager: EntityManager), ExtinguishAnimationLength);
         _audio.PlayPvs(selfExtinguisher.Sound, uid, selfExtinguisher.Sound.Params.WithVariation(0.125f));
 
-        _popup.PopupPredicted(
+        _popup.PopupEntity(
             Loc.GetString("self-extinguisher-extinguish-other", ("item", uid), ("target", targetIdentity)),
-            target, target, PopupType.Medium
+            target, PopupType.Medium
         );
         _popup.PopupEntity(
             Loc.GetString("self-extinguisher-extinguish-self", ("item", uid)),

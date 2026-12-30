@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.CCVar;
@@ -134,19 +136,19 @@ public sealed partial class WoundSystem : EntitySystem
         _woundJobQueue.Process();
 
         // If this still causes lag, we go with the nuclear option of also checking for ConsciousnessComponent :niceportrait:
-        using var query = EntityQueryEnumerator<BodyComponent, DamageableComponent>();
-        while (query.MoveNext(out var ent, out var body, out var damageable))
+        using var query = EntityQueryEnumerator<BodyComponent, SurgicalBodyComponent, DamageableComponent>(); // GraveShift
+        while (query.MoveNext(out var ent, out var body, out var surgicalBody, out var damageable))
         {
             if (TerminatingOrDeleted(ent)
                 || Paused(ent)
-                || body.BodyType == BodyType.Simple
+                || surgicalBody.BodyType == BodyType.Simple
                 || _timing.CurTime - damageable.LastModifiedTime < _minimumTimeBeforeHeal
-                || _timing.CurTime < body.HealAt
+                || _timing.CurTime < surgicalBody.HealAt
                 || _mobState.IsIncapacitated(ent)
                 || !_body.TryGetRootPart(ent, out var rootPart, body: body))
                 continue;
 
-            body.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
+            surgicalBody.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
             foreach (var woundable in GetAllWoundableChildren(rootPart.Value))
                 if (woundable.Comp.CanHealDamage || woundable.Comp.CanHealBleeds)
                     _woundJobQueue.EnqueueJob(new WoundJob(this, woundable, ent, WoundJobTime));
@@ -395,7 +397,7 @@ public sealed partial class WoundSystem : EntitySystem
                 && bodyPart.Body.HasValue
                 && TryComp<BodyComponent>(bodyPart.Body.Value, out var bodyComp))
             {
-                var rootPart = bodyComp.RootContainer?.ContainedEntity;
+                var rootPart = _body.GetRootPartOrNull((bodyPart.Body.Value, bodyComp)); // GraveShift
                 if (rootPart.HasValue)
                 {
                     foreach (var woundable in GetAllWoundableChildren(rootPart.Value))

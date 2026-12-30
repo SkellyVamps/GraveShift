@@ -19,8 +19,8 @@ namespace Content.Client.Silicons.Borgs;
 [GenerateTypedNameReferences]
 public sealed partial class BorgMenu : FancyWindow
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly IEntityManager _entity = default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+    [Dependency] private IEntityManager _entity = default!;
     private readonly NameModifierSystem _nameModifier;
     private readonly PowerCellSystem _powerCell;
     private readonly SharedBatterySystem _battery;
@@ -47,6 +47,8 @@ public sealed partial class BorgMenu : FancyWindow
         _nameModifier = _entity.System<NameModifierSystem>();
         _powerCell = _entity.System<PowerCellSystem>();
         _battery = _entity.System<SharedBatterySystem>();
+
+        _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
 
         _maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
 
@@ -93,7 +95,7 @@ public sealed partial class BorgMenu : FancyWindow
         var chargeFraction = 0f;
 
         if (_powerCell.TryGetBatteryFromSlot(Entity, out var battery))
-            chargeFraction = _battery.GetCharge(battery.Value.AsNullable()) / battery.Value.Comp.MaxCharge;
+            chargeFraction = _battery.GetCharge(battery.Value.Owner).Charge / battery.Value.Comp.MaxCharge;
 
         ChargeBar.Value = chargeFraction;
         ChargeLabel.Text = Loc.GetString("borg-ui-charge-label",

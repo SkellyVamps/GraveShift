@@ -3,13 +3,12 @@
 - type: job
   id: CentralCommandOfficial
   name: job-name-centcomoff
-  description: job-description-centcomoff
+  description: job-description-centcommoff # GraveShift - the old entry was renamed
   playTimeTracker: JobCentralCommandOfficial
   setPreference: false
   startingGear: CentcomGear
   icon: "JobIconNanotrasen"
   supervisors: job-supervisors-centcom # Goobstation
-  canBeAntag: false
   requirements:
   - !type:AgeRequirement
     requiredAge: 21
@@ -62,5 +61,5 @@
   job: CentralCommandOfficial
   hasMindShield: true
   equipment:
-    neck: ClothingNeckScarfStripedCentcom
     mask: ClothingMaskGasCentcom
+    neck: ClothingNeckScarfStripedCentcom

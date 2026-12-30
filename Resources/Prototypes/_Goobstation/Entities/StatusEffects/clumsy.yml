@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Goob - scurrets are clumsy (was a Clumsy component on MobBaseScurret before official's clumsy status effects #45262)
+- type: entity
+  parent: [ StatusEffectClumsyAll, MobStatusEffectBase ]
+  id: StatusEffectClumsyScurret
+  components:
+  - type: ClumsyCatchStatusEffect
+    failDamage:
+      types:
+        Blunt: 1
+    clumsySound: &SoundWawaProtest
+      path: /Audio/Animals/wawa_protest.ogg
+  - type: ClumsyDefibStatusEffect
+    clumsySound: *SoundWawaProtest
+  - type: ClumsyGunStatusEffect
+    failDamage:
+      types:
+        Blunt: 5
+        Piercing: 4
+        Heat: 3
+    clumsySound: *SoundWawaProtest
+  - type: ClumsyInjectorStatusEffect
+    clumsySound: *SoundWawaProtest
+  - type: ClumsyVaultStatusEffect
+    clumsySound: *SoundWawaProtest

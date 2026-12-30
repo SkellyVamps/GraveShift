@@ -9,7 +9,7 @@
     layers:
     - state: purple
   - type: GasCanister
-    gasMixture:
+    air: # GraveShift - official renamed gasMixture
       volume: 1000
       moles:
       - 0 # oxygen
@@ -58,7 +58,7 @@
     layers:
     - state: healium
   - type: GasCanister
-    gasMixture:
+    air: # GraveShift - official renamed gasMixture
       volume: 1000
       moles:
       - 0 # oxygen
@@ -108,7 +108,7 @@
     layers:
     - state: brown
   - type: GasCanister
-    gasMixture:
+    air: # GraveShift - official renamed gasMixture
       volume: 1000
       moles:
       - 0 # oxygen
@@ -159,7 +159,7 @@
     layers:
     - state: darkblue
   - type: GasCanister
-    gasMixture:
+    air: # GraveShift - official renamed gasMixture
       volume: 1000
       moles:
       - 0 # oxygen

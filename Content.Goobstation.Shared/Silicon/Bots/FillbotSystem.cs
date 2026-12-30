@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.DeviceLinking.Components;
+using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
@@ -9,7 +11,7 @@ namespace Content.Goobstation.Shared.Silicon.Bots;
 public sealed partial class FillbotSystem : EntitySystem
 {
     [Dependency] private IEntityManager _entityManager = default!;
-    [Dependency] private SharedDeviceLinkSystem _deviceLink = default!;
+    [Dependency] private DeviceLinkSystem _deviceLink = default!;
 
     [Dependency] private SharedHandsSystem _sharedHandsSystem = default!;
 
@@ -18,7 +20,7 @@ public sealed partial class FillbotSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<FillbotComponent, NewLinkEvent>(OnLinked);
-        SubscribeLocalEvent<FillbotComponent, PortDisconnectedEvent>(OnUnlinked);
+        SubscribeLocalEvent<FillbotComponent, SourcePortDisconnectedEvent>(OnUnlinked);
     }
 
     // The bot can only be linked to one thing at a time, or it'll freak out.
@@ -27,11 +29,11 @@ public sealed partial class FillbotSystem : EntitySystem
         _sharedHandsSystem.TryDrop(uid);
         var newSink = args.Sink;
         var deviceLinkSourceComponent = _entityManager.GetComponent<DeviceLinkSourceComponent>(uid);
-        _deviceLink.RemoveAllFromSource(uid, deviceLinkSourceComponent, o => o != newSink);
+        _deviceLink.RemoveAllFromSource((uid, deviceLinkSourceComponent), o => o != newSink);
         comp.LinkedSinkEntity = newSink;
     }
 
-    private void OnUnlinked(EntityUid uid, FillbotComponent comp, ref PortDisconnectedEvent args)
+    private void OnUnlinked(EntityUid uid, FillbotComponent comp, ref SourcePortDisconnectedEvent args)
     {
         _sharedHandsSystem.TryDrop(uid);
         var newSink = args.RemovedPortUid;

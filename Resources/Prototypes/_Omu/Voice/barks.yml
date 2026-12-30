@@ -9,7 +9,7 @@
 
 - type: bark
   id: MothSqueak
-  name: Moth Squeak
+  name: graveshift-bark-voice-moth-squeak # GraveShift - was the plain text, which has no translation entry
   soundCollection:
     collection: MothSqueakBark
   speciesWhitelist:

@@ -6,6 +6,7 @@
   id: Terminus
   description: An advanced melee weapon crafted specifically for an oni. It is also capable of firing a spread of disabler shots from its tip.
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: RestrictedMelee # Omu port
     whitelist:
       tags:
@@ -38,7 +39,7 @@
     soundHit:
       collection: MetalThud
   - type: StaminaDamageOnHit
-    damage: 30
+    damage: 20 # GraveShift: was 30
   - type: Wieldable
   - type: GunRequiresWield
   - type: MeleeRequiresWield

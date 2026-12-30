@@ -43,7 +43,7 @@ public sealed partial class WeldingSparksSystem : EntitySystem
 
     private void SpawnEffect(Entity<WeldingSparksComponent> ent, ref UseToolEvent args, DoAfterId id, EntityCoordinates spawnLoc)
     {
-        var effect = Spawn(ent.Comp.EffectProto, spawnLoc);
+        var effect = SpawnAttachedTo(ent.Comp.EffectProto, spawnLoc);
         ent.Comp.SpawnedEffects.Add(id, effect);
 
         if (args.Target is { } target)

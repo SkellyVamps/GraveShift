@@ -18,7 +18,7 @@ public sealed partial class RemoveAccessSystem : EntityEffectSystem<AccessReader
         if (!_id.TryFindIdCard(entity.Owner, out var idCard))
             return;
 
-        _access.TrySetTags(idCard, new List<ProtoId<AccessLevelPrototype>>());
+        _access.TrySetTags(idCard.Value.Owner, new List<ProtoId<AccessLevelPrototype>>());
     }
 }
 

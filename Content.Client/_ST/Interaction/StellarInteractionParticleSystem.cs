@@ -33,6 +33,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IClientNetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     private static readonly TimeSpan ConfirmGrace = TimeSpan.FromMilliseconds(400);
     private static readonly TimeSpan PendingLifetime = TimeSpan.FromSeconds(1);
@@ -127,7 +128,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (!Exists(performer) || !Exists(target))
             return null;
 
-        if (TryComp<StealthComponent>(performer, out var stealth) && stealth.Enabled)
+        if (HasComp<InStealthComponent>(performer)) // GraveShift - official stealth refactor: a cloaked entity carries InStealthComponent
             return null;
 
         var type = ev.Type;
@@ -161,7 +162,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         var startPos = _xform.ToCoordinates(frame, _xform.GetMapCoordinates(performer, performerXform)).Position;
         var endPos = _xform.ToCoordinates(frame, _xform.GetMapCoordinates(target, targetXform)).Position;
         var inHandDelta = new Vector2(0, 0.85f);
-        var particle = Spawn(InteractionParticleIds[type], new EntityCoordinates(frame, startPos));
+        var particle = SpawnAttachedTo(InteractionParticleIds[type], new EntityCoordinates(frame, startPos));
 
         if (type == StellarInteractionParticleType.InHand)
         {
@@ -198,8 +199,8 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
 
     private SpriteSpecifier? GetHandSprite(EntityUid performer)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(performer, out var humanoid)
-            || !_proto.TryIndex(humanoid.Species, out var species))
+        if (!_humanoid.TryGetSpecies(performer, out var speciesId) // GraveShift
+            || !_proto.TryIndex(speciesId, out var species))
             return null;
 
         return species.InteractionHandSprite;

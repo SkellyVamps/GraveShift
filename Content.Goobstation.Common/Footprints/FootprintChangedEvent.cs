@@ -15,7 +15,13 @@ public sealed class FootprintChangedEvent(NetEntity entity) : EntityEventArgs
 /// </summary>
 // Slasher
 [ByRefEvent]
-public sealed class FootprintLeaveAttemptEvent(EntityUid uid) : CancellableEntityEventArgs
+public sealed class FootprintLeaveAttemptEvent(EntityUid uid) : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid Uid { get; } = uid;
 }

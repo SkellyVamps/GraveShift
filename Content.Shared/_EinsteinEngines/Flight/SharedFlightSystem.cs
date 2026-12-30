@@ -44,7 +44,7 @@ public abstract class SharedFlightSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<FlightComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<FlightComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FlightComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FlightComponent, ToggleFlightEvent>(OnToggleFlight);
         SubscribeLocalEvent<FlightComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessMoveSpeed);
@@ -88,7 +88,7 @@ public abstract class SharedFlightSystem : EntitySystem
     }
 
     #region Core Functions
-    private void OnStartup(EntityUid uid, FlightComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, FlightComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
@@ -108,7 +108,8 @@ public abstract class SharedFlightSystem : EntitySystem
         RaiseLocalEvent(uid, new FlightEvent(uid, component.On, component.IsAnimated));
         _staminaSystem.ToggleStaminaDrain(uid, component.StaminaDrainRate, active, false, component.StaminaDrainKey, uid);
 
-        _gravity.RefreshWeightless(uid); // Force the gravity system to refresh
+        if (HasComp<Content.Shared.Gravity.GravityAffectedComponent>(uid)) // GraveShift - a harpy in a window has wings but no weight
+            _gravity.RefreshWeightless(uid); // Force the gravity system to refresh
 
         _movementSpeed.RefreshWeightlessModifiers(uid);
         ToggleCollisionMasks(uid, component);
@@ -265,13 +266,13 @@ public abstract class SharedFlightSystem : EntitySystem
         if (component.CanStillInteract)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-restrained"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 
     private void OnZombieFlightAttempt(EntityUid uid, ZombieComponent component, ref FlightAttemptEvent args)
     {
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-zombified"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 
@@ -280,7 +281,7 @@ public abstract class SharedFlightSystem : EntitySystem
         if (!_standing.IsDown(uid))
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("no-flight-while-lying"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("no-flight-while-lying"), uid, uid, PopupType.Medium);
         args.Cancel();
     }
 

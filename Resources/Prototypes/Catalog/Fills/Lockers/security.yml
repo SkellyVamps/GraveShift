@@ -57,6 +57,8 @@
     - id: SecurityMegaphone # goob - loudspeakers
     - id: EyeDroneRemote # Goobstation - EYE drone
     - id: MobEyeDrone # Goobstation - EYE drone
+    - id: PlushieLizardJobWarden
+      prob: 0.02
 
 - type: entityTable
   id: FillLockerWardenHarduit
@@ -111,6 +113,10 @@
       - id: ClothingBeltCorporateJudoFilled
         weight: 0.5
     # Goobstation - Martial Arts - end
+    - id: PlushieLizardJobSecuritycadet
+      prob: 0.02
+    - id: PlushieLizardJobSecurityofficer
+      prob: 0.02
 
 - type: entity
   id: LockerBrigmedicFilled
@@ -203,6 +209,8 @@
     - id: BoxTapeRecorder # DeltaV
     - id: PoliceBaton # Goobstation
     - id: ObraDinnClock # Goobstation
+    - id: PlushieLizardJobDetective
+      prob: 0.02
 
 - type: entity
   id: ClosetBombFilled

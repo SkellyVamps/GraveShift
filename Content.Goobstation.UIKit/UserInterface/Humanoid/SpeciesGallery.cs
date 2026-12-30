@@ -56,7 +56,7 @@ public sealed partial class SpeciesGallery : BoxContainer
 
         if (id >= 0 && id < _species.Count)
         {
-            var doll = _entMan.SpawnEntity(_species[id].DollPrototype, MapCoordinates.Nullspace);
+            var doll = _entMan.Spawn(_species[id].DollPrototype, MapCoordinates.Nullspace);
             _dolls.Add(doll);
 
             var view = new SpriteView
@@ -104,12 +104,11 @@ public sealed partial class SpeciesGallery : BoxContainer
         Refresh();
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
+        base.ExitedTree();
 
-        if (disposing)
-            DeleteDolls();
+        DeleteDolls();
     }
 
     private void Refresh()

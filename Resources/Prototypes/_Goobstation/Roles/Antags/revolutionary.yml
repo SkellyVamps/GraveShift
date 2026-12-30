@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# For Dual Antag Gamemodes
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: CalmHeadRev
+  prefRoles:
+  - HeadRev
+  blacklist:
+    components:
+    - CommandStaff
+  startingGear: HeadRevGear
+  components:
+  - type: Revolutionary
+  - type: HeadRevolutionary
+  mindRoles:
+  - MindRoleHeadRevolutionary
+  briefing:
+    text: head-rev-role-greeting
+    color: CornflowerBlue
+    sound: "/Audio/Ambience/Antag/headrev_start.ogg"

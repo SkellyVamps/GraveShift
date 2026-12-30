@@ -34,13 +34,9 @@
     runoverRadius: 1
     airTime: 1.2
     canRunOver: false
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      fuel:
-        maxVol: 100
-        reagents:
-        - ReagentId: Water
-          Quantity: 100
+    - SolutionRocketChairFuel
   - type: RefillableSolution
     solution: fuel
 

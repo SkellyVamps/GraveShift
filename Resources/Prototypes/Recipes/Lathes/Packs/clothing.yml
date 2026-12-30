@@ -22,6 +22,7 @@
   - ClothingUniformJumpsuitQMTurtleneck
   - ClothingUniformJumpskirtQMTurtleneck
   - ClothingUniformJumpsuitQMFormal
+  - ClothingUniformJumpskirtQMFormalDress
   - ClothingUniformJumpsuitShaftMiner # Lavaland Change
 
 - type: latheRecipePack
@@ -43,6 +44,26 @@
   - ClothingHeadHatCommandSoft
   - ClothingUniformJumpskirtCommandGeneric
   - ClothingUniformJumpsuitCommandGeneric
+
+- type: latheRecipePack
+  id: ClothingDresses
+  recipes:
+  - ClothingUniformJumpskirtBlackElegantDress
+  - ClothingUniformJumpskirtBlueElegantDress
+  - ClothingUniformJumpskirtBlueTurtleneckDress
+  - ClothingUniformJumpskirtCyanStripedDress
+  - ClothingUniformJumpskirtGreenElegantDress
+  - ClothingUniformJumpskirtGreenStripedDress
+  - ClothingUniformJumpskirtGreenTurtleneckDress
+  - ClothingUniformJumpskirtOrangeStripedDress
+  - ClothingUniformJumpskirtPinkStripedDress
+  - ClothingUniformJumpskirtPurpleElegantDress
+  - ClothingUniformJumpskirtPurpleTurtleneckDress
+  - ClothingUniformJumpskirtRedElegantDress
+  - ClothingUniformJumpskirtRedStripedDress
+  - ClothingUniformJumpskirtRedTurtleneckDress
+  - ClothingUniformJumpskirtYellowOldDress
+  - ClothingUniformJumpskirtYellowTurtleneckDress
 
 - type: latheRecipePack
   id: ClothingEngineering
@@ -143,6 +164,8 @@
   - ClothingUniformJumpsuitMusician
   - ClothingUniformJumpsuitReporterGoob # goob change
   - ClothingUniformJumpskirtReporterGoob # goob change
+  - ClothingUniformJumpsuitTramDriver
+  - ClothingUniformJumpskirtTramDriver
 
 - type: latheRecipePack
   id: WinterCoats
@@ -182,6 +205,7 @@
   - ClothingNeckTieRed
   - ClothingNeckTieDet
   - ClothingNeckTieSci
+  - ClothingNeckTieSerious
 
 - type: latheRecipePack
   id: Scarves

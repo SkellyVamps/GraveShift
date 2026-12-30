@@ -91,7 +91,7 @@ public sealed partial class CondemnedSystem : EntitySystem
             comp.FreezeDuringCondemnation = true;
 
         var coords = Transform(uid).Coordinates;
-        Spawn(comp.PentagramProto, coords);
+        SpawnAttachedTo(comp.PentagramProto, coords);
         _audio.PlayPvs(comp.SoundEffect, coords);
 
         if (comp.CondemnedBehavior == CondemnedBehavior.Delete && doFlavor)
@@ -113,7 +113,7 @@ public sealed partial class CondemnedSystem : EntitySystem
             return;
 
         var coords = Transform(uid).Coordinates;
-        var handEntity = Spawn(comp.HandProto, coords);
+        var handEntity = SpawnAttachedTo(comp.HandProto, coords);
 
         comp.HandDuration = TryComp<TimedDespawnComponent>(handEntity, out var timedDespawn)
             ? timedDespawn.Lifetime

@@ -32,7 +32,7 @@ public sealed partial class SharedFleshmendSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private WoundSystem _wound = default!;

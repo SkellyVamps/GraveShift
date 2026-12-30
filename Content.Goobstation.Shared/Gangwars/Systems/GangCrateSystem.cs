@@ -89,7 +89,7 @@ public sealed partial class GangCrateSystem : EntitySystem
         if (!IsNearGangLocker(ent.Owner, ent.Comp.LockerRange))
         {
             args.Cancelled = true;
-            _popup.PopupClient(Loc.GetString("gang-crate-no-locker-nearby"), ent.Owner, args.User);
+            _popup.PopupEntity(Loc.GetString("gang-crate-no-locker-nearby"), ent.Owner, args.User);
             return;
         }
 

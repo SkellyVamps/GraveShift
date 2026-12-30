@@ -56,6 +56,7 @@
   description: An abomination that supposedly assists in station activity.
   components:
   - type: Sprite
+    sprite: Mobs/Silicon/chassis.rsi # Goob - only the Goob huborg states are left here after the official chassis split (#43410)
     layers:
     - state: huborg
     - state: huborg_e_r

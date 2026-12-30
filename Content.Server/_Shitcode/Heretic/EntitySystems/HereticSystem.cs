@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Antag;
 using Content.Server.Store.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Eye;
@@ -61,6 +62,7 @@ public sealed partial class HereticSystem : SharedHereticSystem
     [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
     [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
     [Dependency] private readonly HandsSystem _hands = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [Dependency] private readonly IRobustRandom _rand = default!;
     [Dependency] private readonly IPlayerManager _playerMan = default!;
@@ -414,41 +416,11 @@ public sealed partial class HereticSystem : SharedHereticSystem
 
     private SacrificeTargetData? GetData(EntityUid uid)
     {
-        if (!TryComp(uid, out HumanoidAppearanceComponent? humanoid))
-            return null;
-
         if (!_mind.TryGetMind(uid, out var mind, out _) || !_job.MindTryGetJobId(mind, out var jobId) || jobId == null)
             return null;
 
-        var hair = (HairStyles.DefaultHairStyle, humanoid.CachedHairColor ?? Color.Black);
-        if (humanoid.MarkingSet.TryGetCategory(MarkingCategories.Hair, out var hairMarkings) && hairMarkings.Count > 0)
-        {
-            var hairMarking = hairMarkings[0];
-            hair = (hairMarking.MarkingId, hairMarking.MarkingColors.FirstOrNull() ?? Color.Black);
-        }
-
-        var facialHair = (HairStyles.DefaultFacialHairStyle, humanoid.CachedFacialHairColor ?? Color.Black);
-        if (humanoid.MarkingSet.TryGetCategory(MarkingCategories.FacialHair, out var facialHairMarkings) &&
-            facialHairMarkings.Count > 0)
-        {
-            var facialHairMarking = facialHairMarkings[0];
-            facialHair = (facialHairMarking.MarkingId, facialHairMarking.MarkingColors.FirstOrNull() ?? Color.Black);
-        }
-
-        var appearance = new HumanoidCharacterAppearance(hair.Item1,
-            hair.Item2,
-            facialHair.Item1,
-            facialHair.Item2,
-            humanoid.EyeColor,
-            humanoid.SkinColor,
-            humanoid.MarkingSet.GetForwardEnumerator().ToList());
-
-        var profile = new HumanoidCharacterProfile().WithGender(humanoid.Gender)
-            .WithSex(humanoid.Sex)
-            .WithSpecies(humanoid.Species)
-            .WithName(MetaData(uid).EntityName)
-            .WithAge(humanoid.Age)
-            .WithCharacterAppearance(appearance);
+        if (!_humanoid.TryGetCurrentProfile(uid, out var profile)) // GraveShift
+            return null;
 
         var netEntity = GetNetEntity(uid);
 

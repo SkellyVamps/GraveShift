@@ -21,7 +21,7 @@
         - !type:MetabolizerTypeCondition # Fuck you
           type: [ Hydrakin ]
           inverted: true
-        amount: -360
+        amount: -3600 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)
       - !type:PopupMessage
         type: Local
         visualType: Medium
@@ -34,4 +34,4 @@
         - !type:MetabolizerTypeCondition # Fuck you
           type: [ Hydrakin ]
           inverted: true
-        amount: -7500
+        amount: -75000 # GraveShift - 10 times the old number, for official's heavier bodies (the ratio official used for leporazine)

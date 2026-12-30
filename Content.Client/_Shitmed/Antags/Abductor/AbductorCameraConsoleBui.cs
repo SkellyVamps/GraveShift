@@ -3,7 +3,7 @@
 using Content.Shared._Shitmed.Antags.Abductor;
 using Content.Client._Shitmed.Choice.UI;
 using JetBrains.Annotations;
-using static Content.Shared.Pinpointer.SharedNavMapSystem;
+using static Content.Shared.Pinpointer.NavMapSystem;
 
 namespace Content.Client._Shitmed.Antags.Abductor;
 
@@ -16,7 +16,12 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
     public AbductorCameraConsoleBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
-    protected override void Open() => UpdateState(State);
+    protected override void Open()
+    {
+        base.Open(); // GraveShift - without this the server is never told that the window was closed
+        UpdateState(State);
+    }
+
     protected override void UpdateState(BoundUserInterfaceState? state)
     {
         if (state is AbductorCameraConsoleBuiState s)
@@ -80,8 +85,8 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
         if (_window == null || State is not AbductorCameraConsoleBuiState state)
             return;
 
-        _window!.Stations.DisposeAllChildren();
-        _window.Beacons.DisposeAllChildren();
+        _window!.Stations.RemoveAllChildren();
+        _window.Beacons.RemoveAllChildren();
 
         foreach (var station in state.Stations)
         {
@@ -127,6 +132,6 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
         base.Dispose(disposing);
 
         if (disposing)
-            _window?.Dispose();
+            _window?.Orphan();
     }
 }

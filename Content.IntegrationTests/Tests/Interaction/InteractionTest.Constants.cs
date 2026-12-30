@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Construction.Prototypes;
 using Content.Shared.Stacks;
 using Robust.Shared.Prototypes;
 
@@ -15,10 +16,14 @@ public abstract partial class InteractionTest
     protected const string Plating = "Plating";
     protected const string PlatingRCD = "PlatingRCD";
     protected const string Lattice = "Lattice";
-    protected const string PlatingBrass = "PlatingBrass";
+    protected const string PlatingSnow = "PlatingSnow";
 
     // Structures
-    protected const string Airlock = "Airlock";
+    protected static readonly EntProtoId Airlock = "Airlock";
+    protected static readonly EntProtoId Girder = "Girder";
+    protected static readonly EntProtoId WallSolid = "WallSolid";
+    protected static readonly EntProtoId ReinforcedWindow = "ReinforcedWindow";
+    protected static readonly ProtoId<ConstructionPrototype> Wall = "Wall";
 
     // Tools/steps
     protected const string Wrench = "Wrench";

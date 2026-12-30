@@ -3,8 +3,7 @@
 - type: marking
   id: MothWingsAspen
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -13,8 +12,7 @@
 - type: marking
   id: MothWingsAtlas
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -23,8 +21,7 @@
 - type: marking
   id: MothWingsBrown
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -33,8 +30,7 @@
 - type: marking
   id: MothWingsDeathshead
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -43,8 +39,7 @@
 - type: marking
   id: MothWingsLovers
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -53,8 +48,7 @@
 - type: marking
   id: MothWingsLuna
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -63,8 +57,7 @@
 - type: marking
   id: MothWingsMonarch
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -73,8 +66,7 @@
 - type: marking
   id: MothWingsPlain
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -83,8 +75,7 @@
 - type: marking
   id: MothWingsPoison
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -93,8 +84,7 @@
 - type: marking
   id: MothWingsRagged
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -103,8 +93,7 @@
 - type: marking
   id: MothWingsReddish
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -113,8 +102,7 @@
 - type: marking
   id: MothWingsRosy
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -123,8 +111,7 @@
 - type: marking
   id: MothWingsSnow
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi
@@ -133,8 +120,7 @@
 - type: marking
   id: MothWingsWitchking
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Nyanotrasen/Mobs/Customization/moth_wings.rsi

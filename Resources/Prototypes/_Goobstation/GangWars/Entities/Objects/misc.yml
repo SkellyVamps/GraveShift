@@ -5,15 +5,14 @@
   suffix: Gang
   description: A luxurious gold-leafed cigar laced with a soothing medicinal blend. Only the finest from the boss.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      smokable:
-        maxVol: 35
-        reagents:
-          - ReagentId: Nicotine
-            Quantity: 15
-          - ReagentId: Omnizine
-            Quantity: 10
+  - type: Solution # GraveShift - converted from the old format
+    solution:
+      maxVol: 35
+      reagents:
+        - ReagentId: Nicotine
+          Quantity: 15
+        - ReagentId: Omnizine
+          Quantity: 10
 
 - type: entity
   parent: EmergencyMedipen
@@ -22,13 +21,12 @@
   suffix: Gang
   description: A syringe of omnizine. Heals most damage types quickly.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      pen:
-        maxVol: 15
-        reagents:
-        - ReagentId: Omnizine
-          Quantity: 15
+  - type: Solution # GraveShift - was an old-format 'pen' solution; official's parent reads 'hypospray'
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 15
 
 - type: entity
   id: GangBeginnerBundle
@@ -37,26 +35,24 @@
   description: A duffel bag packed with everything a new gang member needs to get started.
   parent: ClothingBackpackDuffel
   components:
-  - type: StorageFill
-    contents:
-    - id: GangSprayCan
-      amount: 5
-    - id: EncryptionKeyGang
-    - id: ClothingShoesGangDameDane
-    - id: ClothingOuterGangDameDane
-    - id: ClothingUniformGangDameDane
-    - id: ClothingNeckGangTophat1
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat2
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat3
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat4
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat5
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat6
-      orGroup: GangTophat
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterGangDameDane
+        - id: ClothingShoesGangDameDane
+        - id: ClothingUniformGangDameDane
+        - id: GangSprayCan
+          amount: 5
+        - id: EncryptionKeyGang
+        - !type:GroupSelector
+          children:
+          - id: ClothingNeckGangTophat1
+          - id: ClothingNeckGangTophat2
+          - id: ClothingNeckGangTophat3
+          - id: ClothingNeckGangTophat4
+          - id: ClothingNeckGangTophat5
+          - id: ClothingNeckGangTophat6
 
 - type: entity
   id: GangClothesBundle
@@ -65,23 +61,21 @@
   description: A duffel bag containing a fresh set of gang threads. Rep your colors.
   parent: ClothingBackpackDuffel
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingShoesGangDameDane
-    - id: ClothingOuterGangDameDane
-    - id: ClothingUniformGangDameDane
-    - id: ClothingNeckGangTophat1
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat2
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat3
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat4
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat5
-      orGroup: GangTophat
-    - id: ClothingNeckGangTophat6
-      orGroup: GangTophat
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterGangDameDane
+        - id: ClothingShoesGangDameDane
+        - id: ClothingUniformGangDameDane
+        - !type:GroupSelector
+          children:
+          - id: ClothingNeckGangTophat1
+          - id: ClothingNeckGangTophat2
+          - id: ClothingNeckGangTophat3
+          - id: ClothingNeckGangTophat4
+          - id: ClothingNeckGangTophat5
+          - id: ClothingNeckGangTophat6
 
 - type: entity
   id: GangGL06Bundle
@@ -90,11 +84,13 @@
   suffix: Gang
   description: A satchel bag containing a GL-06 riot grenade launcher pre-loaded with two flash grenade shells.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponLauncherNonLethal
-    - id: GrenadeFlash
-      amount: 2
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: WeaponLauncherNonLethal
+        - id: GrenadeFlash
+          amount: 2
 
 - type: entity
   parent: [BaseItem, BaseMajorContraband]

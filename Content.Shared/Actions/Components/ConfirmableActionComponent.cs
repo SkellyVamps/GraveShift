@@ -20,7 +20,7 @@ namespace Content.Shared.Actions.Components;
 public sealed partial class ConfirmableActionComponent : Component
 {
     /// <summary>
-    /// Warning popup shown when priming the action. 
+    /// Warning popup shown when priming the action.
     /// </summary>
     // Goobstation - Modsuits - Removed required string
     [DataField]
@@ -66,4 +66,18 @@ public sealed partial class ConfirmableActionComponent : Component
     /// </summary>
     [DataField]
     public bool ShouldCancel = true;
+
+    /// <summary>
+    /// If true, this action must be confirmed when untoggled.
+    /// True by default.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ConfirmWhenUntoggled = true;
+
+    /// <summary>
+    /// If true, this action must be confirmed when toggled.
+    /// True by default.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ConfirmWhenToggled = true;
 }

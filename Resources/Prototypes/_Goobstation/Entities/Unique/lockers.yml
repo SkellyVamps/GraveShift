@@ -5,15 +5,21 @@
   suffix: MAP THIS, Unique, Filled
   parent: LockerNanorepFilled
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: ConditionalSpawner
     prototypes:
-    - UniqueMarkerNanorepLocker 
+    - UniqueMarkerNanorepLocker
 
 - type: entity
   id: UniqueLockerBlueshieldOfficerFilled
   suffix: MAP THIS, Unique, Filled
   parent: LockerBlueshieldOfficerFilled
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: ConditionalSpawner
     prototypes:
     - UniqueMarkerBlueshieldLocker

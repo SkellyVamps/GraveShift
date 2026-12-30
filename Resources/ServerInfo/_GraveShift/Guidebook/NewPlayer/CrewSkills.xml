@@ -1,0 +1,103 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<Document>
+# Crew Skills
+
+Every character is better at some kinds of work than at others. Your job decides where you start. Skills last for the
+round and are never saved to your account.
+
+Nothing is forbidden. You can shoot, fly, operate and mix chemicals whatever your skills are.
+
+## Levels
+- Unfamiliar: slower and clumsier than normal.
+- Familiar: the normal game. Surgery is the exception: there it already means a little faster.
+- Skilled: a small bonus.
+- Expert: a larger bonus. Only a starting job gives it.
+
+## Everyday skills
+Nobody starts below Familiar in these.
+- Workmanship: building, repairing and bolting things down
+- Patient Care: bandaging, scanning and treating other people
+- Galley Craft: cooking, slicing and butchering. A recipe in the microwave is done sooner if you press the button. Heating something without a recipe always takes the time you set.
+- Green Thumb: growing and harvesting plants. The good levels sometimes give one extra item in a harvest.
+
+## Specialist skills
+You are Unfamiliar in these unless your job covers them or you learned them.
+- Marksmanship: guns and bows, mech guns included. Unfamiliar hands spread their shots wider. The good levels do not make you shoot better than normal. Mining tools, nail guns, grappling guns, syringe guns and toys do not use it.
+- Helm: how strongly a shuttle pushes, turns and brakes for you, and how fast a mech walks
+- Wirecraft: wire panels and wires. See "Hacking mishaps" below.
+- Station Systems: engines, pipes and atmospherics machines. At the controls of an antimatter engine or a particle accelerator, Unfamiliar hands get a warning first. Press again within ten seconds to open them.
+- Compounding: chemicals, and the electric grinder. Unfamiliar hands waste a little extra when they make pills or fill bottles. Each pill and bottle still holds the right amount.
+- Scalpel Work: surgery
+- Lab Work: artifacts and anomalies. The good levels earn more research points when you extract them from an artifact.
+
+## Hacking mishaps
+While you are Unfamiliar with Wirecraft and the penalty applies:
+- Pulsing a wire always bolts the door.
+- Cutting a wire often bolts the door. Sometimes it causes a small explosion, and very rarely the door or machine acts as if someone had used an emag on it.
+- Something without bolts gives you a shock instead. Insulated gloves protect you.
+- Mending a wire is always safe.
+
+## What never gets faster
+- taking things apart, unbolting, prying and cuffing
+- treating yourself
+- injecting someone who is standing. A patient has to lie down, be critical or be on a medical bed.
+
+## Learning
+You can take three lessons in a round; Passengers and Service Workers can take four. Each lesson raises one skill by one
+level. After a lesson, wait three minutes before the next. A lesson that is interrupted or refused does not count.
+
+From a handbook:
+- There is one for every skill. Look on bookshelves, ask the Librarian or have cargo order the handbooks crate.
+- Right-click it and choose Study. It takes two minutes. Stand still: moving or being hurt interrupts you.
+- It brings you from Unfamiliar to Familiar and no further. The book is not used up.
+
+From a teacher:
+- Whoever is Skilled or Expert in a skill can teach it. Right-click the pupil, open "Teach..." and choose the subject.
+- The pupil is asked and may refuse, also for the whole round.
+- Becoming Familiar takes 45 seconds, becoming Skilled two minutes. Stay on tiles next to each other.
+- Nobody can be taught to Expert.
+- The Librarian can teach the basics of any skill while holding its handbook.
+
+If nothing comes of an offer, the teacher only reads that the lesson did not take place. The reason is shown to the pupil
+alone.
+
+## Where to see yours
+Open your character window and look for Skills. It first lists the skills that differ from Familiar; "Show all" opens
+the rest. Below each skill it says what your level changes at this moment.
+
+The window also says how many lessons you have left.
+
+Other players cannot see your skills. Administrators can.
+
+## When there is no penalty
+Being Unfamiliar costs you nothing:
+- while few crew are alive on the station
+- while nobody alive on the crew is trained in that skill
+
+The window tells you when a penalty is off and why. Bonuses always stay.
+
+## Working beside a colleague
+While someone Skilled or Expert in a skill is right next to you, your timed work goes at normal speed even if you are
+Unfamiliar. This counts for:
+- Station Systems: work on engine and atmospherics machines
+- Compounding: mixing and grinding by hand
+- Lab Work: anomaly scans and artifact work
+
+It does not count for guns, flying, wires and their panels, the warning at engine controls or the chemicals wasted on
+pills and bottles.
+
+Your colleague has to be conscious and on a tile next to yours, corners included. Give it a second after you step
+together. The window then says that someone next to you is trained, but not who.
+
+## Changing jobs
+If you are moved to another job during the round, you keep your own skills and are at least Familiar in the skills of
+the new job for as long as you hold it. The next move replaces them, and moving back to your first job takes them away.
+
+What you learn in lessons is yours and stays. A lesson counts from your own level: in a skill you have only from the new
+job, it first makes you Familiar for good.
+
+## Who has no skills
+Cyborgs and the station AI are not affected. Visitors are Familiar in everything.
+</Document>

@@ -79,7 +79,7 @@ public sealed partial class DivineInterventionSystem : EntitySystem
 
         _popupSystem.PopupEntity(Loc.GetString(comp.DenialString), ent, PopupType.MediumCaution);
         _audio.PlayPvs(comp.DenialSound, ent);
-        Spawn(comp.EffectProto, Transform(ent).Coordinates);
+        SpawnAttachedTo(comp.EffectProto, Transform(ent).Coordinates);
     }
     #endregion
 

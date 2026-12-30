@@ -8,8 +8,9 @@
   components:
   - type: Tag
     tags:
+    - BotanyTool
     - Hoe
-    - BotanyHoe
+    - BotanyHoe # GraveShift: tag kept alongside official's BotanyHoe component; Goob heretic rituals and the botany augment panel still match on it
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/hoe.rsi
     state: icon
@@ -21,10 +22,13 @@
         Slash: 6
   - type: Item
     sprite: Objects/Tools/Hydroponics/hoe.rsi
-    storedRotation: -135
+    storedSprite:
+      state: storage
+      sprite: Objects/Tools/Hydroponics/hoe.rsi
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
+  - type: BotanyHoe
 
 - type: entity
   name: plant clippers
@@ -34,7 +38,7 @@
   components:
   - type: Tag
     tags:
-    - PlantSampleTaker
+    - BotanyTool
     - HydroponicsToolClippers # Einstein Engines
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/clippers.rsi
@@ -59,13 +63,14 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
-  # Goobstation changes
+  - type: BotanySampleTaker
   - type: Tool
     qualities:
-    - Cutting
+    - Shearing
+    - Cutting # Goobstation
     useSound:
       path: /Audio/Items/wirecutter.ogg
-    speedModifier: 0.25
+    speedModifier: 0.25 # Goobstation
 
 - type: entity
   name: scythe
@@ -73,7 +78,12 @@
   id: HydroponicsToolScythe
   description: A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow.
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+  - type: Tag
+    tags:
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/scythe.rsi
     state: icon
@@ -101,10 +111,14 @@
   id: HydroponicsToolHatchet
   description: A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood.
   components:
+  - type: Tool
+    qualities:
+    - Slicing
+    - Sawing
   - type: Tag
     tags:
     - BotanyHatchet
-  - type: Sharp
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/hatchet.rsi
     state: icon
@@ -117,7 +131,9 @@
         Piercing: 2
   - type: Item
     sprite: Objects/Tools/Hydroponics/hatchet.rsi
-    storedRotation: -135
+    storedSprite:
+      state: storage
+      sprite: Objects/Tools/Hydroponics/hatchet.rsi
   - type: BoneSaw # Shitmed
     speed: 0.35
   - type: SurgeryTool # Shitmed
@@ -136,6 +152,7 @@
   - type: Tag
     tags:
     - BotanyShovel
+    - BotanyTool
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/spade.rsi
     state: icon
@@ -149,7 +166,9 @@
       collection: MetalThud
   - type: Item
     sprite: Objects/Tools/Hydroponics/spade.rsi
-    storedRotation: -45
+    storedSprite:
+      state: storage
+      sprite: Objects/Tools/Hydroponics/spade.rsi
   - type: Shovel
     speedModifier: 0.75 # slower at digging than a full-sized shovel
   - type: PhysicalComposition

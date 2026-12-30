@@ -6,7 +6,7 @@
   name: animal tongue
   components:
   - type: Tongue
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: tongue
   - type: Sprite
     state: tongue
@@ -24,7 +24,7 @@
   components:
   - type: Sprite
     state: brain
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: brain
     intCap: 140
     integrity: 140
@@ -44,19 +44,10 @@
       - Meat
       - Organ
       - Brain
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-        - ReagentId: GreyMatter #goob edit
-          Quantity: 5 #goob edit
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: GreyMatter
-          Quantity: 5
+    - SolutionBrainAnimal
+    - SolutionOrganGreyMatter
   - type: FlavorProfile
     flavors:
       - people
@@ -79,7 +70,7 @@
   description: "I see you!"
   components:
   # start-backmen: surgery
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: eyes
     intCap: 60
     integrity: 60

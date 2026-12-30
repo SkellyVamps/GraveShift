@@ -7,28 +7,23 @@
   components:
   - type: Sprite
     sprite: Mobs/Species/Arachnid/organs.rsi
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 140
     integrity: 140
     integrityThresholds:
       Normal: 140
       Damaged: 80
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        maxVol: 10
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
     - Meat
@@ -45,7 +40,7 @@
   - type: Sprite
     sprite: Mobs/Species/Arachnid/organs.rsi
     state: stomach
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 220
     integrity: 220
     integrityThresholds:
@@ -58,15 +53,10 @@
     heldPrefix: stomach
   - type: Stomach
     digestionDelay: 30
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh
   - type: Metabolizer
     updateInterval: 1.5
   - type: Tag # goob edit
@@ -85,7 +75,7 @@
     layers:
       - state: lung-l
       - state: lung-r
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 140
     integrity: 140
     integrityThresholds:
@@ -103,20 +93,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
     - Meat
@@ -142,7 +123,7 @@
     - id: Medicine
     - id: Poison
     - id: Narcotic
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -175,7 +156,7 @@
     metabolizerTypes: [Animal]
     groups:
     - id: Alcohol
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 140
     integrity: 140
     integrityThresholds:
@@ -197,7 +178,7 @@
   description: "Filters toxins from the bloodstream."
   categories: [ HideSpawnMenu ]
   components:
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 105
     integrity: 105
     integrityThresholds:
@@ -234,7 +215,7 @@
     layers:
       - state: eyeball-l
       - state: eyeball-r
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 85
     integrity: 85
     integrityThresholds:
@@ -259,7 +240,7 @@
   description: "A fleshy muscle mostly used for lying."
   components:
   - type: Tongue
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: tongue
   - type: Sprite
     state: tongue

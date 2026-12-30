@@ -2,27 +2,23 @@
 
 - type: entity
   id: BaseVehicle
+  parent: BaseVehicleStrap # GraveShift: on official's vehicles
   abstract: true
-  save: false
+  save: true # GraveShift: was false, so in-game map saves silently dropped every vehicle, including office chairs (RollingOfficeChairBase)
   categories: [ HideSpawnMenu ]
   components:
+  # GraveShift - start
   - type: Vehicle
-    renderOver: None
+    transferDamage: false # only the vehicle takes the damage, never its rider
+    operatorWhitelist:
+      components:
+      - MobMover
+  - type: VehicleExtras
+  # GraveShift - end
   - type: Strap
     position: Stand
-    blockMovement: false
   - type: Appearance
-  - type: AmbientSound
-    sound: "/Audio/Effects/Vehicle/vehicleengineidle.ogg"
-    range: 10
-    volume: -10
-    enabled: false
-  - type: InputMover
-  - type: Clickable
-  - type: InteractionOutline
   - type: Access
-  - type: Physics
-    bodyType: KinematicController
   - type: Fixtures
     fixtures:
       fix1:
@@ -35,7 +31,6 @@
         layer:
           - MobLayer
         hard: true
-  - type: Pullable
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic
@@ -65,6 +60,33 @@
     baseFriction: 0.2 # wheels dont stop instantly
     baseSprintSpeed: 8.5
     baseWalkSpeed: 4.5 # default walking speed
+  - type: GravityAffected
+  - type: StaticPrice
+    price: 2500
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: RequireProjectileTarget
+
+# GraveShift: what needs a key and a hand on the wheel. Was part of BaseVehicle, but chairs need neither.
+- type: entity
+  id: BaseVehicleKeyed
+  parent: BaseVehicle
+  abstract: true
+  save: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VehicleHandBlocker
+  - type: GenericKeyedVehicle
+    containerId: key_slot
+    keyWhitelist:
+      tags:
+      - VehicleKey
+  - type: AmbientSound
+    sound: "/Audio/Effects/Vehicle/vehicleengineidle.ogg"
+    range: 10
+    volume: -10
+    enabled: false
   - type: ItemSlots
     slots:
       key_slot:
@@ -77,16 +99,14 @@
           path: /Audio/Effects/Vehicle/vehiclestartup.ogg
           params:
             volume: -3
-  - type: StaticPrice
-    price: 2500
-  - type: Tag
-    tags:
-    - DoorBumpOpener
-  - type: RequireProjectileTarget
+  # GraveShift: declare what the item slot system adds on init, so a saved vehicle matches its prototype (PrototypeSaveTest)
+  - type: ContainerContainer
+    containers:
+      key_slot: !type:ContainerSlot
 
 - type: entity
   id: VehicleSecway
-  parent: [ BaseVehicle, BaseSecurityContraband ]
+  parent: [ BaseVehicleKeyed, BaseSecurityContraband ] # GraveShift
   name: secway
   description: The future of transportation. Popularized by St. James, the patron saint of security officers and internet forum moderators.
   components:
@@ -94,7 +114,11 @@
     sprite: Objects/Vehicles/secway.rsi
     state: vehicle
     noRot: true
-  - type: Vehicle
+  - type: GenericKeyedVehicle # GraveShift
+    keyWhitelist:
+      tags:
+      - SecwayKeys
+  - type: VehicleExtras # GraveShift
     hornSound:
       collection: DeskBell
       params:
@@ -127,6 +151,10 @@
     sprite: Objects/Vehicles/syndicatesegway.rsi
     state: vehicle
     noRot: true
+  - type: GenericKeyedVehicle # GraveShift
+    keyWhitelist:
+      tags:
+      - SyndicateSegwayKeys
   - type: ItemSlots
     slots:
       key_slot:
@@ -143,7 +171,7 @@
 
 - type: entity
   id: VehicleATV
-  parent: BaseVehicle
+  parent: BaseVehicleKeyed # GraveShift
   name: ATV
   description: All-Tile Vehicle.
   components:
@@ -151,7 +179,11 @@
     sprite: Objects/Vehicles/atv.rsi
     state: vehicle
     noRot: true
-  - type: Vehicle
+  - type: GenericKeyedVehicle # GraveShift
+    keyWhitelist:
+      tags:
+      - ATVKeys
+  - type: VehicleExtras # GraveShift
     hornSound:
       collection: BikeHorn
       params:
@@ -172,95 +204,6 @@
             volume: -3
 
 - type: entity
-  id: VehicleJanicart
-  parent: BaseVehicle
-  name: janicart
-  description: The janitor's trusty steed.
-  components:
-  - type: Sprite
-    sprite: Objects/Vehicles/janicart.rsi
-    state: vehicle
-    noRot: true
-  - type: Vehicle
-    renderOver: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest
-  - type: ItemSlots
-    slots:
-      key_slot:
-        name: vehicle-slot-component-slot-name-keys
-        whitelist:
-          requireAll: true
-          tags:
-          - VehicleKey
-          - JanicartKeys
-        insertSound:
-          path: /Audio/Effects/Vehicle/vehiclestartup.ogg
-          params:
-            volume: -3
-  - type: UnpoweredFlashlight
-  - type: PointLight
-    enabled: false
-    lightMask: ConeSingle
-    autoRot: true
-    radius: 3.5
-    softness: 2
-    netsync: false
-
-- type: entity
-  id: VehicleWheelchair
-  parent: [ BaseVehicle, BaseFoldable, BaseItem ]
-  name: wheelchair
-  description: A chair with big wheels. It looks like you can move in these on your own.
-  components:
-  - type: Sprite
-    sprite: Objects/Vehicles/wheelchair.rsi
-    layers:
-    - state: vehicle
-      map: ["unfoldedLayer"]
-    - state: vehicle_folded
-      map: ["foldedLayer"]
-      visible: false
-    noRot: true
-  - type: Vehicle
-    requiredHands: 0
-    engineRunning: true
-    hornSound:
-      collection: BikeHorn
-      params:
-        variation: 0.125
-    renderOver: North, NorthEast, NorthWest
-  - type: MovementSpeedModifier
-    acceleration: 10
-    friction: 10
-    baseSprintSpeed: 3.5
-    baseWalkSpeed: 2.5
-  - type: StaticPrice
-    price: 175
-  - type: PhysicalComposition
-    materialComposition:
-      Steel: 125
-      Plastic: 125
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.45
-        density: 100
-        mask:
-          - MobMask
-        layer:
-          - None # can't be hit by projectiles or lasers
-        hard: true
-
-- type: entity
-  parent: VehicleWheelchair
-  id: VehicleWheelchairFolded
-  suffix: folded
-  components:
-    - type: Foldable
-      folded: true
-
-- type: entity
   id: VehicleHoverchair
   parent: BaseVehicle
   name: hoverchair
@@ -271,9 +214,9 @@
     layers:
     - state: vehicle
     noRot: true
-  - type: Vehicle
-    requiredHands: 0
-    engineRunning: true
+  - type: Vehicle # GraveShift
+    requiresHands: false
+  - type: VehicleExtras # GraveShift
     renderOver: North, NorthEast, NorthWest, East, West
   - type: MovementSpeedModifier
     acceleration: 10
@@ -344,7 +287,7 @@
 
 - type: entity
   id: VehicleForklift
-  parent: BaseVehicle
+  parent: BaseVehicleKeyed # GraveShift
   name: forklift
   description: NanoTrasen approved Forklift Certification required.
   components:
@@ -353,7 +296,11 @@
     layers:
     - state: forklift
     noRot: true
-  - type: Vehicle
+  - type: GenericKeyedVehicle # GraveShift
+    keyWhitelist:
+      tags:
+      - ForkliftKeys
+  - type: VehicleExtras # GraveShift
     overlayPrototype: VehicleForkliftOverlay
     hornSound:
       collection: BikeHorn
@@ -386,3 +333,4 @@
   - type: ContainerContainer
     containers:
       crate_storage: !type:Container
+      key_slot: !type:ContainerSlot # GraveShift: this list replaces BaseVehicleKeyed's, so the key slot is repeated here

@@ -26,6 +26,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Goobstation.Server.NTR;
 
@@ -44,6 +45,8 @@ public sealed partial class NtrTaskSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private TagSystem _tag = default!;
 
+    private static readonly ProtoId<TagPrototype> VialTag = "Vial";
+    private static readonly ProtoId<TagPrototype> BottleTag = "Bottle";
     private const string NameIdentifierGroup = "Task";
 
     public override void Initialize()
@@ -126,7 +129,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
             }
         }
 
-        var vial = Spawn(taskProto.Proto, Transform(uid).Coordinates);
+        var vial = SpawnAttachedTo(taskProto.Proto, Transform(uid).Coordinates);
         component.ActiveTaskIds.Add(args.TaskId);
         component.NextPrintTime = component.NextSoundTime = _timing.CurTime + component.Delay;
         _audio.PlayPvs(component.PrintSound, uid);
@@ -262,7 +265,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
 
     private bool TryHandleVial(EntityUid item, EntityUid console, NtrTaskConsoleComponent component)
     {
-        if (!_tag.HasTag(item, "Vial") && !_tag.HasTag(item, "Bottle"))
+        if (!_tag.HasTag(item, VialTag) && !_tag.HasTag(item, BottleTag))
             return false;
 
         var station = _station.GetOwningStation(console);
@@ -461,7 +464,7 @@ public sealed partial class NtrTaskSystem : EntitySystem
             || string.IsNullOrEmpty(task.ID))
             return false;
 
-        _nameIdentifier.GenerateUniqueName(uid, NameIdentifierGroup, out var id);
+        _nameIdentifier.GenerateUniqueNameModifier(NameIdentifierGroup, out var id);
         var newId = id.ToString();
 
         if (db.Tasks.Any(b => b.Id == newId))

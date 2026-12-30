@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseMobXenomorphAdult
+  parent: [ InitialBodyXenomorphPraetorian, BaseMobXenomorphAdult ] # GraveShift
   id: BaseMobXenomorphPraetorian
   name: xenomorph praetorian
   description: An elite specimen designed to protect the Hive and the Queen, his very presence instills fear and trepidation into the enemy ranks.
@@ -29,7 +29,7 @@
   #  - ActionSpawnResinNest
   #  - ActionSpawnResinWeedNode
   - type: Body
-    prototype: XenomorphPraetorian
+  - type: SurgicalBody # GraveShift
   - type: TypingIndicator
     proto: alien_royal
   - type: Fixtures

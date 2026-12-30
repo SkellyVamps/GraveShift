@@ -4,28 +4,25 @@
   id: OniOverlayAshenDust
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [Oni]
+  groupWhitelist: [Oni]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#000000"
-  layering:
-    ashendust: LLeg
-    ashendust-HANDS: RHand
-  colorLinks:
-    ashendust-HANDS: ashendust
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi
     state: ashendust
   - sprite: _Goobstation/Mobs/Customization/Ported/FractalSector/_WF/Mobs/Customization/oni_markings.rsi
     state: ashendust-HANDS
+    layer: RHand
+    colorLink: ashendust
 
 - type: marking
   id: OniOverlayImpBinds
   bodyPart: LLeg
   markingCategory: Overlay
-  speciesRestriction: [Oni]
+  groupWhitelist: [Oni]
   coloring:
     default:
       type:

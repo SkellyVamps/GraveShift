@@ -28,6 +28,20 @@ public sealed partial class ClowncarComponent : Component
     [DataField]
     public EntProtoId DrunkDrivingAction = "ActionDrivingWithStyle";
 
+    // GraveShift - start
+    /// <summary>
+    /// Folds the cannon out and in. Only for show.
+    /// </summary>
+    [DataField]
+    public EntProtoId FoldCannonAction = "ActionClowncarFoldCannon";
+
+    /// <summary>
+    /// The car keeps this action, so that getting out and in again does not skip its wait.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? FoldCannonActionEntity;
+    // GraveShift - end
+
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public int ThankCounter;

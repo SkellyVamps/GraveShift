@@ -4,7 +4,9 @@
   name: Biomass Crate
   description: A crate full of biomass cubes for use in cloning or other printers.
   components:
-  - type: StorageFill
-    contents:
-      - id: MaterialBiomass
-        amount: 1  #it was too op guys
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MaterialBiomass
+          amount: 1 #it was too op guys

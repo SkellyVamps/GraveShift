@@ -19,6 +19,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
@@ -41,6 +42,7 @@ public sealed class CosmicColossusSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<CosmicColossusComponent, ComponentInit>(OnSpawn);
+        SubscribeLocalEvent<CosmicColossusComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<CosmicColossusComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
@@ -65,7 +67,7 @@ public sealed class CosmicColossusSystem : EntitySystem
                 _transform.Unanchor(ent);
                 _audio.PlayPvs(comp.ReawakenSfx, ent);
                 comp.Hibernating = false;
-                Spawn(comp.CultBigVfx, Transform(ent).Coordinates);
+                SpawnAttachedTo(comp.CultBigVfx, Transform(ent).Coordinates);
                 if (!TryComp<DamageableComponent>(ent, out var damageable))
                     continue;
                 _damage.TryChangeDamage(ent, damageable.Damage / 2 * -1, true);
@@ -91,6 +93,10 @@ public sealed class CosmicColossusSystem : EntitySystem
             _throw.TryThrow(ent, Transform(stationGrid!.Value).Coordinates, baseThrowSpeed: 30, null, 0, 0, false, false, false, false, false,
                 predicted: false); // Trauma
         }
+    }
+
+    private void OnMapInit(Entity<CosmicColossusComponent> ent, ref MapInitEvent args)
+    {
         if (ent.Comp.Timed)
             _actions.AddAction(ent, ref ent.Comp.EffigyPlaceActionEntity, ent.Comp.EffigyPlaceAction, ent);
     }

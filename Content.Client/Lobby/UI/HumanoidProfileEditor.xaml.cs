@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Linq;
+using Content.Shared.Chat.Prototypes; // GraveShift - voice selection
 using System.Numerics;
 using Content.Client.Humanoid;
 using Content.Client.Lobby.UI.Loadouts;
@@ -98,6 +99,7 @@ namespace Content.Client.Lobby.UI
         public HumanoidCharacterProfile? Profile;
 
         private List<SpeciesPrototype> _species = new();
+        private List<EmoteSoundsPrototype> _voices = new();
 
         private List<(string, RequirementsSelector)> _jobPriorities = new();
 
@@ -180,8 +182,8 @@ namespace Content.Client.Lobby.UI
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
-            NameRandomize.OnPressed += args => RandomizeName();
-            RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
+            NameRandomize.OnPressed += args => RandomizeName(); // Goob - keep the name randomize button
+            RandomizeUnlockedButton.OnPressed += args => { RandomizeProfile(); };
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
 
             #endregion Name
@@ -200,6 +202,16 @@ namespace Content.Client.Lobby.UI
             };
 
             #endregion Sex
+
+            #region Voice
+
+            VoiceButton.OnItemSelected += args =>
+            {
+                VoiceButton.SelectId(args.Id);
+                SetVoice(_voices[args.Id]);
+            };
+
+            #endregion
 
             #region Age
 
@@ -239,13 +251,14 @@ namespace Content.Client.Lobby.UI
 
             #endregion
 
+            InitializeCharacterVoice(); // GraveShift
+
             RefreshSpecies();
 
             SpeciesButton.OnItemSelected += args =>
             {
                 SpeciesButton.SelectId(args.Id);
                 SetSpecies(_species[args.Id].ID);
-                UpdateHairPickers();
                 OnSkinColorOnValueChanged();
                 UpdateHeightWidthSliders(); // Goobstation: port EE height/width sliders
             };
@@ -293,112 +306,6 @@ namespace Content.Client.Lobby.UI
 
             #endregion
 
-            #region Hair
-
-            HairStylePicker.OnMarkingSelect += newStyle =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(newStyle.id));
-                ReloadPreview();
-            };
-
-            HairStylePicker.OnColorChanged += newColor =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairColor(newColor.marking.MarkingColors[0]));
-                UpdateCMarkingsHair();
-                ReloadProfilePreview(); // Goob
-            };
-
-            FacialHairPicker.OnMarkingSelect += newStyle =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithFacialHairStyleName(newStyle.id));
-                ReloadPreview();
-            };
-
-            FacialHairPicker.OnColorChanged += newColor =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithFacialHairColor(newColor.marking.MarkingColors[0]));
-                UpdateCMarkingsFacialHair();
-                ReloadProfilePreview(); // Goob
-            };
-
-            HairStylePicker.OnSlotRemove += _ =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(HairStyles.DefaultHairStyle)
-                );
-                UpdateHairPickers();
-                UpdateCMarkingsHair();
-                ReloadPreview();
-            };
-
-            FacialHairPicker.OnSlotRemove += _ =>
-            {
-                if (Profile is null)
-                    return;
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithFacialHairStyleName(HairStyles.DefaultFacialHairStyle)
-                );
-                UpdateHairPickers();
-                UpdateCMarkingsFacialHair();
-                ReloadPreview();
-            };
-
-            HairStylePicker.OnSlotAdd += delegate ()
-            {
-                if (Profile is null)
-                    return;
-
-                var hair = _markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.Hair, Profile.Species).Keys
-                    .FirstOrDefault();
-
-                if (string.IsNullOrEmpty(hair))
-                    return;
-
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithHairStyleName(hair)
-                );
-
-                UpdateHairPickers();
-                UpdateCMarkingsHair();
-                ReloadPreview();
-            };
-
-            FacialHairPicker.OnSlotAdd += delegate ()
-            {
-                if (Profile is null)
-                    return;
-
-                var hair = _markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.FacialHair, Profile.Species).Keys
-                    .FirstOrDefault();
-
-                if (string.IsNullOrEmpty(hair))
-                    return;
-
-                Profile = Profile.WithCharacterAppearance(
-                    Profile.Appearance.WithFacialHairStyleName(hair)
-                );
-
-                UpdateHairPickers();
-                UpdateCMarkingsFacialHair();
-                ReloadPreview();
-            };
-
-            #endregion Hair
-
             InitializeHairGoob(); // Goob
             InitializeAgeGoob(); // Goob
             InitializeColorsGoob(); // Goob
@@ -426,7 +333,7 @@ namespace Content.Client.Lobby.UI
                     return;
                 Profile = Profile.WithCharacterAppearance(
                     Profile.Appearance.WithEyeColor(newColor));
-                Markings.CurrentEyeColor = Profile.Appearance.EyeColor;
+                _markingsModel.SetOrganEyeColor(newColor); // GraveShift
                 ReloadProfilePreview();
             };
 
@@ -443,7 +350,7 @@ namespace Content.Client.Lobby.UI
                 (int) PreferenceUnavailableMode.StayInLobby);
             PreferenceUnavailableButton.AddItem(
                 Loc.GetString("humanoid-profile-editor-unavailable-overflow", // Goob
-                              ("overflowJob", Loc.GetString(SharedGameTicker.FallbackOverflowJobName))),
+                              ("overflowJob", Loc.GetString(GameTicker.FallbackOverflowJobName))),
                 (int) PreferenceUnavailableMode.SpawnAsOverflow);
 
             PreferenceUnavailableButton.OnItemSelected += args =>
@@ -466,12 +373,9 @@ namespace Content.Client.Lobby.UI
 
             #region Markings
 
-            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-markings-tab")); // Goob
+            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-hair-markings-tab")); // GraveShift
 
-            Markings.OnMarkingAdded += OnMarkingChange;
-            Markings.OnMarkingRemoved += OnMarkingChange;
-            Markings.OnMarkingColorChange += OnMarkingChange;
-            Markings.OnMarkingRankChange += OnMarkingChange;
+            InitializeMarkings(); // GraveShift
 
             #endregion Markings
 
@@ -529,8 +433,6 @@ namespace Content.Client.Lobby.UI
 
                 TabContainer.RemoveChild(_flavorText);
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
-                _flavorText.Dispose();
-                _flavorTextEdit?.Dispose();
                 _flavorTextEdit = null;
                 _flavorText = null;
             }
@@ -782,7 +684,7 @@ namespace Content.Client.Lobby.UI
 
         private void SetDirty()
         {
-            UpdateMarkingTileColors(); // Goob
+            UpdateColorSwatches(); // Goob
             // If it equals default then reset the button.
             if (Profile == null || _preferencesManager.Preferences?.SelectedCharacter.MemberwiseEquals(Profile) == true)
             {
@@ -799,7 +701,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshLoadouts()
         {
-            _loadoutWindow?.Dispose();
+            _loadoutWindow?.Orphan();
         }
 
         /// <summary>
@@ -847,17 +749,16 @@ namespace Content.Client.Lobby.UI
             UpdateNameEdit();
             UpdateFlavorTextEdit();
             UpdateSexControls();
+            UpdateVoiceControls();
             UpdateGenderControls();
-            UpdateSkinColor();
+            ShowSkinColor(); // GraveShift
             UpdateSpawnPriorityControls();
             UpdateAgeEdit();
             UpdateEyePickers();
             UpdateSaveButton();
-            UpdateMarkings();
+            UpdateMarkings(true); // GraveShift
             UpdateBarkVoice(); // Goob Station - Barks
-            UpdateHairPickers();
-            UpdateCMarkingsHair();
-            UpdateCMarkingsFacialHair();
+            UpdateCharacterVoice(); // GraveShift
             UpdateHeightWidthSliders(); // Goobstation: port EE height/width sliders
             UpdateWeight(); // Goobstation: port EE height/width sliders
 
@@ -885,6 +786,7 @@ namespace Content.Client.Lobby.UI
                 return;
 
             _entManager.System<HumanoidAppearanceSystem>().LoadProfile(PreviewDummy, Profile);
+            SpriteView.InvalidateMeasure(); // GraveShift - a new tail can be wider
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
             SetDirty();
@@ -916,6 +818,10 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshJobs()
         {
+            // GraveShift - the standing points row above the job list
+            var counters = new Content.Client._GraveShift.Lobby.JobTabCountersEvent(StandingRow);
+            _entManager.EventBus.RaiseEvent(EventSource.Local, ref counters);
+
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
@@ -990,7 +896,8 @@ namespace Content.Client.Lobby.UI
                     .Where(job => job.SetPreference)
                     .ToArray();
 
-                Array.Sort(jobs, JobUIComparer.Instance);
+                if (JobUIComparer.TryCreate(_prototypeManager, null, out var comparer))
+                    Array.Sort(jobs, comparer);
 
                 foreach (var job in jobs)
                 {
@@ -1015,7 +922,8 @@ namespace Content.Client.Lobby.UI
                     selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon, job.Guides);
                     selector.SelectedColors = JobPriorityColors; // Goob
 
-                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason))
+                    // GraveShift - the standing points never lock a priority here, a note says what they ask
+                    if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?) _preferencesManager.Preferences?.SelectedCharacter, out var reason, meritGate: false))
                     {
                         selector.LockRequirements(reason);
                     }
@@ -1095,6 +1003,18 @@ namespace Content.Client.Lobby.UI
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(loadoutWindowBtn);
                     category.AddChild(jobContainer);
+
+                    // GraveShift - what a point-gated job asks for, under its row
+                    var pointNote = new Content.Client._GraveShift.Lobby.JobPointNoteEvent(job.ID);
+                    _entManager.EventBus.RaiseEvent(EventSource.Local, ref pointNote);
+                    if (pointNote.Note is { } noteText)
+                        category.AddChild(new Content.Client._GraveShift.Lobby.JobPointNoteLabel(job.ID, noteText));
+
+                    // GraveShift - whether the coming map has the job at all
+                    var mapNote = new Content.Client._GraveShift.Lobby.JobMapNoteEvent(job.ID);
+                    _entManager.EventBus.RaiseEvent(EventSource.Local, ref mapNote);
+                    if (mapNote.Note is { } mapNoteText)
+                        category.AddChild(new Content.Client._GraveShift.Lobby.JobMapNoteLabel(job.ID, mapNoteText));
                 }
             }
 
@@ -1104,7 +1024,7 @@ namespace Content.Client.Lobby.UI
 
         private void OpenLoadout(JobPrototype? jobProto, RoleLoadout roleLoadout, RoleLoadoutPrototype roleLoadoutProto, string? title = null)
         {
-            _loadoutWindow?.Dispose();
+            _loadoutWindow?.Orphan();
             _loadoutWindow = null;
             var collection = IoCManager.Instance;
 
@@ -1170,18 +1090,9 @@ namespace Content.Client.Lobby.UI
             SetDirty();
         }
 
-        private void OnMarkingChange(MarkingSet markings)
-        {
-            if (Profile is null)
-                return;
-
-            Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithMarkings(markings.GetForwardEnumerator().ToList()));
-            ReloadProfilePreview();
-        }
-
         private void OnSkinColorOnValueChanged()
         {
-            if (Profile is null) return;
+            if (Profile is null || _showingSkinColor) return; // GraveShift
 
             var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).SkinColoration;
             var strategy = _prototypeManager.Index(skin).Strategy;
@@ -1198,7 +1109,6 @@ namespace Content.Client.Lobby.UI
 
                     var color = strategy.FromUnary(Skin.Value);
 
-                    Markings.CurrentSkinColor = color;
                     Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
 
                     break;
@@ -1213,24 +1123,14 @@ namespace Content.Client.Lobby.UI
 
                     var color = strategy.ClosestSkinColor(_rgbSkinColorSelector.Color);
 
-                    Markings.CurrentSkinColor = color;
                     Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
 
                     break;
                 }
             }
 
+            _markingsModel.SetOrganSkinColor(Profile.Appearance.SkinColor); // GraveShift
             ReloadProfilePreview();
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-            if (!disposing)
-                return;
-
-            _loadoutWindow?.Dispose();
-            _loadoutWindow = null;
         }
 
         protected override void EnteredTree()
@@ -1244,6 +1144,9 @@ namespace Content.Client.Lobby.UI
             base.ExitedTree();
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
+
+            _loadoutWindow?.Orphan();
+            _loadoutWindow = null;
         }
 
         private void SetAge(int newAge)
@@ -1269,9 +1172,48 @@ namespace Content.Client.Lobby.UI
                     break;
             }
 
+            // this does the same as above but for voice
+            if (_prototypeManager.TryIndex(Profile?.Species, out var prototype))
+                SetVoice(prototype.DefaultSoundsBySex[(int)newSex]);
+
             UpdateGenderControls();
-            Markings.SetSex(newSex);
+            UpdateVoiceControls();
+            UpdateMarkingsForSex(); // GraveShift
             ReloadPreview();
+        }
+
+        private void SetVoice(ProtoId<EmoteSoundsPrototype> newVoice)
+        {
+            Profile = Profile?.WithVoice(newVoice);
+            SetDirty();
+        }
+
+        private void UpdateVoiceControls()
+        {
+            if (Profile == null)
+                return;
+
+            VoiceButton.Clear();
+            _voices.Clear();
+
+            var speciesPrototype = _prototypeManager.Index(Profile.Species);
+            var availableVoices = speciesPrototype.Voices;
+
+            _voices.AddRange(availableVoices.Select(protoId => _prototypeManager.Index(protoId)));
+
+            if (_voices.All(proto => Profile?.Voice != proto.ID))
+                SetVoice(speciesPrototype.DefaultSoundsBySex[(int)Profile.Sex]);
+
+            for (var i = 0; i < availableVoices.Count; i++)
+            {
+                var name = Loc.GetString(_voices[i].VoiceSelectorName);
+                VoiceButton.AddItem(name, i);
+
+                if (Profile?.Voice.Equals(_voices[i].ID) == true)
+                {
+                    VoiceButton.SelectId(i);
+                }
+            }
         }
 
         private void SetGender(Gender newGender)
@@ -1286,16 +1228,16 @@ namespace Content.Client.Lobby.UI
             EnsureAppearanceForSpecies(); // Goob
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             UpdateMarkings(); // Goob
-            UpdateHairPickers(); // Goob
-            Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             // In case there's job restrictions for the species
             RefreshJobs();
             // In case there's species restrictions for loadouts
             RefreshLoadouts();
             UpdateSexControls(); // update sex for new species
+            UpdateVoiceControls();
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateCharacterVoice(); // GraveShift
             // begin Goobstation: port EE height/width sliders
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();
@@ -1479,18 +1421,6 @@ namespace Content.Client.Lobby.UI
             SpeciesInfoButton.StyleIdentifier = style;
         }
 
-        private void UpdateMarkings()
-        {
-            if (Profile == null)
-            {
-                return;
-            }
-
-            Markings.SetData(Profile.Appearance.Markings, Profile.Species,
-                Profile.Sex, Profile.Appearance.SkinColor, Profile.Appearance.EyeColor
-            );
-        }
-
         private void UpdateGenderControls()
         {
             if (Profile == null)
@@ -1538,7 +1468,9 @@ namespace Content.Client.Lobby.UI
             var width = MathF.Round(species.AverageWidth * WidthSlider.Value);
             WidthLabel.Text = Loc.GetString("humanoid-profile-editor-width-label", ("width", (int) width));
 
-            UpdateDimensions(SliderUpdate.Both);
+            // GraveShift - a saved character can have a size that these sliders don't allow, for example from the random crew. Only opening it changes nothing.
+            if (_preferencesManager.Preferences?.SelectedCharacter.MemberwiseEquals(Profile!) != true)
+                UpdateDimensions(SliderUpdate.Both);
         }
 
         private enum SliderUpdate
@@ -1593,7 +1525,7 @@ namespace Content.Client.Lobby.UI
 
             var species = _species.Find(x => x.ID == Profile.Species) ?? _species.First();
             //  TODO: Remove obsolete method
-            _prototypeManager.Index(species.Prototype).TryGetComponent<FixturesComponent>(out var fixture, _entManager.ComponentFactory);
+            _prototypeManager.Index(species.Prototype).TryComp<FixturesComponent>(out var fixture, _entManager.ComponentFactory);
 
             if (fixture != null)
             {
@@ -1612,100 +1544,6 @@ namespace Content.Client.Lobby.UI
         }
         // end Goobstation: port EE height/width sliders
 
-        private void UpdateHairPickers()
-        {
-            if (Profile == null)
-            {
-                return;
-            }
-            var hairMarking = Profile.Appearance.HairStyleId == HairStyles.DefaultHairStyle
-                ? new List<Marking>()
-                : new() { new(Profile.Appearance.HairStyleId, new List<Color>() { Profile.Appearance.HairColor }) };
-
-            var facialHairMarking = Profile.Appearance.FacialHairStyleId == HairStyles.DefaultFacialHairStyle
-                ? new List<Marking>()
-                : new() { new(Profile.Appearance.FacialHairStyleId, new List<Color>() { Profile.Appearance.FacialHairColor }) };
-
-            HairStylePicker.UpdateData(
-                hairMarking,
-                Profile.Species,
-                1);
-            FacialHairPicker.UpdateData(
-                facialHairMarking,
-                Profile.Species,
-                1);
-            UpdateHairTabs(); // Goob
-        }
-
-        private void UpdateCMarkingsHair()
-        {
-            if (Profile == null)
-            {
-                return;
-            }
-
-            // hair color
-            Color? hairColor = null;
-            if (Profile.Appearance.HairStyleId != HairStyles.DefaultHairStyle &&
-                _markingManager.Markings.TryGetValue(Profile.Appearance.HairStyleId, out var hairProto)
-            )
-            {
-                if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, hairProto, _prototypeManager))
-                {
-                    if (_markingManager.MustMatchSkin(Profile.Species, HumanoidVisualLayers.Hair, out var _, _prototypeManager))
-                    {
-                        hairColor = Profile.Appearance.SkinColor;
-                    }
-                    else
-                    {
-                        hairColor = Profile.Appearance.HairColor;
-                    }
-                }
-            }
-            if (hairColor != null)
-            {
-                Markings.HairMarking = new(Profile.Appearance.HairStyleId, new List<Color>() { hairColor.Value });
-            }
-            else
-            {
-                Markings.HairMarking = null;
-            }
-        }
-
-        private void UpdateCMarkingsFacialHair()
-        {
-            if (Profile == null)
-            {
-                return;
-            }
-
-            // facial hair color
-            Color? facialHairColor = null;
-            if (Profile.Appearance.FacialHairStyleId != HairStyles.DefaultFacialHairStyle &&
-                _markingManager.Markings.TryGetValue(Profile.Appearance.FacialHairStyleId, out var facialHairProto))
-            {
-                if (_markingManager.CanBeApplied(Profile.Species, Profile.Sex, facialHairProto, _prototypeManager))
-                {
-                    if (_markingManager.MustMatchSkin(Profile.Species, HumanoidVisualLayers.Hair, out var _, _prototypeManager))
-                    {
-                        facialHairColor = Profile.Appearance.SkinColor;
-                    }
-                    else
-                    {
-                        facialHairColor = Profile.Appearance.FacialHairColor;
-                    }
-                }
-            }
-            if (facialHairColor != null)
-            {
-                Markings.FacialHairMarking = new(Profile.Appearance.FacialHairStyleId, new List<Color>() { facialHairColor.Value });
-            }
-            else
-            {
-                Markings.FacialHairMarking = null;
-            }
-        }
-
         private void UpdateEyePickers()
         {
             if (Profile == null)
@@ -1713,7 +1551,6 @@ namespace Content.Client.Lobby.UI
                 return;
             }
 
-            Markings.CurrentEyeColor = Profile.Appearance.EyeColor;
             EyeColorPicker.SetData(Profile.Appearance.EyeColor);
         }
 
@@ -1728,9 +1565,14 @@ namespace Content.Client.Lobby.UI
             SpriteView.OverrideDirection = (Direction) ((int) direction % 4 * 2);
         }
 
-        private void RandomizeEverything()
+        /// <summary>
+        /// Randomize values selectively while respecting locked values.
+        /// </summary>
+        private void RandomizeProfile()
         {
-            Profile = HumanoidCharacterProfile.Random();
+            Profile = Profile == null
+                ? HumanoidCharacterProfile.Random()
+                : HumanoidCharacterProfile.RandomInEditor(RandomizeLockButton.RandomizeCfg, Profile!); // GraveShift
             SetProfile(Profile, CharacterSlot);
             SetDirty();
         }

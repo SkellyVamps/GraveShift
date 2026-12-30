@@ -30,15 +30,14 @@
     - RawMaterial
     - DroneUsable # Goobstation
   - type: Extractable
-    grindableSolutionName: wood
-  - type: SolutionContainerManager
-    solutions:
-      wood:
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
-        - ReagentId: Ash
-          Quantity: 5
+    grindableSolutionName: composite
+  - type: Solution # GraveShift - was an old-format 'wood' solution; official's parent uses 'composite'
+    solution:
+      reagents:
+      - ReagentId: Cellulose
+        Quantity: 5
+      - ReagentId: Ash
+        Quantity: 5
 
 - type: entity
   parent: MaterialAshwoodPlank
@@ -88,15 +87,14 @@
     - RawMaterial
     - DroneUsable # Goobstation
   - type: Extractable
-    grindableSolutionName: wood
-  - type: SolutionContainerManager
-    solutions:
-      wood:
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 2.5
-        - ReagentId: Ash
-          Quantity: 2.5
+    grindableSolutionName: composite
+  - type: Solution # GraveShift - was an old-format 'wood' solution; official's parent uses 'composite'
+    solution:
+      reagents:
+      - ReagentId: Cellulose
+        Quantity: 2.5
+      - ReagentId: Ash
+        Quantity: 2.5
   - type: Construction
     graph: AshwoodStick
     node: stick
@@ -149,13 +147,12 @@
     - RawMaterial
     - DroneUsable # Goobstation
   - type: Extractable
-    grindableSolutionName: wood
-  - type: SolutionContainerManager
-    solutions:
-      wood:
-        reagents:
-        - ReagentId: Cellulose
-          Quantity: 5
+    grindableSolutionName: composite
+  - type: Solution # GraveShift - was an old-format 'wood' solution; official's parent uses 'composite'
+    solution:
+      reagents:
+      - ReagentId: Cellulose
+        Quantity: 5
   - type: Construction
     graph: WoodStick
     node: stick

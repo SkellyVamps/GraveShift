@@ -3,8 +3,7 @@
 - type: marking
   id: UndergarmentBottomBoxersRodentia
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: UndergarmentBottomBriefsRodentia
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: UndergarmentBottomSatinRodentia
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:

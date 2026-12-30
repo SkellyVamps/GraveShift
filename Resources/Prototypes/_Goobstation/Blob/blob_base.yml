@@ -10,16 +10,10 @@
       - Wall
   components:
     - type: ZombieImmune
-    - type: StatusEffects
+    - type: StatusEffectReceiver
       allowed:
-      - Stun
-      - KnockedDown
-      - SlowedDown
-      - Electrocution
-      - PressureImmunity
-      - StaminaModifierStatusEffectComponent
-      - SeeAll
-      - Flashed
+      - StatusEffectKnockdown
+      - GraveShiftStatusEffectElectrocution
     - type: Reactive
       groups:
         Flammable: [Touch]

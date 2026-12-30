@@ -1,21 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.CharacterAppearance.Components;
+using Content.Shared.Body; // GraveShift
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Content.Shared.Preferences;
 
 namespace Content.Server.Humanoid.Systems;
 
-public sealed class RandomHumanoidAppearanceSystem : EntitySystem
+public sealed partial class RandomHumanoidAppearanceSystem : EntitySystem
 {
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private MarkingManager _markings = default!; // GraveShift
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RandomHumanoidAppearanceComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<RandomHumanoidAppearanceComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedVisualBodySystem)]); // GraveShift - after the first looks
     }
 
     private void OnMapInit(EntityUid uid, RandomHumanoidAppearanceComponent component, MapInitEvent args)
@@ -26,10 +28,20 @@ public sealed class RandomHumanoidAppearanceSystem : EntitySystem
             return;
         }
 
-        var profile = HumanoidCharacterProfile.RandomWithSpecies(humanoid.Species);
+        // GraveShift
+        if (!_humanoid.TryGetSpecies(uid, out var species))
+            return;
+
+        var profile = HumanoidCharacterProfile.RandomWithSpecies(species); // GraveShift
         //If we have a specified hair style, change it to this
         if(component.Hair != null)
-            profile = profile.WithCharacterAppearance(profile.Appearance.WithHairStyleName(component.Hair));
+            // GraveShift start
+            profile = profile.WithCharacterAppearance(_markings.Looks.WithStyle(profile.Appearance,
+                species,
+                HumanoidVisualLayers.Hair,
+                component.Hair,
+                profile.Appearance.GetMarkingColor(HumanoidVisualLayers.Hair) ?? Color.Black));
+            // GraveShift end
 
         _humanoid.LoadProfile(uid, profile, humanoid);
 

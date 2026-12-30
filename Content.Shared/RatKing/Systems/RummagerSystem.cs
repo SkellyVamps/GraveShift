@@ -9,26 +9,20 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.RatKing.Systems;
 
-public sealed class RummagerSystem : EntitySystem
+public sealed partial class RummagerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTable =  default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!; // Goobstation
+    [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private IGameTiming _gameTiming = default!; // Goobstation
 
-    /// <inheritdoc/>
-    public override void Initialize()
-    {
-        base.Initialize();
+    [Dependency] private EntityQuery<RummagerComponent> _rummagerQuery;
 
-        SubscribeLocalEvent<RummageableComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerb);
-        SubscribeLocalEvent<RummageableComponent, RummageDoAfterEvent>(OnDoAfterComplete);
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetVerb(Entity<RummageableComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!HasComp<RummagerComponent>(args.User)
+        if (!_rummagerQuery.HasComp(args.User)
             //ent.Comp.Looted // Goobstation - Removed the looted
             || _gameTiming.CurTime < ent.Comp.LastLooted + ent.Comp.RummageCooldown // Goob
             )
@@ -39,7 +33,6 @@ public sealed class RummagerSystem : EntitySystem
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("rat-king-rummage-text"),
-            Priority = 0,
             Act = () =>
             {
                 _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager,
@@ -58,14 +51,16 @@ public sealed class RummagerSystem : EntitySystem
         });
     }
 
+    [SubscribeLocalEvent]
     private void OnDoAfterComplete(Entity<RummageableComponent> ent, ref RummageDoAfterEvent args)
     {
         if (args.Cancelled /* || ent.Comp.Looted */ ) // Goobstation - Removed the loot
             return;
 
-        // ent.Comp.Looted = true; - Goobstation 
+        // ent.Comp.Looted = true; - Goobstation
         ent.Comp.LastLooted = _gameTiming.CurTime; // Goobstation
-        Dirty(ent, ent.Comp);
+        Dirty(ent);
+
         _audio.PlayPredicted(ent.Comp.Sound, ent, args.User);
 
         if (_net.IsClient)
@@ -76,7 +71,7 @@ public sealed class RummagerSystem : EntitySystem
 
         foreach (var spawn in spawns)
         {
-            Spawn(spawn, coordinates);
+            SpawnAtPosition(spawn, coordinates);
         }
     }
 }

@@ -12,14 +12,12 @@
   components:
     - type: StationBankAccount
     - type: StationCargoOrderDatabase
-      orders:
-        Cargo: [ ]
-        Engineering: [ ]
-        Medical: [ ]
-        Science: [ ]
-        Security: [ ]
-        Service: [ ]
     - type: StationCargoBountyDatabase
+      maxClaimants: 3
+      statuses:
+      - Undelivered
+      - Waiting
+      - OnShuttle
     - type: StationXenobiologyBountyDatabase # Goobstaton
 
 - type: entity
@@ -100,9 +98,6 @@
           minCount: 12
           maxCount: 16
           addComponents:
-          - type: Gravity
-            enabled: true
-            inherent: true
           - type: IFF
             flags: HideLabel
             color: "#88b0d1"
@@ -112,21 +107,20 @@
           - ChunkDebrisSmall
           - ChunkDebrisSmall
           - ChunkDebris
-        # goob - no vgroid
-        #vgroid: !type:DungeonSpawnGroup
-        #  minimumDistance: 300
-        #  maximumDistance: 350
-        #  nameDataset: NamesBorer
-        #  stationGrid: false
-        #  addComponents:
-        # - type: Gravity
-        #    enabled: true
-        #    inherent: true
-        #  - type: IFF
-        #    flags: HideLabel
-        #    color: "#d67e27"
-        #  protos:
-        #  - VGRoid
+        vgroid: !type:DungeonSpawnGroup # GraveShift - VGRoid re-enabled
+          minimumDistance: 300
+          maximumDistance: 350
+          nameDataset: NamesBorer
+          stationGrid: false
+          addComponents:
+          - type: Gravity
+            enabled: true
+            inherent: true
+          - type: IFF
+            flags: HideLabel
+            color: "#d67e27"
+          protos:
+          - VGRoid
 
 - type: entity
   id: BaseStationCentcomm
@@ -139,14 +133,6 @@
   abstract: true
   components:
     - type: StationEmergencyShuttle
-
-- type: entity
-  id: BaseStationAlertLevels
-  abstract: true
-  components:
-    - type: AlertLevel
-      alertLevelPrototype: stationAlerts
-    - type: AmberAlert # Goobstation - gates the amber alert level
 
 - type: entity
   id: BaseStationExpeditions

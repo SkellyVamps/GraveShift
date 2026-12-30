@@ -5,3 +5,61 @@
   name: roles-antag-slaughter-demon-name
   antagonist: true
   objective: roles-antag-slaughter-demon-objective
+
+- type: antagSpecifier
+  id: SlaughterDemon
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostSlaughterDemon
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSlaughterTitle
+    - NamesSlaughter
+    nameFormat: name-format-slaughter
+  mindRoles:
+  - MindRoleSlaughterDemon
+  briefing:
+    text: slaughter-role-greeting
+    color: Red
+    sound: /Audio/Misc/narsie_rises.ogg
+
+- type: antagSpecifier
+  parent: SlaughterDemon
+  id: SlaughterDemonSummon
+  briefing:
+    text: slaughter-role-greeting
+    color: Red
+    sound: /Audio/_Goobstation/SlaughterDemon/briefing.ogg
+
+- type: antagSpecifier
+  parent: SlaughterDemon
+  id: TokenSlaughterDemon
+  spawnerPrototype: SpawnPointSlaughterDemonToken
+  briefing:
+    text: slaughter-role-greeting
+    color: Red
+
+- type: antagSpecifier
+  id: LaughterDemonSummon
+  pickPlayer: false
+  spawnerPrototype: SpawnPointGhostLaughterDemon
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesLaughterTitle
+    - NamesSlaughter
+    nameFormat: name-format-slaughter
+  mindRoles:
+  - MindRoleSlaughterDemon
+  briefing:
+    text: laughter-role-greeting
+    color: Pink
+    sound: /Audio/_Goobstation/Vehicle/Clowncar/clowncar_fart.ogg
+
+- type: antagSpecifier
+  parent: LaughterDemonSummon
+  id: TokenLaughterDemon
+  spawnerPrototype: SpawnPointLaughterDemonToken
+  briefing:
+    text: laughter-role-greeting
+    color: Pink

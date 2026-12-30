@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: GraveShiftNanoChat
+  name: guide-entry-graveshift-nanochat
+  text: "/ServerInfo/_GraveShift/Guidebook/NewPlayer/NanoChat.xml"

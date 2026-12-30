@@ -1,0 +1,9 @@
+- files: ["grid.svg", "grid.svg.96dpi.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Created by AndrewFenriz"
+  source: "https://github.com/AndrewFenriz"
+
+- files: ["palette.svg", "palette.svg.png"]
+  license: "Custom"
+  copyright: "Palette icon by Lucide, under the ISC License. Taken from https://github.com/space-wizards/space-station-14 at 8cf744ec55f"
+  source: "https://lucide.dev"

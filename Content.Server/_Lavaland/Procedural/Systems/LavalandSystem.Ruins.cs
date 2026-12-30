@@ -2,7 +2,6 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Numerics;
 using Content.Server.Procedural;
 using Content.Shared._Lavaland.Procedural.Components;
 using Content.Shared._Lavaland.Procedural.Prototypes;
@@ -22,7 +21,8 @@ public sealed partial class LavalandSystem
         if (pool == null)
             return;
 
-        var random = new Random(lavaland.Comp.Seed);
+        IRobustRandom random = new RobustRandom();
+        random.SetSeed(lavaland.Comp.Seed);
 
         var usedSpace = GetOutpostBoundary(lavaland);
         var coords = GetCoordinates(pool.RuinDistance, pool.MaxDistance, pool.MinDistance);
@@ -64,7 +64,7 @@ public sealed partial class LavalandSystem
         Dictionary<ProtoId<LavalandDungeonRuinPrototype>, ushort> ruins,
         Entity<LavalandMapComponent> lavaland,
         Entity<LavalandPreloaderComponent> preloader,
-        Random random,
+        IRobustRandom random,
         ref List<Vector2i> coords,
         ref List<Box2> usedSpace)
     {
@@ -184,7 +184,7 @@ public sealed partial class LavalandSystem
         LavalandDungeonRuinPrototype ruin,
         Entity<LavalandMapComponent> lavaland,
         Entity<LavalandPreloaderComponent> preloader,
-        Random random,
+        IRobustRandom random,
         ref List<Box2> usedSpace,
         ref List<Vector2i> coords)
     {
@@ -216,7 +216,7 @@ public sealed partial class LavalandSystem
             return;
         }
 
-        Spawn(ruin.SpawnedMarker, new EntityCoordinates(lavaland, coord.Value));
+        SpawnAttachedTo(ruin.SpawnedMarker, new EntityCoordinates(lavaland, coord.Value));
 
         usedSpace.Add(ruinBox.Translated(coord.Value));
         coords.Remove(coord.Value);
@@ -343,19 +343,14 @@ public sealed partial class LavalandSystem
 
     /// <summary>
     /// Tricky and sneaky method that patches some grid to a lavaland planet
-    /// by teleporting all entities and copying all tiles & decals.
+    /// by teleporting all entities and copying all tiles and decals.
     /// Of course, it deletes the grid right after.
     /// </summary>
-    private void PatchToPlanet(
+    internal void PatchToPlanet( // GraveShift - internal for the tests
         Entity<MapGridComponent> grid,
         Entity<MapGridComponent> lavaland,
-        Vector2i offset,
-        HashSet<Vector2i>? reservedTiles = null)
+        Vector2i offset)
     {
-        var box = grid.Comp.LocalAABB.Translated(offset);
-        var center = box.Center;
-        var roomTransform = Matrix3Helpers.CreateTranslation(center.X, center.Y);
-
         // Copy all tiles
         _tiles.Clear();
 
@@ -381,73 +376,16 @@ public sealed partial class LavalandSystem
                 _transform.AnchorEntity(teleportEnt);
         }
 
-        // Spawn decals
-        if (TryComp<DecalGridComponent>(grid.Owner, out var loadedDecals))
+        // GraveShift - copy all decals. They live in chunk entities of their own, which go away with the grid.
+        foreach (var chunk in _chunks.GetChunks(grid.Owner))
         {
-            EnsureComp<DecalGridComponent>(lavaland);
-            foreach (var (_, decal) in _decals.GetDecalsIntersecting(grid.Owner, box, loadedDecals))
+            if (!TryComp<DecalChunkComponent>(chunk, out var decals))
+                continue;
+
+            foreach (var decal in decals.Decals.Values)
             {
-                // Offset by 0.5 because decals are offset from bot-left corner
-                // So we convert it to center of tile then convert it back again after transform.
-                // Do these shenanigans because 32x32 decals assume as they are centered on bottom-left of tiles.
-                var position = Vector2.Transform(decal.Coordinates + grid.Comp.TileSizeHalfVector - center,
-                    roomTransform);
-                position -= grid.Comp.TileSizeHalfVector;
-
-                if (reservedTiles?.Contains(position.Floored()) == true)
-                    continue;
-
-                // Umm uhh I love decals so uhhhh idk what to do about this
-                var angle = decal.Angle.Reduced();
-
-                // Adjust because 32x32 so we can't rotate cleanly
-                // Yeah idk about the uhh vectors here but it looked visually okay but they may still be off by 1.
-                // Also EyeManager.PixelsPerMeter should really be in shared.
-                if (angle.Equals(Math.PI))
-                {
-                    position += new Vector2(-1f / 32f, 1f / 32f);
-                }
-                else if (angle.Equals(-Math.PI / 2f))
-                {
-                    position += new Vector2(-1f / 32f, 0f);
-                }
-                else if (angle.Equals(Math.PI / 2f))
-                {
-                    position += new Vector2(0f, 1f / 32f);
-                }
-                else if (angle.Equals(Math.PI * 1.5f))
-                {
-                    // I hate this but decals are bottom-left rather than center position and doing the
-                    // matrix ops is a PITA hence this workaround for now; I also don't want to add a stupid
-                    // field for 1 specific op on decals
-                    if (decal.Id != "DiagonalCheckerAOverlay" &&
-                        decal.Id != "DiagonalCheckerBOverlay")
-                    {
-                        position += new Vector2(-1f / 32f, 0f);
-                    }
-                }
-
-                var tilePos = position.Floored();
-
-                // Fallback because uhhhhhhhh yeah, a corner tile might look valid on the original
-                // but place 1 nanometre off grid and fail the add.
-                if (!_map.TryGetTileRef(grid, grid, tilePos, out var tileRef) || tileRef.Tile.IsEmpty)
-                {
-                    _map.SetTile(grid,
-                        grid,
-                        tilePos,
-                        _tile.GetVariantTile((ContentTileDefinition) _tiledef[DungeonSystem.FallbackTileId],
-                            _random.GetRandom()));
-                }
-
-                _decals.TryAddDecal(
-                    decal.Id,
-                    new EntityCoordinates(grid, position),
-                    out _,
-                    decal.Color,
-                    angle,
-                    decal.ZIndex,
-                    decal.Cleanable);
+                var position = decal.Coordinates + offset;
+                _decals.TryAddDecal(decal.WithCoordinates(position), new EntityCoordinates(lavaland.Owner, position), out _);
             }
         }
 

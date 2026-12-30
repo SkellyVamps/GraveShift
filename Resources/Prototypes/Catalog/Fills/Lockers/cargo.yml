@@ -46,3 +46,12 @@
 #      containers:
 #        entity_storage: !type:NestedSelector
 #          tableId: LockerFillSalvageSpecialist
+
+# Official's cargo-access variant; the parent locker lives in the _Lavaland salvage.yml file.
+- type: entity
+  parent: LockerSalvageSpecialistFilledHardsuit
+  id: LockerSalvageSpecialistFilledHardsuitCargoAccess
+  suffix: Filled, Cargo Access, Hardsuit
+  components:
+  - type: AccessReader
+    access: [["Salvage"], ["Cargo"]]

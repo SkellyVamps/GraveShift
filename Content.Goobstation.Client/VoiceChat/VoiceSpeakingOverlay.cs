@@ -50,7 +50,8 @@ public sealed class VoiceSpeakingOverlay : Overlay
 
         foreach (var stream in _voice.Streams.Values)
         {
-            if (stream.Route == VoiceRoute.Radio || stream.Activity <= 0f || _voice.IsSelf(stream.Speaker))
+            if (stream.Route is VoiceRoute.Radio or VoiceRoute.Call || // GraveShift - call
+                stream.Activity <= 0f || _voice.IsSelf(stream.Speaker))
                 continue;
 
             var visibility = stream.Global ? 1f : stream.Audibility;

@@ -2,18 +2,31 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- GraveShift - own entry, search box, no numbers -->
 <cartridges:NanoChatLookupView
     xmlns="https://spacestation14.io"
     xmlns:cartridges="clr-namespace:Content.Client._DV.CartridgeLoader.Cartridges"
     HorizontalExpand="True"
     VerticalExpand="True"
     StyleClasses="AngleRect">
-    <ScrollContainer Margin="-10"
-                     VerticalExpand="True"
-                     HorizontalExpand="True">
-        <BoxContainer Name="ContactsList"
-                      Orientation="Vertical"
-                      VerticalExpand="True"
-                      HorizontalExpand="True" />
-    </ScrollContainer>
+    <BoxContainer Orientation="Vertical"
+                  VerticalExpand="True"
+                  HorizontalExpand="True">
+        <Label Name="OwnEntry"
+               StyleClasses="LabelSubText"
+               ClipText="True"
+               Margin="4 2" />
+        <LineEdit Name="Search"
+                  PlaceHolder="{Loc nanochat-contacts-search}"
+                  HorizontalExpand="True"
+                  Margin="0 0 0 4" />
+        <ScrollContainer VerticalExpand="True"
+                         HorizontalExpand="True"
+                         HScrollEnabled="False">
+            <BoxContainer Name="ContactsList"
+                          Orientation="Vertical"
+                          VerticalExpand="True"
+                          HorizontalExpand="True" />
+        </ScrollContainer>
+    </BoxContainer>
 </cartridges:NanoChatLookupView>

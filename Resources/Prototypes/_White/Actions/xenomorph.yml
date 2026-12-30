@@ -4,8 +4,15 @@
   parent: ActionCombatModeToggle
   components:
   - type: Action
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: help }
-    iconOn: { sprite: _White/Interface/Actions/xenomorph.rsi, state: harm }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: help
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: harm
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
 
 # Thermal action
 - type: entity
@@ -13,8 +20,15 @@
   parent: ToggleThermalVision
   components:
   - type: Action
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: vision_off }
-    iconOn: { sprite: _White/Interface/Actions/xenomorph.rsi, state: vision_on }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: vision_off
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: vision_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
 
 # Evolution actions
 - type: entity
@@ -27,7 +41,11 @@
     checkCanInteract: false
     itemIconStyle: BigAction
     useDelay: 0
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: evolve }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: evolve
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:EvolutionsActionEvent
 
@@ -38,7 +56,11 @@
   description: Evolve into the main defender of the hive.
   components:
   - type: Action
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: evolve_praetorian }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: evolve_praetorian
+      map: ["enum.ActionVisuals.Icon"]
   - type: PlasmaCostAction
     plasmaCost: 500
 
@@ -49,7 +71,11 @@
   description: Produce an internal egg sac capable of spawning children. Only one queen can exist at a time.
   components:
   - type: Action
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: evolve_queen }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: evolve_queen
+      map: ["enum.ActionVisuals.Icon"]
 
 # Structures actions
 - type: entity
@@ -61,7 +87,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 2
-    icon: { sprite: _RMC14/Structures/Xenos/xeno_weeds.rsi, state: constructionnode } # Goobstation new sprites
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _RMC14/Structures/Xenos/xeno_weeds.rsi
+      state: constructionnode
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SpawnTileEntityActionEvent
       entity: ResinWeedNode
@@ -83,7 +113,11 @@
     checkCanInteract: false
     itemIconStyle: BigAction
     useDelay: 2
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: egg }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: egg
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SpawnTileEntityActionEvent
       entity: XenomorphEgg
@@ -105,7 +139,11 @@
   - type: Action
     useDelay: 2 # Goobstation
     itemIconStyle: BigAction
-    icon: { sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi, state: resin } # Goobstation new sprites
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi
+      state: resin
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: WorldTargetAction
@@ -151,7 +189,11 @@
   - type: Action
     useDelay: 2
     itemIconStyle: BigAction
-    icon: { sprite :  _RMC14/Structures/Xenos/xeno_resin_door.rsi, state: resin }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _RMC14/Structures/Xenos/xeno_resin_door.rsi
+      state: resin
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: WorldTargetAction
@@ -176,7 +218,11 @@
   - type: Action
     useDelay: 1
     itemIconStyle: BigAction
-    icon: { sprite : _White/Structures/Windows/resin_membrane.rsi, state: full }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Structures/Windows/resin_membrane.rsi
+      state: full
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2
   - type: WorldTargetAction
@@ -201,7 +247,11 @@
   - type: Action
     useDelay: 11
     itemIconStyle: BigAction
-    icon: { sprite : _White/Interface/Actions/xenomorph.rsi, state: tail_attack }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: tail_attack
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 10
   - type: WorldTargetAction
@@ -217,8 +267,12 @@
   - type: Action
     useDelay: 11
     itemIconStyle: BigAction
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: acid }
     raiseOnUser: true
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: acid
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
     range: 2
@@ -240,8 +294,15 @@
     priority: 0
     useDelay: 3
     itemIconStyle: BigAction
-    icon: { sprite : _White/Interface/Actions/xenomorph.rsi, state: leap_off }
-    iconOn: { sprite : _White/Interface/Actions/xenomorph.rsi, state: leap_on }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: leap_off
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: leap_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: TargetAction
     range: 15
     checkCanAccess: false
@@ -257,8 +318,15 @@
   components:
   - type: Action
     priority: 0
-    icon: { sprite : _White/Interface/Actions/xenomorph.rsi, state: plasma_transfer_off }
-    iconOn: { sprite : _White/Interface/Actions/xenomorph.rsi, state: plasma_transfer_on }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: plasma_transfer_off
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: plasma_transfer_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: TargetAction
     interactOnMiss: false
     range: 2
@@ -275,7 +343,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 5 # Goobstation
-    icon: { sprite : _White/Interface/Actions/xenomorph.rsi, state: promote }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: promote
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction # Goobstation start
     checkCanAccess: true
     range: 2
@@ -299,7 +371,11 @@
   - type: Action
     useDelay: 1
     itemIconStyle: BigAction
-    icon: { sprite: _White/Interface/Actions/xenomorph.rsi, state: acid } # TODO: Custom sprite
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: acid
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleAcidSpitEvent
 
@@ -314,8 +390,15 @@
     priority: 0
     useDelay: 5
     itemIconStyle: BigAction
-    icon: { sprite : _White/Interface/Actions/xenomorph.rsi, state: leap_off }
-    iconOn: { sprite : _White/Interface/Actions/xenomorph.rsi, state: leap_on }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: leap_off
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: leap_on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: TargetAction
     range: 15
     checkCanAccess: false
@@ -330,10 +413,12 @@
   description: Roar loudly to stun all enemies around you.
   components:
   - type: Action
-    icon:
-      sprite: _White/Interface/Actions/xenomorph.rsi
-      state: screech
     useDelay: 60
     priority: 5
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _White/Interface/Actions/xenomorph.rsi
+      state: screech
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:QueenRoarActionEvent

@@ -7,7 +7,11 @@
     raiseOnUser: true
     useDelay: 20
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: SummonMachete }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: SummonMachete
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherSummonMacheteEvent
 
@@ -21,7 +25,11 @@
     useDelay: 15
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: Meatspike }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: Meatspike
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherSummonMeatSpikeEvent
 
@@ -34,7 +42,11 @@
     raiseOnUser: true
     useDelay: 1
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: Incorporealize }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: Incorporealize
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherIncorporealizeEvent
 
@@ -47,7 +59,11 @@
     raiseOnUser: true
     useDelay: 1
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: Corporealize }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: Corporealize
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherCorporealizeEvent
 
@@ -61,7 +77,11 @@
     useDelay: 180
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: Possession }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: Possession
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 3.5
     interactOnMiss: false
@@ -83,7 +103,11 @@
     checkCanInteract: false
     checkConsciousness: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: Regenerate }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: Regenerate
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherRegenerateEvent
 
@@ -97,7 +121,11 @@
     useDelay: 20
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: StaggerArea }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: StaggerArea
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherStaggerAreaEvent
 
@@ -111,7 +139,11 @@
     useDelay: 20
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: SummonMachete }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: SummonMachete
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SlasherMassacreEvent
 
@@ -125,7 +157,11 @@
     useDelay: 2
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: SoulSteal }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: SoulSteal
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 2.5
     interactOnMiss: false
@@ -146,7 +182,11 @@
     useDelay: 1
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: SlasherVision }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: SlasherVision
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleNightVisionEvent
 
@@ -160,7 +200,11 @@
     useDelay: 15
     checkCanInteract: false
     itemIconStyle: BigAction
-    icon: { sprite: _Goobstation/Actions/slashericons.rsi, state: RelentlessGrab }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/slashericons.rsi
+      state: RelentlessGrab
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 1.5
     interactOnMiss: false

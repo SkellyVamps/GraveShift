@@ -16,7 +16,8 @@ namespace Content.Server.Chat.Managers
         /// </summary>
         /// <param name="message"></param>
         /// <param name="colorOverride">Override the color of the message being sent.</param>
-        void DispatchServerAnnouncement(string message, Color? colorOverride = null);
+        /// <param name="sender">Session of the administrator who initiated the announcement.</param>
+        void DispatchServerAnnouncement(string message, Color? colorOverride = null, ICommonSession? sender = null);
 
         void DispatchServerMessage(ICommonSession player, string message, bool suppressLog = false);
 
@@ -40,6 +41,12 @@ namespace Content.Server.Chat.Managers
         bool MessageCharacterLimit(ICommonSession player, string message);
 
         void DeleteMessagesBy(NetUserId uid);
+
+        /// <summary>
+        /// GraveShift - a random key for a message that must not tell clients who sent it. <see cref="DeleteMessagesBy"/>
+        /// finds the message by it. Below zero, unlike the key of a <see cref="ChatUser"/>.
+        /// </summary>
+        int CreateMessageKey(EntityUid source);
 
         [return: NotNullIfNotNull(nameof(author))]
         ChatUser? EnsurePlayer(NetUserId? author);

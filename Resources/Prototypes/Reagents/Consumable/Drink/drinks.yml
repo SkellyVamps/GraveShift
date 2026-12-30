@@ -12,7 +12,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
@@ -43,7 +44,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:AdjustReagent
         reagent: Theobromine
@@ -61,7 +63,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 1
 
 - type: reagent
@@ -77,7 +80,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4 # Coconut water is 94% water
 
 - type: reagent
@@ -92,7 +96,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
 
 - type: reagent
@@ -112,7 +117,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
@@ -169,7 +175,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:AdjustReagent
         reagent: Theobromine
@@ -211,7 +218,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:AdjustReagent
         reagent: Theobromine
@@ -229,7 +237,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
     Poison:
       effects:
       - !type:HealthChange
@@ -259,7 +268,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
 
 - type: reagent
@@ -279,7 +289,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4
       - !type:HealthChange
         conditions:
@@ -300,6 +311,12 @@
   desc: reagent-desc-milk-goat
 
 - type: reagent
+  id: MilkSheep
+  parent: Milk
+  name: reagent-name-milk-sheep
+  desc: reagent-desc-milk-sheep
+
+- type: reagent
   id: MilkOat
   name: reagent-name-milk-oat
   #group: Drinks - Goob: Drinks guidebook split
@@ -311,7 +328,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4
 
 - type: reagent
@@ -334,7 +352,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: -2
 
 - type: reagent
@@ -347,7 +366,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
         # TODO heal mimes
 
@@ -370,7 +390,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 6
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
@@ -416,7 +437,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
@@ -435,7 +457,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 2
       - !type:AdjustReagent
         reagent: Theobromine
@@ -465,9 +488,9 @@
   metamorphicChangeColor: false
 
 - type: reagent
+  parent: BaseDrink
   id: Water
   name: reagent-name-water
-  parent: BaseDrink
   desc: reagent-desc-water
   evaporationSpeed: 0.3
   absorbent: true
@@ -483,7 +506,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4
     Gas: # DeltaV - Feroxi get to breathe with this too!
       effects:
@@ -499,7 +523,8 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Feroxi ]
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Feroxi ]
@@ -508,7 +533,8 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ FeroxiDehydrated ]
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ FeroxiDehydrated ]
@@ -547,7 +573,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 3 # Slightly worse for quenching thirst than just straight water
   plantMetabolism:
   - !type:PlantAdjustWater
@@ -571,7 +598,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 1
 
 - type: reagent
@@ -586,7 +614,8 @@
   metabolisms:
     Food:
       effects:
-      - !type:SatiateHunger
+      - !type:Satiate
+        satiationType: Hunger
         factor: 4
 
 - type: reagent
@@ -607,7 +636,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 4
       - !type:AdjustReagent
         reagent: Theobromine
@@ -624,7 +654,8 @@
   metabolisms:
     Drink:
       effects:
-        - !type:SatiateThirst
+        - !type:Satiate
+          satiationType: Thirst
           factor: 1
   fizziness: 0.3
 
@@ -680,7 +711,8 @@
   metabolisms:
     Drink:
       effects:
-      - !type:SatiateThirst
+      - !type:Satiate
+        satiationType: Thirst
         factor: 0.6
 
 - type: reagent
@@ -697,3 +729,63 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+
+- type: reagent
+  parent: BaseDrink
+  id: ShakeBlue
+  name: reagent-name-shake-blue
+  desc: reagent-desc-shakeblue
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: creamy
+  color: "#74A1E8"
+  metabolisms:
+    Drink: # GraveShift: Goob metabolism group
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 1
+
+- type: reagent
+  parent: BaseDrink
+  id: ShakeMeat
+  name: reagent-name-shake-meat
+  desc: reagent-desc-shakemeat
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: meaty
+  color: "#E88274"
+  metabolisms:
+    Drink: # GraveShift: Goob metabolism group
+      effects:
+      - !type:Satiate
+        satiationType: Hunger
+        factor: 1
+
+- type: reagent
+  parent: BaseDrink
+  id: ShakeRobo
+  name: reagent-name-shake-robo
+  desc: reagent-desc-shakerobo
+  physicalDesc: reagent-physical-desc-electric
+  flavor: metallic
+  color: "#5B445C"
+  metabolisms:
+    Drink: # GraveShift: Goob metabolism group
+      effects:
+      - !type:Satiate
+        satiationType: Hunger
+        factor: 1
+
+- type: reagent
+  parent: BaseDrink
+  id: ShakeWhite
+  name: reagent-name-shake-white
+  desc: reagent-desc-shakewhite
+  physicalDesc: reagent-physical-desc-cold
+  flavor: cold
+  color: "#FFFFFF"
+  metabolisms:
+    Drink: # GraveShift: Goob metabolism group
+      effects:
+      - !type:Satiate
+        satiationType: Thirst
+        factor: 1

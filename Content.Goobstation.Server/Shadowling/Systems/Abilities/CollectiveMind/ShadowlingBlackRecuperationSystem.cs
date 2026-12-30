@@ -115,7 +115,7 @@ public sealed partial class ShadowlingBlackRecuperationSystem : EntitySystem
             _rejuvenate.PerformRejuvenate(target);
             _popup.PopupEntity(Loc.GetString("shadowling-black-rec-revive-done"), uid, target, PopupType.MediumCaution);
 
-            Spawn(component.BlackRecuperationEffect, Transform(target).Coordinates);
+            SpawnAttachedTo(component.BlackRecuperationEffect, Transform(target).Coordinates);
             _audio.PlayPvs(component.BlackRecSound, target, AudioParams.Default.WithVolume(-1f));
 
             if (TryComp<LightDetectionDamageComponent>(uid, out var lightDetectionDamageModifier))
@@ -139,7 +139,7 @@ public sealed partial class ShadowlingBlackRecuperationSystem : EntitySystem
             if (TryComp<HumanoidAppearanceComponent>(newUid.Value, out var human))
                 _humanoidAppearance.AddMarking(newUid.Value, component.MarkingId, Color.Red, true, true, human);
 
-            Spawn(component.BlackRecuperationEffect, Transform(newUid.Value).Coordinates);
+            SpawnAttachedTo(component.BlackRecuperationEffect, Transform(newUid.Value).Coordinates);
 
             component.LesserShadowlingAmount++;
 

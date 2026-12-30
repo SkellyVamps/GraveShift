@@ -36,7 +36,7 @@ public sealed partial class BindNullrodSystem : EntitySystem
                 bibleUser.NullRod = ent.Owner;
                 Dirty(user, bibleUser);
 
-                _popup.PopupClient(Loc.GetString("nullrod-recall-verb-bind-done", ("nullrod", bibleUser.NullRod)), user, user);
+                _popup.PopupEntity(Loc.GetString("nullrod-recall-verb-bind-done", ("nullrod", bibleUser.NullRod)), user, user);
             }
         };
 

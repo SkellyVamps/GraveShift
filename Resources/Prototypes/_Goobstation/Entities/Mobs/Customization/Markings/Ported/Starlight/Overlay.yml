@@ -4,12 +4,13 @@
   id: GauzeVulpBoxerwrapLeft
   bodyPart: LHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_boxerwrap_l
@@ -18,12 +19,13 @@
   id: GauzeVulpBoxerwrapRight
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_boxerwrap_r
@@ -32,12 +34,13 @@
   id: GauzeVulpLeftArm
   bodyPart: LArm
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_leftarm
@@ -46,12 +49,13 @@
   id: GauzeVulpLowerArmRight
   bodyPart: RHand
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_lowerarm_r
@@ -60,12 +64,13 @@
   id: GauzeVulpLowerLegLeft
   bodyPart: LFoot
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_lowerleg_l
@@ -74,12 +79,13 @@
   id: GauzeVulpLowerLegRight
   bodyPart: RFoot
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_lowerleg_r
@@ -88,12 +94,13 @@
   id: GauzeVulpShoulder
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_shoulder
@@ -102,12 +109,13 @@
   id: GauzeVulpStomach
   bodyPart: Chest
   markingCategory: Overlay
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#FFFFFF"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/Mobs/Customization/gauze.rsi
     state: gauze_vulp_abdomen
@@ -115,8 +123,7 @@
 - type: marking
   id: VoxAllSeeing
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
     state: allseeingeyes
@@ -126,8 +133,7 @@
 - type: marking
   id: VoxThirdEye
   bodyPart: Eyes
-  markingCategory: Overlay
-  speciesRestriction: [Vox]
+  groupWhitelist: [Vox]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Starlight/_Starlight/Mobs/Customization/vox.rsi
     state: thirdeye

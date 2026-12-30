@@ -12,6 +12,7 @@ using Content.Shared.Temperature.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems;
 

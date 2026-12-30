@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Security forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-security.ftl.
+
+- type: printedForm
+  id: SecIncident
+  category: Security
+  number: 1
+  name: graveshift-form-sec-incident-name
+  description: graveshift-form-sec-incident-desc
+  content: graveshift-form-sec-incident-content
+
+- type: printedForm
+  id: SecArrestRecord
+  category: Security
+  number: 2
+  name: graveshift-form-sec-arrest-record-name
+  description: graveshift-form-sec-arrest-record-desc
+  content: graveshift-form-sec-arrest-record-content
+
+- type: printedForm
+  id: SecSearchWarrant
+  category: Security
+  number: 3
+  name: graveshift-form-sec-search-warrant-name
+  description: graveshift-form-sec-search-warrant-desc
+  content: graveshift-form-sec-search-warrant-content
+
+- type: printedForm
+  id: SecArrestWarrant
+  category: Security
+  number: 4
+  name: graveshift-form-sec-arrest-warrant-name
+  description: graveshift-form-sec-arrest-warrant-desc
+  content: graveshift-form-sec-arrest-warrant-content
+
+- type: printedForm
+  id: SecConfiscation
+  category: Security
+  number: 5
+  name: graveshift-form-sec-confiscation-name
+  description: graveshift-form-sec-confiscation-desc
+  content: graveshift-form-sec-confiscation-content
+
+- type: printedForm
+  id: SecWeaponPermit
+  category: Security
+  number: 6
+  name: graveshift-form-sec-weapon-permit-name
+  description: graveshift-form-sec-weapon-permit-desc
+  content: graveshift-form-sec-weapon-permit-content
+
+- type: printedForm
+  id: SecPermaOrder
+  category: Security
+  number: 7
+  name: graveshift-form-sec-perma-order-name
+  description: graveshift-form-sec-perma-order-desc
+  content: graveshift-form-sec-perma-order-content
+
+- type: printedForm
+  id: SecExecutionOrder
+  category: Security
+  number: 8
+  name: graveshift-form-sec-execution-order-name
+  description: graveshift-form-sec-execution-order-desc
+  content: graveshift-form-sec-execution-order-content

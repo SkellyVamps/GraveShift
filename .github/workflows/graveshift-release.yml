@@ -1,30 +1,227 @@
-# GraveShift: build a Linux server with the client bundled (Hybrid ACZ)
-# and publish it as a GitHub Release for the Pelican egg to install.
+# GraveShift: build a Linux server and a client and publish them as a GitHub Release for the Pelican egg to install.
+# By default the server sends players to GitHub for the client; choose "server" to have the game server hand it out itself.
+#
+# There are two kinds of releases. Which one is made depends only on Tools/_GraveShift/pelican/release-key.pub:
+#
+#   empty       A normal release, as it always was. Automatic updates can't install it, and nobody has to approve it.
+#   a key       A release for automatic updates: start.sh, fetch-update.sh, PostgreSQL's programs and release-info.json are in the server
+#               zip, and beside it lie graveshift-update.json and its signature. The owner approves it with one click (environment "release").
+#               Whatever is missing or doesn't fit stops the release. There is nothing in between.
+#
+# Once there has been a signed release, or a key is on the default branch, a branch without a key makes no release any more.
+#
+# The jobs: "prepare" runs no code from outside and notes what has to be in the release. "build" runs a lot of it, so nothing that comes from
+# there is believed if the project knows better. The publishing jobs run nothing that was built, and only they may write to the repository.
+#
+# Docs/release-signing-setup.md explains the key. What has to be in the files: Tools/_GraveShift/make_release_info.py.
 
 name: GraveShift release
 
 on:
   workflow_dispatch:
+    inputs:
+      client_download:
+        description: "Where players download the client: github (release file) or server (the game server itself)"
+        type: choice
+        default: github
+        options:
+          - github
+          - server
+      without_signature:
+        description: "Leave this off. Only if the public key was taken out of the project on purpose"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: graveshift-release
   cancel-in-progress: false
 
-jobs:
-  build:
-    name: Build and release (linux-x64, Hybrid ACZ)
-    runs-on: ubuntu-latest
+defaults:
+  run:
+    shell: bash
 
+env:
+  TAG: graveshift-${{ github.run_number }}
+  REPOSITORY: ${{ github.repository }}
+  COMMIT: ${{ github.sha }}
+  BRANCH: ${{ github.ref_name }}
+  CLIENT: ${{ inputs.client_download }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+jobs:
+  prepare:
+    name: Which kind of release?
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read # to see whether the environment "release" asks for a click
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+      tag_commit: ${{ steps.tag.outputs.commit }}
+      facts: ${{ steps.facts.outputs.facts }}
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            Content.Server.Database/Migrations/Postgres
+            Resources/Changelog
+            Tools/_GraveShift
+
+      - name: Look for the public key
+        id: key
+        run: |
+          signed=$(python3 -I Tools/_GraveShift/make_release_info.py key)
+          [[ $signed == yes || $signed == no ]]
+          echo "signed=$signed" >>"$GITHUB_OUTPUT"
+          if [[ $signed == yes ]]; then
+            echo "**$TAG** will be signed. When it is built and tested, it waits for the owner's click." >>"$GITHUB_STEP_SUMMARY"
+          else
+            echo "**$TAG is a normal release WITHOUT a signature**, because there is no public key in the project yet. Install it with Reinstall in the panel, as always. Automatic updates can't install it." >>"$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Not twice, not older than the last one, and not without a signature once there are signed ones.
+      - name: May this release be made?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WITHOUT_SIGNATURE: ${{ inputs.without_signature }}
+        run: |
+          options=()
+          if [[ $WITHOUT_SIGNATURE == true ]]; then options=(--without-signature); fi
+          python3 -I Tools/_GraveShift/make_release_info.py before --tag "$TAG" --repository "$REPOSITORY" --default-branch "$DEFAULT_BRANCH" \
+            --previous "$RUNNER_TEMP/previous.json" "${options[@]}"
+
+      # GitHub makes a missing environment by itself, without protection, and a secret in the wrong place is found by every job.
+      # In both cases the release would be signed without a click, and nobody would notice. This job only hears whether it sees the secret.
+      - name: Is the private key behind the owner's click?
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEEN_HERE: ${{ secrets.RELEASE_SIGNING_KEY != '' }}
+        run: |
+          if [[ $SEEN_HERE != false ]]; then
+            echo "::error::The secret RELEASE_SIGNING_KEY is in the wrong place: every workflow can read it. Delete it under \"Secrets and variables\", then make a new pair of keys. See Docs/release-signing-setup.md."
+            exit 1
+          fi
+          if ! gh api "repos/$REPOSITORY/environments/release" >"$RUNNER_TEMP/environment.json"; then
+            echo "::error::The environment \"release\" can't be read. Most likely it doesn't exist yet. See Docs/release-signing-setup.md, step 2."
+            exit 1
+          fi
+          if ! jq -e 'any(.protection_rules[]?; .type == "required_reviewers" and (.reviewers | length > 0))' "$RUNNER_TEMP/environment.json" >/dev/null; then
+            echo "::error::The environment \"release\" asks nobody for approval. See Docs/release-signing-setup.md, step 2."
+            exit 1
+          fi
+
+      # GitHub doesn't let a workflow put a tag on a commit whose workflow files differ from those on the default branch.
+      # Then the tag goes where it always went, to the default branch. The release text and build.json name the right commit in any case.
+      - name: Where can the tag go?
+        id: tag
+        run: |
+          if git fetch --quiet --depth 1 origin "$DEFAULT_BRANCH" && git diff --quiet FETCH_HEAD HEAD -- .github/workflows; then
+            echo "commit=$COMMIT" >>"$GITHUB_OUTPUT"
+          else
+            echo "The workflow files differ from $DEFAULT_BRANCH, so the tag goes to $DEFAULT_BRANCH."
+          fi
+
+      - name: Which engine?
+        id: engine
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        run: |
+          address=$(git config --file .gitmodules submodule.RobustToolbox.url)
+          commit=$(git rev-parse HEAD:RobustToolbox)
+          git init --quiet "$RUNNER_TEMP/engine"
+          cd "$RUNNER_TEMP/engine"
+          git fetch --quiet --depth 1 --filter=blob:none "$address" "$commit"
+          version=$(git show FETCH_HEAD:MSBuild/Robust.Engine.Version.props | sed -n 's:.*<Version>\([0-9.]*\)</Version>.*:\1:p')
+          [[ $version ]]
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+
+      - name: Install the packages for Python
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        run: |
+          python3 -m pip install --quiet --only-binary :all: --require-hashes --target "$RUNNER_TEMP/python" -r Tools/_GraveShift/release-requirements.txt
+          echo "PYTHONPATH=$RUNNER_TEMP/python" >>"$GITHUB_ENV"
+
+      # The build job takes them out once more by itself. Here only their checksums are needed.
+      - name: Take the programs out of the PostgreSQL images
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        run: bash Tools/_GraveShift/pelican/postgres-programs.sh "$RUNNER_TEMP/postgres"
+
+      # Stops too if start.sh has changed without a new number.
+      - name: Note what has to be in the release
+        id: facts
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        env:
+          ENGINE: ${{ steps.engine.outputs.version }}
+        run: |
+          facts=$(python3 Tools/_GraveShift/make_release_info.py facts --tag "$TAG" --repository "$REPOSITORY" --commit "$COMMIT" --branch "$BRANCH" \
+            --engine "$ENGINE" --postgres "$RUNNER_TEMP/postgres" --previous "$RUNNER_TEMP/previous.json")
+          echo "facts=$facts" >>"$GITHUB_OUTPUT"
+
+      - name: What does the owner approve?
+        if: ${{ steps.key.outputs.signed == 'yes' }}
+        run: |
+          {
+            echo
+            echo "Built from \`$COMMIT\` on \`${BRANCH//[^A-Za-z0-9._\/-]/?}\`."
+            echo
+            if [[ ! -s $RUNNER_TEMP/previous.json ]]; then
+              echo "This is the first signed release."
+            else
+              previous=$(jq -r .commit "$RUNNER_TEMP/previous.json")
+              if git fetch --quiet --depth 1 origin "$previous" && changed=$(git diff --name-only "$previous" HEAD -- .github/workflows Tools/_GraveShift); then
+                if [[ $changed ]]; then
+                  echo "**Since the last signed release these files, which make and install releases, have changed:**"
+                  echo
+                  while read -r file; do echo "- \`$file\`"; done <<<"$changed"
+                else
+                  echo "The files that make and install releases have not changed since the last signed release."
+                fi
+              else
+                echo "**It could not be found out** whether the files that make and install releases have changed since \`$previous\`."
+              fi
+            fi
+          } >>"$GITHUB_STEP_SUMMARY"
+
+  scripts:
+    name: Scripts for automatic updates
+    needs: prepare
+    if: ${{ needs.prepare.outputs.signed == 'yes' }}
+    uses: ./.github/workflows/graveshift-update-scripts.yml
+
+  build:
+    name: Build (linux-x64)
+    needs: prepare
+    runs-on: ubuntu-latest
+    env:
+      FACTS: ${{ needs.prepare.outputs.facts }}
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      files: ${{ steps.files.outputs.files }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           submodules: recursive
+          persist-credentials: false
+
+      - name: Install the packages for Python
+        if: ${{ needs.prepare.outputs.signed == 'yes' }}
+        run: |
+          python3 -m pip install --quiet --only-binary :all: --require-hashes --target "$RUNNER_TEMP/python" -r Tools/_GraveShift/release-requirements.txt
+          echo "PYTHONPATH=$RUNNER_TEMP/python" >>"$GITHUB_ENV"
+
+      - name: Take the programs out of the PostgreSQL images
+        if: ${{ needs.prepare.outputs.signed == 'yes' }}
+        run: bash Tools/_GraveShift/pelican/postgres-programs.sh "$RUNNER_TEMP/postgres"
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6.0.0
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           dotnet-version: 10.0.403
 
@@ -37,14 +234,168 @@ jobs:
       - name: Package server with bundled client
         run: dotnet run --project Content.Packaging server --hybrid-acz --platform linux-x64
 
+      # With client_download = github the server tells the launcher to fetch the client zip from this release. The address, hash and version
+      # go into build.json inside the server zip, which the server reads at start, so each release carries its own matching values.
+      - name: Complete the files
+        run: |
+          python3 Tools/_GraveShift/make_release_info.py build --folder release --tag "$TAG" --repository "$REPOSITORY" --commit "$COMMIT" \
+            --branch "$BRANCH" --client "$CLIENT" --postgres "$RUNNER_TEMP/postgres"
+
+      # The publishing job does the same again. Here too, so that a mistake is found before the owner is asked.
+      - name: Check the files
+        run: |
+          python3 -I Tools/_GraveShift/make_release_info.py check --folder release --tag "$TAG" --repository "$REPOSITORY" --commit "$COMMIT" \
+            --branch "$BRANCH" --client "$CLIENT" --facts "$FACTS"
+
+      - name: Try to install it
+        if: ${{ needs.prepare.outputs.signed == 'yes' }}
+        run: bash Tools/_GraveShift/pelican/tests/try-release.sh release "$TAG" "$REPOSITORY"
+
+      # The real game, in the image of the live server and with PostgreSQL: started, updated with a copy of the database, killed, taken back.
+      - name: Try to run it
+        if: ${{ needs.prepare.outputs.signed == 'yes' }}
+        timeout-minutes: 20
+        run: |
+          df -h --output=avail,target /
+          bash Tools/_GraveShift/pelican/tests/try-game-in-image.sh release "$TAG" "$REPOSITORY"
+
       - name: Show what was built
-        run: ls -lh release/
+        run: |
+          ls -l release/
+          unzip -p release/SS14.Server_linux-x64.zip build.json || true
+
+      # So that no other job of this run can exchange the files.
+      - name: Note the checksums of the files
+        id: files
+        run: |
+          (cd release && LC_ALL=C sha256sum -- *) >"$RUNNER_TEMP/checksums"
+          echo "files=$(sha256sum <"$RUNNER_TEMP/checksums" | cut -c 1-64)" >>"$GITHUB_OUTPUT"
+          { echo; echo '```'; cat "$RUNNER_TEMP/checksums"; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+
+      # A name of its own for each try, so that "Re-run all jobs" works too.
+      - name: Hand over the files
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_attempt }}
+          path: release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  # With a key. This job starts only after the owner's click, and only it can see the private key. It runs nothing that was built.
+  publish:
+    name: Sign and publish
+    needs: [prepare, scripts, build]
+    if: ${{ !cancelled() && needs.prepare.outputs.signed == 'yes' && needs.build.result == 'success' && needs.scripts.outputs.passed == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: Tools/_GraveShift
+
+      - name: Get the files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: release
+
+      - name: Check the files
+        env:
+          FILES: ${{ needs.build.outputs.files }}
+          FACTS: ${{ needs.prepare.outputs.facts }}
+        run: |
+          [[ $(python3 -I Tools/_GraveShift/make_release_info.py key) == yes ]]
+          [[ $(cd release && LC_ALL=C sha256sum -- * | sha256sum | cut -c 1-64) == "$FILES" ]] || { echo "::error::These are not the files that were built. Nothing was published."; exit 1; }
+          python3 -I Tools/_GraveShift/make_release_info.py check --folder release --tag "$TAG" --repository "$REPOSITORY" --commit "$COMMIT" \
+            --branch "$BRANCH" --client "$CLIENT" --facts "$FACTS"
+
+      # Once more, because days may have passed: this run may have waited for the click or been started again.
+      - name: Is it still the newest?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -I Tools/_GraveShift/make_release_info.py before --tag "$TAG" --repository "$REPOSITORY" --default-branch "$DEFAULT_BRANCH"
+
+      # The private key is never written to the disk. openssl names the pipe in its errors, not what comes out of it.
+      - name: Sign
+        env:
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          if [[ ! $SIGNING_KEY ]]; then
+            echo "::error::The secret RELEASE_SIGNING_KEY is missing in the environment \"release\". Nothing was published. See Docs/release-signing-setup.md."
+            exit 1
+          fi
+          if [[ ! -s Tools/_GraveShift/pelican/release-key.pub ]]; then
+            echo "::error::There is no public key in the project. Nothing was published."
+            exit 1
+          fi
+          cd release
+          openssl dgst -sha256 -sign <(printf '%s\n' "$SIGNING_KEY") -out graveshift-update.json.sig graveshift-update.json </dev/null || {
+            echo "::error::The secret RELEASE_SIGNING_KEY is not a private key that can be read. Nothing was published."
+            exit 1
+          }
+          openssl dgst -sha256 -verify ../Tools/_GraveShift/pelican/release-key.pub -signature graveshift-update.json.sig graveshift-update.json || {
+            echo "::error::The private key in RELEASE_SIGNING_KEY doesn't belong to the public key in the project. Nothing was published."
+            exit 1
+          }
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_COMMIT: ${{ needs.prepare.outputs.tag_commit }}
+        run: bash Tools/_GraveShift/pelican/publish-release.sh signed
+
+  # Without a key: as it always was.
+  publish-unsigned:
+    name: Publish without a signature
+    needs: [prepare, build]
+    if: ${{ !cancelled() && needs.prepare.outputs.signed == 'no' && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          tag_name: graveshift-${{ github.run_number }}
-          name: GraveShift build ${{ github.run_number }}
-          body: "Built from ${{ github.sha }} on ${{ github.ref_name }}."
-          files: release/SS14.Server_linux-x64.zip
-          make_latest: true
+          persist-credentials: false
+          sparse-checkout: Tools/_GraveShift
+
+      - name: Get the files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          path: release
+
+      - name: Check the files
+        env:
+          FILES: ${{ needs.build.outputs.files }}
+        run: |
+          [[ $(python3 -I Tools/_GraveShift/make_release_info.py key) == no ]]
+          [[ $(cd release && LC_ALL=C sha256sum -- * | sha256sum | cut -c 1-64) == "$FILES" ]] || { echo "::error::These are not the files that were built. Nothing was published."; exit 1; }
+          python3 -I Tools/_GraveShift/make_release_info.py check --folder release --tag "$TAG" --repository "$REPOSITORY" --commit "$COMMIT" \
+            --branch "$BRANCH" --client "$CLIENT"
+
+      # Once more, because days may have passed: this run may have waited for the click or been started again.
+      - name: Is it still the newest?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WITHOUT_SIGNATURE: ${{ inputs.without_signature }}
+        run: |
+          options=()
+          if [[ $WITHOUT_SIGNATURE == true ]]; then options=(--without-signature); fi
+          python3 -I Tools/_GraveShift/make_release_info.py before --tag "$TAG" --repository "$REPOSITORY" --default-branch "$DEFAULT_BRANCH" "${options[@]}"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_COMMIT: ${{ needs.prepare.outputs.tag_commit }}
+        run: bash Tools/_GraveShift/pelican/publish-release.sh unsigned

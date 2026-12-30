@@ -4,6 +4,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.StationEvents.GameDirector;
 

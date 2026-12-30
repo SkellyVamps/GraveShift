@@ -25,7 +25,14 @@ public sealed class FlightEvent : EntityEventArgs
 }
 
 [ByRefEvent]
-public sealed class FlightAttemptEvent : CancellableEntityEventArgs {}
+public sealed class FlightAttemptEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}
 
 [Serializable, NetSerializable]
 public sealed class ToggleFlightVisualsEvent : EntityEventArgs

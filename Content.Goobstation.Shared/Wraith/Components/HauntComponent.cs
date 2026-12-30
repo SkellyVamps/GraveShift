@@ -1,5 +1,5 @@
+using Content.Goobstation.Common._GraveShift.StatusEffects;
 using Content.Shared.FixedPoint;
-using Content.Shared.StatusEffect;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -46,13 +46,13 @@ public sealed partial class HauntComponent : Component
     /// The status effect to flash anyone who gets haunted.
     /// </summary>
     [DataField]
-    public ProtoId<StatusEffectPrototype> FlashedId = "Flashed";
+    public EntProtoId FlashedId = "StatusEffectFlashed"; // Goob - flash is a new-style status effect now
 
     /// <summary>
     /// The status effect to make the Wraith corporeal upon using haunt.
     /// </summary>
     [DataField]
-    public ProtoId<StatusEffectPrototype> CorporealEffect = "Corporeal";
+    public EntProtoId CorporealEffect = TimedStatusEffects.Corporeal; // GraveShift
 
     /// <summary>
     /// Is the action active?

@@ -17,6 +17,8 @@
       path: /Audio/_Goobstation/Items/handling/ammobox_drop.ogg
   # Goobstation edit end
   - type: BallisticAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/MagOut/revolver_magout.ogg
     mayTransfer: true
     whitelist:
       tags:

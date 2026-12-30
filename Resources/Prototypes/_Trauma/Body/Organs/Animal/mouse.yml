@@ -8,13 +8,26 @@
     sprite: _White/Mobs/Species/Xenomorph/organs.rsi
     state: egg_sack
     scale: 0.25,0.25 # :)
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: egg_sack
     onAdd:
-    - type: EggLayer
-      eggSpawn:
-      - id: MobMouse
-      hungerUsage: 20
-      eggLayAction: MouseMultiply
-      hungerRequired: true
+    # EggLayer was split into SatiationProduction/EntityProducer upstream (#45019)
+    - type: EntityProducerAction
+      insufficientSatiationPopup: action-popup-lay-egg-too-hungry
+      satiationUnavailablePopup: action-popup-lay-egg-unable
+      userPopup: action-popup-lay-egg-user
+      othersPopup: action-popup-lay-egg-others
+    - type: SatiationProduction
+      delay: 60
+      delayMax: 120
+      satiationUsage: 20
+      minimumSatiation: 20
+      satiationRequired: true
+      automaticForPlayers: false
+    - type: EntityProducer
+      table:
+        id: MobMouse
+  - type: OrganActions # GraveShift - an ActionGrant here would replace the one of the mouse
+    actions:
+    - MouseMultiply
   - type: EggSack # only for surgery whitelist, doesn't do anything

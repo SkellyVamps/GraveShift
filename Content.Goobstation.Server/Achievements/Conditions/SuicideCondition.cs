@@ -1,4 +1,6 @@
+using Content.Shared.Body; // GraveShift
 using Content.Server.Chat;
+using Content.Server.Suicide;
 using Content.Shared.Body.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Tag;

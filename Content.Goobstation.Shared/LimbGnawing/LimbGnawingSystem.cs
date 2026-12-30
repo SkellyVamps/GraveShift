@@ -1,3 +1,4 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -28,7 +29,7 @@ public sealed partial class LimbGnawingSystem : EntitySystem
         { BodyPartType.Hand, BodyPartType.Foot, BodyPartType.Arm, BodyPartType.Leg };
 
     [SubscribeLocalEvent]
-    private void OnMobStateChanged(Entity<BodyComponent> ent, ref MobStateChangedEvent args)
+    private void OnMobStateChanged(Entity<SurgicalBodyComponent> ent, ref MobStateChangedEvent args) // GraveShift - official answers for its component
     {
         if (_net.IsClient)
             return;
@@ -69,7 +70,7 @@ public sealed partial class LimbGnawingSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(args))
-            _popup.PopupPredicted(Loc.GetString("limb-gnaw-start", ("user", user), ("target", target)), user, user);
+            _popup.PopupEntity(Loc.GetString("limb-gnaw-start", ("user", user), ("target", target)), user);
     }
 
     [SubscribeLocalEvent]

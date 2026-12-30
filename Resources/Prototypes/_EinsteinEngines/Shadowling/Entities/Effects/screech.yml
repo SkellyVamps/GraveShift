@@ -1,5 +1,5 @@
 - type: entity
-  id: EffectScreech
+  id: EffectScreechShadowling # GraveShift - official added its own EffectScreech
   categories: [ HideSpawnMenu ]
   components:
   - type: TriggerOnSpawn

@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The light touch that a species adds to its characters' voices, unless the player turns it off. The id is that of the
+# species. Species that are not listed, such as humans, add nothing.
+# To choose from: Hiss, Flutter, Woody, Chitter, Buzz, Wobble, Rasp, Chirp, Airy, Purr, Growl, Thin, Chest, Shaggy, Stout,
+# Wet, Hollow, Twilight, Synthetic, Trill
+
+- type: speciesVoice
+  id: Reptilian
+  colour: Hiss
+
+- type: speciesVoice
+  id: Moth
+  colour: Flutter
+
+- type: speciesVoice
+  id: Diona
+  colour: Woody
+
+- type: speciesVoice
+  id: Arachnid
+  colour: Chitter
+
+- type: speciesVoice
+  id: Chitinid
+  colour: Buzz
+
+- type: speciesVoice
+  id: SlimePerson
+  colour: Wobble
+
+- type: speciesVoice
+  id: Vox
+  colour: Rasp
+
+- type: speciesVoice
+  id: Resomi
+  colour: Chirp
+
+- type: speciesVoice
+  id: Harpy
+  colour: Airy
+
+- type: speciesVoice
+  id: Tajaran
+  colour: Purr
+
+- type: speciesVoice
+  id: Vulpkanin
+  colour: Growl
+
+- type: speciesVoice
+  id: Rodentia
+  colour: Thin
+
+- type: speciesVoice
+  id: Oni
+  colour: Chest
+
+- type: speciesVoice
+  id: Yowie
+  colour: Shaggy
+
+- type: speciesVoice
+  id: Dwarf
+  colour: Stout
+
+- type: speciesVoice
+  id: Feroxi
+  colour: Wet
+
+- type: speciesVoice
+  id: Plasmaman
+  colour: Hollow
+
+- type: speciesVoice
+  id: Shadowkin
+  colour: Twilight
+
+- type: speciesVoice
+  id: Synth
+  colour: Synthetic
+
+- type: speciesVoice
+  id: Hydrakin
+  colour: Trill

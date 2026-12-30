@@ -30,9 +30,10 @@ public sealed partial class BlobNodeComponent : Component
     */
 }
 
-public sealed class BlobTileGetPulseEvent : HandledEntityEventArgs
+public sealed class BlobTileGetPulseEvent : EntityEventArgs, IHandleableEvent
 {
-
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
 }
 
 [Serializable, NetSerializable]

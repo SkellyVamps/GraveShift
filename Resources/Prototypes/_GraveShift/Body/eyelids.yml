@@ -1,0 +1,154 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Official's eyelids, sorted by the eyes that they fit. The client looks which eyes it draws for a character and closes them with
+# these. Eyes that aren't listed stay open: Abductor, Gingerbread, Scurret, Shadowling and Hydrakin have them in the picture of the
+# head or none at all, IPCs and skeletons have none, and those of Kobold, Monkey, Plasmaman, Resomi, Shadowkin and Synth have
+# another shape or place. To let a species blink, draw eyelids that cover its eyes from all four sides and add them here.
+
+- type: eyelids
+  id: Human
+  eyes:
+    sprite: Mobs/Customization/eyes.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Human/parts.rsi
+  # The yellow is in the picture of the head and the skin is white, so the eyelids would be white.
+  notOn: [ BananaMen ]
+  # Their heads are much darker than the skin colour.
+  brightness:
+    Shadow: 0.25
+    Yowie: 0.45
+  coveredBy:
+  - Beholder
+  - GauzeBlindfold
+  - GauzeLefteyePad
+  - GauzeLefteyePatch
+  - GauzeLizardBlindfold
+  - GauzeLizardLefteyePatch
+  - GauzeLizardRighteyePatch
+  - GauzeRighteyePad
+  - GauzeRighteyePatch
+  - Hairbangs
+  - Malstrem
+  # These paint the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    AnkylosaurusHead: ankylosaurus-head
+    BonemaskBeak: beakBonemask-marking-head
+    BonemaskFlat: FlatBonemask-marking-head
+    RodentiaHeadBasic: head_m
+    RodentiaHeadBlaze: blaze
+    RodentiaHeadRound: round
+    TRexHead: t-rex-head
+  # Bigger or moved eyes, and masks with colours in the picture that show the eyes.
+  notWith:
+  - LizardHeadGuilmon
+  - LizardHeadLEDVisor
+  - LizardSnoutSynth
+  - Shadow
+  - SlimeEyeglow
+  - SlimeEyesCyclops
+  - SlimeEyesCyclopsGlowing
+  - SlimeEyesDroopy
+  - SlimeEyesDroopyGlowing
+  - SyntheticScreen
+  - WFMeridianMarkingDrakeEyesHead
+  - WFMeridianMarkingLargeEyesHead
+
+- type: eyelids
+  id: Arachnid
+  eyes:
+    sprite: Mobs/Species/Arachnid/parts.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Arachnid/parts.rsi
+  coveredBy:
+  - GauzeBlindfold
+  - GauzeLefteyePad
+  - GauzeLefteyePatch
+  - GauzeRighteyePad
+  - GauzeRighteyePatch
+  # These paint the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    ArachnidHeadSegments: segments2
+    WFMeridianSnoutBugNoAntennaeBelowHair: bug_no_antennae_below_hair_primary
+  notWith:
+  - ArachnidEyesJumper
+  - ArachnidEyesJumperGlowing
+  - ArachnidEyesRound
+  - ArachnidEyesRoundGlowing
+
+- type: eyelids
+  id: Chitinid
+  eyes:
+    sprite: _DV/Mobs/Species/Chitinid/parts.rsi
+    state: eyes
+  # Their eyes have exactly the shape and place of a moth's.
+  eyelids: /Textures/Mobs/Species/Moth/parts.rsi
+  coveredBy:
+  - GauzeMothBlindfold
+  - GauzeMothLeftEyePad
+  - GauzeMothLeftEyePatch
+  - GauzeMothRightEyePad
+  - GauzeMothRightEyePatch
+  # These paint the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    SnoutBug: snout_bug_secondary
+    SnoutPede: snout_pede_primary
+    WFMeridianMarkingScolipedeHead: scolipede_head
+    WFMeridianSnoutBugNoAntennaeBelowHair: bug_no_antennae_below_hair_secondary
+    WFMeridianSnoutDragonfly: dragonfly_secondary
+
+- type: eyelids
+  id: Diona
+  eyes:
+    sprite: Mobs/Customization/eyes.rsi
+    state: diona
+  eyelids: /Textures/Mobs/Species/Diona/parts.rsi
+  # Vines of several colours all over the face.
+  notWith:
+  - DionaVinelHead
+
+- type: eyelids
+  id: Moth
+  eyes:
+    sprite: Mobs/Species/Moth/parts.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Moth/parts.rsi
+  coveredBy:
+  - GauzeMothBlindfold
+  - GauzeMothLeftEyePad
+  - GauzeMothLeftEyePatch
+  - GauzeMothRightEyePad
+  - GauzeMothRightEyePatch
+  notWith:
+  - MothBiggerEyes
+
+- type: eyelids
+  id: Vox
+  eyes:
+    sprite: Mobs/Species/Vox/parts.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Vox/parts.rsi
+  # These paint the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    BonemaskBeak: beakBonemask-marking-head
+  notWith:
+  - AurelianVoxRoboticHead
+  - VoxAllSeeing
+
+- type: eyelids
+  id: Vulpkanin
+  eyes:
+    sprite: Mobs/Species/Vulpkanin/parts.rsi
+    state: eyes
+  eyelids: /Textures/Mobs/Species/Vulpkanin/parts.rsi
+  coveredBy:
+  - GauzeBlindfold
+  - GauzeLefteyePad
+  - GauzeLefteyePatch
+  - GauzeRighteyePad
+  - GauzeRighteyePatch
+  - GauzeVulpBlindfold
+  - GauzeVulpLefteyePatch
+  - GauzeVulpRighteyePatch
+  # It paints the face in another colour. The eyelids take that of the picture around the eyes.
+  colorFrom:
+    WFMeridianMarkingPilotHead: pilot_head

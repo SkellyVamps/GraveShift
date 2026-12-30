@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-using Content.Server.Atmos.EntitySystems;
+using Content.Shared.Atmos.EntitySystems;
 
 namespace Content.Server.Atmos.Components;
 

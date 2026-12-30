@@ -27,6 +27,8 @@ using Robust.Server.GameObjects;
 using Robust.Server.Player;
 using Robust.Shared.Prototypes;
 using System.Linq;
+using Content.Shared.Station.Systems;
+using Content.Shared.GameTicking.Rules.Components;
 
 namespace Content.Goobstation.Server.Achievements.Conditions;
 
@@ -72,7 +74,7 @@ public sealed partial class NukiePaybackConditionSystem : SessionsConditionSyste
     {
         base.Initialize();
 
-        SubscribeLocalEvent<NukeExplodedEvent>(OnNukeExploded, after: [typeof(NukeopsRuleSystem)]);
+        SubscribeLocalEvent<NukeExplodedEvent>(OnNukeExploded, after: [typeof(ServerNukeopsRuleSystem)]);
     }
 
     private void OnNukeExploded(NukeExplodedEvent ev)
@@ -93,7 +95,7 @@ public sealed partial class NukiePaybackConditionSystem : SessionsConditionSyste
 public sealed partial class ResearchCompleteConditionSystem : SessionsConditionSystem<ResearchCompleteCondition>
 {
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     private readonly HashSet<EntityUid> _completed = new();
 
@@ -198,7 +200,7 @@ public sealed partial class ZombieVictoryConditionSystem : SessionsConditionSyst
         SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEnd);
     }
 
-    private void OnRoundEnd(RoundEndTextAppendEvent ev)
+    private void OnRoundEnd(ref RoundEndTextAppendEvent ev)
     {
         if (Entries.Count == 0)
             return;
@@ -261,7 +263,7 @@ public sealed partial class CommandProtectedConditionSystem : AchievementConditi
         }
     }
 
-    private void OnRoundEnd(RoundEndTextAppendEvent ev)
+    private void OnRoundEnd(ref RoundEndTextAppendEvent ev)
     {
         foreach (var (proto, condition) in Entries)
         {

@@ -42,7 +42,7 @@ public sealed class CosmicImpositionSystem : EntitySystem
     {
         EnsureComp<CosmicImposingComponent>(uid, out var comp);
         comp.Expiry = _timing.CurTime + uid.Comp.CosmicImpositionDuration;
-        Spawn(uid.Comp.ImpositionVFX, Transform(uid).Coordinates);
+        SpawnAttachedTo(uid.Comp.ImpositionVFX, Transform(uid).Coordinates);
         args.Handled = true;
         _audio.PlayPvs(uid.Comp.ImpositionSFX, uid, AudioParams.Default.WithVariation(0.05f));
         _cult.MalignEcho(uid);

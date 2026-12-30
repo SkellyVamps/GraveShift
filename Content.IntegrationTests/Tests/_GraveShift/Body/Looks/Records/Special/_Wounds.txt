@@ -1,0 +1,69 @@
+How wounds of a Human look. LooksRecord says how to renew this file.
+
+== hurt groin, Blunt
++ GroinBrute: _Shitmed/Mobs/Effects/brute_damage.rsi Groin_Brute, #FF0000FF [over Groin]
+
+== hurt groin, Heat
++ GroinBurn: _Shitmed/Mobs/Effects/burn_damage.rsi Groin_Burn [over Groin]
+
+== hurt head, Blunt
++ HeadBrute: _Shitmed/Mobs/Effects/brute_damage.rsi Head_Brute, #FF0000FF [over Head]
+
+== hurt head, Heat
++ HeadBurn: _Shitmed/Mobs/Effects/burn_damage.rsi Head_Burn [over Head]
+
+== hurt left arm, Blunt
++ LArmBrute: _Shitmed/Mobs/Effects/brute_damage.rsi LArm_Brute, #FF0000FF [over LArm]
+
+== hurt left arm, Heat
++ LArmBurn: _Shitmed/Mobs/Effects/burn_damage.rsi LArm_Burn [over LArm]
+
+== hurt left foot, Blunt
++ LFootBrute: _Shitmed/Mobs/Effects/brute_damage.rsi LFoot_Brute, #FF0000FF [over LFoot]
+
+== hurt left foot, Heat
++ LFootBurn: _Shitmed/Mobs/Effects/burn_damage.rsi LFoot_Burn [over LFoot]
+
+== hurt left hand, Blunt
++ LHandBrute: _Shitmed/Mobs/Effects/brute_damage.rsi LHand_Brute, #FF0000FF [over LHand]
+
+== hurt left hand, Heat
++ LHandBurn: _Shitmed/Mobs/Effects/burn_damage.rsi LHand_Burn [over LHand]
+
+== hurt left leg, Blunt
++ LLegBrute: _Shitmed/Mobs/Effects/brute_damage.rsi LLeg_Brute, #FF0000FF [over LLeg]
+
+== hurt left leg, Heat
++ LLegBurn: _Shitmed/Mobs/Effects/burn_damage.rsi LLeg_Burn [over LLeg]
+
+== hurt right arm, Blunt
++ RArmBrute: _Shitmed/Mobs/Effects/brute_damage.rsi RArm_Brute, #FF0000FF [over RArm]
+
+== hurt right arm, Heat
++ RArmBurn: _Shitmed/Mobs/Effects/burn_damage.rsi RArm_Burn [over RArm]
+
+== hurt right foot, Blunt
++ RFootBrute: _Shitmed/Mobs/Effects/brute_damage.rsi RFoot_Brute, #FF0000FF [over RFoot]
+
+== hurt right foot, Heat
++ RFootBurn: _Shitmed/Mobs/Effects/burn_damage.rsi RFoot_Burn [over RFoot]
+
+== hurt right hand, Blunt
++ RHandBrute: _Shitmed/Mobs/Effects/brute_damage.rsi RHand_Brute, #FF0000FF [over RHand]
+
+== hurt right hand, Heat
++ RHandBurn: _Shitmed/Mobs/Effects/burn_damage.rsi RHand_Burn [over RHand]
+
+== hurt right leg, Blunt
++ RLegBrute: _Shitmed/Mobs/Effects/brute_damage.rsi RLeg_Brute, #FF0000FF [over RLeg]
+
+== hurt right leg, Heat
++ RLegBurn: _Shitmed/Mobs/Effects/burn_damage.rsi RLeg_Burn [over RLeg]
+
+== after the hurt left arm is gone
+- LArm: Mobs/Species/Human/parts.rsi l_arm, #99633DFF
+- LHand: Mobs/Species/Human/parts.rsi l_hand, #99633DFF
+
+== the hurt left arm that came off
+limb: Mobs/Species/Human/parts.rsi l_arm, #99633DFF
+limb: _Shitmed/Mobs/Effects/brute_damage.rsi LArm_Brute, #FF0000FF

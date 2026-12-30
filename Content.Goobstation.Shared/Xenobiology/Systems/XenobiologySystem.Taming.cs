@@ -27,7 +27,7 @@ public partial class XenobiologySystem
         var coords = Transform(slime).Coordinates;
 
         // Hearts VFX - Slime taming is seperate to core Pettable Component/System
-        Spawn(ent.Comp.TameEffect, coords);
+        SpawnAttachedTo(ent.Comp.TameEffect, coords);
         comp.Tamer = args.User;
 
         _popup.PopupEntity(Loc.GetString("slime-interaction-tame"), args.User, args.User);

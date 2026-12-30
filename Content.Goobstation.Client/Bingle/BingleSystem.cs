@@ -14,6 +14,7 @@ namespace Content.Goobstation.Client.Bingle;
 public sealed partial class BingleSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -39,8 +40,8 @@ public sealed partial class BingleSystem : EntitySystem
             return;
         if (!TryComp<CombatModeComponent>(uid, out var combat))
             return;
-        if (!sprite.LayerMapTryGet(BingleVisual.Combat, out var layer))
+        if (!_sprite.LayerMapTryGet((uid, sprite), BingleVisual.Combat, out var layer, false))
             return;
-        sprite.LayerSetVisible(layer, combat.IsInCombatMode);
+        _sprite.LayerSetVisible((uid, sprite), layer, combat.IsInCombatMode);
     }
 }

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: GraveShiftDocumentPrinterMachineCircuitboard
+  name: document printer machine board
+  description: A machine printed circuit board for a document printer.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: GraveShiftDocumentPrinter
+    stackRequirements:
+      Manipulator: 1
+      Glass: 1
+      Cable: 2
+
+- type: entity
+  parent: BaseFlatpack
+  id: GraveShiftDocumentPrinterFlatpack
+  name: document printer flatpack
+  description: A flatpack used for constructing a document printer.
+  components:
+  - type: Flatpack
+    entity: GraveShiftDocumentPrinter

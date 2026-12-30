@@ -20,6 +20,7 @@ public sealed class ListViewSelectorBUI(EntityUid owner, Enum uiKey) : BoundUser
 
     protected override void Open()
     {
+        base.Open(); // GraveShift - without this the server is never told that the window was closed
         _window = FormWindow();
         _window.OnClose += Close;
         _window.OpenCentered();

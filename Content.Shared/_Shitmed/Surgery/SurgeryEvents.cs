@@ -1,7 +1,22 @@
 namespace Content.Shared._Shitmed.Surgery;
 
-public sealed class SurgerySanitizationEvent : HandledEntityEventArgs;
+public sealed class SurgerySanitizationEvent : EntityEventArgs, IHandleableEvent
+{
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+}
 
-public sealed class SurgeryPainEvent : CancellableEntityEventArgs;
+public sealed class SurgeryPainEvent : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
 
-public sealed class SurgeryIgnorePreviousStepsEvent : HandledEntityEventArgs;
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}
+
+public sealed class SurgeryIgnorePreviousStepsEvent : EntityEventArgs, IHandleableEvent
+{
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+}

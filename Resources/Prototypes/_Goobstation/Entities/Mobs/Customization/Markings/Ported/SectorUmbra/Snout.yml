@@ -3,8 +3,7 @@
 - type: marking
   id: LizardSnoutSynth
   bodyPart: Snout
-  markingCategory: Snout
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/SectorUmbra/_CD/Mobs/Customization/Synthliz/snouts.rsi
     state: synthsnout_eyes

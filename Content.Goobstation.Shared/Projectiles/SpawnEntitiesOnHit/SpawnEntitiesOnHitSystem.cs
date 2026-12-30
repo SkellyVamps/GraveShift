@@ -48,6 +48,6 @@ public sealed partial class SpawnEntitiesOnHitSystem : EntitySystem
         }
 
         if (comp.DeleteOnSpawn)
-            PredictedQueueDel(uid); // Trauma - predicted
+            QueueDel(uid); // Trauma - predicted
     }
 }

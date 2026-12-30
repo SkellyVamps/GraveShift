@@ -22,7 +22,6 @@ namespace Content.Goobstation.Shared.SecondSkin;
 
 public abstract partial class SharedSecondSkinSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _proto = default!;
 
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private ActionContainerSystem _actionContainer = default!;
@@ -30,6 +29,7 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
     [Dependency] private SharedItemSystem _itemSys = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
@@ -91,11 +91,11 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
         if (!TryComp(secondSkin, out SecondSkinComponent? comp))
         {
-            RemComp<SecondSkinUserComponent>(args.Equipee);
+            RemComp<SecondSkinUserComponent>(args.EquipTarget);
             return;
         }
 
-        DisableSecondSkin((secondSkin.Value, comp), args.Equipee);
+        DisableSecondSkin((secondSkin.Value, comp), args.EquipTarget);
     }
 
     private void OnGetDeduction(Entity<SecondSkinUserComponent> ent, ref GetSecondSkinDeductionEvent args)
@@ -170,15 +170,10 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
         if (!TryComp(user, out HumanoidAppearanceComponent? appearance))
             return;
 
-        var species = _proto.Index(appearance.Species);
-        var spriteSet = _proto.Index(species.SpriteSet);
-
         foreach (var layer in user.Comp.Layers)
         {
-            string? id = null;
-            if (spriteSet.Sprites.TryGetValue(layer, out var spriteLayer))
-                id = spriteLayer;
-            appearance.CustomBaseLayers[layer] = new CustomBaseLayerInfo(id, secondSkin.Comp.Color, user.Comp.Shader);
+            // GraveShift - without a picture, the limb keeps its own
+            _humanoid.SetCustomBaseLayer(user, layer, new CustomBaseLayerInfo(null, secondSkin.Comp.Color, user.Comp.Shader), false, appearance);
         }
 
         Dirty(user.Owner, appearance);
@@ -195,7 +190,7 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
 
         foreach (var layer in ent.Comp.Layers)
         {
-            appearance.CustomBaseLayers.Remove(layer);
+            _humanoid.SetCustomBaseLayer(ent, layer, null, false, appearance); // GraveShift
         }
 
         Dirty(ent.Owner, appearance);
@@ -305,7 +300,7 @@ public abstract partial class SharedSecondSkinSystem : EntitySystem
     private void OnMapInit(Entity<SecondSkinHolderComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.Container = Container.EnsureContainer<ContainerSlot>(ent, ent.Comp.ContainerId);
-        _slots.AddItemSlot(ent, ent.Comp.ContainerId, ent.Comp.ItemSlot);
+        _slots.AddItemSlot(ent.Owner, ent.Comp.ContainerId, ent.Comp.ItemSlot);
         _actionContainer.EnsureAction(ent, ref ent.Comp.SecondSkinAction, ent.Comp.SecondSkinActionId);
         Dirty(ent);
     }

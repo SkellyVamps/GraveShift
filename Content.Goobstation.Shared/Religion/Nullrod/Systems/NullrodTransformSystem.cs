@@ -7,6 +7,7 @@ using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Content.Goobstation.Common.Religion;
 
 namespace Content.Goobstation.Shared.Religion.Nullrod.Systems;
@@ -16,6 +17,8 @@ public sealed partial class NullrodTransformSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private TagSystem _tagSystem = default!;
+
+    private static readonly ProtoId<TagPrototype> NullrodTag = "Nullrod";
 
 
     public override void Initialize()
@@ -29,15 +32,15 @@ public sealed partial class NullrodTransformSystem : EntitySystem
         if (args.Handled
         || _netManager.IsClient
         || HasComp<StorageComponent>(args.Target) // If it's a storage component like a bag, we ignore usage so it can be stored.
-        || !_tagSystem.HasTag(args.Used, "Nullrod")) // Checks used entity for the tag we need.
+        || !_tagSystem.HasTag(args.Used, NullrodTag)) // Checks used entity for the tag we need.
         return;
 
         // *flaaavor*
-        Spawn(component.EffectProto, Transform(uid).Coordinates);
+        SpawnAttachedTo(component.EffectProto, Transform(uid).Coordinates);
         _audio.PlayPvs(component.SoundPath, uid, AudioParams.Default.WithVolume(-4f));
 
         // Spawn proto associated with the altar.
-        Spawn(component.RodProto, args.ClickLocation.SnapToGrid(EntityManager));
+        SpawnAttachedTo(component.RodProto, args.ClickLocation.SnapToGrid(EntityManager));
 
         //Unassign original nullrod
         if (TryComp<BibleUserComponent>(args.User, out var bibleComp))

@@ -2,6 +2,7 @@
 
 - type: emoteSounds
   id: MaleFelinid
+  voiceSelectorName: humanoid-profile-editor-voice-masculine # GraveShift
   params:
     variation: 0.125
   sounds:
@@ -56,6 +57,7 @@
 
 - type: emoteSounds
   id: FemaleFelinid
+  voiceSelectorName: humanoid-profile-editor-voice-feminine # GraveShift
   params:
     variation: 0.125
   sounds:

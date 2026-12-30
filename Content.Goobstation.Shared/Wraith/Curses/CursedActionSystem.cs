@@ -49,7 +49,7 @@ public sealed partial class CursedActionSystem : EntitySystem
         {
             if (curseHolder.ActiveCurses.Count < MaxCursesBeforeFinal)
             {
-                _popup.PopupClient(Loc.GetString("curse-fail-require-all"), args.Performer, args.Performer);
+                _popup.PopupEntity(Loc.GetString("curse-fail-require-all"), args.Performer, args.Performer);
                 return;
             }
         }
@@ -61,7 +61,7 @@ public sealed partial class CursedActionSystem : EntitySystem
             return;
 
         if (args.Popup.HasValue)
-            _popup.PopupClient(Loc.GetString(args.Popup.Value), args.Performer, args.Performer, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString(args.Popup.Value), args.Performer, args.Performer, PopupType.Medium);
 
         // play curse sound if it exists
         if (args.CurseSound != null && _netManager.IsServer)
@@ -85,13 +85,13 @@ public sealed partial class CursedActionSystem : EntitySystem
     #region Cancel Events
     private void OnSiliconAttempt(Entity<SiliconComponent> ent, ref AttemptCurseEvent args)
     {
-        _popup.PopupClient(Loc.GetString("curse-fail-robot"), args.Curser, args.Curser);
+        _popup.PopupEntity(Loc.GetString("curse-fail-robot"), args.Curser, args.Curser);
         args.Cancelled = true;
     }
 
     private void OnAttemptCurseImmune(Entity<CurseImmuneComponent> ent, ref AttemptCurseEvent args)
     {
-        _popup.PopupClient(Loc.GetString("curse-immune-fail"), args.Curser, args.Curser);
+        _popup.PopupEntity(Loc.GetString("curse-immune-fail"), args.Curser, args.Curser);
         args.Cancelled = true;
     }
     #endregion

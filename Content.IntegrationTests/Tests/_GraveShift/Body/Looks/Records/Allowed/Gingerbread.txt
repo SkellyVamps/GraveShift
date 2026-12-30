@@ -1,0 +1,40 @@
+What a character of Gingerbread may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+tones 0 to 100: #FFF2CCFF, #FFE1CCFF, #CC9C7AFF, #99633DFF, #663614FF, #331500FF
+#000000 becomes #FFF2CCFF
+#FFFFFF becomes #FFF2CCFF
+#808080 becomes #FFF2CCFF
+#FF0000 becomes #331500FF
+#00FF00 becomes #72401CFF
+#0000FF becomes #331500FF
+#7F55AA becomes #B27E59FF
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[FacialHair] 58 would be worn, but none is offered
+[Hair] 731 would be worn, but none is offered
+[HeadSide] 38 allowed, at most 8, limit 8
+  EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft EarringsCrescentRight EarringsCrossBasicLeft
+  EarringsCrossBasicRight EarringsCrossSaintPeterLeft EarringsCrossSaintPeterRight EarringsCrystalBasicLeft
+  EarringsCrystalBasicRight EarringsCrystalLongLeft EarringsCrystalLongRight EarringsDangleBasicLeft
+  EarringsDangleBasicRight EarringsDangleLongLeft EarringsDangleLongRight EarringsDropBasicLeft EarringsDropBasicRight
+  EarringsDropColoredLeft EarringsDropColoredRight EarringsDropLongLeft EarringsDropLongRight EarringsEightLeft
+  EarringsEightRight EarringsGemstoneBasicLeft EarringsGemstoneBasicRight EarringsGemstoneDoubleLeft
+  EarringsGemstoneDoubleRight EarringsGemstoneLongLeft EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight
+  EarringsHoopBasicLeft EarringsHoopBasicRight EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft
+  EarringsStudRight
+[LeftArm] 1 allowed, all fit at once, limit 2
+  WristBraceletArmLeft
+[LeftHand] 7 allowed, at most 3, limit 3
+  WristBraceletLeft WristWatchColorableLeft WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft
+  WristWatchSilverLeft
+[RightArm] 1 allowed, all fit at once, limit 2
+  WristBraceletArmRight
+[RightHand] 7 allowed, at most 3, limit 3
+  WristBraceletRight WristWatchColorableRight WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight
+  WristWatchRight WristWatchSilverRight
+
+== Female: the same as Male

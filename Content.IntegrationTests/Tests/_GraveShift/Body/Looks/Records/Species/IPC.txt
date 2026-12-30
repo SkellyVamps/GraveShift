@@ -1,0 +1,385 @@
+The looks of IPC. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Unsexed, bare
+TailBehind: empty
+Chest: empty
+MobIPCChestDefault-chest_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi chest_m, #7F55AAFF
+Groin: empty
+MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #7F55AAFF
+Head: empty
+MobIPCHeadDefault-head_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi head_m, #7F55AAFF
+Snout: empty
+Eyes: empty
+RArm: empty
+MobIPCRArmDefault-r_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_arm, #7F55AAFF
+LArm: empty
+MobIPCLArmDefault-l_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_arm, #7F55AAFF
+RLeg: empty
+MobIPCRLegDefault-r_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF
+LLeg: empty
+MobIPCLLegDefault-l_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF
+unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+StencilMask: empty
+LFoot: empty
+MobIPCLFootDefault-l_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF
+RFoot: empty
+MobIPCRFootDefault-r_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF
+socks: empty
+underpants: empty
+undershirt: empty
+jumpsuit: empty
+LHand: empty
+MobIPCLHandDefault-l_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF
+RHand: empty
+MobIPCRHandDefault-r_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF
+Handcuffs: empty
+id: empty
+gloves: empty
+shoes: empty
+ears: empty
+outerClothing: empty
+eyes: empty
+belt: empty
+neck: empty
+back: empty
+TailOversuit: empty
+Face: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Tail: empty
+clownedon: empty
+Wings: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Unsexed, jumpsuit, shoes, gloves and backpack (compared with: Unsexed, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Unsexed, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF [over Hair]
+
+== marking AndroidAntennaLeft - kind HeadTop, over HeadTop (compared with: Unsexed, bare)
++ AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF [over HeadTop]
+
+== marking AndroidCatTail - kind Tail, over Tail, several pictures (compared with: Unsexed, bare)
++ AndroidCatTail-cat_tail: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail, #AA1111FF [over Tail]
++ AndroidCatTail-cat_tail_led: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail_led, #11AA11FF [over AndroidCatTail-cat_tail]
+
+== marking AndroidDefaultHead - kind Head, over Head (compared with: Unsexed, bare)
+- MobIPCHeadDefault-head_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi head_m, #7F55AAFF
++ AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF [over Head]
+
+== marking AndroidDefaultLArm - kind LeftArm, over LArm (compared with: Unsexed, bare)
+- MobIPCLArmDefault-l_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_arm, #7F55AAFF
++ AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF [over LArm]
+
+== marking AndroidDefaultLFoot - kind LeftFoot, over LFoot (compared with: Unsexed, bare)
+- MobIPCLFootDefault-l_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF
++ AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF [over LFoot]
+
+== marking AndroidDefaultLLeg - kind LeftLeg, over LLeg (compared with: Unsexed, bare)
+- MobIPCLLegDefault-l_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF
++ AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF [over LLeg]
+
+== marking AndroidDefaultRArm - kind RightArm, over RArm (compared with: Unsexed, bare)
+- MobIPCRArmDefault-r_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_arm, #7F55AAFF
++ AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF [over RArm]
+
+== marking AndroidDefaultRFoot - kind RightFoot, over RFoot (compared with: Unsexed, bare)
+- MobIPCRFootDefault-r_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF
++ AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF [over RFoot]
+
+== marking AndroidDefaultRLeg - kind RightLeg, over RLeg (compared with: Unsexed, bare)
+- MobIPCRLegDefault-r_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF
++ AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF [over RLeg]
+
+== marking AndroidScrapHandLeft - kind LeftHand, over LHand (compared with: Unsexed, bare)
+- MobIPCLHandDefault-l_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF
++ AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF [over LHand]
+
+== marking AndroidScrapHandRight - kind RightHand, over RHand (compared with: Unsexed, bare)
+- MobIPCRHandDefault-r_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF
++ AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF [over RHand]
+
+== marking AndroidTorsoFemaleStandart - kind Chest, over Chest (compared with: Unsexed, bare)
+- MobIPCChestDefault-chest_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi chest_m, #7F55AAFF
++ AndroidTorsoFemaleStandart-body_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi body_f, #AA1111FF [over Chest]
+
+== marking LegDollJointsTattooLeftIPCONLY - kind Overlay, over LLeg (compared with: Unsexed, bare)
++ LegDollJointsTattooLeftIPCONLY-l_leg_doll: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_Impstation/Mobs/Customization/tattoos.rsi l_leg_doll, #AA1111FF [over MobIPCLLegDefault-l_leg]
+
+== marking MobIPCGroinDefault - kind Groin, over Groin (compared with: Unsexed, bare)
+~ MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #AA1111FF
+
+== marking ScreenBlank - kind Face, over Face (compared with: Unsexed, bare)
++ ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF [over Face]
+
+== marking WingsRoboticRGB - kind Wings, over Wings, shader unshaded (compared with: Unsexed, bare)
++ WingsRoboticRGB-robotic_light_rgb: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/rgb_wings.rsi robotic_light_rgb, #AA1111FF, shader unshaded [over Wings]
+
+== dressed up: one marking of each category (compared with: Unsexed, bare)
+- MobIPCChestDefault-chest_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi chest_m, #7F55AAFF
++ AndroidTorsoFemaleStandart-body_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi body_f, #AA1111FF [over Chest]
+~ MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #AA1111FF
+- MobIPCHeadDefault-head_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi head_m, #7F55AAFF
++ AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF [over Head]
+- MobIPCRArmDefault-r_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_arm, #7F55AAFF
++ AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF [over RArm]
+- MobIPCLArmDefault-l_arm: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_arm, #7F55AAFF
++ AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF [over LArm]
+- MobIPCRLegDefault-r_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF
++ AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF [over RLeg]
+- MobIPCLLegDefault-l_leg: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF
++ LegDollJointsTattooLeftIPCONLY-l_leg_doll: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_Impstation/Mobs/Customization/tattoos.rsi l_leg_doll, #AA1111FF [over LLeg]
++ AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF [over LegDollJointsTattooLeftIPCONLY-l_leg_doll]
+- MobIPCLFootDefault-l_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF
++ AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF [over LFoot]
+- MobIPCRFootDefault-r_foot: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF
++ AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF [over RFoot]
+- MobIPCLHandDefault-l_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF
++ AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF [over LHand]
+- MobIPCRHandDefault-r_hand: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF
++ AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF [over RHand]
++ ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF [over Face]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF [over Hair]
++ AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF [over HeadTop]
++ AndroidCatTail-cat_tail: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail, #AA1111FF [over Tail]
++ AndroidCatTail-cat_tail_led: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail_led, #11AA11FF [over AndroidCatTail-cat_tail]
++ WingsRoboticRGB-robotic_light_rgb: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/rgb_wings.rsi robotic_light_rgb, #AA1111FF, shader unshaded [over Wings]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- LegDollJointsTattooLeftIPCONLY-l_leg_doll: _Goobstation/Mobs/Customization/Ported/EinsteinEngines/_Impstation/Mobs/Customization/tattoos.rsi l_leg_doll, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+- MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #AA1111FF
+- AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
+- AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
+- AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+- AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+- AndroidCatTail-cat_tail: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail, #AA1111FF
+- AndroidCatTail-cat_tail_led: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail_led, #11AA11FF
+
+== severed with the groin: GroinIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #7F55AAFF
+AndroidCatTail-cat_tail: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail, #AA1111FF
+AndroidCatTail-cat_tail_led: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi cat_tail_led, #11AA11FF
+MobIPCGroinDefault-groin_m: _EinsteinEngines/Mobs/Species/IPC/parts.rsi groin_m, #AA1111FF
+
+== severed with the groin: RightLegIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
+
+== severed with the groin: RightFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== severed with the groin: LeftLegIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
+
+== severed with the groin: LeftFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF
+- ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
+- AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF
+
+== severed with the head: HeadIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi head_m, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #7F55AAFF
+AndroidAntennaLeft-head_antenna_l: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi head_antenna_l, #AA1111FF
+AndroidDefaultHead-head_f: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi head_f, #AA1111FF
+ScreenBlank-ipc_screen_blank: _EinsteinEngines/Mobs/Customization/ipc_screens.rsi ipc_screen_blank, #AA1111FF
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF
+- AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
+
+== severed with the left arm: LeftArmIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_arm, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF
+
+== severed with the left arm: LeftHandIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== severed with the left foot: LeftFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+- AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
+
+== severed with the left hand: LeftHandIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
+- AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== severed with the left leg: LeftLegIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
+
+== severed with the left leg: LeftFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi l_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF
+- AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
+
+== severed with the right arm: RightArmIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_arm, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF
+
+== severed with the right arm: RightHandIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== severed with the right foot: RightFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+- AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
+
+== severed with the right hand: RightHandIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_hand, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+- AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
+- AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== severed with the right leg: RightLegIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_leg, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
+
+== severed with the right leg: RightFootIPC
+limb: _EinsteinEngines/Mobs/Species/IPC/parts.rsi r_foot, #7F55AAFF (ANOTHER PICTURE than on the body, probably a fault)
+AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- AndroidDefaultLArm-l_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_arm, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- AndroidScrapHandLeft-l_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi l_hand_scrap, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- AndroidDefaultLLeg-l_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_leg, #AA1111FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- AndroidDefaultLFoot-l_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi l_foot, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- AndroidDefaultRArm-r_arm: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_arm, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- AndroidScrapHandRight-r_hand_scrap: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android.rsi r_hand_scrap, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- AndroidDefaultRLeg-r_leg: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_leg, #AA1111FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- AndroidDefaultRFoot-r_foot: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/android_default.rsi r_foot, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.8 (hitbox 0.289, zoom 1), usual 1 x 1 (hitbox 0.35, zoom 1), largest 1.15 x 1.2 (hitbox 0.411, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+- unnamed: Mobs/Species/Human/parts.rsi l_leg, shader StencilClear
+
+== Unsexed, bare, for players who don't want to see nudity (compared with: Unsexed, bare)
+no difference

@@ -5,6 +5,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Shared.Chat; // Einstein Engines - Languages
 using Content.Shared.VendingMachines;
+using Content.Shared.VendingMachines.Components; // Goob - vending refactor moved the component
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;

@@ -1,4 +1,4 @@
-using Content.Server.Botany.Components;
+using Content.Shared.Botany.Components; // Goob - botany refactor moved plant components to Shared
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects.Botany.PlantAttributes;
 using Robust.Shared.Prototypes;
@@ -6,12 +6,12 @@ using Robust.Shared.Prototypes;
 //todo put this back in shared i just cant be bothered atm
 namespace Content.Goobstation.Server.EntityEffects;
 
-public sealed partial class MutateNearbyPlantsEntityEffectSystem : EntityEffectSystem<PlantHolderComponent, MutateNearbyPlantsEntityEffect>
+public sealed partial class MutateNearbyPlantsEntityEffectSystem : EntityEffectSystem<PlantComponent, MutateNearbyPlantsEntityEffect> // Goob - plant entity (PlantComponent) instead of the old tray PlantHolderComponent
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
 
-    protected override void Effect(Entity<PlantHolderComponent> entity, ref EntityEffectEvent<MutateNearbyPlantsEntityEffect> args)
+    protected override void Effect(Entity<PlantComponent> entity, ref EntityEffectEvent<MutateNearbyPlantsEntityEffect> args)
     {
         foreach (var target in _lookup.GetEntitiesInRange(entity.Owner, args.Effect.Radius))
         {

@@ -34,8 +34,7 @@
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
   - type: TemperatureProtection
-    heatingCoefficient: 0.2
-    coolingCoefficient: 0.2
+    coefficient: 0.2
   - type: IngestionBlocker
   - type: GlowShielding # Goobstation - envirohelm moderately dims the plasmaman body glow
     reduction: 0.3

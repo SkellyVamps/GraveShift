@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Religion;
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Exorcism;
 using Content.Goobstation.Shared.Religion;
@@ -15,6 +16,8 @@ using Content.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
+using Content.Shared.Timing.Systems;
+using Content.Shared.Timing.Components;
 
 namespace Content.Goobstation.Shared.Bible;
 
@@ -55,8 +58,8 @@ public sealed partial class GoobBibleSystem : EntitySystem
         if (!_mobStateSystem.IsIncapacitated(target))
         {
             var popup = Loc.GetString("weaktoholy-component-bible-sizzle", ("target", target), ("item", bible));
-            _popupSystem.PopupPredicted(popup, target, performer, PopupType.LargeCaution);
-            _audio.PlayPvs(bibleComp.SizzleSoundPath, target);
+            _popupSystem.PopupEntity(popup, target, PopupType.LargeCaution);
+            _audio.PlayPvs(bibleComp.SizzleSound, target);
             _damageableSystem.TryChangeDamage(target, bibleComp.SmiteDamage * multiplier, true, origin: bible, targetPart: TargetBodyPart.All, ignoreBlockers: true);
             _stun.TryUpdateParalyzeDuration(target, bibleComp.SmiteStunDuration * multiplier);
             _delay.TryResetDelay((bible, useDelay));
@@ -85,9 +88,3 @@ public sealed partial class GoobBibleSystem : EntitySystem
         return true;
     }
 }
-
-/// <summary>
-/// Raised on the target once bible smite gets used
-/// </summary>
-[ByRefEvent]
-public record struct BibleSmiteUsed(EntityUid User);

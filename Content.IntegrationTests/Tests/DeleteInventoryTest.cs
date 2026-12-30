@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.IntegrationTests.Fixtures;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Inventory;
@@ -9,14 +10,14 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests
 {
     [TestFixture]
-    public sealed class DeleteInventoryTest
+    public sealed class DeleteInventoryTest : GameTest
     {
         // Test that when deleting an entity with an InventoryComponent,
         // any equipped items also get deleted.
         [Test]
         public async Task Test()
         {
-            await using var pair = await PoolManager.GetServerClient();
+            var pair = Pair;
             var server = pair.Server;
             var testMap = await pair.CreateTestMap();
             var entMgr = server.ResolveDependency<IEntityManager>();
@@ -28,11 +29,11 @@ namespace Content.IntegrationTests.Tests
                 // Spawn everything.
                 var invSystem = sysManager.GetEntitySystem<InventorySystem>();
 
-                var container = entMgr.SpawnEntity(null, coordinates);
+                var container = entMgr.SpawnAttachedTo(null, coordinates);
                 entMgr.EnsureComponent<InventoryComponent>(container);
                 entMgr.EnsureComponent<ContainerManagerComponent>(container);
 
-                var child = entMgr.SpawnEntity(null, coordinates);
+                var child = entMgr.SpawnAttachedTo(null, coordinates);
                 var item = entMgr.EnsureComponent<ClothingComponent>(child);
 
                 sysManager.GetEntitySystem<ClothingSystem>().SetSlots(child, SlotFlags.HEAD, item);
@@ -46,7 +47,6 @@ namespace Content.IntegrationTests.Tests
                 // Assert that child item was also deleted.
                 Assert.That(item.Deleted, Is.True);
             });
-            await pair.CleanReturnAsync();
         }
     }
 }

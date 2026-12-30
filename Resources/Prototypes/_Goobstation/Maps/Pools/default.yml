@@ -3,32 +3,31 @@
   maps:
   # Low Pop
   - Atlas # 0 - 20
+  - Hike # 0 - 20 # GraveShift - official lowpop map
   - Saltern # 0 - 35
   - Shoukou # 0 - 40
   - Cluster # 0 - 35
   # Low-Mid Pop
   - Omega # 7 - 35
   - Packed # 7 - 35
-  - Snowball # 15 - 55 # Goobmas
+  - Snowball # 15 - 55
   # Mid-High Pop
-  - Exo # 25 - 70 # Goobmas
-  - Meta # 30 - 85 # Goobmas
-  - Oasis # 30 - 85 # Goobmas
+  - Exo # 25 - 70
+  - Meta # 30 - 85
   - Bagel # 35 - 80
-  - Box # 35 - 85 # Goobmas
+  - Box # 35 - 85
   - Core # 35 - 70
   - Marathon # 35 - 70
   - Kettle # 35 - inf
-  - Fland # 40 - 80 # Goobmas
   - Cog # 40 - inf
   - Leonid # 50 - inf
   - Delta # 55 - inf
   - Origin # 50 - 80
   - Chloris # 60 - inf
   - Submarine # 60 - inf
+  - Sushi # 45 - 70 # GraveShift - official map added July 2026
+  - Tram2 # 45 - 65 # GraveShift - official map added July 2026
   # High Pop
-  - OasisHighPop # 80 - inf
-  - FlandHighPop # 80 - inf
   ## Disabled, needs goob mapping
   # - Plasma
   # - Amber # testfails or something

@@ -1,28 +1,29 @@
+using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Explosion.EntitySystems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedChemistryGuideDataSystem _chemistryGuideData = default!;
-    [Dependency] private readonly SharedExplosionSystem _explosion = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private INetManager _netMan = default!;
+    [Dependency] private MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedChemistryGuideDataSystem _chemistryGuideData = default!;
+    [Dependency] private SharedExplosionSystem _explosion = default!;
 
-    private EntityQuery<AppearanceComponent> _appearanceQuery;
-    private EntityQuery<DamageableComponent> _damageableQuery;
+    [Dependency] private EntityQuery<AppearanceComponent> _appearanceQuery = default!;
+    [Dependency] private EntityQuery<DamageableComponent> _damageableQuery = default!;
 
     public float UniversalAllDamageModifier { get; private set; } = 1f;
     public float UniversalAllHealModifier { get; private set; } = 1f;
@@ -53,7 +54,7 @@ public sealed partial class DamageableSystem : EntitySystem
         DamageSpecifier? uncappedDamage = null // Woundmed
     )
     {
-        ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
+        ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
         ent.Comp.TotalDamage = ent.Comp.Damage.GetTotal();
         ent.Comp.LastModifiedTime = _timing.CurTime; // Woundmed
         Dirty(ent);
@@ -66,6 +67,28 @@ public sealed partial class DamageableSystem : EntitySystem
                 new DamageVisualizerGroupData(ent.Comp.DamagePerGroup.Keys.ToList()),
                 appearance
             );
+
+            if (ent.Comp.Displacement != null)
+            {
+                _appearance.SetData(
+                    ent,
+                    DamageVisualizerKeys.Displacement,
+                    ent.Comp.Displacement.Value.Id,
+                    appearance
+                );
+            }
+            else
+            {
+                _appearance.RemoveData(ent, DamageVisualizerKeys.Displacement);
+            }
+        }
+
+        // GraveShift: official's general "took damage" event, raised from Goob's damage model so
+        // official systems that listen for it keep working.
+        if (damageDelta != null)
+        {
+            var dealt = new DamageDealtEvent(damageDelta, origin, interruptsDoAfters);
+            RaiseLocalEvent(ent, ref dealt);
         }
 
         // TODO DAMAGE
@@ -73,7 +96,6 @@ public sealed partial class DamageableSystem : EntitySystem
         RaiseLocalEvent(ent, new DamageChangedEvent(ent.Comp, damageDelta, interruptsDoAfters, origin,
             ignoreBlockers, uncappedDamage)); // Woundmed
     }
-
     private void DamageableGetState(Entity<DamageableComponent> ent, ref ComponentGetState args)
     {
         if (_netMan.IsServer)
@@ -98,5 +120,40 @@ public sealed partial class DamageableSystem : EntitySystem
             ent.Comp.DamageModifierSetId,
             ent.Comp.HealthBarThreshold
         );
+    }
+
+    /// <summary>
+    /// Goes through an entity damage's and saves them inside a dictionary if the value is higher than 0
+    /// The dictionary is structured with a string for the name of the damage type, and a FixedPoint2 for the numeric damage value
+    /// </summary>
+    public Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2> GetDamages(Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2> damagePerGroup, DamageSpecifier damage)
+    {
+        var damageTypes = new Dictionary<ProtoId<DamageTypePrototype>, FixedPoint2>();
+
+        foreach (var (damageGroupId, _) in damagePerGroup)  //go through each group
+        {
+            var group = ProtoMan.Index<DamageGroupPrototype>(damageGroupId);  //get group
+            foreach (var type in group.DamageTypes) //go through each type inside that group
+            {
+                if (!damage.DamageDict.TryGetValue(type, out var damageValue) || damageValue == 0) //get value and make sure it isn't 0
+                    continue;
+
+                damageTypes.Add(type, damageValue);
+            }
+        }
+        return damageTypes;
+    }
+
+    public void CopyComponent(Entity<DamageableComponent?> entity, EntityUid clone)
+    {
+        if (!Resolve(entity, ref entity.Comp, false))
+            return;
+
+        // Don't clone current damage values.
+        var cloneComp = EnsureComp<DamageableComponent>(clone);
+        cloneComp.Displacement = entity.Comp.Displacement;
+        cloneComp.DamageModifierSetId = entity.Comp.DamageModifierSetId;
+        cloneComp.RadiationDamageTypeIDs = new (entity.Comp.RadiationDamageTypeIDs);
+        Dirty(clone, cloneComp);
     }
 }

@@ -8,13 +8,14 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Electrocution;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.StatusEffect;
-using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffectNew; // GraveShift
+using Content.Shared.Stunnable; // GraveShift
 using Content.Shared.Timing;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
+using Content.Shared.Timing.Systems;
 
 namespace Content.Shared._Goobstation.Wizard.Spellblade;
 
@@ -42,7 +43,7 @@ public abstract class SharedSpellbladeSystem : EntitySystem
         SubscribeLocalEvent<ElectrocutionAttemptEvent>(OnElectrocutionAttempt);
 
         SubscribeLocalEvent<ShieldedComponent, BeforeStaminaDamageEvent>(OnBeforeStaminaDamage);
-        SubscribeLocalEvent<ShieldedComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeStatusEffect);
+        SubscribeLocalEvent<ShieldedComponent, BeforeStatusEffectAddedEvent>(OnBeforeStatusEffect); // GraveShift
         SubscribeLocalEvent<ShieldedComponent, DamageModifyEvent>(OnDamageModify);
     }
 
@@ -52,12 +53,11 @@ public abstract class SharedSpellbladeSystem : EntitySystem
             DamageSpecifier.PenetrateArmor(ent.Comp.Resistances, args.Damage.ArmorPenetration));
     }
 
-    private void OnBeforeStatusEffect(Entity<ShieldedComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
+    // GraveShift - stuns only: the shield never kept anyone on their feet
+    private void OnBeforeStatusEffect(Entity<ShieldedComponent> ent, ref BeforeStatusEffectAddedEvent args)
     {
-        if (!ent.Comp.AntiStun || args.EffectKey is not ("Stun"))
-            return;
-
-        args.Cancelled = true;
+        if (ent.Comp.AntiStun && !args.ForKnockdown && args.Effect == SharedStunSystem.StunId)
+            args.Cancelled = true;
     }
 
     private void OnBeforeStaminaDamage(Entity<ShieldedComponent> ent, ref BeforeStaminaDamageEvent args)

@@ -11,9 +11,11 @@
     checkConsciousness: false
     itemIconStyle: BigAction
     priority: -20
-    icon:
-      sprite: _Goobstation/Effects/bluespace_lifeline.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Effects/bluespace_lifeline.rsi
       state: bluespace_lifeline
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActivateImplantEvent
 
@@ -25,7 +27,11 @@
   components:
   - type: Action
     useDelay: 1
-    icon: { sprite: Objects/Fun/bikehorn.rsi, state: icon }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Fun/bikehorn.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:HornActionEvent
 
@@ -37,7 +43,11 @@
   components:
   - type: Action
     useDelay: 1
-    icon: { sprite: Objects/Fun/bikehorn.rsi, state: icon }
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Fun/bikehorn.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:SirenActionEvent
 
@@ -49,9 +59,11 @@
   components:
   - type: Action
     useDelay: 30
-    icon:
-      sprite: Objects/Weapons/Grenades/smoke.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Weapons/Grenades/smoke.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
 
 - type: entity
   parent: BaseAction
@@ -62,12 +74,16 @@
   components:
   - type: Action
     useDelay: 6.5
-    icon: { sprite: _Goobstation/Actions/dash.rsi, state: icon }
     itemIconStyle: NoItem
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Effects/moth_wings.ogg
       params:
         volume: 6.5
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/dash.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     checkCanAccess: false
     range: 0
@@ -84,12 +100,16 @@
   components:
   - type: Action
     useDelay: 6.5
-    icon: { sprite: _Goobstation/Actions/dash.rsi, state: icon }
     itemIconStyle: NoItem
     sound: !type:SoundPathSpecifier
       path: /Audio/Effects/thudswoosh.ogg
       params:
         volume: 6.5
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Actions/dash.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
 
 - type: entity
   parent: BaseAction
@@ -100,9 +120,13 @@
   - type: Action
     checkCanInteract: false
     useDelay: 3
-    icon: { sprite: _Goobstation/Objects/Misc/sandevistan.rsi, state: icon }
     itemIconStyle: NoItem
     raiseOnUser: true
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Misc/sandevistan.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleSandevistanEvent
 
@@ -114,10 +138,17 @@
   components:
   - type: Action
     # TODO: Make a sprite for the station map interface.
-    icon: { sprite: Interface/Actions/actions_ai.rsi, state: mass_scanner }
-    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: mass_scanner }
     keywords: [ "AI", "console", "interface" ]
     priority: -8
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Interface/Actions/actions_ai.rsi
+      state: mass_scanner
+      map: ["enum.ActionVisuals.Icon"]
+    - sprite: Interface/Actions/actions_ai.rsi
+      state: mass_scanner
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.StationMapUiKey.Key }
 
@@ -130,9 +161,11 @@
   - type: Action
     itemIconStyle: BigAction
     useDelay: 3
-    icon:
-      sprite: Structures/Piping/Atmospherics/vent.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Structures/Piping/Atmospherics/vent.rsi
       state: vent_off
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ToggleCrawlingStateEvent
 
@@ -145,9 +178,11 @@
   - type: Action
     checkCanInteract: false
     itemIconStyle: NoItem
-    icon:
-      sprite: Clothing/Shoes/Boots/jackboots.rsi
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Clothing/Shoes/Boots/jackboots.rsi
       state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -164,10 +199,12 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: Structures/Furniture/chairs.rsi
-      state: office-dark
     useDelay: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Structures/Furniture/chairs.rsi
+      state: office-dark
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 16
     checkCanAccess: false
@@ -182,10 +219,12 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    icon:
-      sprite: Objects/Misc/fire_extinguisher.rsi
-      state: fire_extinguisher_closed
     useDelay: 1
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: Objects/Misc/fire_extinguisher.rsi
+      state: fire_extinguisher_closed
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     range: 16
     checkCanAccess: false
@@ -202,10 +241,14 @@
   - type: Action
     checkCanInteract: false
     useDelay: 40
-    icon: { sprite: _Goobstation/Objects/Misc/berserker_heart.rsi, state: icon }
     itemIconStyle: NoItem
     sound: !type:SoundPathSpecifier
       path: /Audio/_Goobstation/Misc/berserker-implant-activate.ogg
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Misc/berserker_heart.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:ActivateBerserkerImplantActionEvent
 
@@ -220,9 +263,11 @@
       checkConsciousness: false
       itemIconStyle: BigAction
       priority: -20
-      icon:
-        sprite: _Goobstation/Effects/redspace_lifeline.rsi
+    - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+      layers:
+      - sprite: _Goobstation/Effects/redspace_lifeline.rsi
         state: redspace_lifeline
+        map: ["enum.ActionVisuals.Icon"]
     - type: InstantAction
       event: !type:ActivateImplantEvent
 
@@ -234,10 +279,12 @@
   components:
   - type: Action
     useDelay: 3
-    icon:
-      sprite: _Goobstation/Objects/Vehicles/forklift.rsi
-      state: forklift
     itemIconStyle: BigAction
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - sprite: _Goobstation/Objects/Vehicles/forklift.rsi
+      state: forklift
+      map: ["enum.ActionVisuals.Icon"]
   - type: TargetAction
     interactOnMiss: false
   - type: EntityTargetAction
@@ -255,6 +302,9 @@
   components:
   - type: Action
     useDelay: 1.5
-    icon: Interface/NavMap/beveled_arrow_south.png
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - texture: Interface/NavMap/beveled_arrow_south.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:UnforkliftActionEvent

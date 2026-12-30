@@ -2,7 +2,6 @@
 
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Whitelist;
@@ -15,7 +14,6 @@ public sealed class RestrictedMeleeSystem : EntitySystem
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
     [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
 
@@ -41,11 +39,10 @@ public sealed class RestrictedMeleeSystem : EntitySystem
         if (comp.ForceDrop)
             _hands.TryDrop(args.User);
 
-        if (!_statusEffects.HasStatusEffect(args.User, "KnockedDown"))
-            _audioSystem.PlayPredicted(comp.FallSound, args.User, args.User);
+        _audioSystem.PlayPredicted(comp.FallSound, args.User, args.User);
 
         // Display the message to the player and cancel the melee attempt.
-        _popupSystem.PopupClient(args.Message, uid, PopupType.Large);
+        _popupSystem.PopupEntity(args.Message, uid, uid, PopupType.Large);
         args.Cancelled = true;
     }
 }

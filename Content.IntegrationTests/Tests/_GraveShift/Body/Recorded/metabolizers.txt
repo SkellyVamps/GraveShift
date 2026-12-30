@@ -1,0 +1,317 @@
+# What each organ processes. Written by MedicineTest.
+species Abductor, does not process: nothing
+  OrganAbductorHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAbductorKidneys as Human every 1s, 3 at once, from the blood:
+  OrganAbductorLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAbductorLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAbductorStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Arachnid, does not process: nothing
+  OrganArachnidHeart as Arachnid every 1.5s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganArachnidKidneys as Animal every 1.5s, 3 at once, from the blood:
+  OrganArachnidKidneys as Animal every 1.5s, 3 at once, from the blood:
+  OrganArachnidLiver as Animal every 1.5s, 3 at once, from the blood: Alcoholx1
+  OrganArachnidLiver as Animal every 1.5s, 3 at once, from the blood: Alcoholx1
+  OrganArachnidLungs as Human every 1.5s, 3 at once, from its own Lung: Gasx100
+  OrganArachnidStomach as Animal every 1.5s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganArachnidStomach as Animal every 1.5s, 3 at once, from the blood: Drinkx1 Foodx1
+species BananaMen, does not process: nothing
+  OrganBananaMenHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganBananaMenKidneys as Human every 1s, 3 at once, from the blood:
+  OrganBananaMenLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganBananaMenLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganBananaMenStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Chitinid, does not process: nothing
+  OrganChitinidLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganChitinidStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+species Cyborg, does not process: Alcohol Drink Food Gas Medicine Narcotic Poison
+species Diona, does not process: nothing
+  OrganDionaLungsNymph as Plant every 1s, 3 at once, from its own Lung: Gasx100
+  OrganDionaStomachNymph as Plant every 1s, 3 at once, from the blood: Alcoholx1 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+species Dwarf, does not process: nothing
+  OrganDwarfHeart as Dwarf every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDwarfLiver as Dwarf every 1s, 3 at once, from the blood: Alcoholx1
+  OrganDwarfStomach as Dwarf every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+species Felinid, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganVulpkaninStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Feroxi, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganFeroxiLungs as Feroxi every 1s, 3 at once, from its own Lung: Gasx100
+  OrganFeroxiStomach as Animal+Feroxi every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+species Gingerbread, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHumanStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Harpy, does not process: nothing
+  OrganAnimalKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHarpyLungs as Human every 2s, 3 at once, from its own Lung: Gasx200
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+species Human, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHumanStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Hydrakin, does not process: nothing
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHydrakinHeart as Animal+Hydrakin every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHydrakinLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHydrakinLungs as Hydrakin every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHydrakinStomach as Animal+Hydrakin every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species IPC, does not process: Alcohol Drink Food Gas Medicine Narcotic Poison
+species Kobold, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Monkey, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Moth, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganMothStomach as Moth every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Oni, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganOniLiver as Oni every 1s, 3 at once, from the blood: Alcoholx1
+  OrganOniStomach as Animal+Oni every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Plasmaman, does not process: nothing
+  OrganPlasmamanHeart as Plasmaman every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganPlasmamanKidneys as Plasmaman every 1s, 3 at once, from the blood:
+  OrganPlasmamanLiver as Plasmaman every 1s, 3 at once, from the blood: Alcoholx1
+  OrganPlasmamanLungs as Plasmaman every 1s, 3 at once, from its own Lung: Gasx100
+  OrganPlasmamanStomach as Plasmaman every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Reptilian, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganReptilianStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Resomi, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganResomiStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Rodentia, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+species Scurret, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Shadow, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHumanStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Shadowkin, does not process: nothing
+  OrganShadowkinCore as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganShadowkinHeart as Shadowkin every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganShadowkinKidneys as Shadowkin every 1s, 3 at once, from the blood:
+  OrganShadowkinLiver as Shadowkin every 1s, 3 at once, from the blood: Alcoholx1
+  OrganShadowkinStomach as Shadowkin every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Shadowling, does not process: nothing
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHumanStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Skeleton, does not process: Alcohol Drink Food Gas Medicine Narcotic Poison
+species SlimePerson, does not process: nothing
+  OrganSlimeLungs as Slime every 1s, 3 at once, from its own Lung: Gasx100
+  SentientSlimeCore as Slime every 1s, 3 at once, from the blood: Alcoholx2.5 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+species Synth, does not process: nothing
+  OrganSynthHeart as Synth every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganSynthKidneys as Synth every 1s, 3 at once, from the blood:
+  OrganSynthLiver as Synth every 1s, 3 at once, from the blood: Alcoholx1
+  OrganSynthLungs as Synth every 1s, 3 at once, from its own Lung: Gasx100
+  OrganSynthStomach as Synth every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Tajaran, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+species Vox, does not process: nothing
+  OrganVoxHeart as Vox every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganVoxKidneys as Vox every 1s, 3 at once, from the blood:
+  OrganVoxLiver as Vox every 1s, 3 at once, from the blood: Alcoholx1
+  OrganVoxLungs as Vox every 1s, 3 at once, from its own Lung: Gasx100
+  OrganVoxStomach as Vox every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Vulpkanin, does not process: nothing
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganVulpkaninStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+species Yowie, does not process: nothing
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganYowieHeart as Yowie every 1s, 3 at once, from the blood:
+  OrganYowieLiver as Yowie every 1s, 3 at once, from the blood: Alcoholx1 Medicinex1 Narcoticx1 Poisonx1
+  OrganYowieLungs as Yowie every 1s, 3 at once, from its own Lung: Gasx100
+  OrganYowieStomach as Yowie every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  the body itself as  every 3s, 3 at once, from the blood:
+loose organs
+  BasicCyberneticHeart as Cybernetic every 1s, 3 at once, from the blood: Medicinex0.7 Narcoticx1.2 Poisonx1.4
+  BasicCyberneticLiver as Cybernetic every 1s, 3 at once, from the blood: Alcoholx1
+  BasicCyberneticLungs as Cybernetic every 1s, 3 at once, from its own Lung: Gasx100
+  BioSynthHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  BioSynthLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  BioSynthLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAbductorHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAbductorKidneys as Human every 1s, 3 at once, from the blood:
+  OrganAbductorLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAbductorLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAbductorStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganAnimalKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganAnimalLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganAnimalLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganAnimalRuminantStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganAnimalRuminantStomach2 as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganAnimalStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganArachnidHeart as Arachnid every 1.5s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganArachnidKidneys as Animal every 1.5s, 3 at once, from the blood:
+  OrganArachnidLiver as Animal every 1.5s, 3 at once, from the blood: Alcoholx1
+  OrganArachnidLungs as Human every 1.5s, 3 at once, from its own Lung: Gasx100
+  OrganArachnidStomach as Animal every 1.5s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganBananaMenHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganBananaMenKidneys as Human every 1s, 3 at once, from the blood:
+  OrganBananaMenLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganBananaMenLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganBananaMenStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganBloodsuckerHeart as Bloodsucker every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganBloodsuckerLiver as Bloodsucker every 1s, 3 at once, from the blood: Alcoholx1
+  OrganBloodsuckerStomach as Bloodsucker every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganBreadDogKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganBreadDogLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganBreadDogLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganBreadDogStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganCakKidneys as Animal every 1s, 3 at once, from the blood:
+  OrganCakLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganCakLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganCakStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganChitinidLiver as Animal every 1s, 3 at once, from the blood: Alcoholx1
+  OrganChitinidStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganCobraHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDionaLungs as Plant every 1s, 3 at once, from its own Lung: Gasx100
+  OrganDionaLungsNymph as Plant every 1s, 3 at once, from its own Lung: Gasx100
+  OrganDionaStomach as Plant every 1s, 3 at once, from the blood: Alcoholx1 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+  OrganDionaStomachNymph as Plant every 1s, 3 at once, from the blood: Alcoholx1 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+  OrganDragonLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganDubiousAA as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousArtifact as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousEMP as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousFlash as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousGas as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousGoliath as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousGravityWell as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousHealth as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousInvisible as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousRepairable as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousScrambleDna as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousScrambleLocation as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousShock as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousSlimeEggs as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousSmoke as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousSpaceAdaptation as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousSpiderEggs as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousSteptriggerImmune as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDubiousVentcrawler as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDwarfHeart as Dwarf every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganDwarfLiver as Dwarf every 1s, 3 at once, from the blood: Alcoholx1
+  OrganDwarfStomach as Dwarf every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganFeroxiLungs as Feroxi every 1s, 3 at once, from its own Lung: Gasx100
+  OrganFeroxiStomach as Animal+Feroxi every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganGoliathHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHarpyLungs as Human every 2s, 3 at once, from its own Lung: Gasx200
+  OrganHeartSandevistan as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHeartStatvekaSandevistan as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHumanKidneys as Human every 1s, 3 at once, from the blood:
+  OrganHumanLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHumanLungs as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHumanStomach as Human every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganHydrakinHeart as Animal+Hydrakin every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganHydrakinLiver as Human every 1s, 3 at once, from the blood: Alcoholx1
+  OrganHydrakinLungs as Hydrakin every 1s, 3 at once, from its own Lung: Gasx100
+  OrganHydrakinStomach as Animal+Hydrakin every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganMagicSlaughterHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganMothStomach as Moth every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganMouseStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganOniLiver as Oni every 1s, 3 at once, from the blood: Alcoholx1
+  OrganOniStomach as Animal+Oni every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganPlasmamanHeart as Plasmaman every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganPlasmamanKidneys as Plasmaman every 1s, 3 at once, from the blood:
+  OrganPlasmamanLiver as Plasmaman every 1s, 3 at once, from the blood: Alcoholx1
+  OrganPlasmamanLungs as Plasmaman every 1s, 3 at once, from its own Lung: Gasx100
+  OrganPlasmamanStomach as Plasmaman every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganRatKingStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganRatLungs as Rat every 1s, 3 at once, from its own Lung: Gasx100
+  OrganRatStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganReptilianStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganResomiStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganShadowkinCore as Human every 1s, 3 at once, from its own Lung: Gasx100
+  OrganShadowkinHeart as Shadowkin every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganShadowkinKidneys as Shadowkin every 1s, 3 at once, from the blood:
+  OrganShadowkinLiver as Shadowkin every 1s, 3 at once, from the blood: Alcoholx1
+  OrganShadowkinStomach as Shadowkin every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganSlaughterHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganSlimeLungs as Slime every 1s, 3 at once, from its own Lung: Gasx100
+  OrganSlimesLungs as Slime every 1s, 3 at once, from its own Lung: Gasx100
+  OrganSpaceAnimalHeart as Animal every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganSpaceAnimalLungs as Animal every 1s, 3 at once, from its own Lung: Gasx100
+  OrganSynthHeart as Synth every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganSynthKidneys as Synth every 1s, 3 at once, from the blood:
+  OrganSynthLiver as Synth every 1s, 3 at once, from the blood: Alcoholx1
+  OrganSynthLungs as Synth every 1s, 3 at once, from its own Lung: Gasx100
+  OrganSynthStomach as Synth every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganVoxHeart as Vox every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  OrganVoxKidneys as Vox every 1s, 3 at once, from the blood:
+  OrganVoxLiver as Vox every 1s, 3 at once, from the blood: Alcoholx1
+  OrganVoxLungs as Vox every 1s, 3 at once, from its own Lung: Gasx100
+  OrganVoxStomach as Vox every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganVulpkaninStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganXenomorphLiver as Xenomorph every 1s, 3 at once, from the blood: Poisonx1
+  OrganXenomorphStomach as Animal every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  OrganYowieHeart as Yowie every 1s, 3 at once, from the blood:
+  OrganYowieLiver as Yowie every 1s, 3 at once, from the blood: Alcoholx1 Medicinex1 Narcoticx1 Poisonx1
+  OrganYowieLungs as Yowie every 1s, 3 at once, from its own Lung: Gasx100
+  OrganYowieStomach as Yowie every 1s, 3 at once, from the blood: Drinkx1 Foodx1
+  SentientSlimeCore as Slime every 1s, 3 at once, from the blood: Alcoholx2.5 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+  SentientSlimesCore as Slime every 1s, 3 at once, from the blood: Alcoholx2 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+  SyndicateBerserkerHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  SyndicateJumpstarterHeart as Human every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1
+  UpgradedCyberneticHeart as Cybernetic every 1s, 3 at once, from the blood: Medicinex0.4 Narcoticx1.6 Poisonx2.8
+  UpgradedCyberneticLungs as Cybernetic every 1s, 3 at once, from its own Lung: Gasx100
+  XenobioSentientSlimesCore as Slime+XenobioSlime every 1s, 3 at once, from the blood: Alcoholx0.2 Drinkx1 Foodx1 Medicinex1 Narcoticx1 Poisonx1
+  XenobioVolatileOrgan as Cybernetic every 1s, 3 at once, from the blood: Medicinex1 Narcoticx1 Poisonx1

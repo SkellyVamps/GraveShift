@@ -169,6 +169,8 @@
   suffix: DONT MAP
   description: ARE YOU READY TO RUMBLEEEE?
   components:
+  - type: VoiceCovering # GraveShift
+    kind: GasMask
   - type: Item
     size: Tiny
   - type: Sprite

@@ -111,7 +111,7 @@ public sealed partial class NullspaceSystem
                 continue;
 
             if (immediate)
-                data.Entities.Add(Spawn(WallPrototype, new EntityCoordinates(ent.Owner, cell + new Vector2(0.5f, 0.5f))));
+                data.Entities.Add(SpawnAttachedTo(WallPrototype, new EntityCoordinates(ent.Owner, cell + new Vector2(0.5f, 0.5f))));
             else
                 ent.Comp1.PendingSpawns.Enqueue(new NullspacePendingSpawn(chunk, data.Generation, cell));
         }
@@ -127,7 +127,7 @@ public sealed partial class NullspaceSystem
             if (!instance.Chunks.TryGetValue(pending.Chunk, out var data) || data.Generation != pending.Generation)
                 continue;
 
-            data.Entities.Add(Spawn(WallPrototype, new EntityCoordinates(ent.Owner, pending.Cell + new Vector2(0.5f, 0.5f))));
+            data.Entities.Add(SpawnAttachedTo(WallPrototype, new EntityCoordinates(ent.Owner, pending.Cell + new Vector2(0.5f, 0.5f))));
             budget--;
         }
 

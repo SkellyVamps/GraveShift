@@ -84,7 +84,7 @@ public sealed partial class ItemMinerSystem : EntitySystem
                 EntityUid? slotItem = slot == null ? null : slot.Item;
                 if (slot != null && slotItem == null)
                 {
-                    var slotEnt = Spawn(miner.Proto, xform.Coordinates);
+                    var slotEnt = SpawnAttachedTo(miner.Proto, xform.Coordinates);
                     if (slot.ContainerSlot == null || !_container.Insert(slotEnt, slot.ContainerSlot))
                     {
                         Log.Error($"Item miner {ToPrettyString(uid)} failed to insert newly spawned entity into slot {miner.ItemSlotId}");
@@ -96,7 +96,7 @@ public sealed partial class ItemMinerSystem : EntitySystem
                     spawned++;
                 }
 
-                EntityUid minedUid = slotItem ?? Spawn(miner.Proto, xform.Coordinates);
+                EntityUid minedUid = slotItem ?? SpawnAttachedTo(miner.Proto, xform.Coordinates);
                 if (slotItem == null)
                     spawned++;
 
@@ -107,20 +107,20 @@ public sealed partial class ItemMinerSystem : EntitySystem
                     var entProto = _proto.Index(miner.Proto);
 
                     // from here on `spawned` and `amt` stand for stack counts and not entity counts
-                    if (entProto.TryGetComponent<StackComponent>(out var stackComp, EntityManager.ComponentFactory))
+                    if (entProto.TryComp<StackComponent>(out var stackComp, EntityManager.ComponentFactory))
                     {
                         spawned *= stackComp.Count;
                         remaining *= stackComp.Count;
                     }
 
                     var count = stack.Count;
-                    _stack.SetCount(minedUid, count + remaining, stack);
+                    _stack.SetCount((minedUid, stack), count + remaining);
                     spawned += stack.Count - count;
                 }
                 else if (slot == null)
                 {
                     for (var i = 0; i < miner.Amount - spawned; i++)
-                        Spawn(miner.Proto, xform.Coordinates);
+                        SpawnAttachedTo(miner.Proto, xform.Coordinates);
                     spawned = miner.Amount;
                 }
                 // if it's not stackable and we're using a slot, just don't spawn more than 1

@@ -15,43 +15,28 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Bed;
 
-public sealed class BedSystem : EntitySystem
+public sealed partial class BedSystem : EntitySystem
 {
-    [Dependency] private readonly ActionContainerSystem _actConts = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedMetabolizerSystem _metabolizer = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
-    [Dependency] private readonly SleepingSystem _sleepingSystem = default!;
+    [Dependency] private ActionContainerSystem _actConts = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobStateSystem = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedMetabolizerSystem _metabolizer = default!;
+    [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private SleepingSystem _sleepingSystem = default!;
 
-    private EntityQuery<SleepingComponent> _sleepingQuery;
+    [Dependency] private EntityQuery<SleepingComponent> _sleepingQuery;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<HealOnBuckleComponent, MapInitEvent>(OnHealMapInit);
-        SubscribeLocalEvent<HealOnBuckleComponent, StrappedEvent>(OnStrapped);
-        SubscribeLocalEvent<HealOnBuckleComponent, UnstrappedEvent>(OnUnstrapped);
-
-        SubscribeLocalEvent<StasisBedComponent, StrappedEvent>(OnStasisStrapped);
-        SubscribeLocalEvent<StasisBedComponent, UnstrappedEvent>(OnStasisUnstrapped);
-        SubscribeLocalEvent<StasisBedComponent, GotEmaggedEvent>(OnStasisEmagged);
-        SubscribeLocalEvent<StasisBedComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<StasisBedBuckledComponent, GetMetabolicMultiplierEvent>(OnStasisGetMetabolicMultiplier);
-
-        _sleepingQuery = GetEntityQuery<SleepingComponent>();
-    }
-
+    [SubscribeLocalEvent]
     private void OnHealMapInit(Entity<HealOnBuckleComponent> ent, ref MapInitEvent args)
     {
         _actConts.EnsureAction(ent.Owner, ref ent.Comp.SleepAction, SleepingSystem.SleepActionId);
         Dirty(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnStrapped(Entity<HealOnBuckleComponent> bed, ref StrappedEvent args)
     {
         EnsureComp<HealOnBuckleHealingComponent>(bed);
@@ -63,6 +48,7 @@ public sealed class BedSystem : EntitySystem
         DebugTools.AssertEqual(args.Strap.Comp.BuckledEntities.Count, 1);
     }
 
+    [SubscribeLocalEvent]
     private void OnUnstrapped(Entity<HealOnBuckleComponent> bed, ref UnstrappedEvent args)
     {
         // If the entity being unbuckled is terminating, we shouldn't try to act upon it, as some components may be gone
@@ -75,18 +61,21 @@ public sealed class BedSystem : EntitySystem
         RemComp<HealOnBuckleHealingComponent>(bed);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisStrapped(Entity<StasisBedComponent> ent, ref StrappedEvent args)
     {
         EnsureComp<StasisBedBuckledComponent>(args.Buckle);
         _metabolizer.UpdateMetabolicMultiplier(args.Buckle);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisUnstrapped(Entity<StasisBedComponent> ent, ref UnstrappedEvent args)
     {
         RemComp<StasisBedBuckledComponent>(args.Buckle);
         _metabolizer.UpdateMetabolicMultiplier(args.Buckle);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisEmagged(Entity<StasisBedComponent> ent, ref GotEmaggedEvent args)
     {
         if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
@@ -103,11 +92,13 @@ public sealed class BedSystem : EntitySystem
         args.Handled = true;
     }
 
+    [SubscribeLocalEvent]
     private void OnPowerChanged(Entity<StasisBedComponent> ent, ref PowerChangedEvent args)
     {
         UpdateMetabolisms(ent.Owner);
     }
 
+    [SubscribeLocalEvent]
     private void OnStasisGetMetabolicMultiplier(Entity<StasisBedBuckledComponent> ent, ref GetMetabolicMultiplierEvent args)
     {
         if (!TryComp<BuckleComponent>(ent, out var buckle) || buckle.BuckledTo is not { } buckledTo)
@@ -119,7 +110,7 @@ public sealed class BedSystem : EntitySystem
         if (!_powerReceiver.IsPowered(buckledTo))
             return;
 
-        args.Multiplier *= stasis.Multiplier;
+        args.Multiply(stasis.Multiplier);
     }
 
     private void UpdateMetabolisms(Entity<StrapComponent?> ent)

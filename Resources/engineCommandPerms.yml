@@ -140,6 +140,7 @@
   - scsi
   - csi
   - lsasm
+  - loglevel
   - cvar
   - gcf
   - getcomponentregistration

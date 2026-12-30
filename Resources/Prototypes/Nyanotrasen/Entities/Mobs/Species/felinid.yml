@@ -3,7 +3,7 @@
 - type: entity
   save: false
   name: Urist McFelinid
-  parent: BaseMobHuman
+  parent: [ InitialBodyFelinid, BaseMobHuman ] # GraveShift
   id: MobFelinidBase
   abstract: true
   components:
@@ -12,7 +12,6 @@
   - type: ScaleData # Goobstation
     # scale: 0.8, 0.8 # Goobstation: port EE height/width sliders
   - type: HumanoidAppearance
-    species: Felinid
   - type: Fixtures
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
@@ -26,7 +25,6 @@
         layer:
         - MobLayer
   - type: Body
-    prototype: Felinid
   - type: Damageable
     damageModifierSet: Felinid
   # Goobstation - Siouxcide, felinids have standard slow on damage numbers
@@ -71,7 +69,7 @@
       - 0,2,3,4
       - 4,0,5,4
   - type: Vocal
-    wilhelm: "/Audio/Nyanotrasen/Voice/Felinid/cat_wilhelm.ogg"
+    specialScream: "/Audio/Nyanotrasen/Voice/Felinid/cat_wilhelm.ogg"
     sounds:
       Male: MaleFelinid
       Female: FemaleFelinid
@@ -94,10 +92,9 @@
 - type: entity
   save: false
   name: Urist McHands
-  parent: MobHumanDummy
+  parent: [ InitialBodyFelinid, MobHumanDummy ] # GraveShift
   id: MobFelinidDummy
   categories: [ HideSpawnMenu ]
   description: A dummy felinid meant to be used in character setup.
   components:
   - type: HumanoidAppearance
-    species: Felinid

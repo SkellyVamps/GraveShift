@@ -30,7 +30,7 @@ public sealed class PassiveHeatGenerationSystem : EntitySystem
         while (query.MoveNext(out var uid, out var passiveHeatComp, out var tempComp))
         {
             // If your too cold or hot don't update.
-            var currentTemp = tempComp.CurrentTemperature;
+            var currentTemp = tempComp.Temperature;
             if (currentTemp > passiveHeatComp.MaximumTemperature || currentTemp < passiveHeatComp.MinimumTemperature)
                 continue;
 

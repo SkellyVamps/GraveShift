@@ -1,3 +1,5 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq; // Goobstation
 using System.Numerics;
 using Content.Goobstation.Common.Projectiles;
@@ -5,6 +7,7 @@ using Content.Goobstation.Common.Weapons.Ranged;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Trauma.Projectiles;
+using ProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.Physics; // Goobstation
@@ -168,7 +171,7 @@ public abstract partial class SharedGunSystem
                         SetCartridgeSpent(ent.Value, cartridge, true);
 
                         if (cartridge.DeleteOnSpawn)
-                            PredictedDel(ent.Value);
+                            Del(ent.Value);
                     }
                     else
                     {
@@ -208,7 +211,7 @@ public abstract partial class SharedGunSystem
                     };
                     RaiseLocalEvent(ent.Value, ref hitscanEv);
 
-                    PredictedDel(ent.Value);
+                    Del(ent.Value);
 
                     Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
                     Recoil(user, recoilDirection, gun.Comp.CameraRecoilScalarModified);
@@ -236,8 +239,10 @@ public abstract partial class SharedGunSystem
         {
             if (TryComp<ProjectileSpreadComponent>(ammoEnt, out var ammoSpreadComp))
             {
-                var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread);
+                var spreadEvent = new GunGetAmmoSpreadEvent(ammoSpreadComp.Spread, gun, user); // GraveShift - gun and shooter
                 RaiseLocalEvent(gun, ref spreadEvent);
+                if (user is { } shooter && shooter != gun.Owner) // GraveShift - crew skills
+                    RaiseLocalEvent(shooter, ref spreadEvent);
 
                 var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
                     mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count);
@@ -307,9 +312,9 @@ public abstract partial class SharedGunSystem
 
         var comp = EnsureComp<ProjectileMissTargetPartChanceComponent>(projectile);
         var look = _lookup.GetEntitiesInRange<BodyComponent>(coords, 2f, LookupFlags.Dynamic);
-        foreach (var (uid, body) in look)
+        foreach (var (uid, _) in look)
         {
-            if (body.BodyType != _Shitmed.Body.BodyType.Complex)
+            if (!TryComp<SurgicalBodyComponent>(uid, out var body) || body.BodyType != _Shitmed.Body.BodyType.Complex) // GraveShift
                 continue;
 
             var part = GetTargetPart(shooter, coords, TransformSystem.GetMapCoordinates(ent), rand);
@@ -418,7 +423,7 @@ public abstract partial class SharedGunSystem
         {
             ent.Comp.UnspawnedCount--;
             DirtyField(ent.AsNullable(), nameof(BallisticAmmoProviderComponent.UnspawnedCount));
-            var ammoEnt = EntityManager.PredictedSpawn(ent.Comp.Proto, coordinates);
+            var ammoEnt = PredictedSpawn(ent.Comp.Proto, coordinates);
             EnsureShootable(ammoEnt);
             EjectCartridge(GetRandom(ent), user, ammoEnt);
         }

@@ -1,6 +1,8 @@
+using Content.Shared.Body; // GraveShift
+using Content.Shared._GraveShift.Body.Components; // GraveShift
 using System.Linq;
 using System.Numerics;
-using Content.Client.Stealth;
+using Content.Shared.Stealth;
 using Content.Shared.Body.Components;
 using Content.Shared._Imp.Drone;
 using Content.Shared.Stealth.Components;
@@ -20,6 +22,7 @@ public sealed class DroneVisionOverlay : Overlay
     private readonly TransformSystem _transform;
     private readonly StealthSystem _stealth;
     private readonly ContainerSystem _container;
+    private readonly SpriteSystem _sprite;
 
     public override bool RequestScreenTexture => true;
 
@@ -36,6 +39,7 @@ public sealed class DroneVisionOverlay : Overlay
         _container = _entity.System<ContainerSystem>();
         _transform = _entity.System<TransformSystem>();
         _stealth = _entity.System<StealthSystem>();
+        _sprite = _entity.System<SpriteSystem>();
 
         ZIndex = -1;
     }
@@ -62,8 +66,8 @@ public sealed class DroneVisionOverlay : Overlay
         var eyeRot = eye.Rotation;
 
         _entries.Clear();
-        var entities = _entity.EntityQueryEnumerator<BodyComponent, SpriteComponent, TransformComponent>();
-        while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
+        var entities = _entity.EntityQueryEnumerator<BodyComponent, SurgicalBodyComponent, SpriteComponent, TransformComponent>(); // GraveShift
+        while (entities.MoveNext(out var uid, out _, out var body, out var sprite, out var xform))
         {
             if (!CanSee(uid, sprite) || !body.ThermalVisibility || player == uid)
                 continue;
@@ -110,14 +114,14 @@ public sealed class DroneVisionOverlay : Overlay
         var (position, rotation) = _transform.GetWorldPositionRotation(xform);
 
         var originalColor = sprite.Color;
-        sprite.Color = color.WithAlpha(alpha);
-        sprite.Render(handle, eyeRot, rotation, position: position);
-        sprite.Color = originalColor;
+        _sprite.SetColor((uid, sprite), color.WithAlpha(alpha));
+        _sprite.RenderSprite((uid, sprite), handle, eyeRot, rotation, position, overrideDirection: null);
+        _sprite.SetColor((uid, sprite), originalColor);
     }
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        return sprite.Visible && (!_entity.TryGetComponent(uid, out StealthComponent? stealth) ||
+        return sprite.Visible && (!_entity.TryGetComponent(uid, out InStealthComponent? stealth) ||
                                   _stealth.GetVisibility(uid, stealth) > 0.5f);
     }
 }

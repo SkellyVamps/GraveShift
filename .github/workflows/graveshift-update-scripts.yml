@@ -1,0 +1,179 @@
+# GraveShift: tests of the scripts for automatic updates (Tools/_GraveShift/pelican/).
+#
+# They take long (about 35 minutes one after the other), so they run when one of these files changes, in four parts side by side.
+# The release workflow calls this workflow too. Files that have passed once are not tested again: the result is kept under their checksum
+# in the cache of the branch. If it is gone (after 7 days without use), they are simply tested again.
+
+name: GraveShift update scripts
+
+on:
+  workflow_call:
+    outputs:
+      passed:
+        description: "yes, if these files have passed, now or earlier"
+        value: ${{ jobs.passed.outputs.passed }}
+  workflow_dispatch:
+  push:
+    paths:
+      - Tools/_GraveShift/pelican/**
+      - Tools/_GraveShift/make_release_info.py
+      - Tools/_GraveShift/release-requirements.txt
+      - .github/workflows/graveshift-release.yml
+      - .github/workflows/graveshift-update-scripts.yml
+  pull_request:
+    paths:
+      - Tools/_GraveShift/pelican/**
+      - Tools/_GraveShift/make_release_info.py
+      - Tools/_GraveShift/release-requirements.txt
+      - .github/workflows/graveshift-release.yml
+      - .github/workflows/graveshift-update-scripts.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  look:
+    name: Tested before?
+    # A pull request from this repository was already tested by its push.
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+      passed: ${{ steps.cache.outputs.cache-hit == 'true' && 'yes' || 'no' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            Tools/_GraveShift
+
+      # Also without any test: no release with a key that is broken or not the same everywhere.
+      - name: Check the public key
+        run: python3 -I Tools/_GraveShift/make_release_info.py key
+
+      - name: Checksum of the files
+        id: key
+        env:
+          SUM: ${{ hashFiles('Tools/_GraveShift/pelican/**', 'Tools/_GraveShift/make_release_info.py', 'Tools/_GraveShift/release-requirements.txt', '.github/workflows/graveshift-release.yml', '.github/workflows/graveshift-update-scripts.yml') }}
+        run: |
+          [[ $SUM ]]
+          echo "key=graveshift-update-scripts-passed-$SUM" >>"$GITHUB_OUTPUT"
+
+      - name: Look for an earlier result
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: update-scripts-passed
+          key: ${{ steps.key.outputs.key }}
+          lookup-only: true
+
+  tests:
+    name: Tests (part ${{ matrix.part }})
+    needs: look
+    if: ${{ needs.look.outputs.passed == 'no' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: Tools/_GraveShift
+
+      - name: Install shellcheck
+        run: |
+          python3 -m pip install --quiet --only-binary :all: --require-hashes --target "$RUNNER_TEMP/python" -r Tools/_GraveShift/release-requirements.txt
+          echo "$RUNNER_TEMP/python/bin" >>"$GITHUB_PATH"
+
+      # PostgreSQL 16 is part of the runner, but switched off.
+      - name: Start PostgreSQL
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "alter user postgres password 'postgres'"
+
+      # TEST_ALL: what can't be tested here is a failure. As root, because some tests make a small disk.
+      - name: Run the tests
+        env:
+          PART: ${{ matrix.part }}
+          PARTS: ${{ strategy.job-total }}
+        run: |
+          cd Tools/_GraveShift/pelican/tests
+          bash run.sh list | awk -v part="$PART" -v parts="$PARTS" 'NR % parts == part' >"$RUNNER_TEMP/names"
+          [[ -s $RUNNER_TEMP/names ]]
+          sudo env "PATH=$PATH" TEST_ALL=1 TEST_POSTGRES=127.0.0.1:5432:postgres:postgres xargs -a "$RUNNER_TEMP/names" -P 2 -I{} bash run.sh {}
+
+  images:
+    name: A whole release, in the images of the server
+    needs: look
+    if: ${{ needs.look.outputs.passed == 'no' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            Content.Server.Database/Migrations/Postgres
+            Resources/Changelog
+            Tools/_GraveShift
+
+      - name: Install the packages for Python
+        run: |
+          python3 -m pip install --quiet --only-binary :all: --require-hashes --target "$RUNNER_TEMP/python" -r Tools/_GraveShift/release-requirements.txt
+          echo "PYTHONPATH=$RUNNER_TEMP/python" >>"$GITHUB_ENV"
+
+      - name: Take the programs out of the PostgreSQL images
+        run: bash Tools/_GraveShift/pelican/postgres-programs.sh "$RUNNER_TEMP/postgres"
+
+      - name: Make, sign and install a release
+        run: |
+          image() { awk -v name="$1" '$1 == name { print $2 }' Tools/_GraveShift/pelican/images.txt; }
+          mkdir "$RUNNER_TEMP/work"
+          docker="docker run --rm --network none --user 0:0 --volume $RUNNER_TEMP/work:$RUNNER_TEMP/work --entrypoint env"
+          export TEST_FOLDER=$RUNNER_TEMP/work TEST_PROGRAMS=$RUNNER_TEMP/postgres TEST_ALL=1
+          IN_INSTALL_IMAGE="$docker $(image install)"
+          IN_PANEL_IMAGE="$docker $(image panel)"
+          export IN_INSTALL_IMAGE IN_PANEL_IMAGE
+          bash Tools/_GraveShift/pelican/tests/release.sh
+
+  passed:
+    name: Keep the result
+    needs: [look, tests, images]
+    if: ${{ !cancelled() && needs.look.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      passed: ${{ steps.result.outputs.passed }}
+    steps:
+      - name: Look at the results
+        id: result
+        env:
+          BEFORE: ${{ needs.look.outputs.passed }}
+          TESTS: ${{ needs.tests.result }}
+          IMAGES: ${{ needs.images.result }}
+        run: |
+          if [[ $BEFORE == yes ]]; then
+            echo "These files have passed before."
+          elif [[ $TESTS != success || $IMAGES != success ]]; then
+            echo "::error::The scripts for automatic updates have not passed their tests."
+            exit 1
+          fi
+          echo yes >update-scripts-passed
+          echo "passed=yes" >>"$GITHUB_OUTPUT"
+
+      - name: Keep it
+        if: ${{ needs.look.outputs.passed == 'no' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: update-scripts-passed
+          key: ${{ needs.look.outputs.key }}

@@ -3,7 +3,7 @@
 using System.Linq;
 using Content.Server.Access.Systems;
 using Content.Server.Administration.Logs;
-using Content.Server.Kitchen.Components;
+using Content.Shared.Kitchen.Components; // GraveShift - microwave moved to Shared
 using Content.Server.NameIdentifier;
 using Content.Shared.Database;
 using Content.Shared._DV.CartridgeLoader.Cartridges;
@@ -150,7 +150,10 @@ public sealed class NanoChatSystem : SharedNanoChatSystem
             return;
 
         // Assign a random number
-        _name.GenerateUniqueName(ent, _nameIdentifierGroup, out var number);
+        _name.GenerateUniqueNameModifier(_nameIdentifierGroup, out var number);
+        if (number < 0) // out of numbers
+            return;
+
         ent.Comp.Number = (uint)number;
         Dirty(ent);
     }

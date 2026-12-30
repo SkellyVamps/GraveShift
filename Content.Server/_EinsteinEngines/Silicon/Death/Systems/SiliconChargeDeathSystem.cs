@@ -21,12 +21,11 @@ using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 // Goobstation End - Energycrit
 
+using Content.Shared.Radio;
 namespace Content.Server._EinsteinEngines.Silicon.Death;
 
 public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 {
-    [Dependency] private readonly SleepingSystem _sleep = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly SiliconChargeSystem _silicon = default!;
     [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
     // Goobstation Start - Energycrit
@@ -196,8 +195,14 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 ///     This probably shouldn't be modified unless you intend to fill the Silicon's battery,
 ///     as otherwise it'll just be triggered again next frame.
 /// </remarks>
-public sealed class SiliconChargeDyingEvent : CancellableEntityEventArgs
+public sealed class SiliconChargeDyingEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public EntityUid SiliconUid { get; }
     public BatteryComponent? BatteryComp { get; }
     public EntityUid BatteryUid { get; }

@@ -17,9 +17,9 @@ namespace Content.Server._Afterlight.Silicons.Synths.Body;
 
 public sealed partial class SynthBloodstreamSystem : EntitySystem
 {
-    [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private HungerSystem _hunger = default!;
+    [Dependency] private SatiationSystem _satiation = default!; // Goob - Hunger was merged into Satiation upstream (#34166)
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -27,7 +27,7 @@ public sealed partial class SynthBloodstreamSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<SynthBloodstreamComponent, HungerComponent, BloodstreamComponent, DamageableComponent>();
+        var query = EntityQueryEnumerator<SynthBloodstreamComponent, SatiationComponent, BloodstreamComponent, DamageableComponent>();
         while (query.MoveNext(out var uid, out var synth, out var hunger, out var bloodstream, out var damageable))
         {
             if (_timing.CurTime < synth.NextUpdate)
@@ -43,10 +43,10 @@ public sealed partial class SynthBloodstreamSystem : EntitySystem
         }
     }
 
-    private void UpdateSynthBloodstream(Entity<SynthBloodstreamComponent, HungerComponent, BloodstreamComponent, DamageableComponent> ent, bool critical)
+    private void UpdateSynthBloodstream(Entity<SynthBloodstreamComponent, SatiationComponent, BloodstreamComponent, DamageableComponent> ent, bool critical)
     {
-        var hunger = _hunger.GetHunger(ent.Comp2);
-        if (hunger <= ent.Comp1.MinHunger)
+        if (_satiation.GetValueOrNull((ent.Owner, ent.Comp2), SatiationSystem.Hunger) is not { } hunger
+            || hunger <= ent.Comp1.MinHunger)
             return;
 
         var availableHunger = hunger - ent.Comp1.MinHunger;
@@ -56,11 +56,11 @@ public sealed partial class SynthBloodstreamSystem : EntitySystem
         UpdateBloodRegeneration(ent, ref hungerCost, availableHunger);
 
         if (hungerCost > 0f)
-            _hunger.ModifyHunger(ent.Owner, -MathF.Min(hungerCost, availableHunger), ent.Comp2);
+            _satiation.ModifyValue((ent.Owner, ent.Comp2), SatiationSystem.Hunger, -MathF.Min(hungerCost, availableHunger));
     }
 
     private void UpdatePassiveRepair(
-        Entity<SynthBloodstreamComponent, HungerComponent, BloodstreamComponent, DamageableComponent> ent,
+        Entity<SynthBloodstreamComponent, SatiationComponent, BloodstreamComponent, DamageableComponent> ent,
         ref float hungerCost,
         float availableHunger,
         bool critical)
@@ -94,7 +94,7 @@ public sealed partial class SynthBloodstreamSystem : EntitySystem
     }
 
     private void UpdateBloodRegeneration(
-        Entity<SynthBloodstreamComponent, HungerComponent, BloodstreamComponent, DamageableComponent> ent,
+        Entity<SynthBloodstreamComponent, SatiationComponent, BloodstreamComponent, DamageableComponent> ent,
         ref float hungerCost,
         float availableHunger)
     {
@@ -115,7 +115,7 @@ public sealed partial class SynthBloodstreamSystem : EntitySystem
         hungerCost += amount.Float() * regeneration.HungerCostPerUnit;
     }
 
-    private DamageSpecifier BuildPassiveRepair(Entity<SynthBloodstreamComponent, HungerComponent, BloodstreamComponent, DamageableComponent> ent, float efficiency)
+    private DamageSpecifier BuildPassiveRepair(Entity<SynthBloodstreamComponent, SatiationComponent, BloodstreamComponent, DamageableComponent> ent, float efficiency)
     {
         var repair = ent.Comp1.PassiveRepair;
         repair.DamageDict.Clear();

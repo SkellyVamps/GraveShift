@@ -28,9 +28,9 @@ public sealed class CosmicSunderSystem : EntitySystem
 
         comp.Attacking = true;
         comp.AttackHoldTimer = comp.AttackWait + _timing.CurTime;
-        Spawn(comp.Attack1Vfx, args.Target);
+        SpawnAttachedTo(comp.Attack1Vfx, args.Target);
 
-        var detonator = Spawn(comp.TileDetonations, args.Target);
+        var detonator = SpawnAttachedTo(comp.TileDetonations, args.Target);
         EnsureComp<CosmicTileDetonatorComponent>(detonator, out var detonateComp);
         detonateComp.DetonationTimer = _timing.CurTime;
     }

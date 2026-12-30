@@ -1,0 +1,64 @@
+# Effects that only work on entities which name them in the allowed list of their StatusEffectReceiver.
+
+- type: entity
+  parent: GraveShiftStatusEffectBase
+  id: GraveShiftStatusEffectAllowListBase
+  abstract: true
+  components:
+  - type: AllowListStatusEffect
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectElectrocution
+  name: electrocution
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: Electrocuted
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectStutter
+  name: stuttering
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: StutteringAccent
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectCorporeal
+  name: corporeality
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: Corporeal
+  - type: StatusEffectAlert
+    alert: Corporeal
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectPacified
+  name: combat pacification
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: Pacified
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectVulgarity
+  name: vulgar speech
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: VulgarAccent
+
+- type: entity
+  parent: GraveShiftStatusEffectAllowListBase
+  id: GraveShiftStatusEffectDementia
+  name: memory loss
+  components:
+  - type: TimedComponentsStatusEffect
+    components:
+    - type: DementiaAccent

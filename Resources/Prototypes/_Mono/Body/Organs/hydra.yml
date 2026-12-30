@@ -10,19 +10,10 @@
   components:
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi # Placeholder.
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Fat
-          Quantity: 10
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fat
-          Quantity: 5
-        - ReagentId: AmmoniaBlood
-          Quantity: 5
+    - SolutionOrganHydrakin
+    - SolutionOrganFleshHydrakin
 
 - type: entity
   id: OrganHydrakinStomach
@@ -32,19 +23,14 @@
   - type: Sprite
     state: stomach
   - type: Stomach
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: stomach
   - type: Metabolizer
     metabolizerTypes: [ Hydrakin, Animal ]
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 30 # Their body is thin as fuck.
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach30
+    - SolutionOrganFlesh
   - type: Item
     size: Small
     heldPrefix: stomach
@@ -74,8 +60,11 @@
     size: Small
     heldPrefix: liver
   - type: Liver # Shitmed Change
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     slotId: liver # Shitmed Change
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Metabolizer # The liver metabolizes certain chemicals only, like alcohol.
     maxPoisonsProcessable: 1
     metabolizerTypes: [Human]
@@ -103,8 +92,11 @@
   - type: Item
     size: Small
     heldPrefix: lungs
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Lung
   - type: Metabolizer
     removeEmpty: true
@@ -114,19 +106,8 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      organ:
-        reagents:
-        - ReagentId: Fat
-          Quantity: 10
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fat
-          Quantity: 5
-        - ReagentId: AmmoniaBlood
-          Quantity: 5
+    - SolutionLung
+    - SolutionOrganHydrakin
+    - SolutionOrganFleshHydrakin

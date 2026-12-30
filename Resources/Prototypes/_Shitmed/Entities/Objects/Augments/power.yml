@@ -38,7 +38,7 @@
   - type: Sprite
     sprite: _Shitmed/Objects/Augments/power.rsi
     state: cell
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: powerCell
     onAdd:
     - type: HasAugmentPowerCellSlot
@@ -75,7 +75,7 @@
   - type: Sprite
     sprite: _Shitmed/Objects/Augments/power.rsi
     state: cell
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: charger
   - type: AugmentCharger
 
@@ -115,7 +115,7 @@
   components:
   - type: Sprite
     state: apc
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: BatteryDrinker
   - type: Construction
@@ -130,7 +130,7 @@
   components:
   - type: Sprite
     state: station
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     onAdd:
     - type: AugmentStationRecharge
   - type: Construction

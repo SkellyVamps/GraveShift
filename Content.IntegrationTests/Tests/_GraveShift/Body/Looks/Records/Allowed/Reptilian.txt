@@ -1,0 +1,150 @@
+What a character of Reptilian may look like. LooksRecord says how to renew this file.
+* takes the colour of the skin. ^ is kept, but isn't offered in the character editor. ! is offered, but isn't kept (probably a fault).
+
+== skin
+#000000 becomes #2C2C2CFF
+#FFFFFF is allowed
+#808080 is allowed
+#FF0000 is allowed
+#00FF00 is allowed
+#0000FF is allowed
+#7F55AA is allowed
+#F5C9A3 is allowed
+#3B2A1D is allowed
+
+== Male
+[Chest] 49 allowed, at most 11, limit 8
+  BadMoltChest ChestBackstabbed ChestCutHere ChestHeavyTattoos ChestNecklace ChestStar ChestTwistingLeft
+  ChestTwistingRight HumanoidAbs LizardChestBackspikes LizardChestFin LizardChestSpinesAquatic
+  LizardChestSpinesAquaticWithoutTail LizardChestSpinesLong LizardChestSpinesLongMembrane
+  LizardChestSpinesLongMembraneWithoutTail LizardChestSpinesLongWithoutTail LizardChestSpinesShort
+  LizardChestSpinesShortMembrane LizardChestSpinesShortMembraneWithoutTail LizardChestSpinesShortWithoutTail
+  LizardChestTiger LizardChestUnderbelly LizardChestUnderbellyFeminine ProstheticShoulderL ProstheticShoulderR
+  ReptilianDrawingSkeletBody ReptilianDrawingSkeleton ReptilianDrawingSun ReptilianDrawingWarpaint ScarChest
+  ScarChestBullets ScarStomachBullets ScarTopSurgeryLong ScarTopSurgeryShort SpeciesAdaptorFeroxiTorsoFemale
+  SpeciesAdaptorReptilianTorsoMale TattooAnchor TattooCode1 TattooCode2 TattooCode3 TattooDragon TattooLoops
+  TattooTribal1 TattooVinesHumanoid TorsoIncision WFMeridianMarkingDrakeBoneChest WFMeridianMarkingGuilmonChest
+  WFMeridianMarkingGuilmonMarkChest
+[Face] 23 allowed, all fit at once, limit none
+  FaceBindi FaceCheekspotLeft FaceCheekspotRight FaceCrowLeft FaceCrowRight FaceEyebrowLeft FaceEyebrowRight
+  FaceEyebrows FaceEyecornerLeft FaceEyecornerRight FaceEyelashLeft FaceEyelashRight FaceGlabella FaceLipcornerLeft
+  FaceLipcornerRight FaceLowercheekLeft FaceLowercheekRight FaceNeckSlim FaceNeckSlimThick FaceNeckWide
+  FaceNeckWideThick FaceUnibrow MakeupBlush
+[Head] 44 allowed, all fit at once, limit none
+  AnkylosaurusHead AxolotlHead BadMoltHead BlinkingEyeBoth BlinkingEyeLeft BlinkingEyeRight
+  FacepaintClownMinimalReptilian FacepaintClownReptilian FacepaintClownSadReptilian FacepaintClownSeriousReptilian
+  FacepaintClownSmugReptilian FacepaintLipstickSnout FacepaintMimeBlushReptilian FacepaintMimeOddReptilian
+  FacepaintMimeReptilian FacepaintMimeSadReptilian FacepaintWhiteReptilian HeadScarLeft HeadScarRight HumanoidEyebags
+  LizardHeadGuilmon LizardHeadLEDVisor LizardHeadTiger PachycephalosaurusHead RaptorHead ReptilianLineEyes
+  ScarEyeLeftSmall ScarEyeRightSmall ScarFace1 ScarFace2 ScarNeck ScarSlash ScarTalons SnakeHead TRexHead TattooEyeLeft
+  TattooEyeLeftGlowy TattooEyeRight TattooEyeRightGlowy TriceratopsHead WFMeridianMarkingDrakeEyesHead
+  WFMeridianMarkingGuilmonMarkHead WFMeridianMarkingMonsterMouthHead WFMeridianMarkingMonsterMouthWhiteEyeCompatibleHead
+[HeadSide] 66 allowed, at most 6, limit 6
+  BigCollarlHead BurqaSolidLizard CheekSpikesHead EarringsBangleLeft EarringsBangleRight EarringsCrescentLeft
+  EarringsCrescentRight EarringsCrossBasicLeft EarringsCrossBasicRight EarringsCrossSaintPeterLeft
+  EarringsCrossSaintPeterRight EarringsCrystalBasicLeft EarringsCrystalBasicRight EarringsCrystalLongLeft
+  EarringsCrystalLongRight EarringsDangleBasicLeft EarringsDangleBasicRight EarringsDangleLongLeft
+  EarringsDangleLongRight EarringsDropBasicLeft EarringsDropBasicRight EarringsDropColoredLeft EarringsDropColoredRight
+  EarringsDropLongLeft EarringsDropLongRight EarringsEightLeft EarringsEightRight EarringsGemstoneBasicLeft
+  EarringsGemstoneBasicRight EarringsGemstoneDoubleLeft EarringsGemstoneDoubleRight EarringsGemstoneLongLeft
+  EarringsGemstoneLongRight EarringsHeavyLeft EarringsHeavyRight EarringsHoopBasicLeft EarringsHoopBasicRight
+  EarringsHoopMiniLeft EarringsHoopMiniRight EarringsStudLeft EarringsStudRight FeathersHeadSide HijabFashionableLizard
+  HijabSimpleLizard LizardFloofNeckfull LizardFrillsAquatic LizardFrillsAxolotl LizardFrillsBig LizardFrillsDivinity
+  LizardFrillsHood LizardFrillsNeckfull LizardFrillsShort LizardFrillsSimple LizardHeadCobraHood
+  LizardHornsFloppyKoboldEars LizardKoboldEarsMid LizardKoboldEarsTall NiqabLizard TichelFashionableLizard
+  TichelSimpleLizard WFMeridianFrillsHorns WFMeridianFrillsNeckFrills WFMeridianFrillsRamatan
+  WFMeridianFrillsRamatanFluffy WFMeridianFrillsRamatanSharp WFMeridianFrillsSplit
+[HeadTop] 72 allowed, at most 4, limit 3
+  DragonHorns EarsCobraHood EarsDragonLong EarsEasternD EarsHorn1 EarsLovelox EarsMagus EarsVirtuasaurHorns
+  FeathersHeadTop LizardCrestLargeTop LizardFinTop LizardFrill LizardHeadAquaticFrills LizardHeadFlat LizardHornsAngler
+  LizardHornsArgali LizardHornsAyrshire LizardHornsBighorn LizardHornsCurled LizardHornsDemonic LizardHornsDouble
+  LizardHornsEasternDragon LizardHornsKoboldEars LizardHornsKoboldEarspiercings LizardHornsMyrsore LizardHornsNubby
+  LizardHornsRam LizardHornsShort LizardHornsSimple LizardLittleHorns RamHorns ReptilianHornsBaran
+  ReptilianHornsBullhorns ReptilianHornsCrown ReptilianHornsFive ReptilianHornsHighback ReptilianHornsJacksonchameleon
+  ReptilianHornsLong ReptilianHornsStagbeetle ReptilianHornsSuperlong ReptilianHornsTwoago WFMeridianEarsAcradorLongAlt1
+  WFMeridianEarsAcradorShortAlt1 WFMeridianEarsRamatan WFMeridianEarsRamatanDroopy WFMeridianEarsRamatanFluffy
+  WFMeridianEarsRamatanLongFlop WFMeridianEarsRamatanSharp WFMeridianEarsRamatanShort WFMeridianEarsRamatanTall
+  WFMeridianHornsAntlers WFMeridianHornsAntlersPalmated WFMeridianHornsBroadCurls WFMeridianHornsBroken
+  WFMeridianHornsBrokenLeft WFMeridianHornsBrokenRight WFMeridianHornsCrippledBull WFMeridianHornsCurly
+  WFMeridianHornsDragon WFMeridianHornsDrake WFMeridianHornsHighRiseHorns WFMeridianHornsHopefulHorns
+  WFMeridianHornsImpala WFMeridianHornsImpalaBig WFMeridianHornsKnight WFMeridianHornsLifted
+  WFMeridianHornsPaintedPoints WFMeridianHornsSideSweptBack WFMeridianHornsTicketRack WFMeridianHornsUni
+  WFMeridianHornsUpwards WFMeridianHornsWhosHorns
+[LeftArm] 14 allowed, at most 2, limit 2
+  ArmDollJointsTattooLeft ArmHeavyTattoosLeft ArmProstheticLeft ArmTwistingLeft BadMoltLArm CyberLimbsMarkingBishopLArm
+  CyberLimbsMarkingHesphiastosLArm LizardLArmTiger ReptilianTattoSkeletArmL TattooHeartL WFMeridianMarkingColorBandsLArm
+  WFMeridianMarkingGuilmonLArm WFMeridianMarkingGuilmonMarkLArm WristBraceletArmLeft
+[LeftFoot] 4 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopLFoot CyberLimbsMarkingHesphiastosLFoot FootHeavyTattoosLeft WFMeridianMarkingClawTipsLFoot
+[LeftHand] 21 allowed, at most 5, limit 3
+  CyberLimbsMarkingBishopLHand CyberLimbsMarkingHesphiastosLHand HandBraceletLeft HandDollJointsTattooLeft
+  HandHeavyTattoosLeft HandProstheticLeft HandRingsLeft HandTwistingLeft MakeupNailPolishLeft
+  WFMeridianMarkingClawTipsLHand WFMeridianMarkingColorBandsLHand WFMeridianMarkingDrakeBoneLHand
+  WFMeridianMarkingGuilmonLHand WFMeridianMarkingGuilmonMarkLHand WristBraceletLeft WristWatchColorableLeft
+  WristWatchGoldLeft WristWatchHoloLeft WristWatchLeatherLeft WristWatchLeft WristWatchSilverLeft
+[LeftLeg] 9 allowed, at most 3, limit 2
+  CyberLimbsMarkingBishopLLeg CyberLimbsMarkingHesphiastosLLeg LegDollJointsTattooLeft LegHeavyTattoosLeft
+  LegTwistingLeft LizardLLegTiger ReptilianTattoSkeletLegL WFMeridianMarkingColorBandsLLeg
+  WFMeridianMarkingGuilmonMarkLLeg
+[Overlay] 30 allowed, all fit at once, limit none
+  Fangs GauzeBoxerWrapLeft GauzeBoxerWrapRight GauzeHead GauzeLeftArm GauzeLefteyePad GauzeLizardBlindfold
+  GauzeLizardFootLeft GauzeLizardFootRight GauzeLizardLefteyePatch GauzeLizardRighteyePatch GauzeLowerArmRight
+  GauzeRighteyePad GauzeShoulder GauzeStomach GauzeUpperArmRight GauzeUpperLegLeft GauzeUpperLegRight LizardBeard
+  LizardSnoutpiercings ReptilianDragonEye ReptilianDrawingKhar SpeciesAdaptorReptilianLFoot SpeciesAdaptorReptilianRFoot
+  TattooEyeshadowLower TattooEyeshadowUpper WFMeridianMarkingColorBandsFootLFoot WFMeridianMarkingColorBandsFootRFoot
+  WFMeridianMarkingGuilmonMarkLFoot WFMeridianMarkingGuilmonMarkRFoot
+[RightArm] 16 allowed, at most 3, limit 2
+  ArmDollJointsTattooRight ArmHeavyTattoosRight ArmProstheticRight ArmTwistingRight BadMoltRArm
+  CyberLimbsMarkingBishopRArm CyberLimbsMarkingHesphiastosRArm LizardRArmTiger ReptilianTattoSkeletArmR TattooCode4
+  TattooCode5 TattooHeartR WFMeridianMarkingColorBandsRArm WFMeridianMarkingGuilmonMarkRArm WFMeridianMarkingGuilmonRArm
+  WristBraceletArmRight
+[RightFoot] 4 allowed, all fit at once, limit 2
+  CyberLimbsMarkingBishopRFoot CyberLimbsMarkingHesphiastosRFoot FootHeavyTattoosRight WFMeridianMarkingClawTipsRFoot
+[RightHand] 21 allowed, at most 5, limit 3
+  CyberLimbsMarkingBishopRHand CyberLimbsMarkingHesphiastosRHand HandBraceletRight HandDollJointsTattooRight
+  HandHeavyTattoosRight HandProstheticRight HandRingsRight HandTwistingRight MakeupNailPolishRight
+  WFMeridianMarkingClawTipsRHand WFMeridianMarkingColorBandsRHand WFMeridianMarkingDrakeBoneRHand
+  WFMeridianMarkingGuilmonMarkRHand WFMeridianMarkingGuilmonRHand WristBraceletRight WristWatchColorableRight
+  WristWatchGoldRight WristWatchHoloRight WristWatchLeatherRight WristWatchRight WristWatchSilverRight
+[RightLeg] 9 allowed, at most 3, limit 2
+  CyberLimbsMarkingBishopRLeg CyberLimbsMarkingHesphiastosRLeg LegDollJointsTattooRight LegHeavyTattoosRight
+  LegTwistingRight LizardRLegTiger ReptilianTattoSkeletLegR WFMeridianMarkingColorBandsRLeg
+  WFMeridianMarkingGuilmonMarkRLeg
+[Snout] 19 allowed, at most 16, limit 1, required, given if none is chosen: LizardSnoutRound
+  BonemaskFlat CrocodileSnout LizardDroopySnout LizardShoutEasternDragon LizardShoutEasternDragonUsiki LizardSnoutRound
+  LizardSnoutSharp LizardSnoutSplotch LizardSnoutSynth LizardSnoutTall LizardSnoutVisageRound LizardSnoutVisageSharp
+  LizardUpperSnout SnoutBirdSkull SnoutMagusSkull SnoutSharp WFMeridianSnoutAcrador1NormalAlt
+  WFMeridianSnoutSharpDualTone WFMeridianSnoutSnaggletooth
+[Tail] 66 allowed, at most 1, limit 1, required, given if none is chosen: LizardTailSmooth
+  AnkylosaurusTail AxolotlTail BatWingsBubber CoyoteWingsDragon CrocodileTail DragonTail Dragonalt1WingsBubber
+  Dragonalt2WingsBubber KangarooTail LizardTail LizardTailAquatic LizardTailDTiger LizardTailLTiger LizardTailLarge
+  LizardTailSmooth LizardTailSnake LizardTailSnakeAnimated LizardTailSpikes LizardTailSynthAnimated
+  PterodactylWingsBubber RMCLizardChestDragonwings RMCLizardSnakeTailAnimated RMCLizardSnakeTailStripeAnimated
+  RaptorTail SnakeLargeTail StegosaurusTail TRexTail TailAxolotl TailDatashark TailDropped TailEasternDragon TailFish
+  TailGecko TailRaptor TailReptileSlim TailSegmentedTail TailSegmentedTailWag TailShark TailSharkWag TailSnailLizard
+  TailSnake TailSnakeAnimated TailSnakeStripeAltAnimated TailSnakeTail TailSnakeTailWag TailSpade TailSpikes
+  TailSpikesWag TailStraightTail TailStraightTailWag TailSuccubus TailZorgoia WFMeridianTailAcradorBig
+  WFMeridianTailAcradorMedium WFMeridianTailAcradorNarrowAndLong WFMeridianTailAcradorNarrowAndLongAnimated
+  WFMeridianTailAcradorNarrowAndVeryLong WFMeridianTailAcradorNarrowAndVeryLongAnimated WFMeridianTailGecko
+  WFMeridianTailRamatanThick WFMeridianTailRamatanThickAnimated WFMeridianTailRattlesnake
+  WFMeridianTailRattlesnakeAnimated WFMeridianTailShortTwoTone WFMeridianTailShortTwoToneAnimated WesternDragonTail
+[UndergarmentBottom] 9 allowed, at most 1, limit 1
+  UndergarmentBottomBoxersReptilian UndergarmentBottomBriefsReptilian UndergarmentBottomSatinReptilian UnderwearBriefs
+  UnderwearDefault UnderwearLowriders UnderwearSatin UnderwearTanga UnderwearTangaR
+[UndergarmentTop] 14 allowed, at most 1, limit 1
+  UndergarmentTopBinder UndergarmentTopBra UndergarmentTopSportsbra UndergarmentTopTanktop UndershirtBinder
+  UndershirtBraClassic UndershirtBraSports UndershirtBraStrapless UndershirtDefault UndershirtGrossSleeveless
+  UndershirtNanotrasen UndershirtRolled UndershirtRolledSleeveless UndershirtSleeveless
+[Wings] 1 allowed, all fit at once, limit 1
+  WingsDragon^
+
+== Female: compared with Male
+[Chest] 48 allowed, at most 11, limit 8
+- 49
+- ScarTopSurgeryLong
++ 48
+[UndergarmentTop] 16 allowed, at most 1, limit 1
+- 14
++ 16
++ UndershirtDefaultF
++ UndershirtRolledF

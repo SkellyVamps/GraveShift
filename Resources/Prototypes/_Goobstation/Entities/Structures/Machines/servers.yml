@@ -4,6 +4,9 @@
   name: virology server
   description: Stores the data of scanned diseases.
   components:
+    - type: Damageable # GraveShift - official base no longer provides Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: StructuralMetallic
     - type: Sprite
       sprite: Structures/Machines/server.rsi
       layers:
@@ -28,7 +31,7 @@
       transmitFrequencyId: VirologyServer
       receiveFrequencyId: VirologyServer
       autoConnect: false
-    - type: WirelessNetworkConnection
+    - type: WirelessNetwork
       range: 500
     - type: StationLimitedNetwork
     - type: ApcPowerReceiver

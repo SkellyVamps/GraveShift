@@ -4,7 +4,7 @@
   id: MothEmoTuft
   bodyPart: HeadSide
   markingCategory: Head
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi
     state: emotuft
@@ -13,7 +13,7 @@
   id: MothHeadTuft
   bodyPart: HeadSide
   markingCategory: Head
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi
     state: headtuft
@@ -22,7 +22,7 @@
   id: MothTinyTuft
   bodyPart: HeadSide
   markingCategory: Head
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi
     state: tinytuft
@@ -31,7 +31,7 @@
   id: MothTuftBangs
   bodyPart: HeadSide
   markingCategory: Head
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi
     state: tuftbangs
@@ -40,7 +40,7 @@
   id: MothVerticalTuft
   bodyPart: HeadSide
   markingCategory: Head
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Moth/head.rsi
     state: verticaltuft
@@ -49,7 +49,7 @@
   id: PrettyFly
   bodyPart: HeadTop
   markingCategory: Head
-  speciesRestriction: [Human]
+  groupWhitelist: [Human]
   forcedColoring: true
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Human/headtop.rsi
@@ -58,8 +58,7 @@
 - type: marking
   id: Shadow
   bodyPart: Head
-  markingCategory: Head
-  speciesRestriction: [Dwarf, Human, SlimePerson]
+  groupWhitelist: [Dwarf, Human, Slime]
   forcedColoring: true
   coloring:
     default:
@@ -74,7 +73,7 @@
   id: TattooEyeVulpkaninLeft
   bodyPart: Eyes
   markingCategory: Head
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:

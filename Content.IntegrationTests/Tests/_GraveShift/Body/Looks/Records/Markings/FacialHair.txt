@@ -1,0 +1,110 @@
+How the client draws the markings of the kind FacialHair. LooksRecord says how to renew this file.
+The pictures of a marking are listed from the back to the front. "Colours 2 1" means that the first of them has the second colour that the player chooses.
+
+== on Human Male, starts with skin: over FacialHair Mobs/Customization/human_facial_hair.rsi, colours 1
+HumanFacialHair3oclock: 3oclock
+HumanFacialHair5oclockmoustache: 5oclockmoustache
+HumanFacialHair7oclock: 7oclock
+HumanFacialHair7oclockmoustache: 7oclockmoustache
+HumanFacialHairAbe: abe
+HumanFacialHairBrokenman: brokenman
+HumanFacialHairChaplin: chaplin
+HumanFacialHairChin: chin
+HumanFacialHairChinlessbeard: chinlessbeard
+HumanFacialHairCroppedfullbeard: croppedfullbeard
+HumanFacialHairDwarf: dwarf
+HumanFacialHairElvis: elvis
+HumanFacialHairFiveoclock: fiveoclock
+HumanFacialHairFullbeard: fullbeard
+HumanFacialHairFumanchu: fumanchu
+HumanFacialHairGt: gt
+HumanFacialHairHip: hip
+HumanFacialHairHogan: hogan
+HumanFacialHairJensen: jensen
+HumanFacialHairLongbeard: longbeard
+HumanFacialHairMartialartist: martialartist
+HumanFacialHairMoonshiner: moonshiner
+HumanFacialHairMoustache: moustache
+HumanFacialHairMutton: mutton
+HumanFacialHairMuttonmus: muttonmus
+HumanFacialHairNeckbeard: neckbeard
+HumanFacialHairPencilstache: pencilstache
+HumanFacialHairSelleck: selleck
+HumanFacialHairSideburn: sideburn
+HumanFacialHairSmallstache: smallstache
+HumanFacialHairVandyke: vandyke
+HumanFacialHairVolaju: volaju
+HumanFacialHairWalrus: walrus
+HumanFacialHairWatson: watson
+HumanFacialHairWise: wise
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/arcane_human_facial_hair.rsi, colours 1
+HumanFacialHairFullMessy: fullmessy
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi, colours 1
+HumanFacialHairBristle: beard-bristle
+HumanFacialHairChin2: beard-beardchin
+HumanFacialHairSuperLong: beard-beardlong
+HumanFacialHairThick: beard-beardthick
+HumanFacialHairViking: beard-beardviking
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Floofstation/_Corvax/Mobs/Customization/human_facial_hair.rsi, colours 1
+HumanFacialHairHandlebar: handlebar
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Floofstation/_EE/Mobs/Customization/z_human_facial_hair.rsi, colours 1
+ZetaEMWhiskers: emwhiskers
+ZetaOnTheChin: onthechin
+ZetaSpiderWhiskers: spiderwhiskers
+ZetaTwirlable: twirlable
+ZetaVoluminous: voluminous
+ZetaWalrus: walrus
+ZetaWizardous: wizardous
+ZetaWorkinMan: workinman
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/RMC14/_RMC14/Mobs/Customization/human_facial_hair.rsi, colours 1
+RMCHumanFacialHairSoulfulSelleck: soulful_selleck
+
+== on Human Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/facial_hair.rsi, colours 1
+WFMeridianFacialHairChinHorns: chin_horns
+WFMeridianFacialHairGoatee: goatee
+WFMeridianFacialHairHornadorns: hornadorns
+WFMeridianFacialHairMoustacheSelleckAlt: moustache_selleck_alt
+WFMeridianFacialHairNeckfluff: neckfluff
+WFMeridianFacialHairTentacleBeard: tentacle_beard
+WFMeridianFacialHairTriBeard: tri_beard
+
+== on Human Male, starts with skin: over FacialHair _Impstation/Mobs/Customization/Humanoid/facialhair.rsi, colours 1 2
+FloralBeard: messyfloral1, messyfloral2
+
+== on Tajaran Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_facial_hairs.rsi, colours 1
+TajaranBeard: beard
+TajaranCheeks: cheeks
+TajaranMustache2: mustache_2
+TajaranMustache3: mustache_3
+TajaranMustache: mustache
+
+== on Vox Unsexed, starts with skin: over FacialHair Mobs/Customization/vox_facial_hair.rsi, colours 1
+VoxFacialHairBeard: beard_s
+VoxFacialHairColonel: colonel_s
+VoxFacialHairFu: fu_s
+VoxFacialHairMane: mane_s
+VoxFacialHairManeSmall: manesmall_s
+VoxFacialHairNeck: neck_s
+VoxFacialHairTufts: tuft_s
+
+== on Vox Unsexed, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Nyanotrasen/Mobs/Customization/vox_facial_hair.rsi, colours 1
+VoxFacialHairRuffBeard: vox_ruff_beard_s
+
+== on Vox Unsexed, starts with skin: over FacialHair _Impstation/Mobs/Customization/Vox/facialhair.rsi, colours 1
+BeardPadovana: padovana
+
+== on Vulpkanin Male, starts with skin: over FacialHair Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
+VulpFacialHairElder: elder
+VulpFacialHairElderChin: elder_chin
+VulpFacialHairRuff: ruff
+
+== on Vulpkanin Male, starts with skin: over FacialHair _DV/Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
+VulpFacialHairKita: kita
+
+== on Vulpkanin Male, starts with skin: over FacialHair _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/facial_hair.rsi, colours 1
+VulpFacialHairGoatee: goatee

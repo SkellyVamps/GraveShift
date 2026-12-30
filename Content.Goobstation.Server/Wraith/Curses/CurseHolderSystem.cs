@@ -1,4 +1,4 @@
-using Content.Goobstation.Shared.Bible;
+using Content.Goobstation.Common.Religion;
 using Content.Goobstation.Shared.Wraith.Curses;
 using Content.Shared.Popups;
 

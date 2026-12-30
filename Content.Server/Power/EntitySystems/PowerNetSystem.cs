@@ -20,29 +20,27 @@ namespace Content.Server.Power.EntitySystems
     ///     Manages power networks, power state, and all power components.
     /// </summary>
     [UsedImplicitly]
-    public sealed class PowerNetSystem : SharedPowerNetSystem
+    public sealed partial class PowerNetSystem : SharedPowerNetSystem
     {
-        [Dependency] private readonly AppearanceSystem _appearance = default!;
-        [Dependency] private readonly PowerNetConnectorSystem _powerNetConnector = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IParallelManager _parMan = default!;
-        [Dependency] private readonly BatterySystem _battery = default!;
+        [Dependency] private AppearanceSystem _appearance = default!;
+        [Dependency] private PowerNetConnectorSystem _powerNetConnector = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private IParallelManager _parMan = default!;
+        [Dependency] private BatterySystem _battery = default!;
+
+        [Dependency] private EntityQuery<ApcPowerReceiverBatteryComponent> _apcBatteryQuery = default!;
+        [Dependency] private EntityQuery<PowerNetworkBatteryComponent> _powerNetworkBatteryQuery = default!;
+        [Dependency] private EntityQuery<BatteryComponent> _batteryQuery = default!;
 
         private readonly PowerState _powerState = new();
         private readonly HashSet<PowerNet> _powerNetReconnectQueue = new();
         private readonly HashSet<ApcNet> _apcNetReconnectQueue = new();
-
-        private EntityQuery<ApcPowerReceiverBatteryComponent> _apcBatteryQuery;
-        private EntityQuery<BatteryComponent> _batteryQuery;
 
         private BatteryRampPegSolver _solver = new();
 
         public override void Initialize()
         {
             base.Initialize();
-
-            _apcBatteryQuery = GetEntityQuery<ApcPowerReceiverBatteryComponent>();
-            _batteryQuery = GetEntityQuery<BatteryComponent>();
 
             UpdatesAfter.Add(typeof(NodeGroupSystem));
             _solver = new(_cfg.GetCVar(CCVars.DebugPow3rDisableParallel));
@@ -121,7 +119,26 @@ namespace Content.Server.Power.EntitySystems
 
         private void BatteryShutdown(EntityUid uid, PowerNetworkBatteryComponent component, ref ComponentShutdown args)
         {
-            _powerState.Batteries.Free(component.NetworkBattery.Id);
+            // GraveShift - take the battery out of the networks it is linked to before its id is freed. Nothing
+            // else does when this component goes without its connectors leaving their nets (the component alone
+            // removed from a live device), and the solver throws on a freed id.
+            var battery = component.NetworkBattery;
+            if (_powerState.Networks.TryGet(battery.LinkedNetworkDischarging, out var discharging)
+                && discharging.BatterySupplies.Remove(battery.Id))
+            {
+                _powerState.GroupedNets = null;
+            }
+
+            if (_powerState.Networks.TryGet(battery.LinkedNetworkCharging, out var charging)
+                && charging.BatteryLoads.Remove(battery.Id))
+            {
+                _powerState.GroupedNets = null;
+            }
+
+            battery.LinkedNetworkDischarging = default;
+            battery.LinkedNetworkCharging = default;
+
+            _powerState.Batteries.Free(battery.Id);
         }
 
         private static void BatteryPaused(EntityUid uid, PowerNetworkBatteryComponent component, ref EntityPausedEvent args)
@@ -136,7 +153,7 @@ namespace Content.Server.Power.EntitySystems
 
         private void PowerConsumerInit(EntityUid uid, PowerConsumerComponent component, ComponentInit args)
         {
-            _powerNetConnector.BaseNetConnectorInit(component);
+            _powerNetConnector.BaseNetConnectorInit(uid, component);
             AllocLoad(component.NetworkLoad);
         }
 
@@ -157,7 +174,7 @@ namespace Content.Server.Power.EntitySystems
 
         private void PowerSupplierInit(EntityUid uid, PowerSupplierComponent component, ComponentInit args)
         {
-            _powerNetConnector.BaseNetConnectorInit(component);
+            _powerNetConnector.BaseNetConnectorInit(uid, component);
             AllocSupply(component.NetworkSupply);
         }
 
@@ -325,10 +342,15 @@ namespace Content.Server.Power.EntitySystems
 
         private bool IsPoweredCalculate(ApcPowerReceiverComponent comp)
         {
-            return !comp.PowerDisabled
-                   && (!comp.NeedsPower
-                       || MathHelper.CloseToPercent(comp.NetworkLoad.ReceivingPower,
-                           comp.Load));
+            // Power is disabled, so unpowered
+            if (comp.PowerDisabled)
+                return false;
+
+            // Doesn't need power, so always powered
+            if (!comp.NeedsPower)
+                return true;
+
+            return comp.Load > 0 && MathHelper.CloseToPercent(comp.NetworkLoad.ReceivingPower, comp.Load);
         }
 
         public override bool IsPoweredCalculate(SharedApcPowerReceiverComponent comp)
@@ -370,7 +392,7 @@ namespace Content.Server.Power.EntitySystems
                     }
 
                     // Enable / disable the battery if the state changed
-                    var currentCharge = _battery.GetCharge((uid, battery));
+                    var currentCharge = _battery.GetCharge(uid).Charge;
                     var enableBattery = requireBattery && currentCharge > 0;
 
                     if (apcBattery.Enabled != enableBattery)
@@ -416,6 +438,8 @@ namespace Content.Server.Power.EntitySystems
                 lastRecv = newRecv;
                 var msg = new PowerConsumerReceivedChanged(newRecv, consumer.DrawRate);
                 RaiseLocalEvent(uid, ref msg);
+
+                _appearance.SetData(uid, PowerConsumerVisuals.Consuming, newRecv > 0);
             }
         }
 
@@ -473,7 +497,7 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var provider in net.Providers)
             {
-                foreach (var receiver in provider.LinkedReceivers)
+                foreach (var receiver in provider.Comp.LinkedReceivers)
                 {
                     netNode.Loads.Add(receiver.NetworkLoad.Id);
                     receiver.NetworkLoad.LinkedNetwork = netNode.Id;
@@ -482,13 +506,20 @@ namespace Content.Server.Power.EntitySystems
 
             DoReconnectBasePowerNet(net, netNode);
 
-            var batteryQuery = GetEntityQuery<PowerNetworkBatteryComponent>();
-
-            foreach (var apc in net.Apcs)
+            // GraveShift - a battery that was shut down has had its id freed, and the solver throws on a freed id.
+            // ApcNet drops an APC's battery together with its provider and BatteryShutdown takes the id out of the
+            // network, so what is left here is the cache entry of a battery component that was taken off a live
+            // APC on its own. Drop it so this reconnect does not put the freed id back.
+            for (var i = net.Apcs.Count - 1; i >= 0; i--)
             {
-                var netBattery = batteryQuery.GetComponent(apc.Owner);
-                netNode.BatterySupplies.Add(netBattery.NetworkBattery.Id);
-                netBattery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
+                if (net.Apcs[i].Comp.LifeStage > ComponentLifeStage.Running)
+                    net.Apcs.RemoveAt(i);
+            }
+
+            foreach (var netBattery in net.Apcs)
+            {
+                netNode.BatterySupplies.Add(netBattery.Comp.NetworkBattery.Id);
+                netBattery.Comp.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }
         }
 
@@ -503,18 +534,29 @@ namespace Content.Server.Power.EntitySystems
 
             DoReconnectBasePowerNet(net, netNode);
 
-            var batteryQuery = GetEntityQuery<PowerNetworkBatteryComponent>();
-
+            // GraveShift - both loops below skip a device whose battery component is gone or shut down, instead
+            // of throwing (which left the reconnect queue uncleared, so it threw again every tick) or listing a
+            // freed id.
             foreach (var charger in net.Chargers)
             {
-                var battery = batteryQuery.GetComponent(charger.Owner);
+                if (!_powerNetworkBatteryQuery.TryComp(charger.Owner, out var battery)
+                    || battery.LifeStage > ComponentLifeStage.Running)
+                {
+                    continue;
+                }
+
                 netNode.BatteryLoads.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkCharging = netNode.Id;
             }
 
             foreach (var discharger in net.Dischargers)
             {
-                var battery = batteryQuery.GetComponent(discharger.Owner);
+                if (!_powerNetworkBatteryQuery.TryComp(discharger.Owner, out var battery)
+                    || battery.LifeStage > ComponentLifeStage.Running)
+                {
+                    continue;
+                }
+
                 netNode.BatterySupplies.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }
@@ -525,14 +567,14 @@ namespace Content.Server.Power.EntitySystems
         {
             foreach (var consumer in net.Consumers)
             {
-                netNode.Loads.Add(consumer.NetworkLoad.Id);
-                consumer.NetworkLoad.LinkedNetwork = netNode.Id;
+                netNode.Loads.Add(consumer.Comp.NetworkLoad.Id);
+                consumer.Comp.NetworkLoad.LinkedNetwork = netNode.Id;
             }
 
             foreach (var supplier in net.Suppliers)
             {
-                netNode.Supplies.Add(supplier.NetworkSupply.Id);
-                supplier.NetworkSupply.LinkedNetwork = netNode.Id;
+                netNode.Supplies.Add(supplier.Comp.NetworkSupply.Id);
+                supplier.Comp.NetworkSupply.LinkedNetwork = netNode.Id;
             }
         }
 

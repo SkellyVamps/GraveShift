@@ -6,7 +6,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-slaughter-satan
+    issuer: SlaughterSatan
 
 - type: entity
   parent: BaseObjective
@@ -14,7 +14,7 @@
   components:
   - type: Objective
     difficulty: 1.5
-    issuer: objective-issuer-slaughter-bubblegum
+    issuer: SlaughterBubblegum
   - type: SlaughterBaseObjective
 
 # Major Objectives
@@ -23,9 +23,9 @@
   id: SlaughterKillTheWizardObjective
   components:
   - type: Objective
-    issuer: objective-condition-kill-wizard-first
+    issuer: SlaughterWizardFirst
     icon:
-      sprite: Clothing/Head/Hats/wizardhat.rsi
+      sprite: Clothing/Head/Hats/wizard_blue.rsi
       state: icon
   - type: TargetObjective
     title: objective-condition-kill-wizard-title
@@ -38,7 +38,7 @@
   id: SlaughterKillEveryoneObjective
   components:
   - type: Objective
-    issuer: objective-issuer-slaughter-satan
+    issuer: SlaughterSatan
     icon:
       sprite: Structures/Furniture/Altars/Cults/fangs.rsi
       state: blood
@@ -52,7 +52,7 @@
   id: SlaughterHugAndTickleObjective
   components:
   - type: Objective
-    issuer: objective-issuer-slaughter-devil
+    issuer: SlaughterDevil
     icon:
       sprite: Objects/Consumable/Food/Baked/cake.rsi
       state: clown

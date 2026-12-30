@@ -121,7 +121,7 @@ public abstract class SharedIceCubeSystem : EntitySystem
         args.Cancelled = true;
     }
 
-    private void OnAttempt(EntityUid uid, IceCubeComponent component, CancellableEntityEventArgs args)
+    private void OnAttempt(EntityUid uid, IceCubeComponent component, ICancellableEvent args)
     {
         args.Cancel();
     }

@@ -193,7 +193,7 @@ public sealed partial class SlasherKitSelectMenu : FancyWindow
 
     public void UpdateState(SlasherKitSelectBoundUserInterfaceState state)
     {
-        _kitsContainer.DisposeAllChildren();
+        _kitsContainer.RemoveAllChildren();
 
         for (var i = 0; i < state.Kits.Count; i++)
         {

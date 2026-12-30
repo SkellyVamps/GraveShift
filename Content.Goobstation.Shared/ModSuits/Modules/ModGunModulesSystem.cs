@@ -223,7 +223,7 @@ public sealed partial class ModGunModulesSystem : VirtualController
         };
         Dirty(ent);
 
-        _popup.PopupClient(Loc.GetString($"modsuit-shooting-mode-{ent.Comp.Mode.ToString().ToLowerInvariant()}"), args.Performer, args.Performer);
+        _popup.PopupEntity(Loc.GetString($"modsuit-shooting-mode-{ent.Comp.Mode.ToString().ToLowerInvariant()}"), args.Performer, args.Performer);
 
         if (TryComp<ModModuleComponent>(ent, out var module) && module.Active)
             ApplyAssistant(ent, args.Performer);

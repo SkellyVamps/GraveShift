@@ -3,7 +3,7 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Hands.Systems;
 using Content.Server.Speech;
-using Content.Server.Speech.Components;
+using Content.Shared.Speech.Components;
 using Content.Shared.Chat;
 using Content.Shared.Paper;
 using Content.Shared.Speech;
@@ -75,7 +75,10 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
         RaiseLocalEvent(args.Source, nameEv);
 
         //Add a new entry to the tape
-        var verb = _chat.GetSpeechVerb(args.Source, args.Message);
+        // GraveShift - a disguised voice is recorded with its own verb. Masks keep the speaker's, as before.
+        var verb = nameEv.Disguised
+            ? _chat.GetSpeechVerb(args.Source, args.Message, nameEv)
+            : _chat.GetSpeechVerb(args.Source, args.Message);
         var name = nameEv.VoiceName;
         cassette.Comp.Buffer.Add(new TapeCassetteRecordedMessage(cassette.Comp.CurrentPosition, name, verb, args.Message));
 
@@ -94,7 +97,7 @@ public sealed partial class TapeRecorderSystem : SharedTapeRecorderSystem
             return;
 
         var text = new StringBuilder();
-        var paper = Spawn(comp.PaperPrototype, Transform(ent).Coordinates);
+        var paper = SpawnAttachedTo(comp.PaperPrototype, Transform(ent).Coordinates);
 
         // Sorting list by time for overwrite order
         // TODO: why is this needed? why wouldn't it be stored in order

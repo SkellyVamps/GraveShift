@@ -74,7 +74,7 @@
   - type: TimerTrigger
     initialBeepDelay: 0
     beepInterval: 2
-    delay: 3.5
+    delay: 3
     keyOut: trigger # Goobchange for shrapnel payloads.
   - type: TimerTriggerVisuals
     primingSound:
@@ -102,7 +102,7 @@
         volume: 5
     initialBeepDelay: 0
     beepInterval: 2
-    delay: 3.5
+    delay: 3
     keyOut: trigger # Goob modgrenade shrapnel
   - type: EmitSoundOnTrigger
     keysIn:
@@ -135,7 +135,7 @@
         volume: 5
     initialBeepDelay: 0
     beepInterval: 2
-    delay: 3.5
+    delay: 3
     keyOut: trigger # Goob edit Shrapnel modgrenade
   - type: EmitSoundOnTrigger
     keysIn:

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._EinsteinEngines.Silicon.Charge;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Mech.Components; // GraveShift
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Weapons.Ranged;
 
@@ -16,6 +17,13 @@ public abstract class SharedBatteryDrinkerSystem : EntitySystem
     /// </summary>
     public bool SearchForSource(EntityUid ent, [NotNullWhen(true)] out EntityUid? source)
     {
+        // GraveShift - the battery of a mech is reached only through its maintenance panel
+        if (HasComp<MechComponent>(ent))
+        {
+            source = null;
+            return false;
+        }
+
         // Are we a battery drinker source
         if (HasComp<BatteryDrinkerSourceComponent>(ent))
         {

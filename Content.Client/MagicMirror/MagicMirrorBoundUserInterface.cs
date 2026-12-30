@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Humanoid.Markings;
+using System.Linq; // GraveShift
+using Content.Client.Humanoid;
+using Content.Shared.Humanoid; // GraveShift
+using Content.Shared.Humanoid.Markings; // GraveShift
 using Content.Shared.MagicMirror;
 using Robust.Client.UserInterface;
 
@@ -10,6 +13,8 @@ public sealed class MagicMirrorBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private MagicMirrorWindow? _window;
+
+    private readonly MarkingsViewModel _markingsModel = new();
 
     public MagicMirrorBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -21,47 +26,85 @@ public sealed class MagicMirrorBoundUserInterface : BoundUserInterface
 
         _window = this.CreateWindow<MagicMirrorWindow>();
 
-        _window.OnHairSelected += tuple => SelectHair(MagicMirrorCategory.Hair, tuple.id, tuple.slot);
-        _window.OnHairColorChanged += args => ChangeColor(MagicMirrorCategory.Hair, args.marking, args.slot);
-        _window.OnHairSlotAdded += delegate () { AddSlot(MagicMirrorCategory.Hair); };
-        _window.OnHairSlotRemoved += args => RemoveSlot(MagicMirrorCategory.Hair, args);
+        _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
 
-        _window.OnFacialHairSelected += tuple => SelectHair(MagicMirrorCategory.FacialHair, tuple.id, tuple.slot);
-        _window.OnFacialHairColorChanged +=
-            args => ChangeColor(MagicMirrorCategory.FacialHair, args.marking, args.slot);
-        _window.OnFacialHairSlotAdded += delegate () { AddSlot(MagicMirrorCategory.FacialHair); };
-        _window.OnFacialHairSlotRemoved += args => RemoveSlot(MagicMirrorCategory.FacialHair, args);
+        _window.MarkingsPicker.SetModel(_markingsModel);
+
+        // GraveShift start - official's window sends every click, ours everything in one go
+        _markingsModel.MarkingsChanged += (_, _) => UpdateButtons();
+        _window.Apply.OnPressed += _ =>
+        {
+            if (_state != null)
+                SendPredictedMessage(new MagicMirrorSelectMessage(HumanoidCharacterAppearance.CopyMarkings(_markingsModel.Markings), _state.Target));
+        };
+        _window.Reset.OnPressed += _ =>
+        {
+            if (_state != null)
+                Load(_state);
+        };
+        // GraveShift end
     }
 
-    private void SelectHair(MagicMirrorCategory category, string marking, int slot)
+    // GraveShift start
+    private MagicMirrorUiState? _state;
+
+    private bool HasUnsent()
     {
-        SendMessage(new MagicMirrorSelectMessage(category, marking, slot));
+        return _state != null && !MarkingManager.MarkingsAreEqual(_markingsModel.Markings, _state.AppliedMarkings);
     }
 
-    private void ChangeColor(MagicMirrorCategory category, Marking marking, int slot)
+    private void UpdateButtons()
     {
-        SendMessage(new MagicMirrorChangeColorMessage(category, new(marking.MarkingColors), slot));
+        _window?.SetUnsent(HasUnsent());
     }
 
-    private void RemoveSlot(MagicMirrorCategory category, int slot)
+    private static bool OffersTheSame(MagicMirrorUiState? before, MagicMirrorUiState now)
     {
-        SendMessage(new MagicMirrorRemoveSlotMessage(category, slot));
+        return before != null
+            && before.Target == now.Target
+            && before.OrganProfileData.Count == now.OrganProfileData.Count
+            && before.OrganMarkingData.Count == now.OrganMarkingData.Count
+            && now.OrganProfileData.All(organ => before.OrganProfileData.TryGetValue(organ.Key, out var profile) && profile == organ.Value)
+            && now.OrganMarkingData.All(organ => before.OrganMarkingData.TryGetValue(organ.Key, out var data)
+                && data.Group == organ.Value.Group
+                && data.Layers.SetEquals(organ.Value.Layers));
     }
 
-    private void AddSlot(MagicMirrorCategory category)
+    private void Load(MagicMirrorUiState data)
     {
-        SendMessage(new MagicMirrorAddSlotMessage(category));
+        if (_state?.Target != data.Target)
+            _markingsModel.ForgetStyleColors();
+
+        // Both build the tabs anew. Without need that would lead back to the first one after each "Apply".
+        if (!OffersTheSame(_state, data))
+        {
+            _markingsModel.OrganProfileData = data.OrganProfileData;
+            _markingsModel.OrganData = data.OrganMarkingData;
+        }
+
+        _state = data;
+        _markingsModel.Markings = data.AppliedMarkings;
+        UpdateButtons();
     }
+    // GraveShift end
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is not MagicMirrorUiState data || _window == null)
+        if (state is not MagicMirrorUiState data)
+            return;
+
+        // GraveShift start - keep what was chosen for the same body and isn't on it yet
+        if (_state?.Target == data.Target && HasUnsent() && !MarkingManager.MarkingsAreEqual(_state.AppliedMarkings, data.AppliedMarkings))
         {
+            // Applied, or changed by somebody else. The server has the last word either way.
+            Load(data);
             return;
         }
 
-        _window.UpdateState(data);
+        if (_state?.Target != data.Target || !HasUnsent())
+            Load(data);
+        // GraveShift end
     }
 }

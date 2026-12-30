@@ -18,7 +18,7 @@ public sealed partial class SpeechOverrideComponent : Component
     public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? OverrideIDs = null;
 
     /// <summary>
-    /// Entity's original sounds to use when the item is unequipped.
+    /// The override that the item replaced, to use when the item is unequipped. GraveShift - was the entity's own sounds.
     /// </summary>
     [AutoNetworkedField, DataField]
     public Dictionary<Sex, ProtoId<EmoteSoundsPrototype>>? StoredIDs = null;

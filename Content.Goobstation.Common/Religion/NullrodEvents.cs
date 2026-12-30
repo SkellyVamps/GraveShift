@@ -2,10 +2,23 @@
 
 namespace Content.Goobstation.Common.Religion;
 
-public sealed class TouchSpellDenialRelayEvent : CancellableEntityEventArgs;
-
-public sealed class BeforeCastTouchSpellEvent(EntityUid target, bool doEffects = true) : CancellableEntityEventArgs
+public sealed class TouchSpellDenialRelayEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+}
+
+public sealed class BeforeCastTouchSpellEvent(EntityUid target, bool doEffects = true) : EntityEventArgs, ICancellableEvent
+{
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     /// <summary>
     /// The target of the event, to check if they meet the requirements for casting.
     /// </summary>

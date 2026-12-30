@@ -5,8 +5,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Goobstation.Client.Blob.Chemistry;
 
-public sealed class BlobSmokeSystem : EntitySystem
+public sealed partial class BlobSmokeSystem : EntitySystem
 {
+    [Dependency] private SpriteSystem _sprite = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -20,7 +22,7 @@ public sealed class BlobSmokeSystem : EntitySystem
 
         for (var i = 0; i < sprite.AllLayers.Count(); i++)
         {
-            sprite.LayerSetColor(i, component.Color);
+            _sprite.LayerSetColor((uid, sprite), i, component.Color);
         }
     }
 }

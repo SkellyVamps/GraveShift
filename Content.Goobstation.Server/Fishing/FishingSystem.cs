@@ -60,10 +60,10 @@ public sealed partial class FishingSystem : SharedFishingSystem
         Anchor(ent, attachedEnt);
 
         // Currently we don't support multiple loots from this
-        var fish = spotComp.FishList.GetSpawns(_random.GetRandom(), EntityManager, _proto, new EntityTableContext()).First();
+        var fish = spotComp.FishList.GetSpawns(_random, EntityManager, _proto, new EntityTableContext()).First();
 
         // Get fish difficulty
-        _proto.Index(fish).TryGetComponent(out FishComponent? fishComp, _compFactory);
+        _proto.Index(fish).TryComp(out FishComponent? fishComp, _compFactory);
 
         // Assign things that depend on the fish
         var activeFishSpot = EnsureComp<ActiveFishingSpotComponent>(attachedEnt);
@@ -140,7 +140,7 @@ public sealed partial class FishingSystem : SharedFishingSystem
     protected override void ThrowFishReward(EntProtoId fishId, EntityUid fishSpot, EntityUid target)
     {
         var position = Transform(fishSpot).Coordinates;
-        var fish = Spawn(fishId, position);
+        var fish = SpawnAttachedTo(fishId, position);
         var caughtEv = new FishCaughtEvent(fish);
         RaiseLocalEvent(target, ref caughtEv);
         // Throw da fish back to the player because it looks funny

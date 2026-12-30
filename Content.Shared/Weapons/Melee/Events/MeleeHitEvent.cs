@@ -12,8 +12,11 @@ namespace Content.Shared.Weapons.Melee.Events;
 ///     Raised directed on the melee weapon entity used to attack something in combat mode,
 ///     whether through a click attack or wide attack.
 /// </summary>
-public sealed class MeleeHitEvent : HandledEntityEventArgs
+public sealed class MeleeHitEvent : EntityEventArgs, IHandleableEvent
 {
+    /// <inheritdoc/>
+    public bool Handled { get; set; }
+
     /// <summary>
     ///     The base amount of damage dealt by the melee hit.
     /// </summary>
@@ -34,9 +37,9 @@ public sealed class MeleeHitEvent : HandledEntityEventArgs
     public DamageSpecifier BonusDamage = new();
 
     /// <summary>
-    ///     A list containing every hit entity. Can be zero.
+    ///     A set containing every hit entity. Can be zero.
     /// </summary>
-    public IReadOnlyList<EntityUid> HitEntities;
+    public IReadOnlySet<EntityUid> HitEntities;
 
     /// <summary>
     ///     Used to define a new hit sound in case you want to override the default GenericHit.
@@ -75,7 +78,7 @@ public sealed class MeleeHitEvent : HandledEntityEventArgs
     /// </summary>
     public readonly EntityCoordinates Coords;
 
-    public MeleeHitEvent(List<EntityUid> hitEntities, EntityUid user, EntityUid weapon, DamageSpecifier baseDamage, Vector2? direction, EntityCoordinates coords) // Goob edit
+    public MeleeHitEvent(HashSet<EntityUid> hitEntities, EntityUid user, EntityUid weapon, DamageSpecifier baseDamage, Vector2? direction, EntityCoordinates coords) // Goob edit
     {
         HitEntities = hitEntities;
         User = user;

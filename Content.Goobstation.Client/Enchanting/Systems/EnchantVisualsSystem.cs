@@ -75,7 +75,7 @@ public sealed partial class EnchantVisualsSystem : EntitySystem
 
         foreach (var key in keys)
         {
-            if (sprite.LayerMapTryGet(key, out var index))
+            if (_sprite.LayerMapTryGet((uid, sprite), key, out var index, false))
                 sprite.LayerSetShader(index, Shader);
         }
     }

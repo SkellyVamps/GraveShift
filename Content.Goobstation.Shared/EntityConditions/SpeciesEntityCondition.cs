@@ -7,9 +7,11 @@ namespace Content.Goobstation.Shared.EntityConditions;
 
 public sealed partial class SpeciesEntityConditionSystem : EntityConditionSystem<HumanoidAppearanceComponent, SpeciesCondition>
 {
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
+
     protected override void Condition(Entity<HumanoidAppearanceComponent> entity, ref EntityConditionEvent<SpeciesCondition> args)
     {
-        args.Result = args.Condition.Species.Contains(entity.Comp.Species);
+        args.Result = _humanoid.TryGetSpecies(entity, out var species) && args.Condition.Species.Contains(species); // GraveShift
     }
 }
 

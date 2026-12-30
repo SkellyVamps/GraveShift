@@ -18,27 +18,23 @@
   # Goobstation edit end
   - type: Sprite
     sprite: Mobs/Species/Human/organs.rsi
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:
       Normal: 120
       Damaged: 60
       Destroyed: 0
+  - type: Organ # GraveShift
+  - type: ChildOrgan # GraveShift
+  - type: InternalChildOrgan # GraveShift
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionOrganFlesh
   - type: FlavorProfile
     flavors:
       - people
@@ -75,7 +71,7 @@
     enabled: false # Goob end
   - type: Sprite
     state: brain
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: brain # Shitmed Change
     intCap: 200
     integrity: 200
@@ -98,25 +94,10 @@
     - Meat
     - Organ
     - Brain
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: UncookedAnimalProteins #Goob
-          Quantity: 10
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
-        - ReagentId: GreyMatter # goob edit
-          Quantity: 5 # goob edit
-      food:
-        maxVol: 15 # goob edit
-        reagents:
-        - ReagentId: UncookedAnimalProteins #Goob
-          Quantity: 5 #Goob
-        - ReagentId: GreyMatter
-          Quantity: 5
-        - ReagentId: Cognizine # goob edit
-          Quantity: 5 # goob edit
+    - SolutionBrain
+    - SolutionBrainFlesh
   - type: FlavorProfile
     flavors:
       - people
@@ -137,7 +118,7 @@
   name: eyes
   description: "I see you!"
   components:
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     intCap: 60
     integrity: 60
     integrityThresholds:
@@ -166,7 +147,7 @@
   description: "A fleshy muscle mostly used for lying."
   components:
   - type: Tongue
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: tongue
   - type: Sprite
     state: tongue
@@ -186,6 +167,9 @@
     - state: appendix
     - state: appendix-inflamed
       visible: false
+  - type: SurgicalOrgan # GraveShift
+    slotId: appendix
+  - type: InertOrgan # GraveShift
 
 - type: entity
   id: OrganHumanEars
@@ -196,6 +180,9 @@
   - type: Sprite
     state: ears
   - type: Ears # Shitmed Change
+  - type: SurgicalOrgan # GraveShift
+    slotId: ears
+  - type: InertOrgan # GraveShift
 
 - type: entity
   id: OrganHumanLungs
@@ -203,7 +190,7 @@
   name: lungs
   description: "Filters oxygen from an atmosphere, which is then sent into the bloodstream to be used as an electron carrier."
   components:
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:
@@ -227,20 +214,11 @@
     groups:
     - id: Gas
       rateModifier: 100.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
     - Meat
@@ -254,7 +232,7 @@
   description: "I feel bad for the heartless bastard who lost this."
   components:
   - type: Heart # Shitmed Change
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:
@@ -289,7 +267,7 @@
   name: stomach
   description: "Gross. This is hard to stomach."
   components:
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     intCap: 140 # consists of a lot of pieces, thus is incredibly hard to easily destroy
     integrity: 140
     integrityThresholds:
@@ -302,15 +280,10 @@
   - type: Item
     size: Small
     heldPrefix: stomach
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionStomach50
+    - SolutionOrganFlesh
   - type: Stomach
   # The stomach metabolizes stuff like foods and drinks.
   # TODO: Have it work off of the ent's solution container, and move this
@@ -335,7 +308,7 @@
   description: "Pairing suggestion: chianti and fava beans."
   components:
   - type: Liver # Shitmed Change
-  - type: Organ # Shitmed Change
+  - type: SurgicalOrgan # Shitmed Change, GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:
@@ -365,7 +338,7 @@
   name: kidneys
   description: "Filters toxins from the bloodstream."
   components:
-  - type: Organ # Shitmed
+  - type: SurgicalOrgan # Shitmed, GraveShift
     intCap: 120
     integrity: 120
     integrityThresholds:

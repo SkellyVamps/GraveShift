@@ -1,0 +1,367 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The starting skills of every job. Full guide: Docs/editing-job-skills.md.
+#
+# One entry looks like this:
+#
+#   - job: Bartender                              the id of the job
+#     skilled: [ GalleyCraft ]                    skills at this level; "expert:" and "familiar:" work the same way
+#     familiar: [ Marksmanship, Compounding ]
+#     crew: true                                  counts as station crew for the quiet round rules
+#
+# Skills: Marksmanship, Helm, Wirecraft, StationSystems, Compounding, ScalpelWork, LabWork   (specialist)
+#         Workmanship, PatientCare, GalleyCraft, GreenThumb                                  (everyday)
+# Levels, worst to best: Unfamiliar, Familiar, Skilled, Expert.
+# A skill you do not list is Familiar if it is an everyday skill and Unfamiliar if it is a specialist skill.
+#
+# To change a level: move the skill to another list of the same job. Put it in one list only.
+# To add a job:      copy an entry, write the id of the new job after "job:" and change the lists. Every job needs one.
+# Other lines:       base: Familiar          every skill you do not list is at least Familiar
+#                    extraLessons: 1         lessons on top of the usual number
+#                    teachesFromBooks: true  can teach any subject from its handbook
+#                    unaffected: true        no skills at all
+# To test:           run the YAML linter, then the tests with "test =~ CrewSkillDataTest" (commands in the guide).
+
+- type: crewSkillJobs
+  id: Default
+  # What a chosen antagonist has at least in every skill, without it showing. People who are converted get nothing.
+  antagonistLevel: Skilled
+  # An abductee is a victim, not a chosen antagonist.
+  ignoredAntagRoles: [ MindRoleAbductorVictim ]
+  jobs:
+
+  # Command and security
+
+  - job: Captain
+    skilled: [ Marksmanship ]
+    familiar: [ Helm, Wirecraft, StationSystems ]
+    crew: true
+
+  - job: HeadOfPersonnel
+    familiar: [ Marksmanship, Helm ]
+    crew: true
+
+  - job: HeadOfSecurity
+    expert: [ Marksmanship ]
+    familiar: [ Helm, Wirecraft ]
+    crew: true
+
+  - job: Warden
+    expert: [ Marksmanship ]
+    familiar: [ Wirecraft ]
+    crew: true
+
+  - job: SecurityOfficer
+    skilled: [ Marksmanship ]
+    familiar: [ Helm ]
+    crew: true
+
+  - job: Detective
+    skilled: [ Marksmanship ]
+    familiar: [ LabWork, Wirecraft ]
+    crew: true
+
+  - job: SecurityCadet
+    familiar: [ Marksmanship ]
+    crew: true
+
+  - job: Brigmedic
+    skilled: [ PatientCare, ScalpelWork ]
+    familiar: [ Marksmanship, Compounding ]
+    crew: true
+
+  - job: SecurityClown
+    familiar: [ Marksmanship ]
+    crew: true
+
+  - job: BlueshieldOfficer
+    skilled: [ Marksmanship, PatientCare ]
+    familiar: [ Helm ]
+    crew: true
+
+  - job: NanotrasenRepresentative
+    familiar: [ Marksmanship, Helm ]
+    crew: true
+
+  # Engineering
+
+  - job: ChiefEngineer
+    expert: [ Workmanship, StationSystems ]
+    skilled: [ Wirecraft ]
+    familiar: [ Helm ]
+    crew: true
+
+  - job: StationEngineer
+    expert: [ Workmanship ]
+    skilled: [ StationSystems, Wirecraft ]
+    crew: true
+
+  - job: AtmosphericTechnician
+    expert: [ StationSystems ]
+    skilled: [ Workmanship ]
+    familiar: [ Wirecraft ]
+    crew: true
+
+  - job: TechnicalAssistant
+    skilled: [ Workmanship ]
+    familiar: [ StationSystems, Wirecraft ]
+    crew: true
+
+  # Medical
+
+  - job: ChiefMedicalOfficer
+    expert: [ ScalpelWork, PatientCare ]
+    skilled: [ Compounding ]
+    crew: true
+
+  - job: MedicalDoctor
+    skilled: [ ScalpelWork, PatientCare ]
+    familiar: [ Compounding ]
+    crew: true
+
+  - job: Virologist
+    skilled: [ ScalpelWork, Compounding, PatientCare ]
+    familiar: [ LabWork ]
+    crew: true
+
+  - job: Chemist
+    expert: [ Compounding ]
+    familiar: [ ScalpelWork ]
+    crew: true
+
+  - job: Paramedic
+    expert: [ PatientCare ]
+    familiar: [ ScalpelWork, Helm ]
+    crew: true
+
+  - job: MedicalIntern
+    familiar: [ ScalpelWork, Compounding ]
+    crew: true
+
+  - job: Psychologist
+    skilled: [ PatientCare ]
+    crew: true
+
+  # Science
+
+  - job: ResearchDirector
+    expert: [ LabWork ]
+    skilled: [ Workmanship ]
+    familiar: [ Wirecraft, StationSystems, Compounding ]
+    crew: true
+
+  - job: Scientist
+    skilled: [ LabWork ]
+    familiar: [ Compounding, Wirecraft ]
+    crew: true
+
+  - job: Roboticist
+    expert: [ Workmanship ]
+    skilled: [ Helm, Wirecraft ]
+    familiar: [ LabWork, ScalpelWork ]
+    crew: true
+
+  - job: ResearchAssistant
+    familiar: [ LabWork ]
+    crew: true
+
+  # Cargo
+
+  - job: Quartermaster
+    skilled: [ Helm ]
+    familiar: [ Marksmanship ]
+    crew: true
+
+  - job: CargoTechnician
+    familiar: [ Helm ]
+    crew: true
+
+  - job: SalvageSpecialist
+    expert: [ Helm ]
+    skilled: [ Marksmanship ]
+    familiar: [ Wirecraft ]
+    crew: true
+
+  - job: ShaftMiner
+    skilled: [ Marksmanship ]
+    familiar: [ Helm ]
+    crew: true
+
+  # Service and civilian
+
+  - job: Bartender
+    skilled: [ GalleyCraft ]
+    familiar: [ Marksmanship, Compounding ]
+    crew: true
+
+  - job: Chef
+    expert: [ GalleyCraft ]
+    crew: true
+
+  - job: Botanist
+    expert: [ GreenThumb ]
+    familiar: [ Compounding ]
+    crew: true
+
+  - job: ServiceWorker
+    extraLessons: 1
+    crew: true
+
+  - job: Janitor
+    skilled: [ Workmanship ]
+    crew: true
+
+  - job: Chaplain
+    skilled: [ PatientCare ]
+    crew: true
+
+  - job: Librarian
+    familiar: [ LabWork ]
+    teachesFromBooks: true
+    crew: true
+
+  - job: Lawyer
+    crew: true
+
+  - job: Musician
+    crew: true
+
+  - job: Mime
+    crew: true
+
+  - job: Clown
+    crew: true
+
+  - job: Reporter
+    familiar: [ Wirecraft ]
+    crew: true
+
+  - job: RadioHost
+    familiar: [ Wirecraft ]
+    crew: true
+
+  - job: TramDriver
+    skilled: [ Helm ]
+    crew: true
+
+  - job: PartyMaker
+    skilled: [ GalleyCraft ]
+    crew: true
+
+  - job: CommandMaid
+    skilled: [ GalleyCraft ]
+    crew: true
+
+  - job: Passenger
+    extraLessons: 1
+    crew: true
+
+  # Visitors and Central Command. They are not station crew, so they have no "crew: true".
+
+  - job: Visitor
+    base: Familiar
+
+  - job: NanotrasenCareerTrainer
+    base: Skilled
+
+  - job: CentralCommandOfficial
+    base: Familiar
+
+  - job: Diplomat
+    base: Familiar
+
+  - job: GovernmentMan
+    base: Familiar
+
+  - job: Inspector
+    base: Familiar
+
+  - job: NavyOfficer
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: NavyCaptain
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: NavyOfficerUndercover
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: SpecialOperationsOfficer
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: OuterCommander
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  # Response teams and other armed groups
+
+  - job: ERTLeader
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: ERTSecurity
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: DeathSquad
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: HecuOperative
+    base: Familiar
+    expert: [ Marksmanship ]
+    skilled: [ Helm ]
+
+  - job: ERTEngineer
+    base: Familiar
+    expert: [ Workmanship, StationSystems ]
+    skilled: [ Wirecraft, Marksmanship ]
+
+  - job: ERTMedical
+    base: Familiar
+    expert: [ ScalpelWork, PatientCare ]
+    skilled: [ Marksmanship, Compounding ]
+
+  - job: ERTChaplain
+    base: Familiar
+    skilled: [ Marksmanship ]
+
+  - job: ERTJanitor
+    base: Familiar
+    skilled: [ Marksmanship ]
+
+  - job: CBURN
+    base: Familiar
+    skilled: [ Marksmanship ]
+
+  - job: SyndicateHighCommander
+    base: Familiar
+    expert: [ Marksmanship ]
+
+  - job: MercenaryCaptain
+    base: Familiar
+    expert: [ Marksmanship ]
+
+  # Not affected by skills: they play like the normal game. Overall only counts playtime.
+
+  - job: Borg
+    unaffected: true
+
+  - job: StationAi
+    unaffected: true
+
+  - job: Conquest
+    unaffected: true
+
+  - job: Overall
+    unaffected: true

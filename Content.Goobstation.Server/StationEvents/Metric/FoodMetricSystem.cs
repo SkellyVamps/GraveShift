@@ -8,16 +8,21 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components;
+using Content.Shared.Nutrition.EntitySystems;
+using Content.Shared.Nutrition.Prototypes;
 using Content.Shared.Roles;
 using Prometheus;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.StationEvents.Metric;
 
 /// <summary>
 ///   Measure crew's hunger, thirst and charge
 /// </summary>
-public sealed class FoodMetricSystem : ChaosMetricSystem<FoodMetricComponent>
+public sealed partial class FoodMetricSystem : ChaosMetricSystem<FoodMetricComponent>
 {
+    [Dependency] private SatiationSystem _satiation = default!;
+
     private static readonly Gauge HungerThresholdCount = Metrics.CreateGauge(
         "game_director_metric_food_hunger_threshold_count",
         "Number of entities at a specific hunger threshold.",
@@ -54,12 +59,11 @@ public sealed class FoodMetricSystem : ChaosMetricSystem<FoodMetricComponent>
         double thirstSc = 0;
         double chargeSc = 0;
 
-        var hungerCounts = new Dictionary<HungerThreshold, int>();
-        var thirstCounts = new Dictionary<ThirstThreshold, int>();
+        var hungerCounts = new Dictionary<string, int>();
+        var thirstCounts = new Dictionary<string, int>();
         var chargeCounts = new Dictionary<string, int>() { {"Critical", 0}, {"Low", 0}, {"Mid", 0} };
 
-        var thirstQ = GetEntityQuery<ThirstComponent>();
-        var hungerQ = GetEntityQuery<HungerComponent>();
+        var satiationQ = GetEntityQuery<SatiationComponent>();
         var siliconQ = GetEntityQuery<SiliconComponent>();
 
         while (query.MoveNext(out var uid, out var mindContainer, out var mobState))
@@ -70,15 +74,18 @@ public sealed class FoodMetricSystem : ChaosMetricSystem<FoodMetricComponent>
 
             if (mobState.CurrentState != MobState.Alive)
                 continue;
-            thirstSc = CalculateThirst(component, thirstQ, uid, thirstSc, thirstCounts);
-            hungerSc = CalculateHunger(component, hungerQ, uid, hungerSc, hungerCounts);
+            if (satiationQ.TryGetComponent(uid, out var satiation))
+            {
+                thirstSc = CalculateSatiation((uid, satiation), SatiationSystem.Thirst, component.ThirstScores, thirstSc, thirstCounts);
+                hungerSc = CalculateSatiation((uid, satiation), SatiationSystem.Hunger, component.HungerScores, hungerSc, hungerCounts);
+            }
             chargeSc = CalculateCharge(component, siliconQ, uid, chargeSc, chargeCounts);
         }
 
-        foreach (var threshold in Enum.GetValues<HungerThreshold>())
-            HungerThresholdCount.WithLabels(threshold.ToString()).Set(hungerCounts.GetValueOrDefault(threshold));
-        foreach (var threshold in Enum.GetValues<ThirstThreshold>())
-            ThirstThresholdCount.WithLabels(threshold.ToString()).Set(thirstCounts.GetValueOrDefault(threshold));
+        foreach (var (threshold, count) in hungerCounts)
+            HungerThresholdCount.WithLabels(threshold).Set(count);
+        foreach (var (threshold, count) in thirstCounts)
+            ThirstThresholdCount.WithLabels(threshold).Set(count);
         foreach (var kvp in chargeCounts)
             SiliconChargeStateCount.WithLabels(kvp.Key).Set(kvp.Value);
 
@@ -128,29 +135,27 @@ public sealed class FoodMetricSystem : ChaosMetricSystem<FoodMetricComponent>
         return chargeSc;
     }
 
-    private static double CalculateHunger(FoodMetricComponent component, EntityQuery<HungerComponent> hungerQ, EntityUid uid,
-        double hungerSc, Dictionary<HungerThreshold, int> hungerCounts)
+    // Goob - Hunger/Thirst components were merged into Satiation upstream (#34166)
+    private double CalculateSatiation(Entity<SatiationComponent> ent,
+        ProtoId<SatiationTypePrototype> type,
+        Dictionary<SatiationValue, FixedPoint2> scores,
+        double score,
+        Dictionary<string, int> counts)
     {
-        if (!hungerQ.TryGetComponent(uid, out var hunger))
-            return hungerSc;
-        var threshold = hunger.CurrentThreshold;
-        hungerSc += component.HungerScores.GetValueOrDefault(threshold).Double();
-        hungerCounts[threshold] = hungerCounts.GetValueOrDefault(threshold) + 1;
-        return hungerSc;
-    }
+        if (!ent.Comp.Has(type))
+            return score;
 
-    private static double CalculateThirst(FoodMetricComponent component,
-        EntityQuery<ThirstComponent> thirstQ,
-        EntityUid uid, double thirstSc,
-        Dictionary<ThirstThreshold, int> thirstCounts)
-    {
-        if (!thirstQ.TryGetComponent(uid, out var thirst))
-            return thirstSc;
-        var threshold = thirst.CurrentThirstThreshold;
-        thirstSc += component.ThirstScores.GetValueOrDefault(threshold).Double();
-        thirstCounts[threshold] = thirstCounts.GetValueOrDefault(threshold) + 1;
+        if (_satiation.TryGetValueByThreshold(ent, type, scores, out var value, out _, out _))
+            score += value.Double();
 
-        return thirstSc;
+        // Label by the name of the threshold band the entity is currently in.
+        var bands = _satiation.GetKeysForType(ent, type).ToDictionary(k => (SatiationValue) k, k => k);
+        var label = _satiation.TryGetValueByThreshold(ent, type, bands, out var band, out _, out _) && band != null
+            ? band
+            : "None";
+        counts[label] = counts.GetValueOrDefault(label) + 1;
+
+        return score;
     }
 
     private static float GetChargeState(short chargeState)

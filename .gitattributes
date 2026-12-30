@@ -64,3 +64,6 @@ Resources/Maps/**.yml merge=mapping-merge-driver
 #*.RTF   diff=astextplain
 # todo marty
 Changelog.yml merge=union
+
+# GraveShift: these run on Linux and must not get Windows line endings
+Tools/_GraveShift/pelican/** text eol=lf

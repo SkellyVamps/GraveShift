@@ -55,7 +55,7 @@ public sealed partial class BlobFactorySystem : EntitySystem
 
         var xform = Transform(uid);
 
-        var blobbernaut = Spawn(component.BlobbernautId, xform.Coordinates);
+        var blobbernaut = SpawnAttachedTo(component.BlobbernautId, xform.Coordinates);
 
         component.Blobbernaut = blobbernaut;
         if (TryComp<BlobbernautComponent>(blobbernaut, out var blobbernautComponent))
@@ -177,7 +177,7 @@ public sealed partial class BlobFactorySystem : EntitySystem
 
         var xform = Transform(uid);
 
-        var pod = Spawn(component.Pod, xform.Coordinates);
+        var pod = SpawnAttachedTo(component.Pod, xform.Coordinates);
         component.BlobPods.Add(pod);
         var blobPod = EnsureComp<BlobPodComponent>(pod);
         blobPod.Core = blobTileComponent.Core.Value;

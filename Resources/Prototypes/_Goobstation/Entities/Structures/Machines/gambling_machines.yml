@@ -93,6 +93,9 @@
   name: slot machine
   description: Gambling for the antisocial.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/slotmachines/slotmachine.rsi
     layers:
@@ -134,6 +137,9 @@
   name: the QM's personal slot machine
   description: A high roller version of the slot machine, takes a whopping 100k per spin, but you can win 1 MILLION from it!
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/slotmachines/slotmachinehighroller.rsi
     layers:
@@ -173,6 +179,9 @@
   name: coin flipper
   description: Coinflipping for the antisocial.
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/slotmachines/coinflipper.rsi
     layers:
@@ -276,6 +285,9 @@
   name: claw machine
   description: Sure we got our health insurance benefits cut, and yeah we don't get any overtime on holidays, but hey - free to play claw machines!
   components:
+  - type: Damageable # GraveShift - official base no longer provides Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
   - type: Sprite
     sprite: _Goobstation/Structures/Machines/slotmachines/claw_machine.rsi
     layers:

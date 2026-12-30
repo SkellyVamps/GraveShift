@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: GraveShiftCrewSkills
+  name: guide-entry-crew-skills
+  text: "/ServerInfo/_GraveShift/Guidebook/NewPlayer/CrewSkills.xml"

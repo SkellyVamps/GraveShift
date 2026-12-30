@@ -6,11 +6,35 @@
   antagonist: true
   setPreference: true
   objective: roles-antag-rev-head-objective
+  tags:
+  - OnStation
+  - Roundstart
   requirements:
   - !type:DepartmentTimeRequirement # was  - !type:OverallPlaytimeRequirement, Goob change
       department: Command
       time: 10h # Goobstation
   guides: [ Revolutionaries ]
+
+- type: antagSpecifier
+  parent: RestrictedAntag
+  id: HeadRev
+  prefRoles:
+  - HeadRev
+  roundstartJobBlacklist: # Goobstation
+  - Mime
+  blacklist: # Goobstation
+    components:
+    - CommandStaff
+  briefing:
+    text: head-rev-role-greeting
+    color: CornflowerBlue
+    sound: "/Audio/Ambience/Antag/headrev_start.ogg"
+  startingGear: HeadRevGear
+  components:
+  - type: Revolutionary
+  - type: HeadRevolutionary
+  mindRoles:
+  - MindRoleHeadRevolutionary
 
 - type: antag
   id: Rev
@@ -19,6 +43,9 @@
   setPreference: false
   objective: roles-antag-rev-objective
   guides: [ Revolutionaries ]
+  tags:
+  - OnStation
+  - Converted
 
 - type: startingGear
   id: HeadRevGear

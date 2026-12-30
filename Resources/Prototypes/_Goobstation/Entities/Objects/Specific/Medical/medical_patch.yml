@@ -12,10 +12,9 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Medical/medical_patch.rsi
     state: GenericPatch
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 20
+    - SolutionMedicalPatch
   - type: ExaminableSolution
     solution: drink
   - type: Sticky
@@ -57,10 +56,9 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 9
     fillBaseName: GenericPatch-
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:  #drink is the same as Bottle solution, this is to prevent recoding chem master. TODO: recode chem master
-        maxVol: 20
+    - SolutionMedicalPatch
   - type: Tag
     tags:
     - MedicalPatch
@@ -147,10 +145,9 @@
       - state: GenericPatch-1
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: false
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 40 # +50% from basic
+    - SolutionMedicalPatchLarge
   - type: MedicalPatch
     injectPercentageOnAttatch: 10 # 4u when full
   - type: Item
@@ -169,10 +166,9 @@
     updateTime: 2 # slow
     singleUse: true
     trashObject: UsedMedicalPatchMakeshift
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      drink:
-        maxVol: 20  # lasts for 40 seconds, effectively half as good as a normal patch
+    - SolutionMedicalPatch
   - type: Construction
     graph: MedicalPatchMakeshift
     node: medicalPatchMakeshift

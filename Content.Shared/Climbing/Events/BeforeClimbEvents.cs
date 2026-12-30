@@ -5,8 +5,14 @@ using Content.Shared.Climbing.Components;
 
 namespace Content.Shared.Climbing.Events;
 
-public abstract partial class BeforeClimbEvent : CancellableEntityEventArgs
+public abstract partial class BeforeClimbEvent : EntityEventArgs, ICancellableEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public readonly EntityUid GettingPutOnTable;
     public readonly EntityUid PuttingOnTable;
     public readonly Entity<ClimbableComponent> BeingClimbedOn;

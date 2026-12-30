@@ -35,6 +35,8 @@
   parent: BaseGameRule
   id: MalignRiftSpawn
   components:
+  - type: DynamicRuleCost # Budget price in the Dynamic game mode (dynamic_rules.yml)
+    cost: 10
   - type: StationEvent
     earliestStart: 15
     minimumPlayers: 15

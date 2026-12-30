@@ -31,8 +31,8 @@ public sealed partial class ModifyEnvirohelmSpecial : JobSpecial
     public override void AfterEquip(EntityUid mob)
     {
         var entMan = IoCManager.Resolve<IEntityManager>();
-        if (!entMan.TryGetComponent<HumanoidAppearanceComponent>(mob, out var appearanceComp) ||
-            appearanceComp.Species != Species ||
+        if (!entMan.System<SharedHumanoidAppearanceSystem>().TryGetSpecies(mob, out var species) || // GraveShift
+            species != Species ||
             !entMan.System<InventorySystem>().TryGetSlotEntity(mob, Slot, out var helmet) ||
             helmet is not { } envirohelm ||
             !entMan.System<TagSystem>().HasTag(envirohelm, Tag) ||
@@ -41,12 +41,12 @@ public sealed partial class ModifyEnvirohelmSpecial : JobSpecial
 
         var itemSlotsSystem = entMan.System<ItemSlotsSystem>();
 
-        if (itemSlotsSystem.GetItemOrNull(envirohelm, ItemSlot, itemSlotsComp) is { } powerCellToDelete)
+        if (itemSlotsSystem.GetItemOrNull((envirohelm, itemSlotsComp), ItemSlot) is { } powerCellToDelete)
             entMan.DeleteEntity(powerCellToDelete);
 
         var powerCell = entMan.Spawn(PowerCell);
 
-        if (!itemSlotsSystem.TryInsert(envirohelm, ItemSlot, powerCell, null, itemSlotsComp, excludeUserAudio: true))
+        if (!itemSlotsSystem.TryInsert((envirohelm, itemSlotsComp), ItemSlot, powerCell, null, excludeUserAudio: true))
             entMan.DeleteEntity(powerCell);
     }
 }

@@ -13,11 +13,11 @@ using Robust.Shared.Timing;
 namespace Content.Server.Power.SMES;
 
 [UsedImplicitly]
-public sealed class SmesSystem : EntitySystem // goob edit - made public
+public sealed partial class SmesSystem : EntitySystem // goob edit - made public
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedBatterySystem _battery = default!;
 
     public override void Initialize()
     {
@@ -65,7 +65,7 @@ public sealed class SmesSystem : EntitySystem // goob edit - made public
         if (!Resolve(uid, ref battery, false))
             return 0;
 
-        var currentCharge = _battery.GetCharge((uid, battery));
+        var currentCharge = _battery.GetCharge(uid).Charge;
         return ContentHelpers.RoundToLevels(currentCharge, battery.MaxCharge, 6);
     }
 

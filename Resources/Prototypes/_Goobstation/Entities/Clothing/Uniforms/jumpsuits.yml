@@ -280,9 +280,9 @@
   description: A stylish black suit made of materials not from this dimension. Warm to the touch.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/lawyerblack.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerblack.rsi
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/lawyerblack.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Service/lawyerblack.rsi
   - type: CrematoriumImmune
   - type: Armor
     modifiers:
@@ -503,7 +503,7 @@
     sprite: _ShitChap/Clothing/Uniforms/monk.rsi
   - type: Clothing
     sprite: _ShitChap/Clothing/Uniforms/monk.rsi
-    
+
 #casual
 - type: entity
   parent: ClothingUniformBase

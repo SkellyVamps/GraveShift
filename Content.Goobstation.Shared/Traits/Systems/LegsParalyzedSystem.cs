@@ -70,7 +70,7 @@ public sealed partial class LegsParalyzedSystem : EntitySystem
     {
         args.Autostand = false;
         args.Cancelled = true;
-        _popupSystem.PopupClient(Loc.GetString("paralyzed-no-stand"), uid, uid, PopupType.Medium);
+        _popupSystem.PopupEntity(Loc.GetString("paralyzed-no-stand"), uid, uid, PopupType.Medium);
     }
 
     // Goobstation this shit never runs cause of throw code refactor but even if it did i dont understand the logic, but this is core so im leaving it.

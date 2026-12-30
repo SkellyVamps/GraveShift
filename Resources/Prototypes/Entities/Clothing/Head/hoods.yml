@@ -7,6 +7,8 @@
   suffix: Generic
   description: A hood that protects the head and face from biological contaminants.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/Bio/general.rsi
   - type: Clothing
@@ -185,6 +187,8 @@
   name: radiation hood
   description: A hood of the hazmat suit, designed for protection from high radioactivity.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/rad.rsi
   - type: Clothing
@@ -197,6 +201,7 @@
         Heat: 0.85
         Radiation: 0.01
   - type: IdentityBlocker
+  - type: IngestionBlocker
   - type: BreathMask
   - type: HideLayerClothing
     slots:
@@ -241,7 +246,6 @@
     replacement: dog
   - type: Tag
     tags:
-    - CorgiWearable
     - ClothMade
     - WhitelistChameleon
 
@@ -252,6 +256,8 @@
   name: carp hood
   description: A gnarly hood adorned with plastic space carp teeth.
   components:
+  - type: VoiceCovering # GraveShift
+    kind: Cloth
   - type: Sprite
     sprite: Clothing/Head/Hoods/carpsuit.rsi
   - type: Clothing
@@ -261,16 +267,13 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadHatHoodCarp
+  parent: [ ClothingHeadHatHoodCarp, TemperatureProtection ]
   id: ClothingHeadHelmetHardsuitCarp
   categories: [ HideSpawnMenu ]
   components:
   - type: PressureProtection
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
-  - type: TemperatureProtection
-    heatingCoefficient: 0.2
-    coolingCoefficient: 0.2
   - type: BreathMask
   # this is on the hood so you only fool the fish if you wear the whole set
   # wear carp suit and security helmet, they'll know you are fake

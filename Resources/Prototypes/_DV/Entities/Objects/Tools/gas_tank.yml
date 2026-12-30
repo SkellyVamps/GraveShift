@@ -6,6 +6,8 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Tanks/water_vapor.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _DV/Objects/Tanks/water_vapor.rsi
   - type: Clothing
@@ -19,6 +21,8 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Tanks/emergency_water_vapor.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _DV/Objects/Tanks/emergency_water_vapor.rsi
   - type: Clothing
@@ -32,6 +36,8 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Tanks/emergency_extended_water_vapor.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _DV/Objects/Tanks/emergency_extended_water_vapor.rsi
   - type: Clothing
@@ -45,8 +51,9 @@
   components:
   - type: Sprite
     sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
+    layers: # GraveShift - this RSI has no pressure-integrity states, so skip official's inherited overlay layers
+    - state: icon
   - type: Item
     sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
   - type: Clothing
     sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
-

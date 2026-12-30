@@ -79,11 +79,17 @@
   parent: [ PartIPCBase, BaseLeftLeg ]
   id: LeftLegIPC
   name: "left ipc leg"
+  components:
+  - type: StaticPrice
+    price: 52 # GraveShift: about what printing one costs
 
 - type: entity
   parent: [ PartIPCBase, BaseRightLeg ]
   id: RightLegIPC
   name: "right ipc leg"
+  components:
+  - type: StaticPrice
+    price: 52 # GraveShift: about what printing one costs
 
 - type: entity
   parent: [ PartIPCBase, BaseLeftFoot ]

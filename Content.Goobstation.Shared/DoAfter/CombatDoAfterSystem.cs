@@ -93,7 +93,8 @@ public sealed partial class CombatDoAfterSystem : EntitySystem
         if (!combatModeActivated)
             return;
 
-        var rand = new Random((int) _timing.CurTick.Value);
+        IRobustRandom rand = new RobustRandom();
+        rand.SetSeed((int) _timing.CurTick.Value);
         var delay = rand.NextFloat(combatDoAfter.Delay - combatDoAfter.DelayVariation,
             combatDoAfter.Delay + combatDoAfter.DelayVariation);
 

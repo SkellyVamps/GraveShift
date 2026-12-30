@@ -158,7 +158,7 @@ public sealed partial class GrabAnyOrganAutodocStep : GrabAnyItemAutodocStep
 {
     public override EntityWhitelist Whitelist => new EntityWhitelist()
     {
-        Components = ["Organ"]
+        Components = ["SurgicalOrgan"]
     };
 
     public override LocId Name => "autodoc-item-organ";

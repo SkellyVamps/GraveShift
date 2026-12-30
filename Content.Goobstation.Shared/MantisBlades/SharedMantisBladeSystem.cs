@@ -72,7 +72,7 @@ public sealed partial class SharedMantisBladeSystem : EntitySystem
     private void OnArmRemove(Entity<MantisBladeArmComponent> ent, ref ComponentRemove args)
     {
         if (ent.Comp.Blade is { } blade)
-            PredictedQueueDel(blade);
+            QueueDel(blade);
 
         ent.Comp.Blade = null;
         RefreshBody(ent);
@@ -147,7 +147,7 @@ public sealed partial class SharedMantisBladeSystem : EntitySystem
 
         if (!ent.Comp.IsExtended && ent.Comp.Blades.Count == 0)
         {
-            _popup.PopupClient(Loc.GetString("mantis-blade-disabled-emp"), ent, ent);
+            _popup.PopupEntity(Loc.GetString("mantis-blade-disabled-emp"), ent, ent);
             return;
         }
 

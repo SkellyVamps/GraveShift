@@ -1,11 +1,12 @@
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
+using Content.Shared.DisplacementMap;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.StatusIcon;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Content.Shared.Damage.Systems;
 
 namespace Content.Shared.Damage.Components;
 
@@ -77,7 +78,7 @@ public sealed partial class DamageableComponent : Component
     public List<ProtoId<DamageGroupPrototype>> PainDamageGroups = new() { "Brute", "Burn" };
 
     [DataField]
-    public Dictionary<MobState, ProtoId<HealthIconPrototype>> HealthIcons = new()
+    public Dictionary<MobState, ProtoId<StatusIconPrototype>> HealthIcons = new()
     {
         { MobState.Alive, "HealthIconFine" },
         { MobState.Critical, "HealthIconCritical" },
@@ -85,10 +86,17 @@ public sealed partial class DamageableComponent : Component
     };
 
     [DataField]
-    public ProtoId<HealthIconPrototype> RottingIcon = "HealthIconRotting";
+    public ProtoId<StatusIconPrototype> RottingIcon = "HealthIconRotting";
 
     [DataField]
     public FixedPoint2? HealthBarThreshold;
+
+    /// <summary>
+    /// Sets the displacement map used for any of the DamageVisuals sprites for this entity.
+    /// TODO: The entirety of DamageVisualsSystem needs to be rewritten.
+    /// </summary>
+    [DataField]
+    public ProtoId<DisplacementDataPrototype>? Displacement;
 }
 
 [Serializable, NetSerializable]
@@ -96,11 +104,13 @@ public sealed class DamageableComponentState(
     Dictionary<string, FixedPoint2> damageDict,
     ProtoId<DamageContainerPrototype>? damageContainerId,
     ProtoId<DamageModifierSetPrototype>? modifierSetId,
-    FixedPoint2? healthBarThreshold)
+    FixedPoint2? healthBarThreshold,
+    ProtoId<DisplacementDataPrototype>? displacement = null)
     : ComponentState
 {
     public readonly Dictionary<string, FixedPoint2> DamageDict = damageDict;
     public readonly ProtoId<DamageContainerPrototype>? DamageContainerId = damageContainerId;
     public readonly ProtoId<DamageModifierSetPrototype>? ModifierSetId = modifierSetId;
     public readonly FixedPoint2? HealthBarThreshold = healthBarThreshold;
+    public readonly ProtoId<DisplacementDataPrototype>? Displacement = displacement;
 }

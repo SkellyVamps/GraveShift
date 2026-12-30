@@ -13,8 +13,8 @@
     maxItemSize: Small
     blacklist:
       components:
-      - Sharp
       - MindContainer
+  - type: NoSlicingStorage # GraveShift - replaces the Sharp blacklist official removed
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

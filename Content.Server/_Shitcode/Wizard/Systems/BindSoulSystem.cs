@@ -11,7 +11,6 @@ using Content.Shared._Goobstation.Wizard.BindSoul;
 using Content.Shared.Destructible;
 using Content.Shared.Destructible.Thresholds.Triggers;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -24,6 +23,8 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
     [Dependency] private readonly WizardRuleSystem _wizard = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
     [Dependency] private readonly OutfitSystem _outfit = default!;
+    [Dependency] private readonly DestructibleSystem _destructible = default!;
+    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!; // GraveShift
 
     public override void Resurrect(EntityUid mind,
         EntityUid phylactery,
@@ -45,22 +46,14 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
         if (soulBound.Name != string.Empty)
             Meta.SetEntityName(ent, soulBound.Name);
 
-        if (TryComp(ent, out HumanoidAppearanceComponent? humanoid))
+        if (_humanoid.SetAgeGenderSex(ent, soulBound.Age, soulBound.Gender, soulBound.Sex) // GraveShift
+            && soulBound.Gender != null)
         {
-            if (soulBound.Age != null)
-                humanoid.Age = soulBound.Age.Value;
-            if (soulBound.Gender != null)
-            {
-                humanoid.Gender = soulBound.Gender.Value;
-                if (TryComp(ent, out GrammarComponent? grammar))
-                    Grammar.SetGender((ent, grammar), soulBound.Gender);
-                var identity = Identity.Entity(ent, EntityManager);
-                if (TryComp(identity, out GrammarComponent? identityGrammar))
-                    Grammar.SetGender((identity, identityGrammar), soulBound.Gender);
-            }
-            if (soulBound.Sex != null)
-                humanoid.Sex = soulBound.Sex.Value;
-            Dirty(ent, humanoid);
+            if (TryComp(ent, out GrammarComponent? grammar))
+                Grammar.SetGender((ent, grammar), soulBound.Gender);
+            var identity = Identity.Entity(ent, EntityManager);
+            if (TryComp(identity, out GrammarComponent? identityGrammar))
+                Grammar.SetGender((identity, identityGrammar), soulBound.Gender);
         }
 
         _identity.QueueIdentityUpdate(ent);
@@ -116,6 +109,6 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
             Trigger = trigger,
             Behaviors = new() { behavior },
         };
-        destructible.Thresholds.Add(threshold);
+        _destructible.AddThreshold((uid, destructible), threshold, null);
     }
 }

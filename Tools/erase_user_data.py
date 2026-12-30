@@ -19,7 +19,7 @@ import os
 import psycopg2
 from uuid import UUID
 
-LATEST_DB_MIGRATION = "20260120200503_BanRefactor"
+LATEST_DB_MIGRATION = "20260126003838_CustomVoteLog"
 
 def main():
     parser = argparse.ArgumentParser()
@@ -207,4 +207,3 @@ WHERE
 main()
 
 # "I'm surprised you managed to write this entire Python file without spamming the word 'sus' everywhere." - Remie
-

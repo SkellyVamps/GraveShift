@@ -5,7 +5,7 @@ using Content.Shared.Chemistry.Components;
 
 namespace Content.Shared.Body.Systems;
 
-public abstract partial class SharedBloodstreamSystem
+public sealed partial class BloodstreamSystem
 {
     private const float WallSplatterMinDamage = 2f;
     private const float WallSplatterPerDamage = 0.15f;
@@ -13,7 +13,7 @@ public abstract partial class SharedBloodstreamSystem
     private void SplatterBloodOnWalls(Entity<BloodstreamComponent> ent, float damage)
     {
         if (damage < WallSplatterMinDamage
-            || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var blood)
+            || !_solutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var blood)
             || blood.Volume <= 0)
             return;
 

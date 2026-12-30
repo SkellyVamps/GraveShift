@@ -17,15 +17,17 @@ namespace Content.Goobstation.Shared.Stealth;
 /// </summary>
 public sealed partial class SharedGoobStealthSystem : EntitySystem
 {
-    [Dependency] private SharedStealthSystem _stealth = default!;
+    [Dependency] private StealthSystem _stealth = default!;
     [Dependency] private SharedNinjaSuitSystem _suit = default!;
 
+    // GraveShift - official's stealth refactor: the cloaked entity carries InStealthComponent (the StealthComponent
+    // provider may be on clothing), so the reveal checks run on it. Its RevealOn* flags are cached from the providers.
     public override void Initialize()
     {
-        SubscribeLocalEvent<StealthComponent, MeleeAttackEvent> (OnMeleeAttack);
-        SubscribeLocalEvent<StealthComponent, SelfBeforeGunShotEvent> (OnGunShootAttack);
-        SubscribeLocalEvent<StealthComponent, BeforeDamageChangedEvent>(OnTakeDamage);
-        SubscribeLocalEvent<StealthComponent, BeforeThrowEvent>(OnThrow);
+        SubscribeLocalEvent<InStealthComponent, MeleeAttackEvent> (OnMeleeAttack);
+        SubscribeLocalEvent<InStealthComponent, SelfBeforeGunShotEvent> (OnGunShootAttack);
+        SubscribeLocalEvent<InStealthComponent, BeforeDamageChangedEvent>(OnTakeDamage);
+        SubscribeLocalEvent<InStealthComponent, BeforeThrowEvent>(OnThrow);
         SubscribeLocalEvent<SlasherIncorporealComponent, MoveEvent>(OnSlasherMove);
     }
 
@@ -35,16 +37,16 @@ public sealed partial class SharedGoobStealthSystem : EntitySystem
         if (!comp.IsIncorporeal)
             return;
 
-        if (!TryComp<StealthComponent>(uid, out var stealth))
+        if (!TryComp<InStealthComponent>(uid, out var stealth))
             return;
 
         // Keep stealth at minimum visibility when incorporeal.
         var currentVisibility = _stealth.GetVisibility(uid, stealth);
-        if (currentVisibility > stealth.MinVisibility)
-            _stealth.SetVisibility(uid, stealth.MinVisibility, stealth);
+        if (currentVisibility > stealth.Data.MinVisibility)
+            _stealth.SetVisibility(uid, stealth.Data.MinVisibility, stealth);
     }
 
-    private void OnTakeDamage(Entity<StealthComponent> ent, ref BeforeDamageChangedEvent args)
+    private void OnTakeDamage(Entity<InStealthComponent> ent, ref BeforeDamageChangedEvent args)
     {
         if (!ent.Comp.RevealOnDamage)
             return;
@@ -55,29 +57,29 @@ public sealed partial class SharedGoobStealthSystem : EntitySystem
         if (args.Damage.GetTotal() <= ent.Comp.Threshold) //damage needs to be above threshold
             return;
 
-        _stealth.ModifyVisibility(ent.Owner, ent.Comp.MaxVisibility, ent.Comp);
+        _stealth.ModifyVisibility(ent.Owner, ent.Comp.Data.MaxVisibility, ent.Comp);
         TryRevealNinja(ent.Owner);
     }
 
-    private void OnMeleeAttack(Entity<StealthComponent> ent, ref MeleeAttackEvent args)
+    private void OnMeleeAttack(Entity<InStealthComponent> ent, ref MeleeAttackEvent args)
     {
         if (!ent.Comp.RevealOnAttack)
             return;
 
-        _stealth.ModifyVisibility(ent.Owner, ent.Comp.MaxVisibility, ent.Comp);
+        _stealth.ModifyVisibility(ent.Owner, ent.Comp.Data.MaxVisibility, ent.Comp);
         TryRevealNinja(ent.Owner);
     }
 
-    private void OnGunShootAttack(Entity<StealthComponent> ent, ref SelfBeforeGunShotEvent args)
+    private void OnGunShootAttack(Entity<InStealthComponent> ent, ref SelfBeforeGunShotEvent args)
     {
         if (!ent.Comp.RevealOnAttack)
             return;
 
-        _stealth.ModifyVisibility(ent.Owner, ent.Comp.MaxVisibility, ent.Comp);
+        _stealth.ModifyVisibility(ent.Owner, ent.Comp.Data.MaxVisibility, ent.Comp);
         TryRevealNinja(ent.Owner);
     }
 
-    private void OnThrow(Entity<StealthComponent> ent, ref BeforeThrowEvent args)
+    private void OnThrow(Entity<InStealthComponent> ent, ref BeforeThrowEvent args)
     {
         if (!ent.Comp.RevealOnAttack)
             return;
@@ -90,7 +92,7 @@ public sealed partial class SharedGoobStealthSystem : EntitySystem
         if (TryComp<SlasherIncorporealComponent>(ent.Owner, out var slasher) && slasher.IsIncorporeal)
             return;
 
-        _stealth.ModifyVisibility(ent.Owner, ent.Comp.MaxVisibility, ent.Comp);
+        _stealth.ModifyVisibility(ent.Owner, ent.Comp.Data.MaxVisibility, ent.Comp);
         TryRevealNinja(ent.Owner);
     }
 

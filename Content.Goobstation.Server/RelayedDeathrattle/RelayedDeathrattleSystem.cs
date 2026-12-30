@@ -9,6 +9,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Pinpointer; // NavMapSystem moved to Shared
 using Content.Goobstation.Shared.CrewMonitoring;
 using Content.Server.Chat.Systems;
 using Content.Server.Medical.CrewMonitoring;

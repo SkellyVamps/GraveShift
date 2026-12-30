@@ -3,8 +3,7 @@
 - type: marking
   id: FelinidTailFoxtail
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid, Tajaran] # Goobstation - Tajaran
+  groupWhitelist: [Felinid, Tajaran] # Goobstation - Tajaran
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Felinid/foxtail.rsi
     state: base_fox_tail

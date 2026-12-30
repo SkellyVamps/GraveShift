@@ -10,7 +10,11 @@ internal static class Program
     {
         ContentStart.StartLibrary(args, new GameControllerOptions()
         {
+#if FULL_RELEASE
             Sandboxing = true,
+#else
+            Sandboxing = false, // GraveShift: see Content.Client/Program.cs, a sandboxed start from disk loads every type twice.
+#endif
             ContentModulePrefix = "Content.",
             ContentBuildDirectory = "Content.Replay",
             DefaultWindowTitle = "SS14 Replay",

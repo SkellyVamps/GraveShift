@@ -60,9 +60,9 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
         WasteBarLabel.FontOverride = monoFont;
         AbsorptionBarLabel.FontOverride = monoFont;
 
-        var red = StyleNano.DangerousRedFore;
-        var orange = StyleNano.ConcerningOrangeFore;
-        var green = StyleNano.GoodGreenFore;
+        var red = Color.FromHex("#BB3232") /* was StyleNano.DangerousRedFore */;
+        var orange = Color.FromHex("#A5762F") /* was StyleNano.ConcerningOrangeFore */;
+        var green = Color.FromHex("#31843E") /* was StyleNano.GoodGreenFore */;
         var turqoise = Color.FromHex("#009893");
 
         _engineDictionary = new Dictionary<string, EngineBarEntry>
@@ -134,7 +134,7 @@ public sealed partial class SupermatterEntryContainer : BoxContainer
                 foreach (var gas in gases)
                 {
                     var name = gas.Name;
-                    var color = Color.FromHex(gas.Color.StartsWith("#") ? gas.Color : $"#{gas.Color}");
+                    var color = gas.Color; // GraveShift - gas colours are Color values since upstream #42989
                     var value = GetStoredGas(gas, focusData) / focusData.Value.AbsorbedMoles * 100;
 
                     //Log.Debug(string.Format("{0:N2}", value));

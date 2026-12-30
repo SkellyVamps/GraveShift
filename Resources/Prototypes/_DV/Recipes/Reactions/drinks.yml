@@ -45,3 +45,16 @@
       amount: 1
   products:
     BeastBlood: 2
+
+# GraveShift
+- type: reaction
+  id: BeastBloodSulfur
+  reactants:
+    Sake:
+      amount: 1
+    SulfurBlood:
+      amount: 1
+    Stimulants:
+      amount: 1
+  products:
+    BeastBlood: 2

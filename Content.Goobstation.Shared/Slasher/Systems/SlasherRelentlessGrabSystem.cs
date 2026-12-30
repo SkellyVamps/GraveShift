@@ -16,6 +16,7 @@ public sealed partial class SlasherRelentlessGrabSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedDoorSystem _door = default!;
+    [Dependency] private Content.Shared.Tools.Systems.WeldableSystem _weldable = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private SlasherFearSystem _fear = default!;
@@ -52,7 +53,7 @@ public sealed partial class SlasherRelentlessGrabSystem : EntitySystem
         if (!_pulling.CanPull(ent.Owner, target)
             || !_pulling.TryStartPull(ent.Owner, target, grabStageOverride: stage, force: true))
         {
-            _popup.PopupClient(Loc.GetString("slasher-relentless-grab-fail"), target, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-relentless-grab-fail"), target, ent.Owner);
             return;
         }
 
@@ -64,9 +65,9 @@ public sealed partial class SlasherRelentlessGrabSystem : EntitySystem
 
     private bool TryJackDoor(Entity<SlasherRelentlessGrabComponent> ent, Entity<DoorComponent> door)
     {
-        if (door.Comp.State == DoorState.Welded)
+        if (_weldable.IsWelded(door.Owner)) // GraveShift: official removed DoorState.Welded
         {
-            _popup.PopupClient(Loc.GetString("slasher-relentless-grab-door-welded"), door.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("slasher-relentless-grab-door-welded"), door.Owner, ent.Owner);
             return false;
         }
 

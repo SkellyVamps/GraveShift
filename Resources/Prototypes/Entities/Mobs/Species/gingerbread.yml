@@ -3,17 +3,16 @@
 - type: entity
   save: false
   name: Urist McCookie
-  parent: BaseMobSpeciesOrganic
+  parent: [ InitialBodyGingerbread, BaseMobSpeciesOrganic ] # GraveShift
   id: BaseMobGingerbread
   abstract: true
   components:
   - type: HumanoidAppearance
-    species: Gingerbread
   - type: Icon
     sprite: Mobs/Species/Gingerbread/parts.rsi
     state: full
   - type: Body
-    prototype: Gingerbread
+  - type: SurgicalBody # GraveShift
     requiredLegs: 2
   - type: Damageable
     damageContainer: Biological
@@ -31,7 +30,6 @@
 #      Burn:
 #        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodBakedCookie #should be replaced with gingerbread sheets or something... provided you're willing to make a full spriteset of those.
         amount: 5
@@ -92,12 +90,11 @@
 
 
 - type: entity
-  parent: BaseSpeciesDummy
+  parent: [ InitialBodyGingerbread, BaseSpeciesDummy ] # GraveShift
   id: MobGingerbreadDummy
   categories: [ HideSpawnMenu ]
   components:
   - type: HumanoidAppearance
-    species: Gingerbread
   - type: Inventory
     femaleDisplacements:
       jumpsuit:

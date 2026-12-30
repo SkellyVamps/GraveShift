@@ -42,7 +42,7 @@ public sealed class SpawnOnDeathSystem : EntitySystem
         {
             var specialLoot = _entityTable.GetSpawns(comp.SpecialTable);
             foreach (var item in specialLoot)
-                Spawn(item, coords);
+                SpawnAttachedTo(item, coords);
 
             droppedSpecial = true;
         }
@@ -55,10 +55,10 @@ public sealed class SpawnOnDeathSystem : EntitySystem
         {
             if (comp.DropBoth)
                 foreach (var item in loot)
-                    Spawn(item, coords);
+                    SpawnAttachedTo(item, coords);
         }
         else
             foreach (var item in loot)
-                Spawn(item, coords);
+                SpawnAttachedTo(item, coords);
     }
 }

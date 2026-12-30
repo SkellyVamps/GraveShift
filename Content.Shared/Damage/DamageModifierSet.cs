@@ -21,12 +21,20 @@ namespace Content.Shared.Damage
     [Virtual]
     public partial class DamageModifierSet
     {
-        [DataField("coefficients")]
+        [DataField]
         public Dictionary<ProtoId<DamageTypePrototype>, float> Coefficients = new();
 
-        [DataField("flatReductions")]
-        public Dictionary<ProtoId<DamageTypePrototype>, float> FlatReduction = new();
+        [DataField]
+        public Dictionary<ProtoId<DamageTypePrototype>, float> FlatReductions = new();
 
-
+        /// <summary>
+        /// Goobstation - alias for <see cref="FlatReductions"/> (official renamed the field), kept so Goob code using the old name still works.
+        /// Not a datafield and has no backing field, so it is not serialized.
+        /// </summary>
+        public Dictionary<ProtoId<DamageTypePrototype>, float> FlatReduction
+        {
+            get => FlatReductions;
+            set => FlatReductions = value;
+        }
     }
 }

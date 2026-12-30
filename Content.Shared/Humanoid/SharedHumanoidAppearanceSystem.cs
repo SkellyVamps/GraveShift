@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.IO;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._GraveShift.Body; // GraveShift
+using Content.Shared.Body; // GraveShift
 using Content.Shared.CCVar;
 using Content.Shared.Decals;
 using Content.Shared.Examine;
@@ -13,17 +14,13 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared._EinsteinEngines.HeightAdjust;
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
-using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
 using Robust.Shared.Network;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
-using Robust.Shared.Serialization.Markdown;
-using Robust.Shared.Utility;
-using YamlDotNet.RepresentationModel;
 using Robust.Shared.Enums;
 
 namespace Content.Shared.Humanoid;
@@ -47,6 +44,13 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly GrammarSystem _grammarSystem = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
+    // GraveShift start
+    [Dependency] private readonly VoiceCharacterBodySystem _characterVoice = default!;
+    [Dependency] private readonly HumanoidProfileSystem _profile = default!;
+    [Dependency] private readonly MarkingLayoutSystem _layout = default!;
+    [Dependency] private readonly SharedHideableHumanoidLayersSystem _hideable = default!;
+    [Dependency] private readonly SharedVisualBodySystem _visual = default!;
+    // GraveShift end
 
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
     public static readonly ProtoId<BarkPrototype> DefaultBarkVoice = "Alto"; // Goob Station - Barks
@@ -55,71 +59,23 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HumanoidAppearanceComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<HumanoidAppearanceComponent, ComponentInit>(OnInit); // GraveShift - only the size, see LoadInitialLooks
         SubscribeLocalEvent<HumanoidAppearanceComponent, ExaminedEvent>(OnExamined);
     }
 
-    public DataNode ToDataNode(HumanoidCharacterProfile profile)
-    {
-        var export = new HumanoidProfileExport()
-        {
-            ForkId = _cfgManager.GetCVar(CVars.BuildForkId),
-            Profile = profile,
-        };
-
-        var dataNode = _serManager.WriteValue(export, alwaysWrite: true, notNullableOverride: true);
-        return dataNode;
-    }
-
-    public HumanoidCharacterProfile FromStream(Stream stream, ICommonSession session)
-    {
-        using var reader = new StreamReader(stream, EncodingHelpers.UTF8);
-        var yamlStream = new YamlStream();
-        yamlStream.Load(reader);
-
-        var root = yamlStream.Documents[0].RootNode;
-        var export = _serManager.Read<HumanoidProfileExport>(root.ToDataNode(), notNullableOverride: true);
-
-        /*
-         * Add custom handling here for forks / version numbers if you care.
-         */
-
-        var profile = export.Profile;
-        var collection = IoCManager.Instance;
-        profile.EnsureValid(session, collection!);
-        return profile;
-    }
-
-    private void OnInit(EntityUid uid, HumanoidAppearanceComponent humanoid, ComponentInit args)
-    {
-        if (string.IsNullOrEmpty(humanoid.Species) || _netManager.IsClient && !IsClientSide(uid))
-        {
-            return;
-        }
-
-        if (string.IsNullOrEmpty(humanoid.Initial)
-            || !_proto.Resolve(humanoid.Initial, out HumanoidProfilePrototype? startingSet))
-        {
-            LoadProfile(uid, HumanoidCharacterProfile.DefaultWithSpecies(humanoid.Species), humanoid);
-            return;
-        }
-
-        // Do this first, because profiles currently do not support custom base layers
-        foreach (var (layer, info) in startingSet.CustomBaseLayers)
-        {
-            humanoid.CustomBaseLayers.Add(layer, info);
-        }
-
-        LoadProfile(uid, startingSet.Profile, humanoid);
-    }
+    // GraveShift - ToDataNode and FromStream are in SharedHumanoidAppearanceSystem.Files.cs
+    // GraveShift - OnInit is in SharedHumanoidAppearanceSystem.OrganLooks.cs
 
     private void OnExamined(EntityUid uid, HumanoidAppearanceComponent component, ExaminedEvent args)
     {
 		// Goob Station - Identity Fix
 		// Fix for incorrect pronouns PR #5999
         var identity = ("user", Identity.Entity(uid, EntityManager));
-        var species = ("species", GetSpeciesRepresentation(component.Species).ToLower());
-        var age = ("age", GetAgeRepresentation(component.Species, component.Age));
+        if (!TryGetTraits(uid, out var traits)) // GraveShift
+            return;
+
+        var species = ("species", GetSpeciesRepresentation(traits.Species).ToLower()); // GraveShift
+        var age = ("age", GetAgeRepresentation(traits.Species, traits.Age)); // GraveShift
 
         // WWDP EDIT
         string locale = "humanoid-appearance-component-examine";
@@ -167,24 +123,13 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(source, ref sourceHumanoid, false) || !Resolve(target, ref targetHumanoid, false))
             return;
 
-        targetHumanoid.Species = sourceHumanoid.Species;
-        targetHumanoid.SkinColor = sourceHumanoid.SkinColor;
-        targetHumanoid.EyeColor = sourceHumanoid.EyeColor;
-        targetHumanoid.Age = sourceHumanoid.Age;
-        targetHumanoid.Height = sourceHumanoid.Height; // Goobstation: port EE height/width sliders
-        targetHumanoid.Width = sourceHumanoid.Width; // Goobstation: port EE height/width sliders
-        SetSex(target, sourceHumanoid.Sex, false, targetHumanoid);
-        targetHumanoid.CustomBaseLayers = new(sourceHumanoid.CustomBaseLayers);
-        targetHumanoid.MarkingSet = new(sourceHumanoid.MarkingSet);
+        // GraveShift start - organ by organ
+        if (TakeLooks(source) is not { } looks)
+            return;
 
-        targetHumanoid.Gender = sourceHumanoid.Gender;
-
-        if (TryComp<GrammarComponent>(target, out var grammar))
-            _grammarSystem.SetGender((target, grammar), sourceHumanoid.Gender);
-
-        _identity.QueueIdentityUpdate(target);
-        Dirty(target, targetHumanoid);
-        RaiseMarkingsChanged(target); // Goob
+        LoadLooks(target, looks, targetHumanoid);
+        // GraveShift end
+        _characterVoice.Copy(source, target); // GraveShift
     }
 
     /// <summary>
@@ -235,15 +180,9 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             {
                 dirty |= ent.Comp.PermanentlyHidden.Remove(layer);
             }
-            else if (ent.Comp.HiddenLayers.TryGetValue(layer, out var oldSlots))
+            else
             {
-                // This layer might be getting hidden by more than one piece of equipped clothing.
-                // remove slot flag from the set of slots hiding this layer, then check if there are any left.
-                ent.Comp.HiddenLayers[layer] = ~slot & oldSlots;
-                if (ent.Comp.HiddenLayers[layer] == SlotFlags.NONE)
-                    ent.Comp.HiddenLayers.Remove(layer);
-
-                dirty |= (oldSlots & slot) != 0;
+                _hideable.SetLayerOcclusion(ent.Owner, layer, false, slot); // GraveShift - sends itself
             }
         }
         else
@@ -254,9 +193,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             }
             else
             {
-                var oldSlots = ent.Comp.HiddenLayers.GetValueOrDefault(layer);
-                ent.Comp.HiddenLayers[layer] = slot | oldSlots;
-                dirty |= (oldSlots & slot) != slot;
+                _hideable.SetLayerOcclusion(ent.Owner, layer, true, slot); // GraveShift - sends itself
             }
 
         }
@@ -277,10 +214,11 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             return;
         }
 
-        humanoid.Species = species;
-        humanoid.MarkingSet.EnsureSpecies(species, humanoid.SkinColor, _markingManager);
-        var oldMarkings = humanoid.MarkingSet.GetForwardEnumerator().ToList();
-        humanoid.MarkingSet = new(oldMarkings, prototype.MarkingPoints, _markingManager, _proto);
+        // GraveShift start - the limbs keep their pictures
+        _profile.SetSpecies(uid, prototype.ID);
+        TryGetColors(uid, out var skin, out var eyes);
+        _layout.ToOrgans(uid, _markingManager.Looks.FitWorn(new(eyes, skin, _layout.GetMarkings(uid)), prototype.ID, null));
+        // GraveShift end
         RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
@@ -301,7 +239,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(uid, ref humanoid))
             return;
 
-        if (!_proto.Resolve<SpeciesPrototype>(humanoid.Species, out var species))
+        if (!TryGetSpecies(uid, out var speciesId) || !_proto.Resolve(speciesId, out var species)) // GraveShift
         {
             return;
         }
@@ -312,7 +250,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             skinColor = strategy.EnsureVerified(skinColor);
         }
 
-        humanoid.SkinColor = skinColor;
+        ChangeSkin(uid, skinColor); // GraveShift - on the organs
 
         if (sync)
             Dirty(uid, humanoid);
@@ -372,13 +310,13 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     /// <param name="humanoid">Humanoid component of the entity</param>
     public void SetSex(EntityUid uid, Sex sex, bool sync = true, HumanoidAppearanceComponent? humanoid = null)
     {
-        if (!Resolve(uid, ref humanoid) || humanoid.Sex == sex)
+        // GraveShift start
+        if (!Resolve(uid, ref humanoid) || !TryGetTraits(uid, out var traits) || traits.Sex == sex)
             return;
 
-        var oldSex = humanoid.Sex;
-        humanoid.Sex = sex;
-        humanoid.MarkingSet.EnsureSexes(sex, _markingManager);
-        RaiseLocalEvent(uid, new SexChangedEvent(oldSex, sex));
+        ChangeSex(uid, traits.Sex, sex);
+        _layout.Keep(uid, marking => marking.SexRestriction == null || marking.SexRestriction == sex);
+        // GraveShift end
 
         if (sync)
         {
@@ -390,10 +328,10 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     // thanks wizden!
     public void SetGender(EntityUid uid, Gender gender, bool sync = true, HumanoidAppearanceComponent? humanoid = null)
     {
-        if (!Resolve(uid, ref humanoid) || humanoid.Gender == gender)
+        if (!Resolve(uid, ref humanoid))
             return;
 
-        humanoid.Gender = gender;
+        _profile.SetGender(uid, gender); // GraveShift
 
         if (sync)
         {
@@ -416,7 +354,10 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(uid, ref humanoid) || MathHelper.CloseTo(humanoid.Height, height, 0.001f))
             return;
 
-        var species = _proto.Index(humanoid.Species);
+        if (!TryGetSpecies(uid, out var speciesId)) // GraveShift
+            return;
+
+        var species = _proto.Index(speciesId); // GraveShift
         humanoid.Height = Math.Clamp(height, species.MinHeight, species.MaxHeight);
 
         if (sync)
@@ -435,7 +376,10 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(uid, ref humanoid) || MathHelper.CloseTo(humanoid.Width, width, 0.001f))
             return;
 
-        var species = _proto.Index(humanoid.Species);
+        if (!TryGetSpecies(uid, out var speciesId)) // GraveShift
+            return;
+
+        var species = _proto.Index(speciesId); // GraveShift
         humanoid.Width = Math.Clamp(width, species.MinWidth, species.MaxWidth);
 
         if (sync)
@@ -454,7 +398,10 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         if (!Resolve(uid, ref humanoid))
             return;
 
-        var species = _proto.Index(humanoid.Species);
+        if (!TryGetSpecies(uid, out var speciesId)) // GraveShift
+            return;
+
+        var species = _proto.Index(speciesId); // GraveShift
         humanoid.Height = Math.Clamp(scale.Y, species.MinHeight, species.MaxHeight);
         humanoid.Width = Math.Clamp(scale.X, species.MinWidth, species.MaxWidth);
 
@@ -480,85 +427,28 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
             return;
         }
 
-        SetSpecies(uid, profile.Species, false, humanoid);
-        SetSex(uid, profile.Sex, false, humanoid);
-        humanoid.EyeColor = profile.Appearance.EyeColor;
+        // GraveShift start - who they are, then the organs
+        if (LifeStage(uid) < EntityLifeStage.MapInitialized)
+            Log.Error($"The looks of {ToPrettyString(uid)} were loaded before it has limbs, so they are lost.");
 
-        SetSkinColor(uid, profile.Appearance.SkinColor, false);
+        LoadTraits(uid, profile);
+        var skin = profile.Appearance.SkinColor;
+        if (_proto.Resolve<SpeciesPrototype>(profile.Species, out var speciesProto) && _proto.Resolve(speciesProto.SkinColoration, out var coloration))
+            skin = coloration.Strategy.EnsureVerified(skin);
 
-        humanoid.MarkingSet.Clear();
+        LoadOrganLooks(uid, profile, skin, true);
 
-        // Add markings that doesn't need coloring. We store them until we add all other markings that doesn't need it.
-        var markingFColored = new Dictionary<Marking, MarkingPrototype>();
-        foreach (var marking in profile.Appearance.Markings)
+        // The rest is not for pictures of characters in windows.
+        if (_netManager.IsClient)
         {
-            if (_markingManager.TryGetMarking(marking, out var prototype))
-            {
-                if (!prototype.ForcedColoring)
-                {
-                    AddMarking(uid, marking.MarkingId, marking.MarkingColors, false);
-                }
-                else
-                {
-                    markingFColored.Add(marking, prototype);
-                }
-            }
+            (humanoid.Width, humanoid.Height) = (profile.Width, profile.Height);
+            return;
         }
 
-        // Hair/facial hair - this may eventually be deprecated.
-        // We need to ensure hair before applying it or coloring can try depend on markings that can be invalid
-        var hairColor = _markingManager.MustMatchSkin(profile.Species, HumanoidVisualLayers.Hair, out var hairAlpha, _proto)
-            ? profile.Appearance.SkinColor.WithAlpha(hairAlpha) : profile.Appearance.HairColor;
-        var facialHairColor = _markingManager.MustMatchSkin(profile.Species, HumanoidVisualLayers.FacialHair, out var facialHairAlpha, _proto)
-            ? profile.Appearance.SkinColor.WithAlpha(facialHairAlpha) : profile.Appearance.FacialHairColor;
-
-        if (_markingManager.Markings.TryGetValue(profile.Appearance.HairStyleId, out var hairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, hairPrototype, _proto))
-        {
-            AddMarking(uid, profile.Appearance.HairStyleId, hairColor, false);
-        }
-
-        if (_markingManager.Markings.TryGetValue(profile.Appearance.FacialHairStyleId, out var facialHairPrototype) &&
-            _markingManager.CanBeApplied(profile.Species, profile.Sex, facialHairPrototype, _proto))
-        {
-            AddMarking(uid, profile.Appearance.FacialHairStyleId, facialHairColor, false);
-        }
-
-        humanoid.MarkingSet.EnsureSpecies(profile.Species, profile.Appearance.SkinColor, _markingManager, _proto);
-
-        // Finally adding marking with forced colors
-        foreach (var (marking, prototype) in markingFColored)
-        {
-            var markingColors = MarkingColoring.GetMarkingLayerColors(
-                prototype,
-                profile.Appearance.SkinColor,
-                profile.Appearance.EyeColor,
-                humanoid.MarkingSet
-            );
-            AddMarking(uid, marking.MarkingId, markingColors, false);
-        }
-
-        EnsureDefaultMarkings(uid, humanoid);
         SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks
-
-        humanoid.Gender = profile.Gender;
-        if (TryComp<GrammarComponent>(uid, out var grammar))
-        {
-            _grammarSystem.SetGender((uid, grammar), profile.Gender);
-        }
-
-        humanoid.Age = profile.Age;
-
-        // begin Goobstation: port EE height/width sliders
-        var species = _proto.Index(humanoid.Species);
-
-        if (profile.Height <= 0 || profile.Width <= 0)
-            SetScale(uid, new Vector2(species.DefaultWidth, species.DefaultHeight), true, humanoid);
-        else
-            SetScale(uid, new Vector2(profile.Width, profile.Height), true, humanoid);
-
-        _heightAdjust.SetScale(uid, new Vector2(humanoid.Width, humanoid.Height));
-        // end Goobstation: port EE height/width sliders
+        if (!_sizeIsLoaded) // Goobstation: port EE height/width sliders
+            LoadSize(uid, profile, humanoid);
+        // GraveShift end
 
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
@@ -585,26 +475,14 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         markingObject.Forced = forced;
         if (color != null)
         {
-            for (var i = 0; i < prototype.Sprites.Count; i++)
-            {
-                markingObject.SetColor(i, color.Value);
-            }
+            markingObject = markingObject.WithColor(color.Value); // GraveShift - Marking is a struct now
         }
 
-        humanoid.MarkingSet.AddBack(prototype.MarkingCategory, markingObject);
+        AddMarking(uid, prototype, markingObject); // GraveShift
         RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
             Dirty(uid, humanoid);
-    }
-
-    private void EnsureDefaultMarkings(EntityUid uid, HumanoidAppearanceComponent? humanoid)
-    {
-        if (!Resolve(uid, ref humanoid))
-        {
-            return;
-        }
-        humanoid.MarkingSet.EnsureDefault(humanoid.SkinColor, humanoid.EyeColor, _markingManager);
     }
 
     /// <summary>
@@ -626,7 +504,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         var markingObject = new Marking(marking, colors);
         markingObject.Forced = forced;
-        humanoid.MarkingSet.AddBack(prototype.MarkingCategory, markingObject);
+        AddMarking(uid, prototype, markingObject); // GraveShift
         RaiseMarkingsChanged(uid); // Goob
 
         if (sync)
@@ -638,17 +516,18 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     public void SetBarkVoice(EntityUid uid, string? barkvoiceId, HumanoidAppearanceComponent humanoid)
     {
         var voicePrototypeId = DefaultBarkVoice;
+        TryGetSpecies(uid, out var speciesId); // GraveShift
 
         if (barkvoiceId != null &&
             _proto.TryIndex<BarkPrototype>(barkvoiceId, out var bark) &&
-            (bark.SpeciesWhitelist == null || bark.SpeciesWhitelist.Contains(humanoid.Species)))
+            (bark.SpeciesWhitelist == null || bark.SpeciesWhitelist.Contains(speciesId)))
         {
             voicePrototypeId = barkvoiceId;
         }
         else
         {
             var barks = _proto.EnumeratePrototypes<BarkPrototype>()
-                .Where(o => o.RoundStart && (o.SpeciesWhitelist is null || o.SpeciesWhitelist.Contains(humanoid.Species)))
+                .Where(o => o.RoundStart && (o.SpeciesWhitelist is null || o.SpeciesWhitelist.Contains(speciesId)))
                 .ToList();
 
             voicePrototypeId = _proto.Index(barks.Count > 0 ? barks[0] : DefaultBarkVoice);

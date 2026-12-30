@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseMobHuman
+  parent: [ InitialBodyOni, BaseMobHuman ] # GraveShift
   name: Urist McOni
   id: MobOniBase
   abstract: true
@@ -17,7 +17,6 @@
     - TauCetiBasic
     - Gruntish # Goob - Oni Language
   - type: HumanoidAppearance
-    species: Oni
   - type: Sprite
     # scale: 1.2, 1.2 # Goobstation: port EE height/width sliders
   - type: ScaleData # Goobstation
@@ -35,7 +34,6 @@
         Asphyxiation: 1.25
         Structural: 1.25
   - type: Body
-    prototype: Oni
   - type: Damageable # Goob-Fixes
     damageModifierSet: Oni
   - type: LightweightDrunk
@@ -65,7 +63,9 @@
 - type: entity
   save: false
   name: Urist McOni
-  parent: MobHumanDummy
+  parent: [ InitialBodyOni, MobHumanDummy ] # GraveShift
   id: MobOniDummy
   categories: [ HideSpawnMenu ]
   description: A dummy oni meant to be used in character setup.
+  components:
+  - type: HumanoidAppearance # GraveShift

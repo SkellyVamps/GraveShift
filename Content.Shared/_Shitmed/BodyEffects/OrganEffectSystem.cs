@@ -5,24 +5,19 @@
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared.Body.Organ;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 using System.Linq;
-using Robust.Shared.Network;
 
 
 namespace Content.Shared._Shitmed.BodyEffects;
 public sealed partial class OrganEffectSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly ISerializationManager _serManager = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly INetManager _net = default!;
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<OrganComponent, OrganComponentsModifyEvent>(OnOrganComponentsModify);
+        SubscribeLocalEvent<SurgicalOrganComponent, OrganComponentsModifyEvent>(OnOrganComponentsModify);
     }
 
     // While I would love to kill this function, problem is that if we happen to have two parts that add the same
@@ -30,7 +25,7 @@ public sealed partial class OrganEffectSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        var query = EntityQueryEnumerator<OrganEffectComponent, OrganComponent>();
+        var query = EntityQueryEnumerator<OrganEffectComponent, SurgicalOrganComponent>();
         var now = _gameTiming.CurTime;
         while (query.MoveNext(out var uid, out var comp, out var part))
         {
@@ -45,7 +40,7 @@ public sealed partial class OrganEffectSystem : EntitySystem
         }
     }
 
-    private void OnOrganComponentsModify(Entity<OrganComponent> organEnt,
+    private void OnOrganComponentsModify(Entity<SurgicalOrganComponent> organEnt,
         ref OrganComponentsModifyEvent ev)
     {
         if (_gameTiming.ApplyingState)

@@ -1,55 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: statusEffect
-  id: Stasis
-  alert: Stasis
-  alwaysAllowed: true
-
-# CREATED BY Goldminermac
-# https://github.com/space-wizards/space-station-14/pull/31149
-# LICENSED UNDER THE MIT LICENSE
-# SEE README.MD AND LICENSE.TXT IN THE ROOT OF THIS REPOSITORY FOR MORE INFORMATION
-- type: statusEffect
-  id: Vulgarity
-# END OF MIT-LICENSED CODE
-
-- type: statusEffect
-  id: Brainrotted
-
-- type: statusEffect
-  id: BlurryVision
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: Centered
-  alert: Centered
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: Dementia
-
-- type: statusEffect
-  id: MansusGraspAffected
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: Realignment
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: BlockProtectiveBladeShoot
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: DragonPower
-  alert: DragonPower
-  alwaysAllowed: true
-
-- type: statusEffect
-  id: LossOfSurprise
-  alert: LossOfSurprise
-  alwaysAllowed: true
-
 - type: entity
   parent: MobStatusEffectBase
   id: StatusEffectStaminaResistanceModifier
@@ -63,3 +13,20 @@
   name: melee vulnerability
   components:
   - type: MeleeVulnerabilityStatusEffect
+
+# GraveShift - permanent mute while a slasher is incorporeal (replaces the old tracked MutedComponent)
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectSlasherIncorporealMuted
+
+# GraveShift - generic permanent mute, replaces the old Muted component (devil clause, slasher, mute ghouls, ...).
+# Not a debuff, so rejuvenation doesn't remove it. Apply with PermanentStatusEffects or a null duration.
+- type: entity
+  parent: MutedStatusEffectBase
+  id: StatusEffectPermanentMuted
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - MobState
+      - MindContainer # e.g. blood crawl jaunt polymorph

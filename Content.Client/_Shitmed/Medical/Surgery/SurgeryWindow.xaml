@@ -4,6 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <controls:SurgeryWindow
     xmlns="https://spacestation14.io"
+    xmlns:uicontrols="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:controls="clr-namespace:Content.Client._Shitmed.Medical.Surgery"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
@@ -17,7 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <Button Name="StepsButton" Access="Public" Text="{Loc 'surgery-ui-window-steps'}"
                     HorizontalExpand="True" StyleClasses="OpenBoth" />
         </BoxContainer>
-        <cc:HSeparator />
+        <uicontrols:Separator StyleClasses="LowDivider"/>
         <ScrollContainer VScrollEnabled="True" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Name="Parts" Access="Public" Orientation="Vertical" Visible="False" />
             <BoxContainer Name="Surgeries" Access="Public" Orientation="Vertical" Visible="False" />

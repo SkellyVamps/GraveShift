@@ -13,9 +13,9 @@ public sealed partial class FloorCleanerDoAfterEvent : DoAfterEvent
     public List<NetEntity> Entities = default!;
 
     [DataField]
-    public HashSet<(uint Index, Decal Decal)> Decals = default!;
+    public HashSet<(DecalIndex Index, Decal Decal)> Decals = default!;
 
-    public FloorCleanerDoAfterEvent(List<NetEntity> entities, HashSet<(uint Index, Decal Decal)> decals)
+    public FloorCleanerDoAfterEvent(List<NetEntity> entities, HashSet<(DecalIndex Index, Decal Decal)> decals)
     {
         Entities = entities;
         Decals = decals;

@@ -8,6 +8,7 @@ using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.MisandryBox.Mind;
 

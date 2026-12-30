@@ -3,8 +3,7 @@
 - type: marking
   id: UnderwearDefault
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -17,8 +16,7 @@
 - type: marking
   id: UnderwearBriefs
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -31,8 +29,7 @@
 - type: marking
   id: UnderwearLowriders
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -45,8 +42,7 @@
 - type: marking
   id: UnderwearSatin
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:
@@ -59,8 +55,7 @@
 - type: marking
   id: UnderwearTanga
   bodyPart: UndergarmentBottom
-  markingCategory: UndergarmentBottom
-  speciesRestriction: [Dwarf, Human, Reptilian, Arachnid, SlimePerson, Diona, Moth, Harpy, Yowie] # goob edit - yowies
+  groupWhitelist: [Dwarf, Human, Reptilian, Arachnid, Slime, Diona, Moth, Harpy, Yowie] # goob edit - yowies
   coloring:
     default:
       type:

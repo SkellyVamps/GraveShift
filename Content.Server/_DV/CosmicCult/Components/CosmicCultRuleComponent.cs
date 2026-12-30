@@ -1,5 +1,5 @@
 using Content.Server._DV.CosmicCult.Abilities;
-using Content.Server.RoundEnd;
+using Content.Shared.RoundEnd;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Robust.Shared.Audio;

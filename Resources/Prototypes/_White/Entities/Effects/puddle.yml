@@ -28,7 +28,8 @@
         layer:
         - SlipLayer
         hard: false
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - every edible lists its solution
+    solutions: [ SolutionPrint ]
   - type: Footprint
   - type: Puddle
     solution: print

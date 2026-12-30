@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage;
+using Content.Shared.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -48,19 +49,26 @@ public sealed partial class CosmicFinaleComponent : Component
     [DataField]
     public SoundSpecifier CancelEventSound = new SoundPathSpecifier("/Audio/Misc/notice2.ogg");
 
+    /// <summary>
+    /// GraveShift: played to the whole station when the finale completes and the god is summoned.
+    /// Global, so the file may be stereo. Replaces the positional EmitSoundOnSpawn of MobCosmicGodSpawn.
+    /// </summary>
+    [DataField, AllowStereo]
+    public SoundSpecifier GodSummonSound = new SoundPathSpecifier("/Audio/_DV/CosmicCult/god_summon.ogg");
+
     [DataField]
     public TimeSpan FinaleSongLength;
 
     [DataField]
     public TimeSpan SongLength;
 
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: global station event music
     public SoundSpecifier? SelectedSong;
 
     [DataField]
     public TimeSpan InteractionTime = TimeSpan.FromSeconds(30);
 
-    [DataField]
+    [DataField, AllowStereo] // GraveShift: global station event music
     public SoundSpecifier FinaleMusic = new SoundPathSpecifier("/Audio/_DV/CosmicCult/finale.ogg");
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]

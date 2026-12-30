@@ -11,8 +11,10 @@
     layers:
     - state: stunbaton_off
       map: [ "enum.ToggleableVisuals.Layer" ]
-  - type: Stunbaton
-    energyPerUse: 10
+  - type: ItemToggleRequiresCharge
+    requiredCharge: 10
+  - type: StaminaDamageOnHitRequiresCharge
+    requiredCharge: 10
   - type: ItemToggle
     predictable: false
     soundActivate:
@@ -28,7 +30,7 @@
       params:
         variation: 0.250
   - type: StaminaDamageOnHit
-    damage: 75
+    damage: 50 # GraveShift: scaled with the stun baton rebalance (two thirds of Goob's 75)
     sound: /Audio/Weapons/egloves.ogg
   - type: UseDelay
   - type: Item

@@ -43,7 +43,7 @@ public sealed partial class DevilContractSystem : EntitySystem
     [Dependency] private HandsSystem _hands = null!;
     [Dependency] private SharedAudioSystem _audio = null!;
     [Dependency] private IPrototypeManager _prototypeManager = null!;
-    [Dependency] private BodySystem _bodySystem = null!;
+    [Dependency] private ServerSurgicalBodySystem _bodySystem = null!;
     [Dependency] private WoundSystem _wounds = null!;
     [Dependency] private IRobustRandom _random = null!;
     [Dependency] private SubdermalImplantSystem _implant = null!;
@@ -111,7 +111,7 @@ public sealed partial class DevilContractSystem : EntitySystem
 
         if (contract.Comp is not { IsContractFullySigned: true})
         {
-            Spawn(devil.Comp.FireEffectProto, coordinates);
+            SpawnAttachedTo(devil.Comp.FireEffectProto, coordinates);
             _audio.PlayPvs(devil.Comp.FwooshPath, coordinates, new AudioParams(-2f, 1f, SharedAudioSystem.DefaultSoundRange, 1f, false, 0f));
             QueueDel(contract);
         }
@@ -252,7 +252,7 @@ public sealed partial class DevilContractSystem : EntitySystem
             return false;
         }
 
-        if (HasComp<MindShieldComponent>(user)
+        if ((CompOrNull<MindShieldStatusComponent>(user)?.IsMindshielded ?? false)
             && !HasComp<DevilComponent>(user))
         {
             failReason = Loc.GetString("devil-contract-mind-shielded-failed");

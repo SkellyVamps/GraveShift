@@ -3,8 +3,7 @@
 - type: marking
   id: AndroidTorsoFemaleStandart
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -16,8 +15,7 @@
 - type: marking
   id: AndroidTorsoFemaleSynt
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -30,8 +28,7 @@
 - type: marking
   id: AndroidTorsoMale
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -43,8 +40,7 @@
 - type: marking
   id: AndroidTorsoMaleSynt
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   coloring:
     default:
       type:
@@ -57,8 +53,7 @@
 - type: marking
   id: BS2Chest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: bs2ipc_chest
@@ -66,8 +61,7 @@
 - type: marking
   id: BSHChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: bshipc_chest
@@ -75,8 +69,7 @@
 - type: marking
   id: ChestBelly
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -89,8 +82,7 @@
 - type: marking
   id: CyberlimbTorsoBishop
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -103,8 +95,7 @@
 - type: marking
   id: CyberlimbTorsoHephaestus
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -117,8 +108,7 @@
 - type: marking
   id: CyberlimbTorsoHephaestusTitan
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -131,8 +121,7 @@
 - type: marking
   id: CyberlimbTorsoMorpheus
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -145,8 +134,7 @@
 - type: marking
   id: CyberlimbTorsoNanotrasen
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -159,8 +147,7 @@
 - type: marking
   id: CyberlimbTorsoXion
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -173,8 +160,7 @@
 - type: marking
   id: CyberlimbTorsoZenghu
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Dwarf, Felinid, Human]
+  groupWhitelist: [Dwarf, Felinid, Human]
   coloring:
     default:
       type:
@@ -187,8 +173,7 @@
 - type: marking
   id: HI2Chest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: hi2ipc_chest
@@ -196,8 +181,7 @@
 - type: marking
   id: HSIChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: hsiipc_chest
@@ -205,8 +189,7 @@
 - type: marking
   id: IPCChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: ipc_chest
@@ -214,8 +197,7 @@
 - type: marking
   id: IPSChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: ips_chest
@@ -223,8 +205,7 @@
 - type: marking
   id: PawsitronsChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: pawsitrons_chest
@@ -232,8 +213,7 @@
 - type: marking
   id: SGMChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: sgmipc_chest
@@ -241,8 +221,7 @@
 - type: marking
   id: SteampunkChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: staripc_chest
@@ -250,8 +229,7 @@
 - type: marking
   id: TajaranBelly1
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_chest.rsi
     state: belly1
@@ -259,8 +237,7 @@
 - type: marking
   id: TajaranBelly3
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_chest.rsi
     state: belly3
@@ -268,8 +245,7 @@
 - type: marking
   id: TajaranChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Orion/Mobs/Customization/Tajaran/tajaran_chest.rsi
     state: chest
@@ -277,8 +253,7 @@
 - type: marking
   id: WTMChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: wtmipc_chest
@@ -286,8 +261,7 @@
 - type: marking
   id: XM2Chest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: xm2ipc_chest
@@ -295,8 +269,7 @@
 - type: marking
   id: XMGChest
   bodyPart: Chest
-  markingCategory: Chest
-  speciesRestriction: [IPC]
+  groupWhitelist: [IPC]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Arcane/_Arcane/Mobs/Customization/IPC/ipc_parts.rsi
     state: xmgipc_chest

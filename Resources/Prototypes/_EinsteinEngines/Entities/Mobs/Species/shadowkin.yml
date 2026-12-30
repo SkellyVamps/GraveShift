@@ -3,6 +3,7 @@
 - type: entity
   save: false
   parent:
+  - InitialBodyShadowkin # GraveShift
   - BaseMobSpeciesOrganic
   id: MobShadowkinBase
   name: Urist McShadow
@@ -47,6 +48,7 @@
             sound:
               collection: MeatLaserImpact
   - type: PassiveDamage # Slight passive regen. Assuming one damage type, comes out to about 4 damage a minute.
+    intervalHaltOnDamageTaken: 5s # GraveShift - like every species
     allowedStates:
       - Alive
     damageCap: 20
@@ -68,16 +70,26 @@
   - type: FireVisuals
     alternateState: Standing
   - type: Crawler
-  - type: Hunger
-  - type: Thirst
+  - type: Satiation # Goob - Hunger/Thirst merged into Satiation upstream (#34166)
+    satiations:
+      Hunger:
+        prototype: NormalSatiationHunger
+      Thirst:
+        prototype: NormalSatiationThirst
+  - type: SatiationSpeedModifier
+    satiations:
+      Hunger:
+        thresholds:
+          Starving: 0.75
+      Thirst:
+        thresholds:
+          Parched: 0.75
   - type: Carriable
   - type: HumanoidAppearance
-    species: Shadowkin
   - type: Icon
     sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
     state: full
   - type: Body
-    prototype: Shadowkin
   - type: Flammable
     damage:
       types:
@@ -106,8 +118,7 @@
       - ReagentId: BlackBlood
         Quantity: 200
   - type: Temperature
-    currentTemperature: 310.15
-    specificHeat: 46
+    specificHeat: 3286 # GraveShift - was 46 on the old scale (42 = a human, now 3000)
   - type: TemperatureDamage
     heatDamageThreshold: 330
     coldDamageThreshold: 195
@@ -134,12 +145,14 @@
     drawdepth: Mobs
     # scale: 0.85, 0.85 # Goobstation: port EE height/width sliders
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
       - map: ["enum.HumanoidVisualLayers.Groin"]
       - map: ["enum.HumanoidVisualLayers.Chest"]
       - map: ["enum.HumanoidVisualLayers.Head"]
       - map: ["enum.HumanoidVisualLayers.Snout"]
       - map: ["enum.HumanoidVisualLayers.Eyes"]
         shader: unshaded
+      - map: [ "enum.HumanoidVisualLayers.Eyelids" ] # GraveShift
       - map: ["enum.HumanoidVisualLayers.RArm"]
       - map: ["enum.HumanoidVisualLayers.LArm"]
       - map: ["enum.HumanoidVisualLayers.RLeg"]
@@ -176,6 +189,7 @@
       - map: ["belt"]
       - map: ["neck"]
       - map: ["back"]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
       - map: [ "enum.HumanoidVisualLayers.Face" ]
       - map: ["enum.HumanoidVisualLayers.FacialHair"]
       - map: ["enum.HumanoidVisualLayers.Hair"]
@@ -225,19 +239,19 @@
 
 - type: entity
   save: false
-  parent: MobHumanDummy
+  parent: [ InitialBodyShadowkin, MobHumanDummy ] # GraveShift
   id: MobShadowkinDummy
   categories: [ HideSpawnMenu ]
   description: A dummy shadowkin meant to be used in character setup.
   components:
     - type: HumanoidAppearance
-      species: Shadowkin
     - type: Sprite
       netsync: false
       noRot: true
       drawdepth: Mobs
       # scale: 0.85, 0.85 # Small # Goobstation: port EE height/width sliders
       layers:
+        - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # GraveShift - both parts of tails that have several pictures
         - map: ["enum.HumanoidVisualLayers.Chest"]
         - map: ["enum.HumanoidVisualLayers.Groin"]
         - map: ["enum.HumanoidVisualLayers.Head"]
@@ -280,6 +294,7 @@
         - map: ["belt"]
         - map: ["neck"]
         - map: ["back"]
+        - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # GraveShift
         - map: [ "enum.HumanoidVisualLayers.Face" ]
         - map: ["enum.HumanoidVisualLayers.FacialHair"]
         - map: ["enum.HumanoidVisualLayers.Hair"]

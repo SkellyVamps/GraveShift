@@ -1,7 +1,7 @@
 - type: entity
   id: StationRadioServer
   name: station radio server
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   description: A rack of servers, controls whether your voice is being broadcasted or not
   components:
   - type: Sprite
@@ -23,11 +23,12 @@
   - type: RadioMicrophone
     powerRequired: true
     broadcastChannel: RadioShow
+    frequency: 1450 # GraveShift - that of the channel
     unobstructedRequired: true
 
 - type: entity
   id: StationRadioRig
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: station radio rig
   description: A collection of everything you need to play music over the station.
   components:

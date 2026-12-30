@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.Mimery;
 using Content.Shared.Actions.Components;
-using Content.Shared.Ghost;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Robust.Shared.Containers;
@@ -17,22 +17,20 @@ namespace Content.Shared.Actions;
 /// <summary>
 /// Handles storing & spawning action entities in a container.
 /// </summary>
-public sealed class ActionContainerSystem : EntitySystem
+public sealed partial class ActionContainerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private INetManager _netMan = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
 
-    private EntityQuery<ActionComponent> _query;
+    [Dependency] private EntityQuery<ActionComponent> _query = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-
-        _query = GetEntityQuery<ActionComponent>();
 
         SubscribeLocalEvent<ActionsContainerComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<ActionsContainerComponent, ComponentShutdown>(OnShutdown);
@@ -120,6 +118,14 @@ public sealed class ActionContainerSystem : EntitySystem
         // Client cannot predict entity spawning.
         if (_netMan.IsClient && !IsClientSide(uid))
             return false;
+
+        // Actions should be added on MapInitEvent instead.
+        // I hate the metadata cost but stops callers doing bad things with inadequate tests.
+        if (MetaData(uid).EntityLifeStage < EntityLifeStage.MapInitialized)
+        {
+            Log.Error($"Tried to spawn action {actionPrototypeId} for {ToPrettyString(uid)} before it was map-initialized. Add actions on {nameof(MapInitEvent)} instead.");
+            return false;
+        }
 
         actionId = Spawn(actionPrototypeId);
         if (!_query.TryComp(actionId, out action))
@@ -325,10 +331,13 @@ public sealed class ActionContainerSystem : EntitySystem
             DirtyField(action, action.Comp, nameof(ActionComponent.Container));
         }
 
+        var gotEv = new ActionGotAddedEvent(args.Container.Owner, action);
+        RaiseLocalEvent(action, ref gotEv);
+
         var ev = new ActionAddedEvent(args.Entity, action);
         RaiseLocalEvent(uid, ref ev);
         // Goob edit start
-        var ev2 = new ActionGotAddedEvent(uid);
+        var ev2 = new ActionGotAddedEvent(uid, action);
         RaiseLocalEvent(args.Entity, ref ev2);
         // Goob edit end
     }
@@ -340,6 +349,9 @@ public sealed class ActionContainerSystem : EntitySystem
 
         if (_actions.GetAction(args.Entity, false) is not {} action)
             return;
+
+        var gotEv = new ActionGotRemovedEvent(args.Container.Owner, action);
+        RaiseLocalEvent(action, ref gotEv);
 
         var ev = new ActionRemovedEvent(args.Entity, action);
         RaiseLocalEvent(uid, ref ev);
@@ -353,6 +365,12 @@ public sealed class ActionContainerSystem : EntitySystem
 
     private void OnActionAdded(EntityUid uid, ActionsContainerComponent component, ActionAddedEvent args)
     {
+        // The results of the container change are already networked on their own; replaying the
+        // grant while applying a game state can run before the new mind's own container has
+        // initialized, throwing a NullReferenceException in AddActionDirect.
+        if (_timing.ApplyingState)
+            return;
+
         if (TryComp<MindComponent>(uid, out var mindComp) && mindComp.OwnedEntity != null && HasComp<ActionsContainerComponent>(mindComp.OwnedEntity.Value))
             _actions.GrantContainedAction(mindComp.OwnedEntity.Value, uid, args.Action);
     }
@@ -389,3 +407,15 @@ public readonly struct ActionRemovedEvent
         Component = component;
     }
 }
+
+/// <summary>
+/// Raised directed at an action when it gets inserted into an action container.
+/// </summary>
+[ByRefEvent]
+public record struct ActionGotAddedEvent(EntityUid Container, ActionComponent Component);
+
+/// <summary>
+/// Raised directed at an action when it gets removed from an action container.
+/// </summary>
+[ByRefEvent]
+public record struct ActionGotRemovedEvent(EntityUid Container, ActionComponent Component);

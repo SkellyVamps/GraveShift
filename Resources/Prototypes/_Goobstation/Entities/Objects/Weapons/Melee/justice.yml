@@ -28,7 +28,9 @@
     guides:
     - Security
     - Antagonists
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
   - type: Execution
     doAfterDuration: 4.0
   - type: MeleeWeapon
@@ -59,7 +61,7 @@
     allowedStates:
       - Alive
   - type: StealTarget
-    stealGroup: WeaponSecHeadSword
+    stealGroup: [ WeaponSecHeadSword ]
   - type: IntrinsicRadioReceiver
   - type: ActiveRadio
     channels:
@@ -109,8 +111,8 @@
           soundHit:
             path: /Audio/_Goobstation/Weapons/Effects/energy-short-sword-swing.ogg
         - type: StaminaDamageOnHit
-          damage: 25
-          overtime: 15
+          damage: 17 # GraveShift: 25 and 15, scaled by two thirds like the stun baton
+          overtime: 10
         soundStateActivate:
           collection: sparks
           params:

@@ -7,7 +7,10 @@
   - type: Action
     checkCanInteract: false
     checkConsciousness: false
-    icon: Interface/Actions/pai-midi.png
+  - type: Sprite # GraveShift: action icon lives on the Sprite component since the official action icon refactor
+    layers:
+    - texture: Interface/Actions/pai-midi.png
+      map: ["enum.ActionVisuals.Icon"]
   - type: InstantAction
     event: !type:OpenUiActionEvent
       key: enum.InstrumentUiKey.Key

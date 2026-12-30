@@ -1,5 +1,5 @@
+using Content.Goobstation.Common._GraveShift.VoiceChat; // GraveShift
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs.Systems;
@@ -20,6 +20,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] private VoiceCharacterBodySystem _characterVoice = default!; // GraveShift
 
     public override void Initialize()
     {
@@ -36,27 +37,27 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
         if (ent.Comp.Map == null && ent.Comp.Location == null )
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-case"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-case"),args.User);
             return;
         }
         if (ent.Comp.Map == null ||  ent.Comp.Map.Value != Transform(args.User).MapID)
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-map"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-map"),args.User);
             return;
         }
         if (ent.Comp.Location == null  || !Transform(args.User).Coordinates.TryDistance(EntityManager, ent.Comp.Location.Value, out var distance))
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-no-distance"),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-no-distance"),args.User);
             return;
         }
 
         if (distance > ent.Comp.DistanceFromCrimeScene)
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-activate-fail-distance", ("distance",Math.Round(distance))),args.User,args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-activate-fail-distance", ("distance",Math.Round(distance))),args.User);
             return;
         }
 
-        _popup.PopupPredicted(Loc.GetString("obradinn-activate-success"), args.User,args.User);
+        _popup.PopupEntity(Loc.GetString("obradinn-activate-success"), args.User);
 
         WatchActivates(ent, args.User);
 
@@ -78,7 +79,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
         if (!_mobstate.IsDead(args.Target.Value) || !TryComp<ObraDinnBodyComponent>(args.Target, out var body))
         {
-            _popup.PopupPredicted(Loc.GetString("obradinn-interact-fail-target"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("obradinn-interact-fail-target"), args.User);
             return;
         }
 
@@ -89,7 +90,7 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
         foreach (var witness in body.Witnesses) //if we just copy the list it gets deleted on clear.
             ent.Comp.Witnesses.Add(witness);
 
-        _popup.PopupPredicted(Loc.GetString("obradinn-interact-success"), args.User,args.User);
+        _popup.PopupEntity(Loc.GetString("obradinn-interact-success"), args.User);
         Dirty(ent);
     }
 
@@ -106,13 +107,16 @@ public sealed partial class ObraDinnClockSystem : EntitySystem
 
             var hologram = PredictedSpawnAtPosition (proto.ID, witness.Loc);
 
-            _humanoidAppearance.CloneAppearance(witness.Uid, hologram);
+            // GraveShift start - as they looked when the death happened
+            if (witness.Looks is { } looks)
+            {
+                _humanoidAppearance.LoadLooks(hologram, looks);
+                _characterVoice.Copy(witness.Uid, hologram);
+            }
+            // GraveShift end
 
             _metaData.SetEntityName(hologram, Loc.GetString("obradinn-hologram-name"));
             _mobstate.ChangeMobState(hologram, witness.MobState);
-
-            if (TryComp<HumanoidAppearanceComponent>(hologram, out var humanoidAppearance))
-                humanoidAppearance.MarkingSet = new MarkingSet(witness.Markings); // Makes sure Hair stays the same as when the death happened
 
             //add despawn
             var despawn = EnsureComp<TimedDespawnComponent>(hologram);

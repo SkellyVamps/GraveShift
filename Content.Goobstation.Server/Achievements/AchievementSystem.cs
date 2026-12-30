@@ -1,3 +1,4 @@
+using Content.Shared.GameTicking.Events;
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared.Achievements;
@@ -16,6 +17,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Shared.Ghost.Components;
 
 namespace Content.Goobstation.Server.Achievements;
 
@@ -26,7 +28,7 @@ public sealed partial class AchievementSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IGameMapManager _gameMap = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private SharedEntityConditionsSystem _conditions = default!;

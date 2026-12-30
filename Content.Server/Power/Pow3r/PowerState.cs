@@ -123,6 +123,23 @@ namespace Content.Server.Power.Pow3r
                 }
             }
 
+            // GraveShift - a lookup that does not throw, for an id that may be unset or already freed.
+            public bool TryGet(NodeId id, [MaybeNullWhen(false)] out T value)
+            {
+                if ((uint) id.Index < (uint) _storage.Length)
+                {
+                    ref var slot = ref _storage[id.Index];
+                    if (slot.NextSlot < 0 && slot.Generation == id.Generation)
+                    {
+                        value = slot.Value;
+                        return true;
+                    }
+                }
+
+                value = default;
+                return false;
+            }
+
             public GenIdStorage()
             {
                 _storage = Array.Empty<Slot>();

@@ -2,6 +2,7 @@
 
 using Content.Server._NF.Speech.Components;
 using Content.Server.Speech.EntitySystems;
+using Content.Shared.Speech.EntitySystems;
 using System.Text.RegularExpressions;
 using Content.Shared.Speech;
 

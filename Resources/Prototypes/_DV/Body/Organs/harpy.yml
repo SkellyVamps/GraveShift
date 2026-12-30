@@ -11,7 +11,7 @@
       - state: lung-l
       - state: lung-r
   - type: Lung
-  - type: Organ
+  - type: SurgicalOrgan # GraveShift
     slotId: lungs
   - type: Metabolizer
     updateInterval: 2.0
@@ -22,20 +22,11 @@
     groups:
     - id: Gas
       rateModifier: 200.0
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrgan
+    - SolutionLung
+    - SolutionOrganFlesh
   - type: Tag # goob edit
     tags:
      - Meat

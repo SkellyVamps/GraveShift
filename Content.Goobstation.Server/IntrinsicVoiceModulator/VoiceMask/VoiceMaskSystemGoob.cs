@@ -1,5 +1,7 @@
+using Content.Shared._GraveShift.StatusIcon; // GraveShift
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask;
 using Content.Server.VoiceMask;
+using Content.Shared.VoiceMask; // GraveShift - upstream moved VoiceMaskComponent to Shared
 using Content.Shared.Chat.RadioIconsEvents;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
@@ -36,7 +38,7 @@ public sealed partial class VoiceMaskSystemGoob : EntitySystem
     private void OnChangeJobIcon(Entity<VoiceMaskComponent> entity, ref VoiceMaskChangeJobIconMessage ev)
     {
         if (!_proto.TryIndex(ev.JobIconProtoId, out var proto)
-            || !proto.AllowSelection)
+            || !SelectableJobIcons.IsSelectable(_proto, proto.ID)) // GraveShift - Goob's AllowSelection was replaced by job icon groups upstream
             return;
 
         entity.Comp.JobIconProtoId = proto.ID;

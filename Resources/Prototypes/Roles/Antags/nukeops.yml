@@ -17,6 +17,9 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsMedic
@@ -38,6 +41,9 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
 
 - type: antag
   id: NukeopsCommander
@@ -60,6 +66,95 @@
     species:
     - Plasmaman
   guides: [ NuclearOperatives ]
+  tags:
+  - OffStation
+  - Roundstart
+
+- type: antagSpecifier
+  abstract: true
+  id: BaseNukeops # GraveShift: without a job list, the lone operative is never picked from the crew
+  unequipOldGear: true # Goobstation
+  roleLoadout:
+  - RoleSurvivalNukie
+  components:
+  - type: NukeOperative
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+
+- type: antagSpecifier
+  parent: [ BaseNukeops, RestrictedAntag ]
+  id: NukeopsCommander
+  prefRoles:
+  - NukeopsCommander
+  fallbackRoles: # Goobstation
+  - Nukeops
+  - NukeopsMedic
+  chaosScore: 300 # Goobstation
+  spawnerPrototype: SpawnPointNukeopsCommander
+  startingGear: SyndicateCommanderGearFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateElite
+    nameFormat: name-format-nukie-commander
+  mindRoles:
+  - MindRoleNukeopsCommander
+
+- type: antagSpecifier
+  parent: [ BaseNukeops, RestrictedAntag ]
+  id: NukeopsMedic
+  prefRoles:
+  - NukeopsMedic
+  fallbackRoles: # Goobstation
+  - Nukeops
+  - NukeopsCommander
+  chaosScore: 300 # Goobstation
+  spawnerPrototype: SpawnPointNukeopsMedic
+  startingGear: SyndicateOperativeMedicFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateNormal
+    nameFormat: name-format-nukie-agent
+  - type: SurgerySpeedModifier # shitmed
+    speedModifier: 2
+  mindRoles:
+  - MindRoleNukeopsMedic
+
+- type: antagSpecifier
+  parent: [ BaseNukeops, RestrictedAntag ]
+  id: NukeopsOperative
+  prefRoles:
+  - Nukeops
+  fallbackRoles: # Goobstation
+  - NukeopsCommander
+  - NukeopsMedic
+  chaosScore: 300 # Goobstation
+  spawnerPrototype: SpawnPointNukeopsOperative
+  startingGear: SyndicateOperativeGearFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicateNormal
+    nameFormat: name-format-nukie-operator
+  mindRoles:
+  - MindRoleNukeops
+
+- type: antagSpecifier
+  parent: BaseNukeops
+  id: LoneOp
+  spawnerPrototype: SpawnPointLoneNukeOperative
+  pickPlayer: false
+  startingGear: SyndicateLoneOperativeGearFull
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - NamesSyndicatePrefix
+    - NamesSyndicateNormal
+    nameFormat: name-format-nukie-generic
+  mindRoles:
+  - MindRoleLoneops
 
 - type: startingGear
   id: SyndicateOperativeGearFullNoUplink
@@ -92,7 +187,7 @@
   id: NukeopsOutfit
   name: roles-antag-nuclear-operative-name
   startingGear: SyndicateOperativeGearFullNoUplink
-  icon: "JobIconSyndicate"
+  icon: "JobIconSyndicateOperative"
   equipment:
     head: ClothingHeadHelmetHardsuitSyndie
     neck: ClothingNeckScarfStripedSyndieRed
@@ -114,7 +209,7 @@
   id: NukeopsCommanderOutfit
   name: roles-antag-nuclear-operative-commander-name
   startingGear: SyndicateCommanderGearFull
-  icon: "JobIconSyndicate"
+  icon: "JobIconSyndicateCommander"
   equipment:
     head: ClothingHeadHelmetHardsuitSyndieCommander
     neck: ClothingNeckScarfStripedSyndieGreen
@@ -148,7 +243,7 @@
   id: NukeopsMedicOutfit
   name: roles-antag-nuclear-operative-agent-name
   startingGear: SyndicateOperativeMedicFull
-  icon: "JobIconSyndicate"
+  icon: "JobIconSyndicateCorpsman"
   equipment:
     head: ClothingHeadHelmetHardsuitSyndieMedic
     neck: ClothingNeckScarfStripedLightBlue

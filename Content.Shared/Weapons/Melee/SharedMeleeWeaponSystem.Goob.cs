@@ -41,7 +41,7 @@ public abstract partial class SharedMeleeWeaponSystem
             return false;
 
         _audio.PlayPredicted(new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg"), target, user);
-        PopupSystem.PopupPredicted(Loc.GetString("shove-blocked-popup", ("target", Identity.Entity(target, EntityManager))), target, user);
+        PopupSystem.PopupEntity(Loc.GetString("shove-blocked-popup", ("target", Identity.Entity(target, EntityManager))), target);
         return true;
     }
 

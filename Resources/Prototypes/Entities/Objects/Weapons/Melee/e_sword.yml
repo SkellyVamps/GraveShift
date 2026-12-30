@@ -22,7 +22,9 @@
       path: /Audio/Weapons/ebladehum.ogg
   - type: ComponentToggler
     components:
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
     - type: DisarmMalus
       malus: 0.6
     - type: Execution
@@ -61,7 +63,7 @@
       types:
         Slash: 15
         Heat: 15
-        Structural: 20
+        Structural: 12
       woundSeverityMultipliers: # Goobstation
         Slash: 2
         Heat: 2
@@ -113,6 +115,7 @@
   id: EnergySword
   description: A very loud & dangerous sword with a beam made of pure, concentrated plasma. Cuts through unarmored targets like butter.
   components:
+  - type: ItemToggleExaminableStatus
   - type: Sprite
     sprite: Objects/Weapons/Melee/e_sword.rsi
     layers:
@@ -146,6 +149,7 @@
   id: EnergyDaggerLoud
   description: A not as loud and dangerous dagger with a beam made of pure, concentrated plasma. This one is completely undisguised.
   components:
+  - type: ItemToggleExaminableStatus
   - type: ItemToggle
     soundActivate:
       path: /Audio/Weapons/ebladeon.ogg
@@ -175,7 +179,9 @@
         volume: -3
   - type: ComponentToggler
     components:
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
     - type: DisarmMalus
       malus: 0.4
     - type: Execution
@@ -245,7 +251,9 @@
         Slash: 1
   - type: ComponentToggler
     components:
-    - type: Sharp
+    - type: Tool
+      qualities:
+      - Slicing
     - type: DisarmMalus
       malus: 0.4
     - type: Execution
@@ -309,9 +317,9 @@
   - type: Sprite
     sprite: Objects/Storage/penbox.rsi
     state: e_dagger
-  - type: SpawnItemsOnUse
-    items:
-    - id: EnergyDagger
+  - type: SpawnTableOnUse
+    table:
+      id: EnergyDagger
     sound:
       path: /Audio/Effects/unwrap.ogg
 
@@ -321,6 +329,7 @@
   id: EnergyCutlass
   description: An exotic energy weapon.
   components:
+  - type: ItemToggleExaminableStatus
   - type: ItemToggleMeleeWeapon
     activatedDamage:
         types:
@@ -352,6 +361,7 @@
   abstract: true # Goob edit
   description: Syndicate Command Interns thought that having one blade on the energy sword was not enough. This can be stored in pockets.
   components:
+  - type: ItemToggleExaminableStatus
   - type: ItemToggle
     predictable: false # Goobstation - wielded weapons sound prediction is broken
     onUse: false # wielding events control it instead
@@ -385,11 +395,13 @@
         volume: 3
   - type: ComponentToggler
     components:
-    - type: Sharp
     - type: DisarmMalus
       malus: 1 # Goobstation value
     - type: Execution
       doAfterDuration: 4.0
+    - type: Tool
+      qualities:
+      - Slicing
   - type: Wieldable
     wieldSound: null # esword light sound instead
   - type: MeleeWeapon

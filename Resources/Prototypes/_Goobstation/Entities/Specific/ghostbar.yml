@@ -23,9 +23,10 @@
     state: full
   - type: IconSmooth
     key: chasm
-    additionalKeys:
-    - walls
-    base: chasm
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ chasm, walls ]
+      base: chasm
   - type: Physics
     bodyType: Static
   - type: Fixtures

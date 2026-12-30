@@ -22,7 +22,7 @@ public partial struct ReagentId : IEquatable<ReagentId>
     /// <summary>
     /// Any additional data that is unique to this reagent type. E.g., for blood this could be DNA data.
     /// </summary>
-    [DataField("data")]
+    [DataField]
     public List<ReagentData>? Data { get; private set; } = new();
 
     public ReagentId(string prototype, List<ReagentData>? data)

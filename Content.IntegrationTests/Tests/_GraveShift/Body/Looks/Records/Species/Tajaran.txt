@@ -1,0 +1,492 @@
+The looks of Tajaran. LooksRecord says how to read and renew this file.
+Of severed limbs, the order of the markings and linked or glowing colours are left out: they are probably wrong today.
+
+== Male, bare
+TailBehind: empty
+Groin: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_m, #AA9455FF
+Chest: _Goobstation/Mobs/Species/Tajaran/parts.rsi chest_m, #AA9455FF
+Head: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_m, #AA9455FF
+Snout: empty
+Eyes: Mobs/Customization/eyes.rsi eyes, #1EC864FF
+RArm: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_arm, #AA9455FF
+LArm: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_arm, #AA9455FF
+RLeg: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
+LLeg: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
+UndergarmentBottom: empty
+UndergarmentTop: empty
+jumpsuit: empty
+LFoot: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
+RFoot: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_foot, #AA9455FF
+LHand: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_hand, #AA9455FF
+RHand: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_hand, #AA9455FF
+Face: empty
+gloves: empty
+shoes: empty
+ears: empty
+eyes: empty
+id: empty
+outerClothing: empty
+TailBehindBackpack: empty
+belt: empty
+back: empty
+TailOversuit: empty
+neck: empty
+SnoutCover: empty
+FacialHair: empty
+HeadSide: empty
+maskalt: empty
+Hair: empty
+mask: empty
+HeadTop: empty
+TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
+TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
+Tail: empty
+TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
+Wings: empty
+head: empty
+pocket1: empty
+pocket2: empty
+Handcuffs: empty
+clownedon: empty
+Special: empty
+EnsnaredVisualLayers.Ensnared: empty
+StunVisualLayers.StamCrit: empty
+FireVisualLayers.Fire: empty
+
+== Female, bare (compared with: Male, bare)
+~ Groin: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_f, #AA9455FF
+~ Chest: _Goobstation/Mobs/Species/Tajaran/parts.rsi chest_f, #AA9455FF
+~ Head: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_f, #AA9455FF
+
+== Male, jumpsuit, shoes, gloves and backpack (compared with: Male, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== Female, jumpsuit, shoes, gloves and backpack (compared with: Female, bare)
++ jumpsuit-0: _Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi equipped-INNERCLOTHING [over jumpsuit]
++ gloves-0: Clothing/Hands/Gloves/Color/black.rsi equipped-HAND [over gloves]
++ shoes-0: Clothing/Shoes/color.rsi equipped-FEET, #1D1D1DFF [over shoes]
++ shoes-1: Clothing/Shoes/color.rsi soles-equipped-FEET [over shoes-0]
++ back-0: Clothing/Back/Backpacks/backpack.rsi equipped-BACKPACK [over back]
+
+== marking ADTAllShavedFemale - kind Hair, over Hair (compared with: Male, bare)
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+
+== marking ArmDollJointsTattooLeft - kind LeftArm, over LArm (compared with: Male, bare)
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
+
+== marking ArmDollJointsTattooRight - kind RightArm, over RArm (compared with: Male, bare)
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
+
+== marking ChestBackstabbed - kind Chest, over Chest (compared with: Male, bare)
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF [over Chest]
+
+== marking CyberLimbsMarkingBishopLFoot - kind LeftFoot, over LFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
+
+== marking CyberLimbsMarkingBishopLHand - kind LeftHand, over LHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
+
+== marking CyberLimbsMarkingBishopLLeg - kind LeftLeg, over LLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
+
+== marking CyberLimbsMarkingBishopRFoot - kind RightFoot, over RFoot (compared with: Male, bare)
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
+
+== marking CyberLimbsMarkingBishopRHand - kind RightHand, over RHand (compared with: Male, bare)
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
+
+== marking CyberLimbsMarkingBishopRLeg - kind RightLeg, over RLeg, several pictures (compared with: Male, bare)
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
+
+== marking EarsCatNormal - kind HeadTop, linked colours, over HeadTop, several pictures (compared with: Male, bare)
+- TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
+- TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
++ EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF [over HeadTop]
++ EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_ADJ_primary]
++ EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF [over EarsCatNormal-m_ears_catnormal_ADJ_secondary]
++ EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_FRONT_primary]
+
+== marking FelinidAlternativeTail - kind Tail, over Tail (compared with: Male, bare)
+- TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
++ FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/alternative_tail.rsi m_waggingtail_cat_FRONT, #AA1111FF [over Tail]
+
+== marking HeadEarrings - kind HeadSide, over HeadSide, several pictures (compared with: Male, bare)
++ HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF [over HeadSide]
++ HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF [over HeadEarrings-earrings1]
+
+== marking HumanFacialHair3oclock - kind FacialHair, over FacialHair (compared with: Male, bare)
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
+
+== marking Neckfur - kind Overlay, over Head (compared with: Male, bare)
++ Neckfur-Neckfur: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/neckfur.rsi Neckfur, #AA1111FF [over Head]
+
+== marking SnoutHSpots - kind Snout, over Snout, several pictures (compared with: Male, bare)
++ SnoutHSpots-snout_hspots_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_primary, #AA1111FF [over Snout]
++ SnoutHSpots-snout_hspots_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_secondary, #11AA11FF [over SnoutHSpots-snout_hspots_primary]
+
+== marking TailCatBig - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags (compared with: Male, bare)
++ TailCatBig-m_tail_catbig_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_catbig_BEHIND, #AA1111FF [over TailBehind]
++ TailCatBig-m_tail_catbig_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_catbig_FRONT, #AA1111FF [over TailOversuit]
+- TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
+
+== marking TattooEyeLeftGlowy - kind Head, over Eyes, shader unshaded (compared with: Male, bare)
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
+
+== marking TattooEyeshadowLower - forced colours, kind Overlay, over Eyes (compared with: Male, bare)
++ TattooEyeshadowLower-eyeshadow_lower: Mobs/Customization/tattoos.rsi eyeshadow_lower, #AA9455FF [over Eyes]
+
+== marking UndershirtDefaultF - kind UndergarmentTop, over UndergarmentTop (compared with: Female, bare)
++ UndershirtDefaultF-undershirtf: _Goobstation/Mobs/Customization/Ported/Impstation/_Impstation/Mobs/Customization/Humanoid/undergarmenttop.rsi undershirtf, #AA1111FF [over UndergarmentTop]
+
+== wagging TailCatBig (compared with: marking TailCatBig - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags)
+- TailCatBig-m_tail_catbig_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_catbig_BEHIND, #AA1111FF
++ TailCatBigWag-m_waggingtail_catbig_BEHIND: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_catbig_BEHIND, #AA1111FF [over TailBehind]
+- TailCatBig-m_tail_catbig_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_tail_catbig_FRONT, #AA1111FF
++ TailCatBigWag-m_waggingtail_catbig_FRONT: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyrattails.rsi m_waggingtail_catbig_FRONT, #AA1111FF [over TailOversuit]
+
+== dressed up: one marking of each category (compared with: Male, bare)
++ ChestBackstabbed-backstabbed: _Impstation/Mobs/Customization/Humanoid/chest.rsi backstabbed, #AA1111FF [over Chest]
++ Neckfur-Neckfur: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/neckfur.rsi Neckfur, #AA1111FF [over Head]
++ SnoutHSpots-snout_hspots_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_primary, #AA1111FF [over Snout]
++ SnoutHSpots-snout_hspots_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_secondary, #11AA11FF [over SnoutHSpots-snout_hspots_primary]
++ TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded [over Eyes]
++ ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF [over RArm]
++ ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF [over LArm]
++ CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF [over RLeg]
++ CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopRLeg-r_leg-primary]
++ CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF [over LLeg]
++ CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF [over CyberLimbsMarkingBishopLLeg-l_leg-primary]
++ CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF [over LFoot]
++ CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF [over RFoot]
++ CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF [over LHand]
++ CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF [over RHand]
++ HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF [over FacialHair]
++ HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF [over HeadSide]
++ HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF [over HeadEarrings-earrings1]
++ ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF [over Hair]
+- TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
+- TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
++ EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF [over HeadTop]
++ EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_ADJ_primary]
++ EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF [over EarsCatNormal-m_ears_catnormal_ADJ_secondary]
++ EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF [over EarsCatNormal-m_ears_catnormal_FRONT_primary]
+- TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
++ FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/alternative_tail.rsi m_waggingtail_cat_FRONT, #AA1111FF [over Tail]
+
+== for the limbs: dressed up without overlays (compared with: dressed up: one marking of each category)
+- Neckfur-Neckfur: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Generic/neckfur.rsi Neckfur, #AA1111FF
+
+== wears ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Helmets/eva.rsi equipped-HELMET [over head]
+
+== wears ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
++ head-0: Clothing/Head/Hoods/Bio/general.rsi equipped-HELMET [over head]
+
+== wears ClothingMaskGas (compared with: dressed up: one marking of each category)
++ mask-0: Clothing/Mask/gas.rsi equipped-MASK [over mask]
+
+== wears ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
++ outerClothing-0: Clothing/OuterClothing/Suits/eva.rsi equipped-OUTERCLOTHING [over outerClothing]
+
+== without groin (compared with: Female, bare)
+~ Groin: empty
+~ RLeg: empty
+~ LLeg: empty
+~ LFoot: empty
+~ RFoot: empty
+- TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
+
+== severed with the groin: GroinTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_f, #AA9455FF
+TajaranTailRetro-tail: _Goobstation/Mobs/Customization/Tajaran/tails.rsi tail, #AA9455FF
+
+== severed with the groin: RightLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
+
+== severed with the groin: RightFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_foot, #AA9455FF
+
+== severed with the groin: LeftLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
+
+== severed with the groin: LeftFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
+
+== without head (compared with: Female, bare)
+~ Head: empty
+~ Eyes: empty
+- TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
+- TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
+
+== severed with the head: HeadTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_f, #AA9455FF
+TajaranEarsBasic-basic_inner: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_inner, #AA9455FF
+TajaranEarsBasic-basic_outer: _Goobstation/Mobs/Customization/Tajaran/felinid_ears.rsi basic_outer, #AA9455FF
+
+== without groin (compared with: for the limbs: dressed up without overlays)
+~ Groin: empty
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+- FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/alternative_tail.rsi m_waggingtail_cat_FRONT, #AA1111FF
+
+== severed with the groin: GroinTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi groin_m, #AA9455FF
+FelinidAlternativeTail-m_waggingtail_cat_FRONT: _DV/Mobs/Customization/Felinid/alternative_tail.rsi m_waggingtail_cat_FRONT, #AA1111FF
+
+== severed with the groin: RightLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the groin: RightFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_foot, #AA9455FF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the groin: LeftLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the groin: LeftFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without head (compared with: for the limbs: dressed up without overlays)
+~ Head: empty
+- SnoutHSpots-snout_hspots_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_primary, #AA1111FF
+- SnoutHSpots-snout_hspots_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_secondary, #11AA11FF
+~ Eyes: empty
+- TattooEyeLeftGlowy-tattoo_eye_l: Mobs/Customization/tattoos.rsi tattoo_eye_l, #AA1111FF, shader unshaded
+- HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+- HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF
+- HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF
+- ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+- EarsCatNormal-m_ears_catnormal_ADJ_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_primary, #1111AAFF
+- EarsCatNormal-m_ears_catnormal_ADJ_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_ADJ_secondary, #AAAA11FF
+- EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF
+- EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF
+
+== severed with the head: HeadTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi head_m, #AA9455FF
+ADTAllShavedFemale-shaved_female: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Hair/hair.rsi shaved_female, #C8641EFF
+EarsCatNormal-m_ears_catnormal_ADJ_primary: colours not compared
+EarsCatNormal-m_ears_catnormal_ADJ_secondary: colours not compared
+EarsCatNormal-m_ears_catnormal_FRONT_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_primary, #1111AAFF
+EarsCatNormal-m_ears_catnormal_FRONT_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratears.rsi m_ears_catnormal_FRONT_secondary, #AAAA11FF
+HeadEarrings-earrings1: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings1, #AA1111FF
+HeadEarrings-earrings2: _Impstation/Mobs/Customization/Humanoid/headtop.rsi earrings2, #11AA11FF
+HumanFacialHair3oclock-3oclock: Mobs/Customization/human_facial_hair.rsi 3oclock, #1E64C8FF
+SnoutHSpots-snout_hspots_primary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_primary, #AA1111FF
+SnoutHSpots-snout_hspots_secondary: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/skyratsnouts.rsi snout_hspots_secondary, #11AA11FF
+TattooEyeLeftGlowy-tattoo_eye_l: colours not compared
+
+== without left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: empty
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left arm: LeftArmTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_arm, #AA9455FF
+ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+
+== severed with the left arm: LeftHandTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_hand, #AA9455FF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left foot (compared with: for the limbs: dressed up without overlays)
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left foot: LeftFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without left hand (compared with: for the limbs: dressed up without overlays)
+~ LHand: empty
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== severed with the left hand: LeftHandTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_hand, #AA9455FF
+CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== without left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: empty
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: empty
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== severed with the left leg: LeftLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_leg, #AA9455FF
+CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+
+== severed with the left leg: LeftFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi l_foot, #AA9455FF
+CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== without right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: empty
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right arm: RightArmTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_arm, #AA9455FF
+ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+
+== severed with the right arm: RightHandTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_hand, #AA9455FF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right foot (compared with: for the limbs: dressed up without overlays)
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right foot: RightFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_foot, #AA9455FF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== without right hand (compared with: for the limbs: dressed up without overlays)
+~ RHand: empty
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== severed with the right hand: RightHandTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_hand, #AA9455FF
+CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== without right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: empty
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: empty
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== severed with the right leg: RightLegTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_leg, #AA9455FF
+CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+
+== severed with the right leg: RightFootTajaran
+limb: _Goobstation/Mobs/Species/Tajaran/parts.rsi r_foot, #AA9455FF
+CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== cybernetic left arm (compared with: for the limbs: dressed up without overlays)
+~ LArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_arm-combined
+- ArmDollJointsTattooLeft-doll: _Impstation/Mobs/Customization/Humanoid/larm.rsi doll, #AA1111FF
+~ LHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand
+- CyberLimbsMarkingBishopLHand-l_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_hand, #AA1111FF
+
+== cybernetic left leg (compared with: for the limbs: dressed up without overlays)
+~ LLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-combined
+- CyberLimbsMarkingBishopLLeg-l_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopLLeg-l_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_leg-secondary, #11AA11FF
+~ LFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot
+- CyberLimbsMarkingBishopLFoot-l_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi l_foot, #AA1111FF
+
+== cybernetic right arm (compared with: for the limbs: dressed up without overlays)
+~ RArm: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_arm-combined
+- ArmDollJointsTattooRight-doll: _Impstation/Mobs/Customization/Humanoid/rarm.rsi doll, #AA1111FF
+~ RHand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand
+- CyberLimbsMarkingBishopRHand-r_hand: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_hand, #AA1111FF
+
+== cybernetic right leg (compared with: for the limbs: dressed up without overlays)
+~ RLeg: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-combined
+- CyberLimbsMarkingBishopRLeg-r_leg-primary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-primary, #AA1111FF
+- CyberLimbsMarkingBishopRLeg-r_leg-secondary: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_leg-secondary, #11AA11FF
+~ RFoot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot
+- CyberLimbsMarkingBishopRFoot-r_foot: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi r_foot, #AA1111FF
+
+== smallest size (compared with: dressed up: one marking of each category)
+no difference
+
+== largest size (compared with: dressed up: one marking of each category)
+no difference
+
+== size, width x height
+smallest 0.85 x 0.85 (hitbox 0.298, zoom 1), usual 0.9 x 0.9 (hitbox 0.315, zoom 1), largest 1.1 x 1.15 (hitbox 0.394, zoom 1)
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== groin back again, a tail that isn't a marking was not looked at (compared with: before)
+no difference
+
+== head back again (compared with: before)
+no difference
+
+== left arm back again (compared with: before)
+no difference
+
+== left foot back again (compared with: before)
+no difference
+
+== left hand back again (compared with: before)
+no difference
+
+== left leg back again (compared with: before)
+no difference
+
+== right arm back again (compared with: before)
+no difference
+
+== right foot back again (compared with: before)
+no difference
+
+== right hand back again (compared with: before)
+no difference
+
+== right leg back again (compared with: before)
+no difference
+
+== took off ClothingHeadHelmetEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingHeadHatHoodBioGeneral (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingMaskGas (compared with: dressed up: one marking of each category)
+no difference
+
+== took off ClothingOuterHardsuitEVA (compared with: dressed up: one marking of each category)
+no difference
+
+== took off the helmet but not the mask (compared with: wears ClothingMaskGas)
+no difference
+
+== took off the mask but not the helmet (compared with: wears ClothingHeadHelmetEVA)
+no difference
+
+== after wagging TailCatBig (compared with: marking TailCatBig - kind Tail, linked colours, over TailBehind, over TailOversuit, several pictures, wags)
+no difference
+
+== in the character editor, dressed up (compared with: seen in the game)
+no difference
+
+== Male, bare, for players who don't want to see nudity (compared with: Male, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]
+
+== Female, bare, for players who don't want to see nudity (compared with: Female, bare)
++ UndergarmentBottomBoxers-boxers: Mobs/Customization/undergarments.rsi boxers [over UndergarmentBottom]
++ UndergarmentTopTanktop-tanktop: Mobs/Customization/undergarments.rsi tanktop [over UndergarmentTop]

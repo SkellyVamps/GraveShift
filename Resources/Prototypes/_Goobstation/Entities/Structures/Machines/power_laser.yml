@@ -2,7 +2,7 @@
 
 - type: entity
   id: MachinePowerTransmissionLaser
-  parent: [ BaseMachine ]
+  parent: [ BaseMachine, BaseMachineDestructible ] # GraveShift - official split machine damage into a separate base
   name: power transmission laser
   description: Stores excess grid power and sells it to Central Command over a continuous high-energy laser beam. Do not step into the beam, and do not stare into the bore.
   placement:
@@ -103,4 +103,3 @@
     range: 5
     sound:
       path: /Audio/Ambience/Objects/engine_hum.ogg
-

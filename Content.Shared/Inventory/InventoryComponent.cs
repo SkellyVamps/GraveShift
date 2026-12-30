@@ -26,7 +26,7 @@ public sealed partial class InventoryComponent : Component
     public ProtoId<InventoryTemplatePrototype> TemplateIdVV
     {
         get => TemplateId;
-        set => IoCManager.Resolve<IEntityManager>().System<InventorySystem>().SetTemplateId((Owner, this), value);
+        set => IoCManager.Resolve<IEntityManager>().System<InventorySystem>().SetTemplateIdFromViewVariables(this, value); // GraveShift
     }
 
     [DataField, AutoNetworkedField]

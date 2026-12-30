@@ -27,10 +27,9 @@
     size: Large
     #sprite: _Goobstation/Objects/Specific/Janitorial/broomstick.rsi
   - type: Absorbent
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      absorbed:
-        maxVol: 60
+    - SolutionBroomstick
   - type: UseDelay
     delay: 0.5
   - type: PhysicalComposition #Goobstation - Recycle update
@@ -61,9 +60,8 @@
       map: ["foldedLayer"]
       visible: false
     noRot: true
-  - type: Vehicle
-    requiredHands: 1
-    engineRunning: true
+  - type: VehicleHandBlocker # GraveShift
+  - type: VehicleExtras # GraveShift
     renderOver: South
   - type: MovementSpeedModifier
     acceleration: 1 # Hard to accelerate, but has high max speed
@@ -88,3 +86,5 @@
   components:
   - type: Foldable
     folded: true
+  - type: Strap # GraveShift: folding disables the strap on init; declare it like the folded roller beds do
+    enabled: False

@@ -43,7 +43,7 @@ public sealed partial class RevenantCrushSystem : EntitySystem
 
         if (HasComp<CurseImmuneComponent>(args.Target))
         {
-            _popup.PopupClient(Loc.GetString("revenant-crush-chaplain"), ent.Owner, ent.Owner);
+            _popup.PopupEntity(Loc.GetString("revenant-crush-chaplain"), ent.Owner, ent.Owner);
             return;
         }
 
@@ -61,7 +61,7 @@ public sealed partial class RevenantCrushSystem : EntitySystem
             DistanceThreshold = 15f,
         };
 
-        _popup.PopupClient(Loc.GetString("revenant-crush-start"), args.Target, args.Target, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("revenant-crush-start"), args.Target, args.Target, PopupType.MediumCaution);
         _doAfter.TryStartDoAfter(doAftersArgs);
         _audio.PlayPredicted(ent.Comp.CrushSound, args.Target, args.Target);
 
@@ -80,7 +80,7 @@ public sealed partial class RevenantCrushSystem : EntitySystem
         if (args.Cancelled || target == null)
             return;
 
-        _popup.PopupClient(Loc.GetString("revenant-crush-you"), target.Value, target.Value);
+        _popup.PopupEntity(Loc.GetString("revenant-crush-you"), target.Value, target.Value);
         _admin.Add(LogType.Gib, LogImpact.High, $"{ent.Owner} gibbed {target.Value} via Crush");
         if (_netManager.IsServer) // this shit mispredicts, requires upstream prediction fix
             _body.GibBody(target.Value, splatModifier: 5f);

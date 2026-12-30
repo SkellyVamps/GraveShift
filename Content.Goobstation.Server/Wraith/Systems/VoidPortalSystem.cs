@@ -86,7 +86,7 @@ public sealed partial class VoidPortalSystem : EntitySystem
                 : center;
 
             // --- Obstruction check ---
-            var tempEnt = Spawn(portal.EmptyPortal, spawnCoords);
+            var tempEnt = SpawnAttachedTo(portal.EmptyPortal, spawnCoords);
             bool obstructed = _physics.GetEntitiesIntersectingBody(tempEnt, (int) CollisionGroup.Impassable).Count > 0;
             QueueDel(tempEnt);
 
@@ -122,6 +122,6 @@ public sealed partial class VoidPortalSystem : EntitySystem
             }
         }
 
-        Spawn(protoToSpawn, spawnCoords);
+        SpawnAttachedTo(protoToSpawn, spawnCoords);
     }
 }

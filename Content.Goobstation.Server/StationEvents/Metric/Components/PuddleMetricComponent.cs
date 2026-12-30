@@ -37,6 +37,7 @@ public sealed partial class PuddleMetricComponent : Component
             { "BlackBlood", ModerateImpact }, // Goob Edit
             { "ZombieBlood", ModerateImpact },
             { "AmmoniaBlood", ModerateImpact },
+            { "SulfurBlood", ModerateImpact }, // GraveShift
             { "ChangelingBlood", ModerateImpact },
             { "SpaceDrugs", MajorImpact },
             { "SpaceLube", MajorImpact },

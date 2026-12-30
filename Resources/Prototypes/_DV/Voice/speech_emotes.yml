@@ -22,7 +22,7 @@
 
 - type: emote
   id: Caw
-  name: Caw
+  name: chat-emote-name-caw # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/caw.png
   whitelist:
@@ -31,7 +31,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [caws.]
+  chatMessages: [ chat-emote-msg-caw ] # GraveShift - was plain text
   chatTriggers:
     - caws
     - caw
@@ -41,7 +41,7 @@
 #Vulpkanin
 - type: emote
   id: Bark
-  name: Bark
+  name: chat-emote-name-bark # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/bark.png
   whitelist:
@@ -50,7 +50,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [barks.]
+  chatMessages: [ chat-emote-msg-bark ] # GraveShift - was plain text
   chatTriggers:
     - bark
     - barks
@@ -59,7 +59,7 @@
 
 - type: emote
   id: Snarl
-  name: Snarl
+  name: chat-emote-name-snarl # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/snarl.png
   whitelist:
@@ -68,7 +68,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [snarls.]
+  chatMessages: [ chat-emote-msg-snarl ] # GraveShift - was plain text
   chatTriggers:
     - snarl
     - snarls
@@ -77,7 +77,7 @@
 
 - type: emote
   id: Whine
-  name: Whine
+  name: chat-emote-name-whine # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/whine.png
   whitelist:
@@ -86,7 +86,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [whines.]
+  chatMessages: [ chat-emote-msg-whine ] # GraveShift - was plain text
   chatTriggers:
     - whine
     - whines
@@ -95,7 +95,7 @@
 
 - type: emote
   id: Howl
-  name: Howl
+  name: chat-emote-name-howl # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/howl.png
   whitelist:
@@ -104,7 +104,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [howls.]
+  chatMessages: [ chat-emote-msg-howl ] # GraveShift - was plain text
   chatTriggers:
     - howl
     - howls
@@ -113,7 +113,7 @@
 
 - type: emote
   id: Awoo
-  name: Awoo
+  name: chat-emote-name-awoo # GraveShift - was plain text
   category: Vocal
   icon: _Goobstation/Interface/Emotes/awoo.png
   whitelist:
@@ -122,7 +122,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [awoos.]
+  chatMessages: [ chat-emote-msg-awoo ] # GraveShift - was plain text
   chatTriggers:
     - awoo
     - awoos
@@ -141,7 +141,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [gnashes.]
+  chatMessages: [ chat-emote-msg-gnash ] # GraveShift - was plain text
   chatTriggers:
     - gnash
     - gnashes

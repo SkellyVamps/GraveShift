@@ -1,0 +1,14 @@
+#!/bin/bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# LOAD_CUT=n: the second reading of a copy, the one that loads it, breaks off after n %, or
+# with "tables" between two commands: after the tables were made, before the first row.
+[[ $LOAD_CUT && $1 == -c ]] || exec /bin/gunzip "$@"
+echo x >>"$TEST/readings"
+(($(wc -l <"$TEST/readings") == 2)) || exec /bin/gunzip "$@"
+if [[ $LOAD_CUT == tables ]]; then
+    /bin/gunzip -c "$2" | sed '/^-- Data for Name/,$d'
+else
+    /bin/gunzip -c "$2" | head -c "$(($(/bin/gunzip -c "$2" | wc -c) * LOAD_CUT / 100))"
+fi
+[[ $LOAD_KILL ]] && { /bin/sleep 0.5; kill -KILL 0; }
+exit 1

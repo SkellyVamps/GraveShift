@@ -35,12 +35,12 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
         _actionQuery = GetEntityQuery<ActionsComponent>();
         _puddleQuery = GetEntityQuery<PuddleComponent>();
 
-        SubscribeLocalEvent<BloodCrawlComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<BloodCrawlComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<BloodCrawlComponent, BloodCrawlEvent>(OnBloodCrawl);
     }
 
-    private void OnStartup(EntityUid uid, BloodCrawlComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, BloodCrawlComponent component, MapInitEvent args)
     {
         if (!_actionQuery.TryGetComponent(uid, out var actions))
             return;
@@ -52,7 +52,7 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
     {
         if (!IsStandingOnBlood((uid, component)))
         {
-            _popup.PopupPredicted(Loc.GetString("slaughter-blood-jaunt-fail"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("slaughter-blood-jaunt-fail"), uid);
             _actions.SetCooldown(args.Action.Owner, component.ActionCooldown);
             return;
         }

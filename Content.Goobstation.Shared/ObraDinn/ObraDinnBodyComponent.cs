@@ -1,4 +1,4 @@
-using Content.Shared.Humanoid.Markings;
+using Content.Shared._GraveShift.Body; // GraveShift
 using Content.Shared.Mobs;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -41,17 +41,17 @@ public sealed partial class ObraDinnBodyComponent : Component
 /// <param name="location"> location</param>
 /// <param name="name"> Indentity name</param>
 /// <param name="mobState"> mobstate comp</param>
-public struct ObraDinnWitness(EntityUid entity, EntityCoordinates location, string name, MobState mobState, MarkingSet marks)
+public struct ObraDinnWitness(EntityUid entity, EntityCoordinates location, string name, MobState mobState, HumanoidLooks? looks) // GraveShift
 {
 
     public readonly EntityUid Uid = entity;
     public readonly EntityCoordinates Loc = location;
     public readonly string Name = name;
     public readonly MobState MobState = mobState;
-    public readonly MarkingSet Markings = marks;
+    public readonly HumanoidLooks? Looks = looks; // GraveShift - null if it isn't a humanoid
 
     public ObraDinnWitness Copy()
     {
-        return new ObraDinnWitness(Uid, Loc, Name, MobState, Markings);
+        return new ObraDinnWitness(Uid, Loc, Name, MobState, Looks); // GraveShift
     }
 } // Quote: "Can i be a witness to my own death? I should think so, i was there".

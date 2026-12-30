@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Made by the player's own client (VoiceDisguiseSystem), never by the server, so that nobody else can find it.
+- type: entity
+  parent: BaseMentalAction
+  id: ActionVoiceDisguise
+  name: Voice disguise
+  description: Switch your voice disguiser on or off. Set the voice and the name in the Headset channels panel.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    clientExclusive: true
+  - type: Sprite
+    sprite: _GraveShift/Interface/VoiceChat/voice_disguise.rsi
+    layers:
+    - state: off
+      map: ["enum.ActionVisuals.Icon"]
+    - state: on
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:VoiceDisguiseActionEvent

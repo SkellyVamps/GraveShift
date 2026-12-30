@@ -68,8 +68,8 @@ public sealed class ActionsSystem : EntitySystem
 
             var ev = new PlaceTileEntityDoAfterEvent
             {
-                Target = GetNetCoordinates(args.Target),
-                Entity = args.Entity,
+                TargetCoordinates = GetNetCoordinates(args.Target),
+                Entity = args.EntityPrototype,
                 TileId = args.TileId,
                 Audio = args.Audio,
                 BlockedCollisionLayer = args.BlockedCollisionLayer,
@@ -92,7 +92,7 @@ public sealed class ActionsSystem : EntitySystem
             return;
         }
 
-        if (CreationTileEntity(args.Performer, args.Target, args.TileId, args.Entity, args.Audio, args.BlockedCollisionLayer, args.BlockedCollisionMask))
+        if (CreationTileEntity(args.Performer, args.Target, args.TileId, args.EntityPrototype, args.Audio, args.BlockedCollisionLayer, args.BlockedCollisionMask))
             args.Handled = true;
     }
 
@@ -113,7 +113,7 @@ public sealed class ActionsSystem : EntitySystem
 
         _plasmaCost.DeductPlasma(args.User, args.PlasmaCost);
 
-        if (CreationTileEntity(args.User, GetCoordinates(args.Target), args.TileId, args.Entity, args.Audio, args.BlockedCollisionLayer, args.BlockedCollisionMask))
+        if (CreationTileEntity(args.User, GetCoordinates(args.TargetCoordinates), args.TileId, args.Entity, args.Audio, args.BlockedCollisionLayer, args.BlockedCollisionMask))
             args.Handled = true;
     }
 
@@ -140,7 +140,7 @@ public sealed class ActionsSystem : EntitySystem
         if (entProtoId == null || CheckTileBlocked(coordinates, collisionLayer, collisionMask))
             return false;
 
-        Spawn(entProtoId, coordinates);
+        SpawnAttachedTo(entProtoId, coordinates);
 
         return true;
     }
@@ -151,7 +151,7 @@ public sealed class ActionsSystem : EntitySystem
             return true;
 
         var tileIndices = _mapSystem.TileIndicesFor(grid, mapGrid, coordinates);
-        return !_anchorable.TileFree(mapGrid, tileIndices, collisionLayer, collisionMask);
+        return !_anchorable.TileFree((grid, mapGrid), tileIndices, collisionLayer, collisionMask);
     }
 
     #endregion

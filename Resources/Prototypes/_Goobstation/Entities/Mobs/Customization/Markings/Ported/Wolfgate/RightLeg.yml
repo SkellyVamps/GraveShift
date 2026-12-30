@@ -3,13 +3,13 @@
 - type: marking
   id: VulpPointsCrestLegRight
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: crest-leg-r
@@ -17,13 +17,13 @@
 - type: marking
   id: VulpPointsFadeLegRight
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-leg-r
@@ -31,13 +31,13 @@
 - type: marking
   id: VulpPointsSharpLegRight
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
         !type:SimpleColoring
           color: "#e5e3d1"
+  canBeDisplaced: false # GraveShift - made for this body
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-leg-r
@@ -45,8 +45,7 @@
 - type: marking
   id: WFMeridianMarkingAnkletRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: anklet_r_leg
@@ -54,8 +53,7 @@
 - type: marking
   id: WFMeridianMarkingBandsAndStripesAltRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -70,8 +68,7 @@
 - type: marking
   id: WFMeridianMarkingBandsAndStripesRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: bands_and_stripes_r_leg
@@ -79,8 +76,7 @@
 - type: marking
   id: WFMeridianMarkingBeeRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Chitinid]
+  groupWhitelist: [Chitinid]
   coloring:
     default:
       type:
@@ -95,8 +91,7 @@
 - type: marking
   id: WFMeridianMarkingBovineRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Tajaran, Vulpkanin]
+  groupWhitelist: [Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -111,8 +106,7 @@
 - type: marking
   id: WFMeridianMarkingChitinRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Arachnid, Chitinid]
+  groupWhitelist: [Arachnid, Chitinid]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: chitin_r_leg
@@ -120,8 +114,7 @@
 - type: marking
   id: WFMeridianMarkingColorBandsRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Reptilian, Tajaran]
+  groupWhitelist: [Reptilian, Tajaran]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: color_bands_r_leg
@@ -129,8 +122,7 @@
 - type: marking
   id: WFMeridianMarkingCorvidRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Harpy, Resomi]
+  groupWhitelist: [Harpy, Resomi]
   coloring:
     default:
       type:
@@ -145,8 +137,7 @@
 - type: marking
   id: WFMeridianMarkingDalmatianRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -161,8 +152,7 @@
 - type: marking
   id: WFMeridianMarkingFennecRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -177,8 +167,7 @@
 - type: marking
   id: WFMeridianMarkingFoxRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -193,8 +182,7 @@
 - type: marking
   id: WFMeridianMarkingGothicGrayscaleRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Human, Oni]
+  groupWhitelist: [Dwarf, Human, Oni]
   coloring:
     default:
       type:
@@ -207,8 +195,7 @@
 - type: marking
   id: WFMeridianMarkingGuilmonMarkRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Hydrakin, Reptilian]
+  groupWhitelist: [Hydrakin, Reptilian]
   coloring:
     default:
       type:
@@ -223,8 +210,7 @@
 - type: marking
   id: WFMeridianMarkingHarpyLowerLegsRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_lower_legs_r_leg
@@ -232,8 +218,7 @@
 - type: marking
   id: WFMeridianMarkingHarpyUpperLegsRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_upper_legs_r_leg
@@ -241,8 +226,7 @@
 - type: marking
   id: WFMeridianMarkingHawkRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -257,8 +241,7 @@
 - type: marking
   id: WFMeridianMarkingHyenaRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -273,8 +256,7 @@
 - type: marking
   id: WFMeridianMarkingLegBandRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: leg_band_r_leg
@@ -282,8 +264,7 @@
 - type: marking
   id: WFMeridianMarkingLowerLimbRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -298,8 +279,7 @@
 - type: marking
   id: WFMeridianMarkingPantherRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Felinid, Tajaran]
+  groupWhitelist: [Felinid, Tajaran]
   coloring:
     default:
       type:
@@ -314,8 +294,7 @@
 - type: marking
   id: WFMeridianMarkingRaccoonRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -330,8 +309,7 @@
 - type: marking
   id: WFMeridianMarkingRaggedGrayscaleRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Vulpkanin, Yowie]
+  groupWhitelist: [Rodentia, Vulpkanin, Yowie]
   coloring:
     default:
       type:
@@ -344,8 +322,7 @@
 - type: marking
   id: WFMeridianMarkingRatSpotRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -360,8 +337,7 @@
 - type: marking
   id: WFMeridianMarkingRedPandaRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia]
+  groupWhitelist: [Rodentia]
   coloring:
     default:
       type:
@@ -376,8 +352,7 @@
 - type: marking
   id: WFMeridianMarkingReddishGrayscaleRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   coloring:
     default:
       type:
@@ -390,8 +365,7 @@
 - type: marking
   id: WFMeridianMarkingSabresuneRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -406,8 +380,7 @@
 - type: marking
   id: WFMeridianMarkingShepherdRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:
@@ -422,8 +395,7 @@
 - type: marking
   id: WFMeridianMarkingSkunkRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Shadowkin, Vulpkanin]
+  groupWhitelist: [Rodentia, Shadowkin, Vulpkanin]
   coloring:
     default:
       type:
@@ -438,8 +410,7 @@
 - type: marking
   id: WFMeridianMarkingSplotchesRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Rodentia, Tajaran, Vulpkanin]
+  groupWhitelist: [Rodentia, Tajaran, Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: splotches_r_leg
@@ -447,8 +418,7 @@
 - type: marking
   id: WFMeridianMarkingTattooInfinityRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -461,8 +431,7 @@
 - type: marking
   id: WFMeridianMarkingTattooTigerRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -475,8 +444,7 @@
 - type: marking
   id: WFMeridianMarkingTigerSpotRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Tajaran]
+  groupWhitelist: [Tajaran]
   coloring:
     default:
       type:
@@ -491,8 +459,7 @@
 - type: marking
   id: WFMeridianMarkingTigerStripeRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Shadowkin, Tajaran]
+  groupWhitelist: [Shadowkin, Tajaran]
   coloring:
     default:
       type:
@@ -507,8 +474,7 @@
 - type: marking
   id: WFMeridianMarkingUpperLimbRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -523,8 +489,7 @@
 - type: marking
   id: WFMeridianMarkingWhiteflyGrayscaleRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Chitinid, Moth]
+  groupWhitelist: [Chitinid, Moth]
   coloring:
     default:
       type:
@@ -537,8 +502,7 @@
 - type: marking
   id: WFMeridianMarkingWolfSpotRLeg
   bodyPart: RLeg
-  markingCategory: RightLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   coloring:
     default:
       type:

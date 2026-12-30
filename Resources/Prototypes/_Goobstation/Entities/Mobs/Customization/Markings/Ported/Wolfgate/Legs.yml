@@ -4,7 +4,7 @@
   id: SynthLLegCore
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
     state: leg_core_l
@@ -13,7 +13,7 @@
   id: SynthLLegStreak
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
     state: leg_streak_l
@@ -22,7 +22,7 @@
   id: SynthRLegCore
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
     state: leg_core_r
@@ -31,7 +31,7 @@
   id: SynthRLegStreak
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Synth]
+  groupWhitelist: [Synth]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_HL/Mobs/Customization/Synth/Orchids/legs.rsi
     state: leg_streak_r
@@ -40,7 +40,7 @@
   id: WFMeridianMarkingCorvidLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Harpy, Resomi]
+  groupWhitelist: [Harpy, Resomi]
   coloring:
     default:
       type:
@@ -56,7 +56,7 @@
   id: WFMeridianMarkingDatasharkLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -72,7 +72,7 @@
   id: WFMeridianMarkingDatasharkRLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Feroxi]
+  groupWhitelist: [Feroxi]
   coloring:
     default:
       type:
@@ -88,7 +88,7 @@
   id: WFMeridianMarkingHarpyClawsRFoot
   bodyPart: RFoot
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_claws_r_foot
@@ -97,7 +97,7 @@
   id: WFMeridianMarkingHarpyLowerLegsLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_lower_legs_l_leg
@@ -106,7 +106,7 @@
   id: WFMeridianMarkingHarpyLowerLegsRFoot
   bodyPart: RFoot
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -120,7 +120,7 @@
   id: WFMeridianMarkingHarpyUpperLegsLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Wolfgate/_WF/MeridianMarkings/body_legs.rsi
     state: harpy_upper_legs_l_leg
@@ -129,7 +129,7 @@
   id: WFMeridianMarkingHawkLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -145,7 +145,7 @@
   id: WFMeridianMarkingHawkTalonLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Harpy]
+  groupWhitelist: [Harpy]
   coloring:
     default:
       type:
@@ -161,7 +161,7 @@
   id: WFMeridianMarkingWitchwingGrayscaleLFoot
   bodyPart: LFoot
   markingCategory: Legs
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -175,7 +175,7 @@
   id: WFMeridianMarkingWitchwingGrayscaleLLeg
   bodyPart: LLeg
   markingCategory: Legs
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:
@@ -189,7 +189,7 @@
   id: WFMeridianMarkingWitchwingGrayscaleRLeg
   bodyPart: RLeg
   markingCategory: Legs
-  speciesRestriction: [Moth]
+  groupWhitelist: [Moth]
   coloring:
     default:
       type:

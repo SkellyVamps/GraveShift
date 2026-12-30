@@ -9,33 +9,16 @@ Chemicals are a powerful tool that can cause a variety of effects when consumed.
 
 Knowing different types of chemicals and their effects is important for being able to manage injury and danger.
 
-## Elements
-<GuideReagentGroupEmbed Group="Elements"/>
-
-## Medicine
-<GuideReagentGroupEmbed Group="Medicine"/>
-
-## Narcotics
-<GuideReagentGroupEmbed Group="Narcotics"/>
-
-## Pyrotechnics
-<GuideReagentGroupEmbed Group="Pyrotechnic"/>
-
-## Toxins
-<GuideReagentGroupEmbed Group="Toxins"/>
-
-## Foods
-<GuideReagentGroupEmbed Group="Foods"/>
-
-## Botanical
-<GuideReagentGroupEmbed Group="Botanical"/>
-
-## Biological
-<GuideReagentGroupEmbed Group="Biological"/>
-
-## Special
-<GuideReagentGroupEmbed Group="Special"/>
-
-## Other
-<GuideReagentGroupEmbed Group="Unknown"/>
+<!-- GraveShift - each group has its own page; embedding every reagent here as well went past the UI's per-frame update limit -->
+Each group of chemicals has its own page:
+- [textlink="Elements" link="Elements"]
+- [textlink="Medicine" link="Medicine"]
+- [textlink="Narcotics" link="Narcotics"]
+- [textlink="Pyrotechnics" link="Pyrotechnic"]
+- [textlink="Toxins" link="Toxins"]
+- [textlink="Foods" link="Foods"]
+- [textlink="Botanical" link="Botanical"]
+- [textlink="Biological" link="Biological"]
+- [textlink="Special" link="Special"]
+- [textlink="Other" link="Others"]
 </Document>

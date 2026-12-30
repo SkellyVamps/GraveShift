@@ -110,7 +110,8 @@ public sealed class MonumentSystem : SharedMonumentSystem
                     victoryComp.Victory = true;
                 }
 
-                Spawn(CosmicGod, Transform(uid).Coordinates);
+                SpawnAttachedTo(CosmicGod, Transform(uid).Coordinates);
+                _sound.PlayGlobalOnStation(uid, _audio.ResolveSound(comp.GodSummonSound)); // GraveShift: station-wide instead of positional
                 comp.CurrentState = FinaleState.Victory;
             }
         }
@@ -178,7 +179,7 @@ public sealed class MonumentSystem : SharedMonumentSystem
         var xform = Transform(ent);
         _transform.SetCoordinates(ent.Comp.Monument.Value, xform.Coordinates);
         _transform.AnchorEntity(ent.Comp.Monument.Value); //no idea if this does anything but let's be safe about it
-        Spawn(MonumentCollider, xform.Coordinates);
+        SpawnAttachedTo(MonumentCollider, xform.Coordinates);
 
         if (TryComp<CosmicCorruptingComponent>(ent.Comp.Monument.Value, out var cosmicCorruptingComp))
             _corrupting.RecalculateStartingTiles((ent.Comp.Monument.Value, cosmicCorruptingComp));
@@ -498,7 +499,7 @@ public sealed class MonumentSystem : SharedMonumentSystem
                 _ui.CloseUi((uid.Owner, uiComp2), MonumentKey.Key);
             }
 
-            uiComp.Key = null; //kazne called this the laziest way to disable a UI ever
+            uiComp.Key = MonumentKey.Disabled; // Goob - Key not nullable anymore. kazne called this the laziest way to disable a UI ever
         }
 
         finaleComp.CurrentState = FinaleState.ReadyFinale;

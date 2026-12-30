@@ -1,3 +1,6 @@
+using Content.Shared.APC; // ApcComponent/ApcSystem moved to Shared
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
+using Content.Shared.Ghost.Components;
 using Content.Goobstation.Shared.Wraith.Components;
 using Content.Goobstation.Shared.Wraith.Events;
 using Content.Goobstation.Shared.Wraith.Spook;
@@ -23,7 +26,6 @@ using Robust.Shared.Timing;
 using System.Linq;
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
-using Content.Shared.Atmos.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Light.Components;
 using Content.Shared.Storage.Components;
@@ -103,8 +105,8 @@ public sealed partial class SpookActionSystem : EntitySystem
         var booCounter = 0;
         foreach (var entity in entities)
         {
-            var ev = new GhostBooEvent();
-            RaiseLocalEvent(entity, ev);
+            var ev = new GhostBooEvent(GhostBooIntensity.Normal);
+            RaiseLocalEvent(entity, ref ev);
 
             if (ev.Handled)
                 booCounter++;
@@ -139,8 +141,8 @@ public sealed partial class SpookActionSystem : EntitySystem
                 if (!_flammable.TryGetComponent(target, out var fl) || _humanoidAppearanceQuery.HasComp(target))
                     continue;
 
-                fl.FireStacks += ent.Comp.FireStack.Next(_random);
-                _flammableSystem.Ignite(target, entity, fl);
+                _flammableSystem.AdjustFireStacks((target, fl), ent.Comp.FireStack.Next(_random));
+                _flammableSystem.Ignite((target, fl), entity);
             }
 
             lightBrokenCounter++;

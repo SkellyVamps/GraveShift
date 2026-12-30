@@ -697,8 +697,7 @@
   - type: ModGrantComponentsModule
     slot: head
     components:
-    - type: TrayScanner
-      enabled: true
+    - type: TRayScanner
   - type: ModTrayScannerModule
 
 - type: entity
@@ -1131,19 +1130,9 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Basic/extinguishernozzle.rsi
     size: Normal
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      spray:
-        maxVol: 100
-        reagents:
-        - ReagentId: Water
-          Quantity: 100
-  - type: SolutionRegeneration
-    solution: spray
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 5
+    - SolutionModsuitMister
   - type: UseDelay
   - type: Spray
     solution: spray
@@ -1171,19 +1160,9 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Basic/spraynozzle.rsi
     size: Normal
-  - type: SolutionContainerManager
+  - type: SolutionManager # GraveShift - converted from the old format
     solutions:
-      spray:
-        maxVol: 100
-        reagents:
-        - ReagentId: SpaceCleaner
-          Quantity: 100
-  - type: SolutionRegeneration
-    solution: spray
-    generated:
-      reagents:
-      - ReagentId: SpaceCleaner
-        Quantity: 5
+    - SolutionModsuitJanitorMister
   - type: UseDelay
   - type: Spray
     solution: spray
@@ -1201,6 +1180,7 @@
   description: Fires globs of quick-setting metal foam. Recharges from the suit's internal reservoir.
   categories: [ HideSpawnMenu ]
   components:
+  - type: CrewSkillToolGun # GraveShift - crew skills
   - type: Sprite
     sprite: Objects/Weapons/Guns/Basic/extinguishernozzle.rsi
     state: icon
@@ -1445,12 +1425,12 @@
   - type: ModGrantComponentsModule
     target: Wearer
     components:
-    - type: Stealth
+    - type: Stealth # GraveShift - StealthOnMove merged into Stealth data (official stealth refactor)
       enabledOnDeath: false
       enabledOnCrit: false
-    - type: StealthOnMove
-      passiveVisibilityRate: -0.4
-      movementVisibilityRate: 0.7
+      data:
+        passiveVisibilityRate: -0.4
+        movementVisibilityRate: 0.7
 
 - type: entity
   parent: BaseModsuitModuleSyndicate
@@ -1671,9 +1651,9 @@
       - FloorSnow
       - FloorAstroSnow
       accretionWeather:
-      - Ashfall
-      - AshfallLight
-      - AshfallHeavy
+      - WeatherAshfall
+      - WeatherAshfallLight
+      - WeatherAshfallHeavy
       layerReductions:
         Blunt: 0.03
         Slash: 0.03

@@ -18,6 +18,7 @@ using Content.Shared.Rejuvenate;
 using Content.Shared.Temperature;
 using Content.Shared.Projectiles;
 using Content.Shared.Temperature.Components;
+using Content.Shared.Temperature.HeatContainer;
 using Content.Shared.Temperature.Systems;
 using Content.Goobstation.Shared.Temperature;
 using Content.Goobstation.Common.Temperature; // goob edit
@@ -26,11 +27,9 @@ namespace Content.Server.Temperature.Systems;
 
 public sealed partial class TemperatureSystem : SharedTemperatureSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
 
     private EntityQuery<TemperatureImmunityComponent> _immuneQuery; // DeltaV
-
-    [Dependency] private readonly SpellbladeSystem _spellblade = default!; // Goobstation
 
     public override void Initialize()
     {
@@ -38,7 +37,7 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
 
         SubscribeLocalEvent<TemperatureComponent, AtmosExposedUpdateEvent>(OnAtmosExposedUpdate);
         SubscribeLocalEvent<TemperatureComponent, RejuvenateEvent>(OnRejuvenate);
-        Subs.SubscribeWithRelay<TemperatureProtectionComponent, ModifyChangedTemperatureEvent>(OnTemperatureChangeAttempt, held: false);
+        Subs.SubscribeWithRelay<TemperatureProtectionComponent, BeforeHeatExchangeEvent>(OnBeforeHeatExchange, held: false);
 
         SubscribeLocalEvent<InternalTemperatureComponent, MapInitEvent>(OnInit);
 
@@ -54,6 +53,15 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         InitializeDamage();
     }
 
+    protected override void OnMapInit(Entity<TemperatureComponent> entity, ref MapInitEvent args)
+    {
+        base.OnMapInit(entity, ref args);
+
+        // Make sure entities don't spawn cold!
+        if (_thermalRegulatorQuery.TryComp(entity, out var comp))
+            entity.Comp.Temperature = comp.NormalBodyTemperature;
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -62,114 +70,76 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         var query = EntityQueryEnumerator<InternalTemperatureComponent, TemperatureComponent>();
         while (query.MoveNext(out var uid, out var comp, out var temp))
         {
-            // don't do anything if they equalised
-            var diff = Math.Abs(temp.CurrentTemperature - comp.Temperature);
+            // don't do anything if they equalized
+            var diff = Math.Abs(temp.Temperature - comp.Temperature);
             if (diff < 0.1f)
                 continue;
 
-            // heat flow in W/m^2 as per fourier's law in 1D.
-            var q = comp.Conductivity * diff / comp.Thickness;
-
-            // convert to J then K
-            var joules = q * comp.Area * frameTime;
-            var degrees = joules / GetHeatCapacity(uid, temp);
-            if (temp.CurrentTemperature < comp.Temperature)
-                degrees *= -1;
-
-            // exchange heat between inside and surface
-            comp.Temperature += degrees;
-            ForceChangeTemperature(uid, temp.CurrentTemperature - degrees, temp);
+            ConductHeat((uid, temp), ref comp, frameTime, comp.Conductance, true);
         }
 
         UpdateDamage();
     }
 
+    // Goob start - compatibility shims for Goob callers after official's IHeatContainer temperature refactor (July 2025).
+    /// <summary>
+    /// Goob - Forcefully sets an entity's temperature, still respecting Goob's temperature immunity hooks.
+    /// </summary>
     public void ForceChangeTemperature(EntityUid uid, float temp, TemperatureComponent? temperature = null)
     {
         if (!TemperatureQuery.Resolve(uid, ref temperature))
             return;
 
-        var lastTemp = temperature.CurrentTemperature;
-        var delta = temperature.CurrentTemperature - temp;
-        temperature.CurrentTemperature = temp;
-        RaiseLocalEvent(uid, new OnTemperatureChangeEvent(temperature.CurrentTemperature, lastTemp, delta), broadcast: true);
+        var lastTemp = temperature.Temperature;
 
-        // Goob start
-
-        var preEv = new BeforeTemperatureChange(
-            temperature.CurrentTemperature,
-            lastTemp,
-            temperature.CurrentTemperature - lastTemp);
+        var preEv = new BeforeTemperatureChange(temp, lastTemp, temp - lastTemp);
         RaiseLocalEvent(uid, ref preEv);
 
-        var tempEv = new TemperatureImmunityEvent(temperature.CurrentTemperature);
+        var tempEv = new TemperatureImmunityEvent(temp);
         RaiseLocalEvent(uid, tempEv);
-        temperature.CurrentTemperature = tempEv.CurrentTemperature;
 
-        var attemptEv = new TemperatureChangeAttemptEvent(temp, lastTemp, delta);
-        RaiseLocalEvent(uid, attemptEv);
-        if (attemptEv.Cancelled)
-            return;
-        // Goob end
-
-        RaiseLocalEvent(uid, new OnTemperatureChangeEvent(temperature.CurrentTemperature, lastTemp, delta),
-            true);
+        SetTemperature((uid, temperature), tempEv.CurrentTemperature);
     }
 
-    public override void ChangeHeat(EntityUid uid, float heatAmount, bool ignoreHeatResistance = false, TemperatureComponent? temperature = null)
+    /// <inheritdoc />
+    protected override float GoobAdjustTemperature(EntityUid uid, float newTemperature, float lastTemperature)
     {
-        if (!TemperatureQuery.Resolve(uid, ref temperature, false))
-            return;
+        if (MathHelper.CloseTo(newTemperature, lastTemperature))
+            return newTemperature;
 
-        if (!ignoreHeatResistance)
-        {
-            var ev = new ModifyChangedTemperatureEvent(heatAmount, uid); // Goobstation
-            RaiseLocalEvent(uid, ev);
-            heatAmount = ev.TemperatureDelta;
-        }
-
-
-        // Goobstation start
-        float lastTemp = temperature.CurrentTemperature;
-        float newTemp = temperature.CurrentTemperature + heatAmount / GetHeatCapacity(uid, temperature);
-
-        var preEv = new BeforeTemperatureChange(
-            newTemp,
-            lastTemp,
-            newTemp - lastTemp);
+        var preEv = new BeforeTemperatureChange(newTemperature, lastTemperature, newTemperature - lastTemperature);
         RaiseLocalEvent(uid, ref preEv);
 
-        var tempEv = new TemperatureImmunityEvent(newTemp);
+        var tempEv = new TemperatureImmunityEvent(newTemperature);
         RaiseLocalEvent(uid, tempEv);
-        newTemp = tempEv.CurrentTemperature;
+        newTemperature = tempEv.CurrentTemperature;
 
-        float delta = newTemp - lastTemp;
-
-        var attemptEv = new TemperatureChangeAttemptEvent(newTemp, lastTemp, delta);
+        // e.g. max-stack void curse blocks heating
+        var attemptEv = new TemperatureChangeAttemptEvent(newTemperature, lastTemperature, newTemperature - lastTemperature);
         RaiseLocalEvent(uid, attemptEv);
-        if (attemptEv.Cancelled)
-            return;
-
-        temperature.CurrentTemperature = newTemp;
-        // Goobstation end
-
-        RaiseLocalEvent(uid, new OnTemperatureChangeEvent(temperature.CurrentTemperature, lastTemp, delta), broadcast: true);
+        return attemptEv.Cancelled ? lastTemperature : newTemperature;
     }
 
-    private void OnAtmosExposedUpdate(EntityUid uid, TemperatureComponent temperature, ref AtmosExposedUpdateEvent args)
+    /// <summary>
+    /// Goob - old 4-argument ChangeHeat signature, forwards to <see cref="SharedTemperatureSystem.ChangeHeat(Entity{TemperatureComponent?}, float, bool)"/>.
+    /// </summary>
+    public void ChangeHeat(EntityUid uid, float heatAmount, bool ignoreHeatResistance, TemperatureComponent? temperature)
+    {
+        ChangeHeat((uid, temperature), heatAmount, ignoreHeatResistance);
+    }
+    // Goob end
+
+    private void OnAtmosExposedUpdate(Entity<TemperatureComponent> entity, ref AtmosExposedUpdateEvent args)
     {
         var transform = args.Transform;
 
         if (transform.MapUid == null)
             return;
 
-        var temperatureDelta = args.GasMixture.Temperature - temperature.CurrentTemperature;
-        var airHeatCapacity = _atmosphere.GetHeatCapacity(args.GasMixture, false);
-        var heatCapacity = GetHeatCapacity(uid, temperature);
-        // TODO ATMOS: This heat transfer formula is really really wrong, it needs to be pulled out. Pending on HeatContainers.
-        var heat = temperatureDelta * (airHeatCapacity * heatCapacity /
-                                       (airHeatCapacity + heatCapacity));
-        ChangeHeat(uid, heat * temperature.AtmosTemperatureTransferEfficiency, temperature: temperature);
+        // TODO ATMOS: Atmos heat containers!!!
+        var atmosContainer = new HeatContainer(_atmosphere.GetHeatCapacity(args.GasMixture, false), args.GasMixture.Temperature);
+        ConductHeat(entity.AsNullable(), ref atmosContainer, args.DeltaTime, args.ConductivityMod);
+        args.GasMixture.Temperature = atmosContainer.Temperature;
     }
 
     private void OnInit(Entity<InternalTemperatureComponent> entity, ref MapInitEvent args)
@@ -177,24 +147,20 @@ public sealed partial class TemperatureSystem : SharedTemperatureSystem
         if (!TemperatureQuery.TryComp(entity, out var temp))
             return;
 
-        entity.Comp.Temperature = temp.CurrentTemperature;
+        // TODO: This shouldn't copy temperature component, but this component is so niche it's not worth the effort of fixing.
+        entity.Comp.Temperature = temp.Temperature;
+        entity.Comp.HeatCapacity = temp.HeatCapacity;
     }
 
-    private void OnRejuvenate(EntityUid uid, TemperatureComponent comp, RejuvenateEvent args)
+    private void OnRejuvenate(Entity<TemperatureComponent> entity, ref RejuvenateEvent args)
     {
-        ForceChangeTemperature(uid, Atmospherics.T20C, comp);
+        SetTemperature(entity.AsNullable(), _thermalRegulatorQuery.CompOrNull(entity)?.NormalBodyTemperature ?? Atmospherics.T20C);
     }
 
-    private void OnTemperatureChangeAttempt(EntityUid uid, TemperatureProtectionComponent component, ModifyChangedTemperatureEvent args)
+    private void OnBeforeHeatExchange(Entity<TemperatureProtectionComponent> entity, ref BeforeHeatExchangeEvent args)
     {
-        var coefficient = args.TemperatureDelta < 0
-            ? component.CoolingCoefficient
-            : component.HeatingCoefficient;
-
-        var ev = new GetTemperatureProtectionEvent(coefficient);
-        RaiseLocalEvent(uid, ref ev);
-
-        args.TemperatureDelta *= ev.Coefficient;
+        // TODO: Proper coverage modifiers!!! This should be its own system which relays to inventory and then based on coverage spits out a modifier!
+        args.HeatTransferModifier *= entity.Comp.Coefficient;
     }
 
     private void ChangeTemperatureOnCollide(Entity<ChangeTemperatureOnCollideComponent> ent, ref ProjectileHitEvent args)

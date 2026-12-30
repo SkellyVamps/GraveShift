@@ -3,8 +3,7 @@
 - type: marking
   id: HumanTattooSkeletlegL
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Human/custom.rsi
     state: tattoo_skelet_leg_l
@@ -12,8 +11,7 @@
 - type: marking
   id: LegProstheticLeft
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Dwarf, Felinid, Human, Oni]
+  groupWhitelist: [Dwarf, Felinid, Human, Oni]
   coloring:
     default:
       type:
@@ -26,8 +24,7 @@
 - type: marking
   id: ReptilianTattoSkeletLegL
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Reptilian]
+  groupWhitelist: [Reptilian]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_ADT/Mobs/Customization/Reptilian/custom.rsi
     state: tatto_skelet_leg_l
@@ -35,8 +32,7 @@
 - type: marking
   id: VulpPointsCrestLegL
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_crest-legsL
@@ -44,8 +40,7 @@
 - type: marking
   id: VulpPointsFadeLegL
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_fade-legsL
@@ -53,8 +48,7 @@
 - type: marking
   id: VulpPointsSharpLegL
   bodyPart: LLeg
-  markingCategory: LeftLeg
-  speciesRestriction: [Vulpkanin]
+  groupWhitelist: [Vulpkanin]
   sprites:
   - sprite: _Goobstation/Mobs/Customization/Ported/Floofstation/_Floof/Mobs/Customization/Vulpkanin/body_markings.rsi
     state: points_sharp-legsL

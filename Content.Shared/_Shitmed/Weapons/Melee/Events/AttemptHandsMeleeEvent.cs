@@ -4,8 +4,14 @@ using Content.Shared.Weapons.Melee;
 
 namespace Content.Shared._Shitmed.Weapons.Melee.Events;
 
-public sealed class AttemptHandsMeleeEvent(BodyPartSymmetry? targetBodyPartSymmetry = null) : CancellableEntityEventArgs, IBodyPartRelayEvent, IBoneRelayEvent
+public sealed class AttemptHandsMeleeEvent(BodyPartSymmetry? targetBodyPartSymmetry = null) : EntityEventArgs, ICancellableEvent, IBodyPartRelayEvent, IBoneRelayEvent
 {
+    /// <inheritdoc/>
+    public bool Cancelled { get; set; }
+
+    /// <inheritdoc/>
+    public void Cancel() => Cancelled = true;
+
     public BodyPartType TargetBodyPart => BodyPartType.Hand;
     public BodyPartSymmetry? TargetBodyPartSymmetry => targetBodyPartSymmetry;
 

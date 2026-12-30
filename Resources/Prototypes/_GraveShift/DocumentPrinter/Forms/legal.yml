@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Legal forms of the document printer. Text lives in Resources/Locale/en-US/_GraveShift/document-printer/forms-legal.ftl.
+
+- type: printedForm
+  id: LawWitnessStatement
+  category: Legal
+  number: 1
+  name: graveshift-form-law-witness-statement-name
+  description: graveshift-form-law-witness-statement-desc
+  content: graveshift-form-law-witness-statement-content
+
+- type: printedForm
+  id: LawRepresentation
+  category: Legal
+  number: 2
+  name: graveshift-form-law-representation-name
+  description: graveshift-form-law-representation-desc
+  content: graveshift-form-law-representation-content
+
+- type: printedForm
+  id: LawSentenceReview
+  category: Legal
+  number: 3
+  name: graveshift-form-law-sentence-review-name
+  description: graveshift-form-law-sentence-review-desc
+  content: graveshift-form-law-sentence-review-content
+
+- type: printedForm
+  id: LawAgreement
+  category: Legal
+  number: 4
+  name: graveshift-form-law-agreement-name
+  description: graveshift-form-law-agreement-desc
+  content: graveshift-form-law-agreement-content

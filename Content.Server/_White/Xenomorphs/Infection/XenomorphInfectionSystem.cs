@@ -1,10 +1,10 @@
 using Content.Shared._White.Xenomorphs.Infection;
 using Content.Shared._White.Xenomorphs.Larva;
 using Content.Shared.Body.Events;
+using Content.Shared.Body.Systems;
 using Content.Shared.EntityEffects;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
-using Robust.Server.Containers;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -14,7 +14,7 @@ public sealed class XenomorphInfectionSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // GraveShift
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedEntityEffectsSystem _effect = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
@@ -86,7 +86,7 @@ public sealed class XenomorphInfectionSystem : EntitySystem
             if (infection.GrowthStage < infection.MaxGrowthStage)
                 continue;
 
-            if (!_container.TryGetContainingContainer((uid, null, null), out var container))
+            if (_body.GetParentPartOrNull(uid) == null) // GraveShift
             {
                 QueueDel(uid);
                 continue;
@@ -104,8 +104,7 @@ public sealed class XenomorphInfectionSystem : EntitySystem
                 Dirty(infection.Infected.Value, larvaVictim);
             }
 
-            _container.Remove(uid, container);
-            _container.Insert(larva, container);
+            _body.ReplaceOrgan(uid, larva); // GraveShift
 
             if (infection.SourceMindId is { } mindId
                 && HasComp<MindComponent>(mindId))

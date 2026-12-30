@@ -12,7 +12,7 @@ news-voice-chat-summary = Talk to people near your character with your real voic
 news-voice-connect = Connect
 news-voice-guide = Guide
 
-news-patreon-title = Support Goob Station
+news-patreon-title = Support The Grave Yard Shift
 news-patreon-summary = Your support helps us keep the servers running, fund development, and continue improving the game.
 news-patreon-visit = Visit our Patreon
 news-patreon-perks = See perks

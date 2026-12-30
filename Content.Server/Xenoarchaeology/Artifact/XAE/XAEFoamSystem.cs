@@ -13,12 +13,11 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that starts Foam chemical reaction with random-ish reagents inside.
 /// </summary>
-public sealed class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
+public sealed partial class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager= default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SmokeSystem _smoke = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -40,7 +39,7 @@ public sealed class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
 
         if (component.ReplaceDescription)
         {
-            var reagent = _prototypeManager.Index<ReagentPrototype>(component.SelectedReagent);
+            var reagent = ProtoMan.Index<ReagentPrototype>(component.SelectedReagent);
             var newEntityDescription = Loc.GetString("xenoarch-effect-foam", ("reagent", reagent.LocalizedName));
             _metaData.SetEntityDescription(uid, newEntityDescription);
         }
@@ -56,7 +55,7 @@ public sealed class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
         var sol = new Solution();
         var range = (int)MathF.Round(MathHelper.Lerp(component.MinFoamAmount, component.MaxFoamAmount, _random.NextFloat(0, 1f)));
         sol.AddReagent(component.SelectedReagent, component.ReagentAmount);
-        var foamEnt = Spawn(ChemicalReactionSystem.FoamReaction, args.Coordinates);
+        var foamEnt = SpawnAttachedTo(ChemicalReactionSystem.FoamReaction, args.Coordinates);
         var spreadAmount = range * 4;
         _smoke.StartSmoke(foamEnt, sol, component.Duration, spreadAmount);
     }

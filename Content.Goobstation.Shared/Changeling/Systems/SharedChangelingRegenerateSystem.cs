@@ -1,3 +1,5 @@
+using Content.Shared._GraveShift.Body.Components; // GraveShift
+using Content.Shared.Body; // GraveShift
 using Content.Goobstation.Shared.Changeling.Actions;
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Shared.Actions;
@@ -15,7 +17,7 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedBloodstreamSystem _blood = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
@@ -52,10 +54,10 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
         if (_bodyQuery.TryComp(ent, out var bodyComp))
         {
             var partsCount = _body.GetBodyChildren(ent, bodyComp).Count();
-            var bodyProto = _proto.Index(bodyComp.Prototype);
+            var bodyProto = _proto.Index(CompOrNull<SurgicalBodyComponent>(ent)?.Layout); // GraveShift
 
             if (bodyProto != null)
-                missingLimbs = bodyProto.Slots.Count > partsCount;
+                missingLimbs = bodyProto.LimbCount > partsCount; // GraveShift
 
             RegenerateChangelingBody(ent, bodyComp);
         }
@@ -69,7 +71,7 @@ public abstract partial class SharedChangelingRegenerateSystem : EntitySystem
         if (missingLimbs)
             _audio.PlayPredicted(ent.Comp.RegenSound, ent, ent);
 
-        _popup.PopupClient(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
+        _popup.PopupEntity(Loc.GetString(missingLimbs ? ent.Comp.LimbRegenPopup : ent.Comp.RegenPopup), ent, ent);
 
         args.Handled = true;
     }

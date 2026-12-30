@@ -14,6 +14,7 @@
     - BorgModuleScience #until sciborgs are added
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleTool
   - BorgModuleInflatable
   - BorgModuleArtifact
@@ -23,6 +24,7 @@
 
   # Visual
   inventoryTemplateId: borgShort
+  spriteBodyRsi: Mobs/Silicon/Chassis/robot.rsi
   spriteBodyState: robot
   spriteHasMindState: robot_e
   spriteNoMindState: robot_e_r
@@ -48,6 +50,7 @@
     - BorgModuleEngineering
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleTool
   - BorgModuleConstruction
   - BorgModuleRCD
@@ -61,6 +64,7 @@
 
   # Visual
   inventoryTemplateId: borgShort
+  spriteBodyRsi: Mobs/Silicon/Chassis/engineer.rsi
   spriteBodyState: engineer
   spriteHasMindState: engineer_e
   spriteNoMindState: engineer_e_r
@@ -86,6 +90,7 @@
     - BorgModuleCargo
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleTool
   - BorgModuleMining
   - BorgModuleTraversal
@@ -105,6 +110,7 @@
 
   # Visual
   inventoryTemplateId: borgTall
+  spriteBodyRsi: Mobs/Silicon/Chassis/miner.rsi
   spriteBodyState: miner
   spriteBodyMovementState: miner_moving
   spriteHasMindState: miner_e
@@ -131,6 +137,7 @@
     - BorgModuleJanitor
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleCleaning
   - BorgModuleCustodial
 
@@ -142,6 +149,7 @@
 
   # Visual
   inventoryTemplateId: borgShort
+  spriteBodyRsi: Mobs/Silicon/Chassis/janitor.rsi
   spriteBodyState: janitor
   spriteBodyMovementState: janitor_moving
   spriteHasMindState: janitor_e
@@ -168,6 +176,7 @@
     - BorgModuleMedical
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleChemical
   - BorgModuleTopicals
   - BorgModuleRescue
@@ -196,6 +205,7 @@
 
   # Visual
   inventoryTemplateId: borgDutch
+  spriteBodyRsi: Mobs/Silicon/Chassis/medical.rsi
   spriteBodyState: medical
   spriteBodyMovementState: medical_moving
   spriteHasMindState: medical_e
@@ -226,11 +236,11 @@
     - BorgModuleService
 
   defaultModules:
-  - BorgModuleMusique
+  - BorgModulePrying
   - BorgModuleService
   - BorgModuleClowning
-  - BorgModuleGardening
-  - BorgModuleHarvesting
+  - BorgModuleBotany
+  - BorgModuleCooking
   - BorgModuleLollypop # Goobstation
 
   lawset: Clown # DeltaV: Custom lawset
@@ -241,6 +251,7 @@
 
   # Visual
   inventoryTemplateId: borgTall
+  spriteBodyRsi: Mobs/Silicon/Chassis/service.rsi
   spriteBodyState: service
   spriteHasMindState: service_e
   spriteNoMindState: service_e_r

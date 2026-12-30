@@ -12,8 +12,11 @@
     sprite: _White/Structures/Furniture/resin_nest.rsi
     state: full
   - type: IconSmooth
-    key: full
-    base: resin_nest
+    key: resin_nest # GraveShift - was "full", which only matched official's old carpet key by accident
+    states: # GraveShift - IconSmooth refactor: base/mode/additionalKeys moved into states
+    - !type:CornerSpriteSmoothing
+      mask: [ resin_nest ]
+      base: resin_nest
   - type: Fixtures
     fixtures:
       fix1:

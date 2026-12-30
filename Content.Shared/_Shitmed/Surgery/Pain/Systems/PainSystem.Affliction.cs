@@ -1,4 +1,4 @@
-﻿using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -80,7 +80,7 @@ public partial class PainSystem
             || bodyPart.Body == null)
             return;
 
-        var rootPart = Comp<BodyComponent>(bodyPart.Body.Value).RootContainer.ContainedEntity;
+        var rootPart = _body.GetRootPartOrNull(bodyPart.Body.Value); // GraveShift
 
         if (!rootPart.HasValue
             || !_consciousness.TryGetNerveSystem(bodyPart.Body.Value, out var nerveSys))

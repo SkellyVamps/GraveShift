@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.EntitySystems; // FlammableSystem moved to Shared
 using System.Linq;
 using Content.Goobstation.Common.AlmanacBlade;
 using Content.Goobstation.Shared.AlmanacBlade;
@@ -30,7 +31,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private FlammableSystem _flammable = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
-    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedEntityStorageSystem _entityStorage = default!;
     [Dependency] private TagSystem _tag = default!;
@@ -151,7 +152,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             foreach (var hit in args.HitEntities)
             {
                 if (TryComp<FlammableComponent>(hit, out var flammable))
-                    _flammable.AdjustFireStacks(hit, ent.Comp.FireStacks, flammable, ignite: true);
+                    _flammable.AdjustFireStacks((hit, flammable), ent.Comp.FireStacks, ignite: true);
             }
         }
 
@@ -164,7 +165,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             return;
 
         ent.Comp.NextPresent = _timing.CurTime + ent.Comp.PresentCooldown;
-        Spawn(ent.Comp.Present, Transform(args.User).Coordinates);
+        SpawnAttachedTo(ent.Comp.Present, Transform(args.User).Coordinates);
     }
 
     private void OnEquippedHand(Entity<AlmanacBladeComponent> ent, ref GotEquippedHandEvent args)
@@ -184,7 +185,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
         if (_harvests >= HarvestsForMaints || !_random.Prob(ent.Comp.Chance))
             return;
 
-        Spawn(ent.Comp.Blade, args.Coordinates);
+        SpawnAttachedTo(ent.Comp.Blade, args.Coordinates);
     }
 
     private void OnChestMapInit(Entity<AlmanacBladeChestSpawnerComponent> ent, ref MapInitEvent args)
@@ -194,7 +195,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             || !_random.Prob(ent.Comp.Chance))
             return;
 
-        var blade = Spawn(ent.Comp.Blade, Transform(ent).Coordinates);
+        var blade = SpawnAttachedTo(ent.Comp.Blade, Transform(ent).Coordinates);
         _entityStorage.Insert(blade, ent, storage);
     }
 
@@ -223,7 +224,7 @@ public sealed partial class AlmanacBladeSystem : SharedAlmanacBladeSystem
             return;
 
         var closet = _random.Pick(closets);
-        var blade = Spawn(BladePrototype, Transform(closet).Coordinates);
+        var blade = SpawnAttachedTo(BladePrototype, Transform(closet).Coordinates);
         _entityStorage.Insert(blade, closet);
     }
 

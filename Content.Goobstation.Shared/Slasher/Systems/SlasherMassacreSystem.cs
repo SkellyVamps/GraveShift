@@ -101,7 +101,7 @@ public sealed partial class SlasherMassacreSystem : EntitySystem
             ent.Comp.LastAttackTime = _timing.CurTime;
             RestartChainTimer(ent.Owner, ent.Comp);
 
-            _popup.PopupPredicted(Loc.GetString("slasher-massacre-start"), ent.Owner, ent.Owner, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("slasher-massacre-start"), ent.Owner, PopupType.MediumCaution);
             _audio.PlayPredicted(ent.Comp.MassacreIntro, ent.Owner, ent.Owner);
 
             _actions.StartUseDelay((EntityUid?) args.Action);
@@ -120,7 +120,7 @@ public sealed partial class SlasherMassacreSystem : EntitySystem
     private void EndChain(EntityUid uid, SlasherMassacreUserComponent comp, bool showPopup = false)
     {
         if (comp.Active && showPopup)
-            _popup.PopupPredicted(Loc.GetString("slasher-massacre-end"), uid, uid, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("slasher-massacre-end"), uid, PopupType.MediumCaution);
 
         if (comp.CurrentVictim != null
             && TryComp<SlasherMassacreVictimComponent>(comp.CurrentVictim.Value, out _))
@@ -158,7 +158,7 @@ public sealed partial class SlasherMassacreSystem : EntitySystem
             && userComp.HitCount >= 1)
         {
             _audio.PlayPredicted(comp.MassacreFinale, comp.Attacker.Value, comp.Attacker.Value);
-            _popup.PopupPredicted(Loc.GetString("slasher-massacre-decap"), comp.Attacker.Value, comp.Attacker.Value, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("slasher-massacre-decap"), comp.Attacker.Value, PopupType.MediumCaution);
 
             ApplyKillBonuses(comp.Attacker.Value, userComp.HitCount, comp.WeaponComp);
 
@@ -202,7 +202,7 @@ public sealed partial class SlasherMassacreSystem : EntitySystem
         // End the chain if the victim is already dead.
         if (_mobState.IsDead(victim.Value))
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-massacre-end"), args.User, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("slasher-massacre-end"), args.User, PopupType.MediumCaution);
 
             EndChain(args.User, userComp, true);
             return;
@@ -212,7 +212,7 @@ public sealed partial class SlasherMassacreSystem : EntitySystem
         if (userComp.CurrentVictim != null
             && userComp.CurrentVictim != victim.Value)
         {
-            _popup.PopupPredicted(Loc.GetString("slasher-massacre-target-change"), args.User, args.User, PopupType.MediumCaution);
+            _popup.PopupEntity(Loc.GetString("slasher-massacre-target-change"), args.User, PopupType.MediumCaution);
 
             // Remove victim component from old target
             if (TryComp<SlasherMassacreVictimComponent>(userComp.CurrentVictim.Value, out _))

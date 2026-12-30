@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: BaseItem
+  abstract: true
+  parent: [ BaseItem, BaseItemDestructible ]
   id: BaseHandheldStationMap
   name: station map
   description: Displays a readout of the current station.
-  abstract: true
   components:
     - type: StationMap
     - type: Sprite
@@ -20,14 +20,6 @@
       key: enum.StationMapUiKey.Key
     - type: Damageable
       damageContainer: Inorganic
-    - type: Destructible
-      thresholds:
-        - trigger:
-            !type:DamageTrigger
-            damage: 100
-          behaviors:
-            - !type:DoActsBehavior
-              acts: [ "Destruction" ]
     - type: UserInterface
       interfaces:
         enum.StationMapUiKey.Key:
@@ -38,11 +30,27 @@
         Plastic: 25
 
 - type: entity
+  parent: [ BaseHandheldStationMap, BaseHandheldComputer ]
   id: HandheldStationMap
-  parent:
-  - BaseHandheldStationMap
-  - BaseHandheldComputer
   suffix: Handheld
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/tablets.rsi
+    layers:
+    - state: tablet
+    - state: generic
+      shader: unshaded
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Appearance
+  - type: BatteryVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.BatteryVisuals.State:
+        enum.PowerDeviceVisualLayers.Powered:
+          Full: { visible: true }
+          Neither: { visible: true }
+          Empty: { visible: false }
 
 - type: entity
   id: HandheldStationMapEmpty
@@ -80,6 +88,8 @@
     - state: tablet
     - state: syndie
       shader: unshaded
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
   - type: Item
     sprite: Objects/Devices/tablets.rsi
     inhandVisuals:
@@ -91,4 +101,3 @@
     showLocation: false
     initializeWithStation: true
   - type: NukeopsStationMap
-

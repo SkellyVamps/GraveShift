@@ -107,7 +107,7 @@ public sealed partial class GangHiddenStructureSystem : EntitySystem
         Reveal(ent);
 
         if (_interaction.InRangeUnobstructed(args.User, ent.Owner))
-            _popup.PopupPredicted(Loc.GetString(ent.Comp.RevealPopup), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString(ent.Comp.RevealPopup), args.User);
 
         args.Handled = true;
     }

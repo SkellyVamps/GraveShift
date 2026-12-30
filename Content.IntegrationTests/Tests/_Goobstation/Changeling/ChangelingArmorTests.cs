@@ -8,6 +8,7 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Inventory;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
+using Content.Shared.GameTicking;
 
 namespace Content.IntegrationTests.Tests._Goobstation.Changeling;
 
@@ -45,7 +46,7 @@ public sealed class ChangelingArmorTest
         await server.WaitPost(() =>
         {
             // Spawn a urist
-            urist = entMan.SpawnEntity("MobHuman", testMap.GridCoords);
+            urist = entMan.SpawnAttachedTo("MobHuman", testMap.GridCoords);
 
             // Make urist a changeling
             changelingIdentity = entMan.EnsureComponent<ChangelingIdentityComponent>(urist);
@@ -114,7 +115,7 @@ public sealed class ChangelingArmorTest
         await server.WaitPost(() =>
         {
             // Equip helmet
-            var helm = entMan.SpawnEntity(mercenaryHelmet, testMap.GridCoords);
+            var helm = entMan.SpawnAttachedTo(mercenaryHelmet, testMap.GridCoords);
             Assert.That(invSys.TryEquip(urist, helm, "head", force: true));
 
             // Try to armor up, should fail due to helmet and not equip anything
