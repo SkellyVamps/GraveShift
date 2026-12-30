@@ -29,7 +29,7 @@ using Robust.Shared.Timing;
 namespace Content.Goobstation.Server._GraveShift.Discord.Commands;
 
 /// <summary>
-/// "/online", "/round" and "/server". Everything but "/online" goes through <see cref="ClerkActions.Ask"/>.
+/// "/online", "/round" and "/server", and the same on a page of the staff menu. Everything but "/online" goes through <see cref="ClerkActions.Ask"/>.
 /// </summary>
 public sealed partial class ClerkServerCommandSystem : EntitySystem
 {
@@ -110,6 +110,8 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
                     Level(RoleplayLevelMode.Schedule),
                 ],
             });
+
+        InitializeMenu();
         return;
 
         ClerkChoice Level(RoleplayLevelMode mode)
@@ -394,7 +396,12 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
     /// <summary>
     /// The modes that <see cref="AskForMode"/> takes, which are all of them. Those that are switched off stand at the end.
     /// </summary>
-    public IReadOnlyList<ClerkChoice> SuggestModes(string typed)
+    public IReadOnlyList<ClerkChoice> SuggestModes(string typed) => FindModes(typed).Take(MaxChoices).ToList();
+
+    /// <summary>
+    /// The same without the limit of Discord.
+    /// </summary>
+    private IEnumerable<ClerkChoice> FindModes(string typed)
     {
         // Titles that begin like that come first.
         return ProtoMan.EnumeratePrototypes<GamePresetPrototype>()
@@ -403,12 +410,10 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
             .OrderBy(mode => mode.Disabled)
             .ThenByDescending(mode => mode.Name.StartsWith(typed, StringComparison.OrdinalIgnoreCase))
             .ThenBy(mode => mode.Name, StringComparer.OrdinalIgnoreCase)
-            .Take(MaxChoices)
             .Select(mode => new ClerkChoice(ClerkText.Cut(
                     mode.Disabled ? Loc.GetString("clerk-mode-choice-disabled", ("mode", mode.Name)) : mode.Name,
                     MaxChoiceLength),
-                mode.ID))
-            .ToList();
+                mode.ID));
     }
 
     /// <summary>

@@ -227,8 +227,22 @@ internal static partial class NetCordMapping
 
         Between("buttons in the post", post.Buttons.Count, 0, (MaxRows - rows.Count) * MaxInRow);
         Unique("button or menu", post.Buttons.Where(b => b.Url == null).Select(b => b.Id).Concat(post.Menu is { } m ? [m.Id] : []));
-        rows.AddRange(post.Buttons.Select(ToButton).Chunk(MaxInRow).Select(row => new ActionRowProperties(row)));
+        rows.AddRange(ToRows(post.Buttons).Select(row => new ActionRowProperties(row.Select(ToButton).ToArray())));
+        Between("rows with buttons and menus in the post", rows.Count, 0, MaxRows);
         return rows.ToArray();
+    }
+
+    private static List<List<ClerkButton>> ToRows(IReadOnlyList<ClerkButton> buttons)
+    {
+        var rows = new List<List<ClerkButton>>();
+        foreach (var button in buttons)
+        {
+            if (rows.Count == 0 || button.StartsRow || rows[^1].Count == MaxInRow)
+                rows.Add([]);
+            rows[^1].Add(button);
+        }
+
+        return rows;
     }
 
     private static IButtonProperties ToButton(ClerkButton button)

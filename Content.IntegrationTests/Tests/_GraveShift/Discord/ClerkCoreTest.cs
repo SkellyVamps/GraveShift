@@ -482,9 +482,9 @@ public sealed class ClerkCoreTest : ClerkTest
         var panel = Panels().Single();
         using (Assert.EnterMultipleScope())
         {
-            // One for this panel, one for that of the linking.
-            Assert.That(Discord.Calls.Count(c => c == nameof(IClerkDiscord.Edit)), Is.EqualTo(2));
-            Assert.That(Discord.Calls.Count(c => c == nameof(IClerkDiscord.Delete)), Is.EqualTo(2));
+            // One for this panel, one for that of the linking, one for the staff menu.
+            Assert.That(Discord.Calls.Count(c => c == nameof(IClerkDiscord.Edit)), Is.EqualTo(3));
+            Assert.That(Discord.Calls.Count(c => c == nameof(IClerkDiscord.Delete)), Is.EqualTo(3));
         }
 
         await ChangeState(ClerkState.Ready);

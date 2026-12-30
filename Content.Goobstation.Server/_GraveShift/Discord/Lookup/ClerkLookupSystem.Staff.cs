@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.StaffMenu;
 using Content.Server._GraveShift.Discord;
 using Content.Server.Database;
 using Content.Shared.Administration;
@@ -19,6 +20,7 @@ public sealed partial class ClerkLookupSystem
     private const string LookupRoute = "lookup";
     private const string LookupBansRoute = "lookup-bans";
     private const string LookupNotesRoute = "lookup-notes";
+    private const string MenuRoute = "staff-lookup";
     private const string PlayerOption = "player";
     private const string UserOption = "user";
     private const int MaxNameLength = 64;
@@ -43,6 +45,9 @@ public sealed partial class ClerkLookupSystem
         _clerk.AddButton(LookupRoute, LookupAgain, click);
         _clerk.AddButton(LookupBansRoute, LookupBans, click);
         _clerk.AddButton(LookupNotesRoute, LookupNotes, click with { Need = AdminFlags.Admin | AdminFlags.ViewNotes });
+
+        _menu.AddPlayerButton(new ClerkPlayerButton(MenuRoute, look.Need, Loc.GetString("clerk-staff-lookup"), 110));
+        _clerk.AddButton(MenuRoute, ClerkStaffMenu.ForPlayer(Lookup), ClerkStaffMenu.LookBelow(look.Need));
     }
 
     private async Task Lookup(ClerkCall call)

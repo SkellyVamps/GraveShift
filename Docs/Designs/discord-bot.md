@@ -83,6 +83,28 @@ This page starts with the owner's decisions. They are final unless the owner cha
 - The owner (setting `discord.owner_ids`, 2026-12-29) has none of the limits per hour, and the rules about staff of the same rank and about own bans
   don't hold for them, in appeals too. Rights in the game, the second click, the logs, the staff channels and the stop switch still count.
 
+### The staff menu (owner, 2026-12-29)
+
+| Subject | Decision |
+|---|---|
+| Where | One fixed message with buttons stands in every staff command channel, and `/staff` opens the same menu. What a click opens is private to that person |
+| Choosing a player | A list of who is online, or a typed name for others. Then a card with buttons: warn, note, kick, ban, role ban, unban, lookup, links |
+| Length of a ban | A list: 1 hour, 1 day, 3 days, 1 week, 2 weeks, 1 month, permanent, or another length that is typed. The reason is always typed |
+| Rights | Buttons without the right are hidden in the private menu, and the right is checked again at every click |
+| Slash commands | Stay as they are. The menu ends in the same handlers, with the same checks, limits, second click and staff log |
+| Round and server | A page of its own in the same menu (our choice, the owner may change it) |
+
+- The bot remembers nothing about an open menu: everything stands in the ids of the buttons. So it works after hours and after a restart, and for several staff at once.
+- The menu gives nothing away that the commands keep to themselves: it marks no staff, since some hide, says nothing about who can't be touched because of their rank, and names no game mode.
+- A form opens before the right is checked, because Discord wants it at once. The check comes when it is sent.
+- A list never opens a form directly: Discord does not report the same choice twice, so whoever closes the form could not choose it again. A button stands in between.
+- One thing is wider than with the commands: whoever may open the card of a player sees in the list who is connected, while `/online` needs the right Admin. The owner is asked about it.
+- Clicks that only lead somewhere have a limit of their own, 100 in 5 minutes. Every button or form that does what a command does counts for the 20 in 5 minutes of the commands and gets
+  the same line in the staff log, also if the card is cancelled later (`ClerkRoute.LikeCommand`). The limits per hour for bans, lifted bans and restarts are shared too.
+- Who may use which command in Discord's own settings, or needs "Time out members" there, does not reach the menu, because Discord checks that only for slash commands.
+- Below the card with "Confirm" and "Cancel" stands the way back, so nobody is stuck after a restart or an error. What was typed is shown again when nothing came of it.
+- Code: `StaffMenu/` for the frame, and the partial files `*.Menu.cs` beside the commands for what the buttons do.
+
 ## Ban appeals
 
 | Subject | Decision |

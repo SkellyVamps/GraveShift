@@ -214,7 +214,7 @@ token = ""
 guild_id = ""
 # Channel in which the bot writes down every staff command and its own faults. Without it, staff can't act from Discord.
 staff_log_channel_id = ""
-# Channels in which staff commands work, with commas between them. If this is empty, they work nowhere.
+# Channels in which staff commands work, with commas between them. If this is empty, they work nowhere. The bot posts the staff menu in each.
 staff_command_channel_ids = ""
 # Whether staff can act on the game and look up players from Discord. The command "clerkstop" stops it too, also over a restart: it makes
 # the file "clerk-stopped" in the data folder of the server, and as long as that is there, "true" here changes nothing. "clerkstart" ends it.

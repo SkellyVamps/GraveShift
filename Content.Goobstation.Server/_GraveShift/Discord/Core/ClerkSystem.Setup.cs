@@ -21,7 +21,16 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <param name="Name">Unique, small letters. The database remembers the message under it.</param>
 /// <param name="Channel">The setting of the channel, which must be registered with <see cref="ClerkSystem.AddChannel"/> too.</param>
 /// <param name="Wanted">Whether it is needed now. Null for always.</param>
-public sealed record ClerkPanel(string Name, CVarDef<string> Channel, Func<ClerkPost> Build, Func<bool>? Wanted = null);
+/// <param name="Several">
+/// The setting holds several channels, and one hangs in each of them. When a channel is taken out of the setting, its message goes. The bot
+/// also looks every <see cref="ClerkSystem.LookAtPanels"/> whether somebody has deleted one.
+/// </param>
+public sealed record ClerkPanel(
+    string Name,
+    CVarDef<string> Channel,
+    Func<ClerkPost> Build,
+    Func<bool>? Wanted = null,
+    bool Several = false);
 
 /// <summary>
 /// A role that the bot makes and hands out.
@@ -41,7 +50,13 @@ public sealed record ClerkCheckLine(bool Fine, string Text);
 // Setting up the bot: the check of channels and roles, the messages with buttons, and "/clerk".
 public sealed partial class ClerkSystem
 {
+    private const string PanelKind = "panel";
     private static readonly TimeSpan CheckRetry = TimeSpan.FromMinutes(1);
+
+    /// <summary>
+    /// How often the bot looks whether a message with buttons still hangs that has to be there at all times.
+    /// </summary>
+    public static readonly TimeSpan LookAtPanels = TimeSpan.FromHours(1);
 
     [Dependency] private IAdminManager _admins = default!;
     [Dependency] private IServerDbManager _db = default!;
@@ -69,12 +84,12 @@ public sealed partial class ClerkSystem
     private readonly Dictionary<string, Func<bool>> _rolesWanted = new();
 
     /// <summary>
-    /// The faults that staff have been told about.
+    /// The faults that staff have been told about. The number of the channel only stands there for a setting that holds several.
     /// </summary>
-    private readonly Dictionary<ClerkChannelUse, string> _faults = new();
+    private readonly Dictionary<(ClerkChannelUse Use, ulong Channel), string> _faults = new();
 
     /// <summary>
-    /// How it stands with each panel since the last login.
+    /// How it stands with each panel since the last login, by its key in the database.
     /// </summary>
     private readonly Dictionary<string, PanelState> _panelStates = new();
 
@@ -88,6 +103,11 @@ public sealed partial class ClerkSystem
         /// The channel in which it hangs, or null if that is not known.
         /// </summary>
         public ulong? Channel;
+
+        /// <summary>
+        /// When it was posted or renewed last.
+        /// </summary>
+        public DateTimeOffset HungAt;
 
         public readonly ClerkRetry Retry = new(clerk);
     }
@@ -106,9 +126,10 @@ public sealed partial class ClerkSystem
     /// <param name="wanted">
     /// Whether it is needed now, if that depends on more than its channel. As long as it is not, none is posted; one that hangs already stays.
     /// </param>
-    public void AddPanel(string name, CVarDef<string> channel, Func<ClerkPost> build, Func<bool>? wanted = null)
+    /// <param name="several">See <see cref="ClerkPanel"/>.</param>
+    public void AddPanel(string name, CVarDef<string> channel, Func<ClerkPost> build, Func<bool>? wanted = null, bool several = false)
     {
-        _panels.Add(new ClerkPanel(name, channel, build, wanted));
+        _panels.Add(new ClerkPanel(name, channel, build, wanted, several));
     }
 
     /// <summary>
@@ -155,10 +176,12 @@ public sealed partial class ClerkSystem
     /// </summary>
     public bool ChannelWorks(CVarDef<string> setting)
     {
-        return State == ClerkState.Ready
-            && Number(setting) is { } number
-            && _checks.ContainsKey(number)
-            && HasNoFault(setting);
+        return Number(setting) is { } number && Works(setting, number);
+    }
+
+    private bool Works(CVarDef<string> setting, ulong channel)
+    {
+        return State == ClerkState.Ready && _checks.ContainsKey(channel) && HasNoFault(setting, channel);
     }
 
     /// <summary>
@@ -169,7 +192,7 @@ public sealed partial class ClerkSystem
     /// </summary>
     public bool Covers(CVarDef<string> setting)
     {
-        if (Number(setting) is not { } number || !HasNoFault(setting))
+        if (Number(setting) is not { } number || !HasNoFault(setting, number))
             return false;
 
         return State switch
@@ -181,9 +204,34 @@ public sealed partial class ClerkSystem
         };
     }
 
-    private bool HasNoFault(CVarDef<string> setting)
+    private bool HasNoFault(CVarDef<string> setting, ulong channel)
     {
-        return _channels.All(use => use.Setting.Name != setting.Name || FindFault(use) == null);
+        return _channels.All(use => use.Setting.Name != setting.Name || FindFault(use, channel) == null);
+    }
+
+    /// <summary>
+    /// The channels in a setting: none, one, or also more if it may hold several.
+    /// </summary>
+    private IReadOnlyCollection<ulong> NumbersIn(CVarDef<string> setting, bool several)
+    {
+        if (several)
+            return ClerkText.ReadNumbers(_cfg.GetCVar(setting));
+
+        return Number(setting) is { } number ? [number] : [];
+    }
+
+    private IReadOnlyCollection<ulong> NumbersOf(ClerkChannelUse use) => NumbersIn(use.Setting, use.Several);
+
+    private IReadOnlyCollection<ulong> NumbersOf(ClerkPanel panel) => NumbersIn(panel.Channel, panel.Several);
+
+    /// <summary>
+    /// What a channel is for. If the setting holds several, it also says which one is meant.
+    /// </summary>
+    private string DescribeUse(ClerkChannelUse use, ulong? channel)
+    {
+        return use.Several && channel is { } number
+            ? Loc.GetString("clerk-feature-in", ("feature", use.Feature), ("channel", ClerkText.Channel(number)))
+            : use.Feature;
     }
 
     #endregion
@@ -247,7 +295,7 @@ public sealed partial class ClerkSystem
         Log.Warning($"Something could not be sent to Discord (channel {channel?.ToString() ?? "none"}, {error.Kind}): {error.Message}");
         if (channel is { } number && error.Kind is ClerkErrorKind.Gone or ClerkErrorKind.Forbidden)
         {
-            Hand(() => _channels.Any(use => Number(use.Setting) == number) ? CheckChannels() : Task.CompletedTask);
+            Hand(() => _channels.Any(use => NumbersOf(use).Contains(number)) ? CheckChannels() : Task.CompletedTask);
         }
     }
 
@@ -270,15 +318,27 @@ public sealed partial class ClerkSystem
 
         // Only what Discord did not answer yet.
         var now = Clock.GetUtcNow();
-        if (now >= _nextCheck && _channels.Any(use => Number(use.Setting) is { } number && !_checks.ContainsKey(number)))
+        if (now >= _nextCheck && _channels.SelectMany(NumbersOf).Any(number => !_checks.ContainsKey(number)))
         {
             _nextCheck = now + CheckRetry;
             await CheckChannels();
             return;
         }
 
-        if (_panelStates.Values.Any(state => state.Retry.IsTime))
+        if (_panelStates.Values.Any(state => state.Retry.IsTime) || _panels.Any(IsTimeToLook))
             await HangPanels();
+    }
+
+    private bool IsTimeToLook(ClerkPanel panel) => panel.Several && NumbersOf(panel).Any(channel => IsTimeToLook(panel, channel));
+
+    private bool IsTimeToLook(ClerkPanel panel, ulong channel)
+    {
+        return panel.Several
+            && _panelStates.TryGetValue(KeyOf(panel, channel), out var state)
+            && state.Channel != null
+            && !state.Retry.IsPause
+            && Works(panel.Channel, channel)
+            && Clock.GetUtcNow() - state.HungAt >= LookAtPanels;
     }
 
     /// <summary>
@@ -287,7 +347,7 @@ public sealed partial class ClerkSystem
     private async Task CheckChannels()
     {
         var discord = Discord;
-        foreach (var number in _channels.Select(use => Number(use.Setting)).OfType<ulong>().ToHashSet())
+        foreach (var number in _channels.SelectMany(NumbersOf).ToHashSet())
         {
             if (!_checks.ContainsKey(number))
                 _askedSince.TryAdd(number, Clock.GetUtcNow());
@@ -310,39 +370,69 @@ public sealed partial class ClerkSystem
 
         foreach (var use in _channels)
         {
-            var fault = FindFault(use);
-            _faults.TryGetValue(use, out var known);
-            if (fault == known)
+            var numbers = NumbersOf(use);
+            if (!use.Several)
+            {
+                TellFault(use, numbers.Count == 0 ? null : numbers.First(), 0);
                 continue;
-
-            if (fault == null)
-            {
-                _faults.Remove(use);
-                var text = Loc.GetString("clerk-channel-works", ("feature", use.Feature));
-                Log.Info(text);
-                StaffLog.Notice(text);
             }
-            else
+
+            // A channel that is not in use any more has no faults.
+            foreach (var old in _faults.Keys.Where(key => key.Use == use && !numbers.Contains(key.Channel)).ToList())
             {
-                _faults[use] = fault;
-                var text = Loc.GetString("clerk-channel-fault", ("feature", use.Feature), ("fault", fault));
-                Log.Warning(text);
-                StaffLog.Notice(text);
+                _faults.Remove(old);
+            }
+
+            foreach (var number in numbers)
+            {
+                TellFault(use, number, number);
             }
         }
 
         await HangPanels();
+        foreach (var panel in _panels.Where(p => p.Several).ToList())
+        {
+            await Guard(() => TakeDownPanels(panel));
+        }
+    }
+
+    /// <summary>
+    /// Tells staff if a channel has another fault than before, or none any more.
+    /// </summary>
+    private void TellFault(ClerkChannelUse use, ulong? channel, ulong key)
+    {
+        var fault = FindFault(use, channel);
+        _faults.TryGetValue((use, key), out var known);
+        if (fault == known)
+            return;
+
+        var feature = DescribeUse(use, channel);
+        if (fault == null)
+        {
+            _faults.Remove((use, key));
+            var text = Loc.GetString("clerk-channel-works", ("feature", feature));
+            Log.Info(text);
+            StaffLog.Notice(text);
+        }
+        else
+        {
+            _faults[(use, key)] = fault;
+            var text = Loc.GetString("clerk-channel-fault", ("feature", feature), ("fault", fault));
+            Log.Warning(text);
+            StaffLog.Notice(text);
+        }
     }
 
     /// <summary>
     /// What is wrong with a channel, or null if it is fine, not set or not checked yet.
     /// </summary>
-    private string? FindFault(ClerkChannelUse use)
+    /// <param name="channel">A number from the setting, or null if there is none in it.</param>
+    private string? FindFault(ClerkChannelUse use, ulong? channel)
     {
         if (string.IsNullOrWhiteSpace(_cfg.GetCVar(use.Setting)))
             return null;
 
-        if (Number(use.Setting) is not { } number)
+        if (channel is not { } number)
             return Loc.GetString("clerk-fault-number", ("setting", use.Setting.Name));
 
         if (!_checks.TryGetValue(number, out var check))
@@ -378,24 +468,62 @@ public sealed partial class ClerkSystem
     {
         foreach (var panel in _panels.ToList())
         {
-            await Guard(() => HangPanel(panel, false));
+            foreach (var channel in NumbersOf(panel))
+            {
+                await Guard(() => HangPanel(panel, channel, false));
+            }
+        }
+    }
+
+    /// <summary>
+    /// What the database knows the message by.
+    /// </summary>
+    private static string KeyOf(ClerkPanel panel, ulong channel) => panel.Several ? $"{panel.Name}:{channel}" : panel.Name;
+
+    /// <summary>
+    /// Deletes a panel that hangs in a channel which is not in its setting any more. Its buttons would do nothing there.
+    /// </summary>
+    private async Task TakeDownPanels(ClerkPanel panel)
+    {
+        await _hangingPanels.WaitAsync();
+        try
+        {
+            if (State != ClerkState.Ready)
+                return;
+
+            foreach (var old in await _db.GetOpenDiscordMessagesAsync(Discord.GuildId, PanelKind))
+            {
+                if (!old.Key.StartsWith($"{panel.Name}:", StringComparison.Ordinal) || NumbersOf(panel).Contains(old.Channel))
+                    continue;
+
+                _panelStates.Remove(old.Key);
+                await _db.SaveDiscordMessageAsync(old with { State = DiscordMessageState.Closed }, Clock.GetUtcNow());
+                if (old.Message is { } message)
+                    _ = Outbox.Delete(old.Channel, message);
+            }
+        }
+        finally
+        {
+            _hangingPanels.Release();
         }
     }
 
     /// <param name="again">Whether to post it anew even if it is still there, and without waiting for the pause after a failure.</param>
     /// <returns>Whether it hangs in its channel now.</returns>
-    private async Task<bool> HangPanel(ClerkPanel panel, bool again)
+    private async Task<bool> HangPanel(ClerkPanel panel, ulong channel, bool again)
     {
         // Two at once would leave a panel that nobody knows. The second one sees what the first one did.
         await _hangingPanels.WaitAsync();
         try
         {
-            if (Number(panel.Channel) is not { } channel || !ChannelWorks(panel.Channel) || panel.Wanted?.Invoke() == false)
+            // The setting can have changed since this was asked for.
+            if (!NumbersOf(panel).Contains(channel) || !Works(panel.Channel, channel) || panel.Wanted?.Invoke() == false)
                 return false;
 
-            if (!_panelStates.TryGetValue(panel.Name, out var state))
-                _panelStates[panel.Name] = state = new PanelState(this);
-            if (!again && (state.Channel == channel || state.Retry.IsPause))
+            var key = KeyOf(panel, channel);
+            if (!_panelStates.TryGetValue(key, out var state))
+                _panelStates[key] = state = new PanelState(this);
+            if (!again && (state.Channel == channel && !IsTimeToLook(panel, channel) || state.Retry.IsPause))
                 return state.Channel == channel;
 
             var hangs = false;
@@ -408,6 +536,7 @@ public sealed partial class ClerkSystem
                 if (hangs)
                 {
                     state.Channel = channel;
+                    state.HungAt = Clock.GetUtcNow();
                     state.Retry.Worked();
                 }
                 else
@@ -427,11 +556,13 @@ public sealed partial class ClerkSystem
     /// <param name="again">Whether to post it anew even if it is still there.</param>
     private async Task<bool> TryPostPanel(ClerkPanel panel, ulong channel, bool again)
     {
-        const string kind = "panel";
         try
         {
             var guild = Discord.GuildId;
-            var old = await _db.GetDiscordMessageAsync(guild, kind, panel.Name);
+            var key = KeyOf(panel, channel);
+            var old = await _db.GetDiscordMessageAsync(guild, PanelKind, key);
+            if (old is { State: DiscordMessageState.Closed })
+                old = null; // It was taken down.
             if (!again && old is { Message: { } present } && old.Channel == channel)
             {
                 try
@@ -451,7 +582,7 @@ public sealed partial class ClerkSystem
             }
 
             var message = await Outbox.Send(channel, panel.Build());
-            await _db.SaveDiscordMessageAsync(new DiscordMessageInfo(guild, kind, panel.Name)
+            await _db.SaveDiscordMessageAsync(new DiscordMessageInfo(guild, PanelKind, key)
             {
                 Channel = channel,
                 Message = message,
@@ -477,16 +608,17 @@ public sealed partial class ClerkSystem
         var lines = new List<string>();
         foreach (var panel in _panels.ToList())
         {
-            if (Number(panel.Channel) is not { } channel)
-            {
+            var channels = NumbersOf(panel);
+            if (channels.Count == 0)
                 lines.Add(Loc.GetString("clerk-panels-off", ("panel", panel.Name), ("setting", panel.Channel.Name)));
-                continue;
-            }
 
-            var works = await HangPanel(panel, true);
-            lines.Add(Loc.GetString(works ? "clerk-panels-posted" : "clerk-panels-failed",
-                ("panel", panel.Name),
-                ("channel", ClerkText.Channel(channel))));
+            foreach (var channel in channels)
+            {
+                var works = await HangPanel(panel, channel, true);
+                lines.Add(Loc.GetString(works ? "clerk-panels-posted" : "clerk-panels-failed",
+                    ("panel", panel.Name),
+                    ("channel", ClerkText.Channel(channel))));
+            }
         }
 
         await call.Answer(lines.Count == 0 ? Loc.GetString("clerk-panels-none") : string.Join('\n', lines));
@@ -580,18 +712,13 @@ public sealed partial class ClerkSystem
 
         foreach (var use in _channels)
         {
-            var number = Number(use.Setting);
-            if (FindFault(use) is { } fault)
-                Add(false, "clerk-check-channel-fault", ("feature", use.Feature), ("fault", fault));
-            else if (number is not { } channel)
-                Add(false, "clerk-check-channel-off", ("feature", use.Feature), ("setting", use.Setting.Name));
-            else if (!_checks.ContainsKey(channel))
-                Add(false, "clerk-check-channel-unknown", ("feature", use.Feature));
-            else
-                Add(true, "clerk-check-channel", ("feature", use.Feature), ("channel", ClerkText.Channel(channel)));
-
-            if (number is { } known && _checks.TryGetValue(known, out var check) && check.Exists && (use.Wants & ~check.Rights) is not ClerkPermissions.None and var missing)
-                Add(false, "clerk-check-channel-wants", ("feature", use.Feature), ("rights", Names(missing)));
+            var numbers = NumbersOf(use);
+            if (numbers.Count == 0)
+                AddUse(use, null);
+            foreach (var number in numbers)
+            {
+                AddUse(use, number);
+            }
         }
 
         var staffChannels = ClerkText.ReadNumbers(_cfg.GetCVar(ClerkCVars.StaffCommandChannels));
@@ -677,6 +804,21 @@ public sealed partial class ClerkSystem
         }
 
         return;
+
+        void AddUse(ClerkChannelUse use, ulong? number)
+        {
+            if (FindFault(use, number) is { } fault)
+                Add(false, "clerk-check-channel-fault", ("feature", DescribeUse(use, number)), ("fault", fault));
+            else if (number is not { } channel)
+                Add(false, "clerk-check-channel-off", ("feature", use.Feature), ("setting", use.Setting.Name));
+            else if (!_checks.ContainsKey(channel))
+                Add(false, "clerk-check-channel-unknown", ("feature", DescribeUse(use, number)));
+            else
+                Add(true, "clerk-check-channel", ("feature", use.Feature), ("channel", ClerkText.Channel(channel)));
+
+            if (number is { } known && _checks.TryGetValue(known, out var check) && check.Exists && (use.Wants & ~check.Rights) is not ClerkPermissions.None and var missing)
+                Add(false, "clerk-check-channel-wants", ("feature", DescribeUse(use, number)), ("rights", Names(missing)));
+        }
 
         void Add(bool fine, string text, params (string, object)[] args)
         {

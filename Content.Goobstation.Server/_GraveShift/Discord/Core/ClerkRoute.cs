@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._GraveShift.Discord;
 using Content.Shared.Administration;
@@ -29,6 +30,16 @@ public sealed record ClerkRoute
     /// The rights in the game that the linked main account needs, all of them.
     /// </summary>
     public AdminFlags Need { get; init; } = AdminFlags.None;
+
+    /// <summary>
+    /// One of these rights is enough, instead of <see cref="Need"/>. For pages of the staff menu that show each person something else.
+    /// </summary>
+    public AdminFlags NeedOne { get; init; } = AdminFlags.None;
+
+    /// <summary>
+    /// Whether it is only for staff.
+    /// </summary>
+    public bool NeedsRight => Need != AdminFlags.None || NeedOne != AdminFlags.None;
 
     /// <summary>
     /// Discord administrators may do it too, without a link and without <see cref="Need"/>. Only for setting up the bot.
@@ -63,6 +74,23 @@ public sealed record ClerkRoute
     public bool WhileStopped { get; init; }
 
     public ClerkAck Acknowledge { get; init; } = ClerkAck.Private;
+
+    /// <summary>
+    /// A step in a menu, where people click a lot. It counts for a higher limit of its own, see <see cref="ClerkFlood.Command"/>.
+    /// </summary>
+    public bool MenuStep { get; init; }
+
+    /// <summary>
+    /// A button, choice or form that hands its call to the handler of a slash command. It is written into the staff log and counted like the
+    /// command. If a form is refused, the person gets back what they have typed.
+    /// </summary>
+    public bool LikeCommand { get; init; }
+
+    /// <summary>
+    /// The buttons that lead back to where the person came from. They stand below every answer that is only a text, also after the second
+    /// click, so that a menu never ends in a message without a way on.
+    /// </summary>
+    public Func<ClerkCall, IReadOnlyList<ClerkButton>>? Back { get; init; }
 
     /// <summary>
     /// The route of the form that opens at once. There is no handler then, and the checks above only count when the form comes back,
@@ -155,11 +183,34 @@ public sealed class ClerkCall(IClerkInteraction interaction, string name, string
     public ClerkActor? Actor { get; internal set; }
 
     /// <summary>
+    /// The call that this second click confirms, or null if it is none.
+    /// </summary>
+    public ClerkCall? Asked { get; init; }
+
+    /// <summary>
+    /// What the bot has filled in itself, see <see cref="Give"/>.
+    /// </summary>
+    private readonly Dictionary<string, string?> _given = new();
+
+    /// <summary>
+    /// Fills in an option, as if the person had typed it. So a menu can use the handler of a slash command, with the same checks.
+    /// </summary>
+    /// <param name="text">Null if the option is left out.</param>
+    public ClerkCall Give(string option, string? text)
+    {
+        _given[option] = text;
+        return this;
+    }
+
+    /// <summary>
     /// An option or field without spaces around it, or null if it was left out or is empty.
     /// </summary>
     public string? Text(string value)
     {
-        return Interaction.Values.TryGetValue(value, out var text) && !string.IsNullOrWhiteSpace(text) ? text.Trim() : null;
+        if (!_given.TryGetValue(value, out var text))
+            Interaction.Values.TryGetValue(value, out text);
+
+        return string.IsNullOrWhiteSpace(text) ? null : text.Trim();
     }
 
     /// <summary>
@@ -189,6 +240,35 @@ public sealed class ClerkCall(IClerkInteraction interaction, string name, string
     /// <inheritdoc cref="IClerkInteraction.Answer"/>
     public Task Answer(ClerkPost post) => Interaction.Answer(post);
 
-    /// <inheritdoc cref="IClerkInteraction.Answer"/>
-    public Task Answer(string text) => Interaction.Answer(new ClerkPost(text));
+    /// <summary>
+    /// The same with only a text, below which stand the buttons of <see cref="ClerkRoute.Back"/>.
+    /// </summary>
+    public Task Answer(string text) => Interaction.Answer(new ClerkPost(text) { Buttons = BackButtons() });
+
+    /// <summary>
+    /// The same for something that did not happen. See <see cref="WithTyped"/>.
+    /// </summary>
+    public Task Refuse(string text) => Answer(WithTyped(text));
+
+    public IReadOnlyList<ClerkButton> BackButtons() => Route.Back?.Invoke(this) ?? [];
+
+    /// <summary>
+    /// Whether it is, or confirms, a form that does what a slash command does.
+    /// </summary>
+    public bool IsFilledForm => Route.LikeCommand && (Asked ?? this).Interaction.Kind == ClerkInteractionKind.Form;
+
+    /// <summary>
+    /// Adds what the person has typed into the form, because it may have been long, and Discord keeps none of it. Other calls stay as
+    /// they are.
+    /// </summary>
+    public string WithTyped(string text)
+    {
+        if (!IsFilledForm)
+            return text;
+
+        var typed = (Asked ?? this).Interaction.Values.Values.Select(ClerkText.OneLine).Where(t => t != string.Empty).ToList();
+        return typed.Count == 0
+            ? text
+            : ClerkText.Cut(text + "\n" + Loc.GetString("clerk-typed", ("text", ClerkText.ToDiscord(string.Join('\n', typed)))));
+    }
 }

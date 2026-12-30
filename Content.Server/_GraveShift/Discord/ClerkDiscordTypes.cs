@@ -34,7 +34,7 @@ public sealed record ClerkPost
     public IReadOnlyList<ClerkEmbed> Embeds { get; init; } = [];
 
     /// <summary>
-    /// Up to 20 buttons, or 25 without a menu. They are laid out in rows of five.
+    /// Up to 20 buttons, or 25 without a menu. They are laid out in rows of five, see also <see cref="ClerkButton.StartsRow"/>.
     /// </summary>
     public IReadOnlyList<ClerkButton> Buttons { get; init; } = [];
 
@@ -93,6 +93,11 @@ public enum ClerkButtonStyle : byte
 public sealed record ClerkButton(string Id, string Label, ClerkButtonStyle Style = ClerkButtonStyle.Grey)
 {
     public bool Disabled { get; init; }
+
+    /// <summary>
+    /// It stands at the start of a new row, even if there is room in the one before. There are at most 5 rows, or 4 below a menu.
+    /// </summary>
+    public bool StartsRow { get; init; }
 
     /// <summary>
     /// If set, the button only opens this address, and id and style don't count.

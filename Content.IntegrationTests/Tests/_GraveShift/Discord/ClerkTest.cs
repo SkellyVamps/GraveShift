@@ -449,6 +449,31 @@ public abstract class ClerkTest : GameTest
     }
 
     /// <summary>
+    /// Chooses in the drop-down list of the last answer, by the text that people see.
+    /// </summary>
+    protected Task<FakeInteraction> Choose(FakeInteraction answer, string label, ulong? user = null)
+    {
+        var menu = answer.Answers.Last().Menu;
+        Assert.That(menu, Is.Not.Null, answer.Text);
+        return Choose(user ?? answer.User, menu!.Id, answer.Channel, menu.Options.Single(o => o.Label == label).Value);
+    }
+
+    /// <summary>
+    /// Sends a choice in a list with this id, whether it exists somewhere or not.
+    /// </summary>
+    protected Task<FakeInteraction> Choose(ulong user, string id, ulong channel, params string[] values)
+    {
+        return Interact(new FakeInteraction(Discord)
+        {
+            User = user,
+            Channel = channel,
+            Kind = ClerkInteractionKind.Menu,
+            Route = id,
+            Selected = values,
+        });
+    }
+
+    /// <summary>
     /// Fills in the form that a click has opened, and sends it.
     /// </summary>
     protected Task<FakeInteraction> Submit(FakeInteraction opened, params (string Field, string Text)[] fields)

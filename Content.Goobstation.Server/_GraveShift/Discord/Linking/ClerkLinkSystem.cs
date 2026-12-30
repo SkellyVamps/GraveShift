@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Content.Goobstation.Common._GraveShift.Discord;
 using Content.Goobstation.Common.ServerCurrency;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.StaffMenu;
 using Content.Goobstation.Server.ServerCurrency;
 using Content.Server._GraveShift.Discord;
 using Content.Server._RMC14.LinkAccount;
@@ -66,6 +67,7 @@ public sealed partial class ClerkLinkSystem : EntitySystem
     private static readonly TimeSpan EraseInterval = TimeSpan.FromHours(1);
 
     [Dependency] private ClerkSystem _clerk = default!;
+    [Dependency] private ClerkStaffMenuSystem _menu = default!;
     [Dependency] private ServerCurrencySystem _currencySystem = default!;
     [Dependency] private ICommonCurrencyManager _currency = default!;
     [Dependency] private IServerDbManager _db = default!;

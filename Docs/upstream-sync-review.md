@@ -4477,7 +4477,7 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 
 ## Automatic updates, part 6: the change-over of the live server (2026-12-29)
 
-The owner's public key is in the project. His guide is `Docs/server-updates-setup.md`. Why the steps are in that order, and what the egg file contains: `Docs/Designs/auto-update-technical.md`, 9.1 and 10.
+The owner's public key is in the project. The guide for the owner is `Docs/server-updates-setup.md`. Why the steps are in that order, and what the egg file contains: `Docs/Designs/auto-update-technical.md`, 9.1 and 10.
 
 ### Judgement calls
 
@@ -4508,3 +4508,76 @@ The owner's public key is in the project. His guide is `Docs/server-updates-setu
 
 - The new step of the workflow on GitHub and with real Docker. The real Discord: the card, the button and `/clerk check`. Rounds with players.
 - A real panel: import, the disk limit, the choice of the start command, the names of pages (all read in the source), and the `docker` commands of the guide. The programs in them were tried with PostgreSQL 17 out of the official image, without Docker.
+
+## Discord bot "Night Clerk": the staff menu, 2026-12-30
+
+Staff can do with buttons, lists and forms what the slash commands do. There is no new setting and no change of the database. The commands stay as they are.
+
+### Decided by the owner
+
+- One message with buttons always stands in each staff command channel, and `/staff` opens the same menu. What a click opens is private to that person.
+- A player is chosen from the list of who is online, or by typing a name. Then a card shows the player, with the buttons.
+- Length of a ban: 1 hour, 1 day, 3 days, 1 week, 2 weeks, 1 month, permanent, or another length that is typed. The reason is always typed.
+- Buttons without the right are hidden in the private menu, and the right is checked again at every click.
+- Checks, limits, rules about rank, the exception for owners, the second click, `clerkstop`, the staff channels and the staff log are those of the commands.
+
+### Choices made while building, all easy to change
+
+- **Actions for the round and the server have a page of their own,** "Round and server", in the same menu.
+- One month in the list of lengths is 30 days, and typed months count as 30 days each. The card before the second click shows the days.
+- A typed length is one whole number with one unit, or "permanent". "m" alone is refused, because it could mean minutes or months, and so are "3 days 2 hours" and "1.5 days".
+  The typed reason is shown again then.
+- A ban or role ban from the menu has the severity "high", like the command without that option. The card shows it.
+- Nothing is chosen in advance in any list, so nobody gives a ban or a note with something that they have not looked at.
+- Roles can also be found by a part of their name, because all of them together fill several pages.
+- "Look up" and "Links" open as a message of their own below the card, so the card with the buttons stays.
+- Choosing from a list never opens a form by itself, a button stands in between. Discord does not report the same choice twice, so whoever closes the form would be stuck.
+- The three roleplay levels are buttons, not a list.
+- Clicks that only turn pages have a limit of their own, 100 in 5 minutes. What does the same as a command ("Look up", "Links", "Who is online", every form and button that leads to a card)
+  counts for the 20 of the commands, so a ban takes two of them, as with `/ban`. The limits per hour for bans and restarts are the same as before.
+- The staff log has "used" with the name of the button for everything that does the same as a command, also if the card is cancelled or runs out.
+- After Cancel, a click that comes too late or a refusal, the typed text is shown again, only to this person. "Write it again" opens the same form after Cancel and after the 60 seconds. The form is
+  empty, because filling it in would mean that the bot has to remember drafts.
+- The way back stands below "Confirm" and "Cancel" too. It does not lift the card: that runs out by itself.
+- "Refresh the list" and "Another player" stay on the page of the list. After an action, the way over the card starts at the first page again.
+- A search for a name or a role shows up to 25, and says that there may be more.
+- If somebody deletes the message in the channel, it comes back within an hour, at the next login of the bot, or with `/clerk panels`. If a channel leaves the setting, its message is deleted.
+- Kick is grey while the player is away. A refusal because of rank only comes after the reason was typed, as with the command. Otherwise the menu would show who is hidden staff.
+- The message in the channel shows both pages to everybody who can see the channel. Whoever lacks the right is told so at the click.
+- **Whoever has the right Moderator, Ban or EditNotes sees in the list who is connected,** although `/online` needs the right Admin. The list has only names and marks no staff.
+- A form opens before the right is checked, because Discord wants it at once. The check comes when it is sent.
+- "Start the round" is grey outside the lobby, "End the round" while no round runs, and of the two buttons for new players and the three roleplay levels the one that is in force. The page has
+  "Refresh". An old page that is out of date does no harm, because the action is checked again.
+- The page shows the number and state of the round to everybody who can open it, and the setting for new players and for the roleplay level only to staff with the right Server.
+- **It never says which game mode is played or set,** also not in the list of modes. A mode that is switched off says so, as in the suggestions of the command.
+- "Who is online" from the menu is written into the staff log, because `/online` is too.
+- An announcement is typed into a box with several lines and becomes one line, as with the command. The card shows it as the players will read it.
+
+### Known limits
+
+- The bot needs "View Channel" and "Send Messages" in the staff command channels now. Without them only the message is missing, and the staff log and `/clerk check` say so.
+- A thread in the setting for staff command channels gets no message, and the check reports it. `/staff` and the other commands are not concerned.
+- In the staff log an action from the menu stands under the name of its button, such as "staff-round-restart" instead of "round restart". The rest of the line is the same.
+- **Who may use which command in Discord's settings (Integrations) does not count for the menu,** and neither does "Time out members". Discord checks both only for slash commands. The right in the game,
+  the channel, the rank, the limits and the second click count. The owner should know this before the update.
+- If a choice in any list is refused in a message of its own (too many clicks, an error, `clerkstop`, a lost right), Discord is not expected to send the same choice again until something else was chosen or
+  the page was opened anew. After too many clicks and errors the bot says so. The false Discord of the tests can't show this.
+- Looking around in the menu is not in the staff log: opening it, the card of a player, and the list of active bans with their reasons under "Unban". `/unban` suggests the same bans without a line too.
+- An older version of the bot does not know the buttons. After going back to one, the message in the channel has to be deleted by hand.
+
+### Open for the owner
+
+- Is the page of its own for the round and the server right?
+- May staff without the right Admin see in the list who is connected?
+- Is it fine that Discord's own settings for commands don't reach the menu? If not, the bot would need a setting of its own for it.
+
+### Checks
+
+- The Release build (32 warnings, all known NU1903), the YAML linter and `SandboxTest` pass. So do all 651 tests under `_GraveShift.Discord`, run in six parts, with the table on SQLite and on PostgreSQL 16. 69 of them are
+  about the menu: buttons by right, a right or the stop switch lost between two clicks, forged ids, names with special signs, more than 25 entries, old menus after a new login, and that the game mode is never named.
+- While the menu was built, `ClerkCoreTest.Shutdown(True)` took longer than its 10 seconds in two of three runs on the busy machine. It passed in the last run without a change. It did the same before the menu.
+- After two reviews the menu was changed: it counts and logs like the commands, shows typed text again, has a way back on every card and keeps the page of the list. `SandboxTest` was not run again, since
+  nothing in the shared projects changed after it. In the last run `ClerkUpdateTest.ChannelMoves(True)` failed once before it began, because the test pool could not bring server and client to the
+  same tick. The whole part passed when it was run again without a change. The same fault of the pool is in a log of 2026-12-24.
+- No code of the notes, bans or administration of the game has changed, so their tests were not run again. The complete integration tests were not run either.
+- **Nothing was tried on a real Discord.** Worth a try there: the message in the channel, a form that is closed and opened again, and a menu that was open during a restart.

@@ -152,16 +152,7 @@ public sealed partial class ClerkPlayerCommandSystem
     {
         try
         {
-            var choices = new List<ClerkChoice>();
-            if (await _clerk.Players.Find(typed) is { } player)
-            {
-                choices = (await ReadActiveBans(player.Account, BanType.Server))
-                    .Concat(await ReadActiveBans(player.Account, BanType.Role))
-                    .Where(ban => ban.Id != null)
-                    .OrderByDescending(ban => ban.BanTime)
-                    .Select(MakeChoice)
-                    .ToList();
-            }
+            var choices = await _clerk.Players.Find(typed) is { } player ? await ReadActiveBans(player.Account) : [];
 
             var now = _clerk.Clock.GetUtcNow();
             foreach (var old in _knownBans.Where(b => now - b.Value.Time > BansLastFor).Select(b => b.Key).ToList())
@@ -175,6 +166,19 @@ public sealed partial class ClerkPlayerCommandSystem
         {
             _readingBans.Remove(typed);
         }
+    }
+
+    /// <summary>
+    /// The active server bans and role bans that name the account, the newest first, with their numbers.
+    /// </summary>
+    private async Task<List<ClerkChoice>> ReadActiveBans(NetUserId account)
+    {
+        return (await ReadActiveBans(account, BanType.Server))
+            .Concat(await ReadActiveBans(account, BanType.Role))
+            .Where(ban => ban.Id != null)
+            .OrderByDescending(ban => ban.BanTime)
+            .Select(MakeChoice)
+            .ToList();
     }
 
     private Task<List<BanDef>> ReadActiveBans(NetUserId account, BanType type)

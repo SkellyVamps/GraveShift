@@ -266,7 +266,8 @@ public sealed class ClerkActionsTest : ClerkTest
         _action = _action with { Ready = null, Do = _ => throw new InvalidOperationException("test") };
         await OverrideCVar(Side.Server, RTCVars.FailureLogLevel, LogLevel.Fatal);
         var card = await Ask();
-        Assert.That((await ClickIn(card, "Confirm")).FollowUps.Single().Post.Text, Does.StartWith("That did not work, number "));
+        Assert.That((await ClickIn(card, "Confirm")).FollowUps.Single().Post.Text,
+            Does.StartWith("That did not work, number ").And.Contain("Some of it may have happened"));
         Assert.That(await Next(), Is.Not.Null);
         Assert.That(Log.Last(), Does.Contain("nobody knows whether it was done"));
     }

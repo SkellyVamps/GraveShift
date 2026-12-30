@@ -3,6 +3,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.StaffMenu;
 using Content.Server._GraveShift.Discord;
 using Content.Server.Database;
 using Content.Shared.Administration;
@@ -13,6 +14,7 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Linking;
 // What staff do: look at links and change them, remove somebody's data, and hear about bans of people who link anew.
 public sealed partial class ClerkLinkSystem
 {
+    private const string MenuRoute = "staff-links";
     private const string UserOption = "user";
     private const string PlayerOption = "player";
     private const string ReasonOption = "reason";
@@ -32,6 +34,9 @@ public sealed partial class ClerkLinkSystem
         Add("links main", AskForMain, change, user, player);
         Add("links remove", AskToRemove, change, player, reason);
         Add("links erase", AskToErase, change, user);
+
+        _menu.AddPlayerButton(new ClerkPlayerButton(MenuRoute, look.Need, Loc.GetString("clerk-staff-links"), 120));
+        _clerk.AddButton(MenuRoute, ClerkStaffMenu.ForPlayer(Show), ClerkStaffMenu.LookBelow(look.Need));
         return;
 
         void Add(string name, ClerkHandler handler, ClerkRoute route, params ClerkOption[] options)

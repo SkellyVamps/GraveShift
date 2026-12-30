@@ -19,7 +19,7 @@ public sealed partial class ClerkCVars
         CVarDef.Create("discord.staff_log_channel_id", "", CVar.SERVERONLY);
 
     /// <summary>
-    /// Channels in which staff commands work, with commas between them. Empty means that they work nowhere.
+    /// Channels in which staff commands work, with commas between them. Empty means that they work nowhere. The staff menu stands in each of them.
     /// </summary>
     public static readonly CVarDef<string> StaffCommandChannels =
         CVarDef.Create("discord.staff_command_channel_ids", "", CVar.SERVERONLY);

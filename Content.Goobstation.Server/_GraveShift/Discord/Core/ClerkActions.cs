@@ -283,7 +283,8 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
         if (!outcome.Done)
             await TakeBack(counted);
 
-        await call.Answer(ClerkText.Cut(outcome.Answer));
+        var answer = ClerkText.Cut(outcome.Answer);
+        await (outcome.Done ? call.Answer(answer) : call.Refuse(answer));
     }
 
     private async Task TakeBack(int? counted)
@@ -358,6 +359,6 @@ public sealed partial class ClerkActions(ClerkSystem clerk)
     private Task Refuse(ClerkCall call, ClerkAction action, string why)
     {
         _clerk.StaffLog.Refused(call, why, action.Log);
-        return call.Answer(why);
+        return call.Refuse(why);
     }
 }

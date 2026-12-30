@@ -95,7 +95,7 @@ and the names are up to you.
 | Channel | What it is for | Everyone | Staff |
 |---|---|---|---|
 | `account-linking` | The bot posts a message there with a button for linking accounts | can read, cannot write | same |
-| `bot-commands` | Staff give their commands to the bot here | cannot see it | can read and write |
+| `bot-commands` | Staff give their commands to the bot here. The bot posts the staff menu there, a message with buttons for the same commands | cannot see it | can read and write |
 | `bot-log` | The bot writes down here what staff did, and what is wrong with its settings | cannot see it | can read, cannot write |
 | `admin-help` | Every player who asks for help in the game gets a thread here. What staff write in the thread goes to the player | cannot see it | can read, and write **only in threads** |
 | `admin-chat` | The admin chat of the game, both ways | cannot see it | can read and write |
@@ -110,7 +110,7 @@ For each channel:
 3. Under **Advanced permissions**, choose `@everyone` and set **Send Messages** to the red cross where people should not write. Do the same for
    your staff role in `bot-log`.
 4. Add the role `Night Clerk` and give it the green tick for **View Channel**, **Send Messages**, **Embed Links** and **Read Message History**.
-   Without this the bot is locked out of private channels like everybody else.
+   Without this the bot is locked out of private channels like everybody else. In `bot-commands` it needs them for the staff menu (step 11).
 
 Two channels need a little more:
 
@@ -135,7 +135,7 @@ Open the same file as in step 2. All lines belong into the section `[discord]`, 
 |---|---|
 | `guild_id = ""` | Right-click your server's name, **Copy Server ID** |
 | `staff_log_channel_id = ""` | The number of `bot-log`. Without it the bot refuses everything that staff want to do from Discord |
-| `staff_command_channel_ids = ""` | The number of `bot-commands`. For several channels put commas between the numbers |
+| `staff_command_channel_ids = ""` | The number of `bot-commands`. For several channels put commas between the numbers. Each of them gets the staff menu |
 | `link_channel_id = ""` | The number of `account-linking` |
 | `ahelp_channel_id = ""` | The number of `admin-help` |
 | `on_call_ping = ""` | The staff role that is pinged when a player asks for help and no admin is active in the game: **Copy Role ID** in **Server Settings**, **Roles**. Leave it empty for no ping |
@@ -264,11 +264,59 @@ For admin help:
 - If the player has left, they get your answer when they come back.
 - Pictures stay on Discord. Only the text goes into the game.
 
-Staff commands only work in `bot-commands`. Only you see the answers. Every command except `/lookup` and `/online` shows a card first and waits for a click on **Confirm**,
+### The staff menu
+
+You don't have to remember any commands. In `bot-commands` stands a message called **Staff desk** with two buttons: **Players** and **Round and server**. The command
+`/staff` opens the same menu. What opens is only for your eyes, so several people can use it at once.
+
+**To do something with a player:**
+
+1. Press **Players**. Choose somebody from the list of who is on the server, or press **Type a name**. That is quicker with many players, and it also finds people who have
+   left. A part of the name is enough for everybody who was here since the last restart of the server.
+2. The card of this player opens, with buttons such as **Warn**, **Note**, **Kick**, **Ban**, **Role ban**, **Unban**, **Look up** and **Links**. You only see those that your
+   rights in the game allow, see the table of commands below.
+3. Press a button and fill in what the bot asks for. Then it shows once more what will happen. Nothing happens to anybody before you press **Confirm**.
+
+- **Ban** and **Role ban** first ask how long. Choose **Another length** to type one: a number and a unit, such as "3 days", "12 hours" or "6 months", or "permanent". A month
+  counts as 30 days.
+- **Unban** shows the active bans of this player, **Role ban** all roles. Lists with more than 25 entries have pages, and **Find a role by name** is quicker.
+- **Look up** and **Links** open below the card, so that the buttons stay where they are.
+- If the bot refuses something because of a rank or a limit, it says so after you have written the reason, as the commands do.
+- If you press **Cancel**, or **Confirm** after more than 60 seconds, the bot shows you again what you had written. **Write it again** opens the same form, so you can copy the text into it.
+
+**For the round and the server,** press **Round and server**:
+
+| Buttons | Right in the game |
+|---|---|
+| **Who is online**, **Announcement** | `ADMIN` |
+| **Start the round**, **End the round**, **Restart the round**, **Next game mode** | `ROUND` |
+| **Keep new players out**, **Let new players in**, **Roleplay level** | `SERVER` |
+
+- What can't be done at the moment is grey, for example starting a round that is running already. **Refresh** looks again.
+- **Next game mode** shows a list of all modes. It takes more than one page, so look for **Next page**. The menu never says which mode is being played or was chosen, because
+  whoever reads it could be in the game.
+- Each button does the same as the command in the table below, with the same rights and limits. `bot-log` shows the same entries, with the name of the button,
+  such as `staff-round-restart`. Only looking around in the menu is not written down.
+- An open menu keeps working for as long as Discord shows it, also after a restart of the server. Only **Confirm** has to be pressed within 60 seconds.
+
+**After the update that brings the menu:**
+
+- **If you have limited a command to some roles in Discord** (**Server Settings**, **Integrations**, **Night Clerk**), know that this only hides the slash command. Discord does not ask these
+  settings for buttons. Whoever can see `bot-commands` and has the right in the game can do the same with the menu. If somebody should not be able to, take the right away from them in
+  the game, or hide the channel from them. Everything else still counts: the right, the rank, the limits and the second click.
+- The bot now writes in `bot-commands` by itself. Before, it only answered there. So the role `Night Clerk` needs **View Channel** and **Send Messages** in that channel. If one of
+  them is missing, only the message is missing: `/staff` and all other commands still work. `/clerk check` and `bot-log` tell you what is missing.
+- Pin the message (right-click it, then **Pin Message**), so that people find it when the channel fills up.
+- If somebody deletes it, it comes back within an hour. `/clerk panels` brings it back at once.
+
+### The commands
+
+Staff commands only work in `bot-commands`. Only you see the answers. Every command except `/staff`, `/lookup` and `/online` shows a card first and waits for a click on **Confirm**,
 for 60 seconds.
 
 | Command | Right in the game | What it does |
 |---|---|---|
+| `/staff` | `ADMIN`, `MODERATOR`, `BAN`, `EDITNOTES`, `ROUND` or `SERVER` | Opens the staff menu, with the buttons for your rights |
 | `/online` | `ADMIN` | Shows who is on the server. Hidden staff stand among the players, except for staff with `STEALTH` |
 | `/round start`, `/round end` | `ROUND` | Starts the round out of the lobby, or ends it with its closing scores |
 | `/round restart` | `ROUND` | Opens a new lobby at once, without closing scores |
@@ -334,8 +382,10 @@ If you have no patron roles and only want to thank boosters, put the number of t
 | The bot stays offline, and the log of the server says that Discord refused it | The token is wrong, or one of the two switches from step 1 is off. Reset the token, check the switches, restart the server |
 | The bot stays offline, and the log says nothing about a token | The line `token` is empty or in the wrong section, or you changed the wrong file. `guild_id` must be filled in too |
 | The bot is online, but there are no commands when you type `/` | Restart Discord with Ctrl+R. If that does not help, invite the bot again with both scopes (step 3) |
-| Staff do not see the staff commands | Discord only shows them to people with the right **Time out members**. Give it to your staff role, or choose who sees which command in **Server Settings**, **Integrations**, **Night Clerk** |
+| Staff do not see the staff commands | Discord only shows them to people with the right **Time out members**. Give it to your staff role, or choose who sees which command in **Server Settings**, **Integrations**, **Night Clerk**. This has no effect on the staff menu, see step 11 |
 | The bot says that your account does not have a right | Steps 8 and 10: the entry in the permissions panel, the link, and `clerkconfirm` |
+| The message with the staff menu is missing in `bot-commands` | Send `/clerk check`. Usually the bot lacks **View Channel** or **Send Messages** there. Then send `/clerk panels` |
+| The staff menu lacks a button | Your account does not have the right for it in the game, see step 11 |
 | The bot cannot give a role | Step 4: its own role stands too low |
 | "Link Discord Account" does not appear in the game | The line in the section `[rmc]` is empty (step 7) |
 | Somebody has a patron role, but no perks in the game | They have not linked their account, or play on one that is not their main account. `/clerk check` shows whether the bot knows the role |

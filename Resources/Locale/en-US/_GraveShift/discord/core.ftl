@@ -5,10 +5,12 @@ clerk-error = That did not work, number { $number }. Staff can find it in the lo
 clerk-need-link = I don't know who you are in the game. Link your account first, then ask me again.
 clerk-need-confirm = Your link is not confirmed yet. Type "clerkconfirm" in the game's console, then I will take your orders.
 clerk-denied = That needs the right "{ $right }", and your account does not have it. I only keep the door.
+clerk-denied-any = That needs one of these rights, and your account has none of them: { $rights }.
 clerk-banned = There is a server ban on an account of yours, or on your computer. Until it is gone, your rights as staff do not count here.
 clerk-wrong-channel = Not in here. Staff business goes into the staff channel.
 clerk-too-fast = One thing at a time. Come back in a moment.
 clerk-stopped = Staff actions from Discord are switched off. Only "clerkstart" in the game opens the desk again.
+clerk-same-choice = Discord does not tell me if you choose the same again. Choose something else first, or leave this page and come back.
 clerk-no-log = My staff log does not work, and I do nothing for staff that I can't write down. The command "/clerk check" says what is wrong.
 
 # The second click
@@ -18,6 +20,12 @@ clerk-confirm-cancelled = Nothing happened. I like those best.
 clerk-confirm-gone = That paper is too old, or somebody has used it already. Ask me again.
 clerk-confirm-foreign = That is not your paper. Ask me yourself.
 clerk-confirm-round = That was meant for another round. I did nothing.
+clerk-confirm-error = That did not work, number { $number }. Some of it may have happened, so look before you ask again. Staff can find the number in the log.
+
+# Below a refusal, for whoever has filled in a form
+clerk-typed = You had written:
+    { $text }
+clerk-typed-again = Write it again
 
 # The staff log. $who is one of the two lines below.
 clerk-log-staff = { $name } ({ $discord }, account { $account })
@@ -58,6 +66,8 @@ clerk-command-clerk-panels = Posts the messages with buttons again
 clerk-command-clerk-roles = Makes the roles of the bot that do not exist yet
 
 clerk-feature-log = the staff log
+# A feature that has several channels, and which one is meant
+clerk-feature-in = { $feature } in { $channel }
 clerk-channel-fault = Out of order: { $feature }. { $fault }
 clerk-channel-works = In order again: { $feature }.
 clerk-fault-number = The setting { $setting } holds no number of a channel.

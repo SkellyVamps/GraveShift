@@ -40,6 +40,11 @@ public sealed record ClerkActor(ulong Discord, NetUserId Account, string Name, A
     /// Whether the person has all of these rights.
     /// </summary>
     public bool Has(AdminFlags flags) => flags == AdminFlags.None || Admin?.HasFlag(flags, includeDeAdmin: true) == true;
+
+    /// <summary>
+    /// Whether the person has at least one of these rights. Also true if none is asked for.
+    /// </summary>
+    public bool HasOne(AdminFlags flags) => flags == AdminFlags.None || Admin != null && (Admin.Flags & flags) != AdminFlags.None;
 }
 
 /// <summary>

@@ -33,7 +33,7 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 `Docs/upstream-sync-review.md`, "Discord bot Night Clerk". The bot runs inside the game server; code in `Content.Goobstation.Server/_GraveShift/Discord/`
 (core and features) and `Content.Server/_GraveShift/Discord/` (network side), tests in `Tests/_GraveShift/Discord/`.
 
-- **Built, not tried on a real Discord:** stage 1 (connection, commands, buttons, forms, rights, staff log, stop switch, account linking), stage 2 (`Ahelp/`,
+- **Built, and tried by the owner on a real Discord up to stage 5:** stage 1 (connection, commands, buttons, forms, rights, staff log, stop switch, account linking), stage 2 (`Ahelp/`,
   `AdminChat/`; the game's side is in `Content.Server/_GraveShift/Administration/BwoinkSystem.Discord.cs`), stage 3 (`Rounds/`: round messages, round thread
   with OOC, ping for a new lobby), stage 4 (`Lookup/`: `/record` and `/lookup`; `Standing/`: roles and posts for standing; `Notices/`: private messages) and
   stage 5 (`Commands/`: staff commands).
@@ -47,7 +47,12 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - **Built after stage 5 by the owner's decision of 2026-12-29:** a mode set from Discord is hidden from players until the round is over. Every text for players that names the mode before that uses
   `ServerGameTicker.ShownPreset`. `/round mode` offers all modes, `/warn` appears at once for somebody in the game.
 - The ban screen no longer names the admin (done with stage 5, it was planned for stage 6).
-- **Still to build:** the staff menu (`Docs/Designs/discord-bot.md`) and stage 8, the end of the guide and the trial. Stage 7, patron perks, is silent until a role
+- **The staff menu is built and not tried on a real Discord** (`StaffMenu/` for the frame, the message in each staff command channel, the first page and the choice of a player). What the buttons do
+  stands beside the commands, in the partial files `*.Menu.cs` and in `Lookup/` and `Linking/`. A page is added with `ClerkStaffMenuSystem.AddPage`, a button on the card of a player with `AddPlayerButton`.
+  Buttons fill in options with `ClerkCall.Give` and call the handler of the slash command, never the services of the game.
+  Their routes come from `ClerkStaffMenu.Act`, `ActOnPlayer` or `LookBelow`, which count and log them like the command. `Look` is only for turning pages. The bot remembers nothing about an open menu, everything stands in the
+  ids. No page may name a game mode, mark staff, or say who can't be touched because of their rank. Tests: `ClerkStaffMenu*Test` on top of `ClerkMenuTest`.
+- **Only stage 8 is left,** the end of the guide and the trial. The owner has set the bot up on their own Discord and tried stages 1 to 5 there (2026-12-29). Stages 6 and 7 and the staff menu still need a try. Stage 7, patron perks, is silent until a role
   number is filled in. The rule for the 7 days is `Patrons/PatronGrace.cs`.
 - All Discord tests in one process can run out of memory. Run them in five parts: `ClerkCoreTest`, `ClerkDispatchTest`, then `ClerkRound`, `ClerkOoc`, `ClerkAhelp`,
   `ClerkAdminChat` and `ClerkBridge` together, then `Appeal` and `DatabaseTest`, then the rest. The relay of admin help to a webhook only works in Release builds, so its tests do too.

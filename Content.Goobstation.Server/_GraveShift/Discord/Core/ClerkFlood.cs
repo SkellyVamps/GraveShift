@@ -17,6 +17,7 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 public sealed partial class ClerkFlood(ClerkSystem clerk)
 {
     private const int MaxActions = 20;
+    private const int MaxMenuSteps = 100;
     private const int MaxWrongCodes = 5;
     private static readonly TimeSpan ActionTime = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan CommandPause = TimeSpan.FromSeconds(2);
@@ -38,8 +39,14 @@ public sealed partial class ClerkFlood(ClerkSystem clerk)
     /// Counts a command, click or form. False if it is too much: more than 20 of all in 5 minutes, or more than one command in
     /// 2 seconds. A quick click on a card that has just appeared is no flood. The core asks this itself.
     /// </summary>
-    public bool Command(ulong user, ClerkInteractionKind kind)
+    /// <param name="menuStep">
+    /// A step in a menu that only leads somewhere counts by itself, up to 100 in 5 minutes. What does the same as a command is no such step.
+    /// </param>
+    public bool Command(ulong user, ClerkInteractionKind kind, bool menuStep = false)
     {
+        if (menuStep)
+            return Take(user, "menu", MaxMenuSteps, ActionTime);
+
         if (Count(user, "action") >= MaxActions)
             return false;
 

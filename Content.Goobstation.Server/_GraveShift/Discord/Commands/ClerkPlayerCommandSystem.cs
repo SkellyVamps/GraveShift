@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.StaffMenu;
 using Content.Server._GraveShift.Discord;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Notes;
@@ -39,6 +40,7 @@ public sealed partial class ClerkPlayerCommandSystem : EntitySystem
     private const int MaxLength = 100_000;
 
     [Dependency] private ClerkSystem _clerk = default!;
+    [Dependency] private ClerkStaffMenuSystem _menu = default!;
     [Dependency] private IAdminNotesManager _notes = default!;
     [Dependency] private IBanManager _bans = default!;
     [Dependency] private IPlayerManager _players = default!;
@@ -92,6 +94,7 @@ public sealed partial class ClerkPlayerCommandSystem : EntitySystem
             AskToWarn,
             player,
             new ClerkOption(TextOption, Loc.GetString("clerk-option-warning")) { Required = true, Max = MaxTextLength });
+        InitializeMenu();
         return;
 
         ClerkChoice[] Choices(string text, params string[] values)

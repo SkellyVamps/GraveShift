@@ -206,9 +206,9 @@ public sealed partial class ClerkSystem
     {
         try
         {
-            if (!Flood.Command(call.User, call.Interaction.Kind))
+            if (!Flood.Command(call.User, call.Interaction.Kind, call.Route.MenuStep))
             {
-                await Refuse(call, Loc.GetString("clerk-too-fast"));
+                await Refuse(call, AddListHint(call, Loc.GetString("clerk-too-fast")));
                 return;
             }
 
@@ -218,7 +218,7 @@ public sealed partial class ClerkSystem
                 return;
             }
 
-            if (call.Interaction.Kind == ClerkInteractionKind.Command && IsForStaff(call.Route))
+            if ((call.Interaction.Kind == ClerkInteractionKind.Command || call.Route.LikeCommand) && IsForStaff(call.Route))
                 StaffLog.Used(call);
             await handler(call);
             await Raise(Handled, call);
@@ -228,8 +228,21 @@ public sealed partial class ClerkSystem
             // Only the name goes into the log: options and fields can contain codes.
             var number = Random.Shared.Next(0x10000).ToString("X4");
             Log.Error($"Error {number} in the Discord bot at \"{call.Name}\":\n{e}");
-            await Refuse(call, Loc.GetString("clerk-error", ("number", number)));
+
+            // After the second click nobody knows how far it came, and the card can't be used again.
+            var text = call.Name == ClerkConfirm.YesRoute ? "clerk-confirm-error" : "clerk-error";
+            await Refuse(call, AddListHint(call, Loc.GetString(text, ("number", number))));
         }
+    }
+
+    /// <summary>
+    /// The list keeps showing the choice when nothing came of it, and Discord does not report the same choice twice.
+    /// </summary>
+    private string AddListHint(ClerkCall call, string text)
+    {
+        return call.Interaction.Kind == ClerkInteractionKind.Menu && call.Route.Acknowledge == ClerkAck.Update
+            ? $"{text}\n{Loc.GetString("clerk-same-choice")}"
+            : text;
     }
 
     /// <summary>
@@ -238,11 +251,11 @@ public sealed partial class ClerkSystem
     private static Task Refuse(ClerkCall call, string text)
     {
         return call.Route.Acknowledge == ClerkAck.Update
-            ? call.Interaction.FollowUp(new ClerkPost(text), true)
-            : call.Answer(text);
+            ? call.Interaction.FollowUp(new ClerkPost(call.WithTyped(text)), true)
+            : call.Refuse(text);
     }
 
-    private static bool IsForStaff(ClerkRoute route) => route.StaffAction || route.Need != AdminFlags.None;
+    private static bool IsForStaff(ClerkRoute route) => route.StaffAction || route.NeedsRight;
 
     /// <summary>
     /// Checks whether a call may go on, as its route asks, and fills in <see cref="ClerkCall.Actor"/>. Nothing is kept: every call reads
@@ -259,7 +272,7 @@ public sealed partial class ClerkSystem
         return refusal;
     }
 
-    private static bool StopsWithSwitch(ClerkRoute route) => route.StaffAction || route.Need != AdminFlags.None && !route.WhileStopped;
+    private static bool StopsWithSwitch(ClerkRoute route) => route.StaffAction || route.NeedsRight && !route.WhileStopped;
 
     /// <summary>
     /// The stop switch for everything that staff do, and for actions also a staff log that works.
@@ -281,13 +294,13 @@ public sealed partial class ClerkSystem
     {
         // First, so that the staff log can name them, whatever the reason for a refusal is.
         var route = call.Route;
-        if (route.Need != AdminFlags.None || route.NeedsLink)
+        if (route.NeedsRight || route.NeedsLink)
             call.Actor = await Rights.Get(call.User);
 
         if (IsWrongChannel(route, call.Interaction))
             return Loc.GetString("clerk-wrong-channel");
 
-        if (route.Need == AdminFlags.None && !route.NeedsLink)
+        if (!route.NeedsRight && !route.NeedsLink)
             return null;
 
         if (route.OrDiscordAdministrator && call.Interaction.DiscordAdministrator)
@@ -296,14 +309,17 @@ public sealed partial class ClerkSystem
         if (call.Actor is not { } actor)
             return Loc.GetString("clerk-need-link");
 
-        if (actor.Has(route.Need))
+        if (actor.Has(route.Need) && actor.HasOne(route.NeedOne))
             return null;
 
         if (actor.Banned)
             return Loc.GetString("clerk-banned");
 
-        return actor.Unconfirmed
-            ? Loc.GetString("clerk-need-confirm")
+        if (actor.Unconfirmed)
+            return Loc.GetString("clerk-need-confirm");
+
+        return actor.Has(route.Need)
+            ? Loc.GetString("clerk-denied-any", ("rights", route.NeedOne.ToString()))
             : Loc.GetString("clerk-denied", ("right", route.Need.ToString()));
     }
 
@@ -325,12 +341,12 @@ public sealed partial class ClerkSystem
             && _suggesters.TryGetValue((interaction.Route, option), out var suggester))
         {
             var call = new ClerkCall(interaction, interaction.Route, string.Empty, command.Route);
-            var needsActor = command.Route.Need != AdminFlags.None || command.Route.NeedsLink;
+            var needsActor = command.Route.NeedsRight || command.Route.NeedsLink;
             if (needsActor)
                 call.Actor = Rights.GetRecent(interaction.User);
 
             // Names must not leak to somebody who can't use the command.
-            if (!needsActor || call.Actor?.Has(command.Route.Need) == true)
+            if (!needsActor || call.Actor is { } actor && actor.Has(command.Route.Need) && actor.HasOne(command.Route.NeedOne))
                 choices = suggester(call, call.Text(option) ?? string.Empty);
         }
 

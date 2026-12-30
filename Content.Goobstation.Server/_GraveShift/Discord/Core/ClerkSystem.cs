@@ -18,12 +18,14 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <param name="Needs">What the bot must be allowed to do there.</param>
 /// <param name="Feature">What it is for, in plain words for the check, such as "linking".</param>
 /// <param name="Wants">What the feature also uses there but can do without. "/clerk check" names what is missing.</param>
+/// <param name="Several">The setting holds several numbers with commas between them. Each channel is checked by itself.</param>
 public sealed record ClerkChannelUse(
     CVarDef<string> Setting,
     ClerkPermissions Needs,
     string Feature,
     ClerkChannelKind Kind = ClerkChannelKind.Text,
-    ClerkPermissions Wants = ClerkPermissions.None);
+    ClerkPermissions Wants = ClerkPermissions.None,
+    bool Several = false);
 
 /// <summary>
 /// The core of the Night Clerk, the Discord bot. Every feature is a system of its own, which registers here in its Initialize what it
@@ -145,14 +147,16 @@ public sealed partial class ClerkSystem : EntitySystem
     /// </summary>
     /// <param name="feature">What it is for, in plain words, such as "linking".</param>
     /// <param name="wants">What the feature also uses there but can do without.</param>
+    /// <param name="several">The setting holds several numbers. <see cref="ChannelWorks"/> and <see cref="Covers"/> are not for such a one.</param>
     public void AddChannel(
         CVarDef<string> setting,
         ClerkPermissions needs,
         string feature,
         ClerkChannelKind kind = ClerkChannelKind.Text,
-        ClerkPermissions wants = ClerkPermissions.None)
+        ClerkPermissions wants = ClerkPermissions.None,
+        bool several = false)
     {
-        _channels = _channels.Add(new ClerkChannelUse(setting, needs, feature, kind, wants));
+        _channels = _channels.Add(new ClerkChannelUse(setting, needs, feature, kind, wants, several));
         Subs.CVar(_cfg, setting, _ => CheckChannelsSoon());
     }
 

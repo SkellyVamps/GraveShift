@@ -586,6 +586,8 @@ public sealed class FakeInteraction(FakeClerkDiscord discord) : IClerkInteractio
         return Do(nameof(Acknowledge), () =>
         {
             Start();
+            if (ack == ClerkAck.Update && Kind == ClerkInteractionKind.Command)
+                throw new InvalidOperationException("A command has no message that could be changed.");
             Acknowledged = ack;
         });
     }

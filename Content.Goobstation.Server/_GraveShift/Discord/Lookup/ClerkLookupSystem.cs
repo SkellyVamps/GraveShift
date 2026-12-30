@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Goobstation.Server._GraveShift.Discord.Core;
+using Content.Goobstation.Server._GraveShift.Discord.StaffMenu;
 using Content.Goobstation.Server._GraveShift.Discord.Standing;
 using Content.Goobstation.Server._GraveShift.Merits;
 using Content.Server._GraveShift.Discord;
@@ -34,6 +35,7 @@ public sealed partial class ClerkLookupSystem : EntitySystem
     public static readonly TimeSpan SharePause = TimeSpan.FromMinutes(10);
 
     [Dependency] private ClerkSystem _clerk = default!;
+    [Dependency] private ClerkStaffMenuSystem _menu = default!;
     [Dependency] private MeritGateSystem _gates = default!;
     [Dependency] private ClerkStandingSystem _standing = default!;
     [Dependency] private MeritManager _manager = default!;

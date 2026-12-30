@@ -13,7 +13,7 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// </summary>
 /// <remarks>
 /// <para>The core logs each command of a route with <see cref="ClerkRoute.Need"/> or <see cref="ClerkRoute.StaffAction"/> by itself, refused
-/// ones too. Handlers add what was asked and what came of it.</para>
+/// ones too, and what a menu does with <see cref="ClerkRoute.LikeCommand"/>. Handlers add what was asked and what came of it.</para>
 /// <para>Never write codes, addresses, the text of a note, whether a note is secret, or the answer to a lookup into it. Names and reasons are
 /// cleaned here, so hand them in as they are. Each entry is one line, whatever somebody typed. <see cref="ClerkText.Person"/> only shows a
 /// person afterwards if their number is also handed in, so that nobody can type an entry that looks like a real one.</para>
@@ -33,7 +33,8 @@ public sealed partial class ClerkLog(ClerkSystem clerk)
     public bool Works => _clerk.ChannelWorks(ClerkCVars.StaffLogChannel);
 
     /// <summary>
-    /// Somebody used a command. The core writes only its name, because the options can hold what does not belong here.
+    /// Somebody used a command, or a button or form of a menu that does the same. The core writes only its name, because the
+    /// options can hold what does not belong here.
     /// </summary>
     internal void Used(ClerkCall call) => Write(call, "clerk-log-used", string.Empty);
 

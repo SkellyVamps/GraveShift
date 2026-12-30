@@ -196,7 +196,20 @@ public sealed class ClerkMappingTest
         }
     }
 
+    [Test]
+    [Description("A button can begin a new row before the last one is full.")]
+    public void RowsOfButtons()
+    {
+        var buttons = Buttons(9);
+        buttons[0] = buttons[0] with { StartsRow = true };
+        buttons[2] = buttons[2] with { StartsRow = true };
+        var rows = NetCordMapping.ToMessage(new ClerkPost("a") { Buttons = buttons }).Components!;
+        Assert.That(rows.Select(r => ((ActionRowProperties) r).Buttons.Count()), Is.EqualTo(new[] { 2, 5, 2 }));
+    }
+
     private static ClerkButton[] Buttons(int count) => Enumerable.Range(0, count).Select(i => new ClerkButton($"nc:{i}", "Button")).ToArray();
+
+    private static ClerkButton[] Rows(int count) => Buttons(count).Select(b => b with { StartsRow = true }).ToArray();
 
     private static ClerkMenu Menu(int count) => new("nc:menu", "Pick", Enumerable.Range(0, count).Select(i => new ClerkMenuOption("Option", $"{i}")).ToArray());
 
@@ -209,6 +222,8 @@ public sealed class ClerkMappingTest
         yield return Case("nothing", new ClerkPost("a"), new ClerkPost(" "));
         yield return Case("buttons", new ClerkPost("a") { Buttons = Buttons(25) }, new ClerkPost("a") { Buttons = Buttons(26) });
         yield return Case("buttons and menu", new ClerkPost("a") { Buttons = Buttons(20), Menu = Menu(1) }, new ClerkPost("a") { Buttons = Buttons(21), Menu = Menu(1) });
+        yield return Case("rows", new ClerkPost("a") { Buttons = Rows(4), Menu = Menu(1) }, new ClerkPost("a") { Buttons = Rows(5), Menu = Menu(1) });
+        yield return Case("rows without menu", new ClerkPost("a") { Buttons = Rows(5) }, new ClerkPost("a") { Buttons = Rows(6) });
         yield return Case("menu", new ClerkPost("a") { Menu = Menu(25) }, new ClerkPost("a") { Menu = Menu(26) });
         yield return Case("choices in menu", new ClerkPost("a") { Menu = Menu(2) with { Max = 2 } }, new ClerkPost("a") { Menu = Menu(2) with { Max = 3 } });
         yield return Case("label", new ClerkPost("a") { Buttons = [new("nc:a", Long(80))] }, new ClerkPost("a") { Buttons = [new("nc:a", Long(81))] });

@@ -10,7 +10,7 @@ namespace Content.Goobstation.Server._GraveShift.Discord.Core;
 /// <summary>
 /// Something that waits for a second click.
 /// </summary>
-/// <param name="Card">What will happen, and to whom. The two buttons are added to it.</param>
+/// <param name="Card">What will happen, and to whom. The two buttons are added to it, and below them the way back in a menu.</param>
 /// <param name="Action">
 /// Does it. It gets the click, with the rights at that moment. What else was checked before the first answer must be checked again.
 /// Name accounts by their number here, never by their name.
@@ -45,7 +45,7 @@ public sealed class ClerkConfirm(ClerkSystem clerk)
     /// </summary>
     private static readonly TimeSpan Memory = TimeSpan.FromMinutes(15);
 
-    private const string YesRoute = "confirm";
+    internal const string YesRoute = "confirm";
     private const string NoRoute = "cancel";
 
     private readonly ClerkSystem _clerk = clerk;
@@ -81,13 +81,16 @@ public sealed class ClerkConfirm(ClerkSystem clerk)
             Loc.GetString("clerk-confirm-yes"),
             confirmation.Dangerous ? ClerkButtonStyle.Red : ClerkButtonStyle.Green);
         var no = new ClerkButton(ClerkId.Make(NoRoute, token), Loc.GetString("clerk-confirm-no"));
-        return call.Answer(confirmation.Card with { Buttons = [.. confirmation.Card.Buttons, yes, no] });
+
+        // The way back works without this card, so nobody is stuck if its two buttons are dead after a restart or an error.
+        var back = call.BackButtons().Select((button, i) => button with { StartsRow = i == 0 });
+        return call.Answer(confirmation.Card with { Buttons = [.. confirmation.Card.Buttons, yes, no, .. back] });
     }
 
     private async Task Cancel(ClerkCall click)
     {
-        if (await Take(click) != null)
-            await click.Answer(Loc.GetString("clerk-confirm-cancelled"));
+        if (await Take(click) is { } pending)
+            await Tell(click, pending, "clerk-confirm-cancelled");
     }
 
     private async Task Confirm(ClerkCall click)
@@ -96,17 +99,17 @@ public sealed class ClerkConfirm(ClerkSystem clerk)
             return;
 
         // The action answers in the place of the card, with the rights that this person has now.
-        var call = new ClerkCall(click.Interaction, pending.Call.Name, pending.Call.Argument, pending.Call.Route);
+        var call = new ClerkCall(click.Interaction, pending.Call.Name, pending.Call.Argument, pending.Call.Route) { Asked = pending.Call };
         if (await _clerk.Check(call) is { } refusal)
         {
-            await click.Answer(refusal);
+            await call.Refuse(refusal);
             return;
         }
 
         // Nothing may be awaited between this and the action, or the next round could begin in between.
         if (pending.Confirmation.Round is { } round && round != _clerk.Round)
         {
-            await click.Answer(Loc.GetString("clerk-confirm-round"));
+            await Tell(click, pending, "clerk-confirm-round");
             return;
         }
 
@@ -135,7 +138,22 @@ public sealed class ClerkConfirm(ClerkSystem clerk)
         if (_clerk.Clock.GetUtcNow() - pending.AskedAt < Lifetime)
             return pending;
 
-        await click.Answer(Loc.GetString("clerk-confirm-gone"));
+        await Tell(click, pending, "clerk-confirm-gone");
         return null;
+    }
+
+    /// <summary>
+    /// Puts a text in the place of the card, with the way back to where it was asked for. Whoever has filled in a form gets their words back,
+    /// and a button that opens it again.
+    /// </summary>
+    private static Task Tell(ClerkCall click, Pending pending, string text)
+    {
+        var call = pending.Call;
+        var buttons = call.BackButtons();
+
+        // The button that has opened a form is called like the form.
+        if (call.IsFilledForm)
+            buttons = [new ClerkButton(ClerkId.Make(call.Name, call.Argument), Loc.GetString("clerk-typed-again"), ClerkButtonStyle.Blue), .. buttons];
+        return click.Answer(new ClerkPost(call.WithTyped(Loc.GetString(text))) { Buttons = buttons });
     }
 }
