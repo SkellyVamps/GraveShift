@@ -1,7 +1,7 @@
 # Automatic updates: technical plan
 
 How the decisions in [auto-update.md](auto-update.md) are built. If the two differ, that page wins. Part 1 (the scripts in `Tools/_GraveShift/pelican/`) is built and tested here, but not yet
-on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2), part 4 (the game itself) and part 5 (the card on Discord) are built. Everything else is still a plan. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
+on a real Pelican panel. Part 2 (the release workflow, section 7) is written, but has not run on GitHub yet. Part 3 (the checks before the database, section 5.2), part 4 (the game itself) and part 5 (the card on Discord) are built. Part 6 (the trial of the finished release in the workflow, the guide and the egg file) is built and tested here too. **All parts are built.** What is missing is the first signed release, a trial on a second server, and the change of the live server. What the scripts expect from the game is written at the top of `start.sh`; where it differs from this page, the script counts.
 
 **Marks.** [S] read in source, [D] read in documentation, [T] tried in a small stand-in, [I] follows from source but not run, [A] assumed. Everything without a mark is a decision of this plan.
 `RT` = `RobustToolbox`, `CS` = `Content.Server`, `CG` = `Content.Goobstation.Server`, `W` = the source of Pelican's Wings.
@@ -410,6 +410,22 @@ Then it notes the **facts**: checksums of everything in `release-info.json` and 
 2. Leaves `Content.Client.zip` out of the server zip if `client_download = github`: it is never handed out then [S]. With `server` it stays in, and the release has no `SS14.Client.zip`, since nothing signed would say which one is right.
 3. Adds `build.json`, `release-info.json`, `start.sh`, `fetch-update.sh`, `Tools/postgres/<major>/`, and writes `graveshift-update.json`.
 4. Checks them like `publish` does, and installs them once with the real `egg-install.sh` and `fetch-update.sh`.
+5. **Runs the finished zip** (step "Try to run it", at most 20 minutes, before the checksums are noted). If it fails, nothing is handed over, nobody is asked for the click, and nothing is published. There is no switch to leave it out.
+
+**What the trial does.** `tests/try-game-in-image.sh` starts PostgreSQL 17 and runs `tests/try-game.sh` in the image of the live server, held as Pelican holds it [S]: not root, read-only image, 100 MB `/tmp`, 6144 MiB.
+Both images come from `images.txt`. The two containers share a network without a way out, so the game reaches neither GitHub nor Discord nor the hub. With the real game, `egg-install.sh` and `start.sh` it proves:
+
+- Reinstall, first start on an empty database, the right version in the answer to the launcher, Stop with code 0 within 10 seconds;
+- an update of an older database with a real copy; afterwards the database has all steps. The older one is `tests/older-database.sql`, the empty database of graveshift-9. **Never renew it**, so that there is always a step to make;
+- a new version that is killed twice on trial stays off, the console and the played Discord say so, and the second start by the panel ends at once;
+- `go-back` loads the copy into a new database, and the version before runs on it. What was written after the update is only in the old one;
+- a version that can't start stays off after two tries, and going back without a copy leaves the database alone.
+
+**With `client_download = server`** the game works through the 1 GB client zip before it answers `/info` for the first time, and the version in the answer is a checksum over the client, not `graveshift-N` [S `StatusHost.Handlers.cs`, T].
+So the trial waits up to 7 minutes once and looks for `acz`, `version` and `manifest_hash`. At the later starts it asks with `can_skip_build=1`, because the client is the same. The version in use is read from `versions/current.txt` in both cases.
+
+**Not in it:** a round, the buttons on Discord, approving in the game, the download (`try-release.sh` plays that), and a really different older version: it is the same game under another name.
+It took 2.5 to 4.5 minutes here. On GitHub about 5 to 6 minutes more for each signed release and 2.2 GB of disk are expected [A]. With `client_download = server` it took 5.5 minutes here on a busy computer and needs 1 to 2 GB more. If the owner's PostgreSQL changes, change `POSTGRES_VERSION` in `try-game-in-image.sh`.
 
 **Publish** (`contents: write`, environment `release`): gets the files by the number of the upload and compares their checksums with those of the build job, then calculates everything again and compares it with the facts:
 `build.json` and `graveshift-update.json` letter by letter, `release-info.json`, the scripts and the PostgreSQL programs. It signs with `openssl dgst -sha256 -sign`, checks the signature against the key **in the project**, publishes with GitHub's own program `gh`
@@ -425,8 +441,6 @@ Then it notes the **facts**: checksums of everything in `release-info.json` and 
 - **How the jobs hang together** (needs, conditions, permissions, secrets, what is handed on) is checked by `tests/release.sh` too, because running the steps alone doesn't show a mistake there.
 - **What remains:** somebody who takes over the owner's own GitHub account can approve that too. Somebody with write access can change the workflow itself; the owner sees changed files in the summary before his click.
   And **the game's own DLLs are only as honest as the build job**: a bad NuGet package could change them, and nothing notices. `packages.lock.json` with `dotnet restore --locked-mode` would make this harder; the project doesn't have it.
-
-Later: trial of the finished zip with a real PostgreSQL, a real copy and going back.
 
 ## 8. Settings
 
@@ -466,14 +480,14 @@ CG/_GraveShift/Updates/
 CG/_GraveShift/Discord/Updates/ClerkUpdateSystem.cs, .Texts.cs       card and buttons
 CG/_GraveShift/Discord/Core/ClerkSystem.Setup.cs                     stop switch kept in a file
 CG/_GraveShift/Discord/Rounds/ClerkRoundSystem.cs                    AddLine
-Tools/_GraveShift/pelican/start.sh, fetch-update.sh, egg-install.sh, release-key.pub, images.txt, postgres-programs.sh, publish-release.sh, tests/;  Tools/_GraveShift/make_release_info.py
+Tools/_GraveShift/pelican/start.sh, fetch-update.sh, egg-install.sh, release-key.pub, images.txt, fetch-image.sh, postgres-programs.sh, publish-release.sh, tests/;  Tools/_GraveShift/make_release_info.py
 Resources/Locale/en-US/_GraveShift/updates/updates.ftl, .../discord/updates.ftl
 Resources/ConfigPresets/server_config.toml, .gitattributes, .github/workflows/graveshift-release.yml, graveshift-update-scripts.yml
 Content.IntegrationTests/Tests/_GraveShift/Updates/
 Docs/server-updates-setup.md, Docs/discord-bot-setup.md (stop switch)
 ```
 
-No new table and no migration. The egg's YAML doesn't go into the repository: it contains an e-mail address.
+No new table and no migration. The egg's YAML doesn't go into the repository: it contains a private address. How it is made: section 10.
 
 ### 9.1 The install script (Reinstall)
 
@@ -488,37 +502,52 @@ No new table and no migration. The egg's YAML doesn't go into the repository: it
 
 **The new version goes in first and the old files go last**, so if it is cut off, the old or the new version can still be started.
 
+**A refused Reinstall ends with code 0**, as long as there is something to start. Wings (since v1.0.0-rc.2) reports every other code to the panel as a failed install, and then the panel allows neither Start nor Files until a Reinstall works;
+"Toggle Install Status" doesn't help, it only offers another Reinstall [S panel `Server::isInConflictState`, `ToggleInstallService`]. So a typing mistake in **Release** would have kept the live server off. The price: the panel says "installed" in both cases, only the console says `NOT INSTALLED`.
+
+**Half-finished changes are safe** (`test_half_changed`, and tried with the real game on PostgreSQL 17 [T]):
+
+| Install script | Start command | Release | What happens |
+|---|---|---|---|
+| old | `./Robust.Server` | signed, also through `latest` | works as before, without automatic updates. It does change the database, without a copy |
+| old | `bash start.sh` | signed | the same. `start.sh` finds no `versions/current.txt`, but `Robust.Server.dll` beside it, says so and starts the game directly |
+| old | `bash start.sh` | from before the signature | **does not start**: there is no `start.sh`. Set the start command back |
+| new | any | `latest`, or from before the signature | `NOT INSTALLED`, nothing is touched, and what was there starts with the command from before |
+| new | `./Robust.Server` | signed | works with everything. The install script leaves a small script with the name `Robust.Server` that calls `start.sh` |
+| new | `bash start.sh` | signed | the goal. Without the line for the disk limit the server runs, `serverupdate` says that the limit is not known, and approvals are refused |
+| new, cut off while the old files are deleted, and later `current.txt` is lost | any | signed | stays off and names the installed versions. `start.sh` looks into `Robust.Server`: if that is the small script, it is no old installation, even if `Robust.Server.dll` is left over (otherwise it would start itself without end) |
+| old, after a newer release has changed the database | any | older | the game refuses with `newer-database` and leaves the database alone |
+
 It keeps `server_config.toml`, `data` **and `logs`**, the evidence after a failed start. A Reinstall removes the previous version, so **after a failed update go back first**.
 
 ## 10. The first change, for the owner
 
-About 30 minutes with nobody online.
+**The steps are in [server-updates-setup.md](../server-updates-setup.md); that page counts.** Here only stands why they are in this order.
 
-**Tick these off first. Don't go on without them:**
+1. **Pin `Release` first.** The old egg has `latest`, and once a signed release is out, a Reinstall would change the database without a copy (9.1, first row).
+2. **The copy of the database is made by hand, with the server stopped.** At the first change `start.sh` makes none: a copy belongs to an order of the game, and a Reinstall has no order [T]. This copy is the only way back to graveshift-9.
+   It is practised before, by loading it into a second database. The same database can then serve the trial server.
+3. **Import the egg, set Release, add the config lines, Reinstall.** Until here the old start command still works in every state (9.1).
+4. **The start command comes last**, after `Installed graveshift-N` was seen in the install log. The panel says "installed" also after a refusal.
+5. **`watch = true` only after `serverupdate`, `serverupdate webhook` and `/clerk check` were right.** `serverupdate webhook` works while `watch` is off.
 
-- [ ] A copy of the database, made today, and its file name noted. Our first release has ten database steps more than `master` [S]; there is no automatic copy yet.
-- [ ] That copy has been loaded once into a second, empty database, and the tables were there.
-- [ ] `server_config.toml`, own files in `Resources/ConfigPresets`, the old install script and the tag of the release that runs now: saved on the own computer.
+**The first start is no trial**: there is no version to go back to. So `go-back` says that there is nothing to take back, and going back to graveshift-9 is done by hand: load the copy into a new database, change `pg_database`, old start command, old egg, `Release`, Reinstall.
+After that the database has another name, so the guide says to use it in every later command, and to rename the older copy before a second attempt. If the server has run between the copy and the change, the copy is made again.
+The start command is changed **before** the old egg is imported, because that egg doesn't know `bash start.sh`, and the page Startup then only shows it without offering another one [S].
 
-1. **Admin area**, **Eggs**, GraveShift. Paste the new install script, add the start command `bash start.sh` (name `With updates`), add the line for the disk limit under the config files, and set the default of **Release** to the tag we name. We can also hand over a finished egg file for the import; which way is easier shows on the owner's panel [A].
-2. **Files**: open `server_config.toml` and add at the end:
-   ```
-   [graveshift.update]
-   watch = false
-   webhook = "the address of the webhook"
-   disk_limit_mb = -1
-   ```
-   Pelican replaces the -1 by itself. The webhook belongs to a **new channel that is used for nothing else**. Under `[discord]` add `update_channel_id = "number of the channel"`.
-3. **Stop.** Set **Release** to the tag, then **Reinstall**. Config, `data` and `logs` stay.
-4. **Startup** page of the server: change the start command from `./Robust.Server` to `bash start.sh`.
-5. **Start**. The console first shows `[start]` lines, then the server as always.
-6. `serverupdate` in the console must show the running version and the disk limit. `serverupdate webhook`: a test line on Discord. `/clerk check` names the new channel.
-7. Only when all this works: `watch = true`, and restart.
+**The egg file.** It is made from the owner's export outside the repository, since the export holds a private address. It keeps the uuid, the images, the variables, Stop and the words `Server Version`, which the game prints when it is up and no script of ours prints. New in it:
 
-**Something is wrong at step 5.** The database may already have been changed. So in this order:
-Stop; make a new, empty database; load today's copy into it with the commands that the guide gives; put its name into `server_config.toml`; old start command, old install script, old tag; Reinstall; Start. **Never start the old version on the changed database.**
+- the install script, letter by letter from `pelican/egg-install.sh`;
+- two start commands: `With updates` (`bash start.sh`, first, so the default of new servers) and `Old command` (`./Robust.Server`). Both work (9.1), and only with both in it does the page Startup offer a choice to a server that still has the old one [S];
+- the line `disk_limit_mb` for the config;
+- `graveshift-NUMBER` as the default of `Release`: the panel accepts it, the install script refuses it.
 
-Names of pages in the panel are from memory, not checked on the owner's version [A]. A server keeps its own start command when the egg changes [S].
+**What the panel does** [S, source of the panel and of Wings, December 2026; not tried on a panel]:
+
+- An import looks for the uuid and overwrites that egg. Variables are matched by the name of their environment variable, others are deleted. The start command and the values are kept on the server itself, so they stay. A variable for which a server has no value gets the default.
+- `Release` can't be changed on the page Startup, because it is not editable for users; in the admin area it can.
+- `{{server.build.disk_space}}` is the limit in MiB, or converted (10240 becomes 9766) if the panel is set to count in MB.
+- The parser `file` replaces each line that begins with the word, without spaces in front, and never adds one [T with the real parser of Wings].
 
 **From then on:** Reinstall is not the first thing to try. If the GitHub account may have been stolen, don't press it at all. A message in the webhook's channel with a link or a request to sign in never comes from the server.
 
@@ -556,7 +585,25 @@ A fake `Robust.Server` that does what a file tells it, fake `pg_dump`, `psql`, `
 - PostgreSQL: the gate of 5.2, applied migrations, time limit. A test compares the Python rule for names with `GetMigrations()`. `DatabaseGatePostgresTest` leaves itself out without `GRAVESHIFT_TEST_POSTGRES`. The workflow
   `build-test-debug.yml` starts a PostgreSQL and sets it, but only runs for pull requests and on `master`. **For a release from another branch without a pull request, run these tests by hand first.**
 
-### 11.3 By hand, before it goes live
+### 11.3 The whole chain, with the real packaged game (part 6)
+
+Done here on 2026-12-29 with PostgreSQL 17 with a password, a database of 478 MB, and stand-ins for GitHub, Discord and Wings (6144 MiB, disk check at 10240 MiB, SIGINT to all, SIGKILL after 10 seconds). No players, mostly the map Empty [T]:
+
+| What | Result |
+|---|---|
+| Change from graveshift-9 to the first signed release | config, `data` and `logs` stay byte for byte. Reinstall 11 s and a download of 75 MB. The server folder shrinks from 1256 to 331 MB |
+| Update with a database step | gone for about 38 s, of which the copy 4 s. The copy: 77 MB |
+| Stop, kill and restart of the panel during download, copy and database step, and 8 rounds at random moments | the next Start always went on and ended on the new version with all steps and a whole copy |
+| Release that breaks at the start, before and after its database step | two tries, then off, one message. `try-again`, `go-back` and `install ... again` work |
+| Going back with the copy | 50 to 55 s, also after a kill while loading. Links, standing, playtime and staff rights are the same |
+| Back to graveshift-9 with the copy made by hand | works |
+| Too little space | on hold, goes on by itself within 10 minutes |
+| Peak of memory and disk | 2577 MB with a round, 1116 MB with three versions |
+| Stop | 0.2 s empty, 1.8 to 2.6 s with a round. During a database step the full 10 s, then the kill, without harm |
+
+The time on an empty server was shortened with `empty_minutes`, rounds ran with `game.auto_pause_empty=false`, and the database step was made up for the trial.
+
+### 11.4 By hand, before it goes live
 
 1. On a second server in the panel with its own database: first change, update with and without a database step, Stop while unpacking, a release broken on purpose, going back. **Without a successful trial of going back the feature stays off.**
 2. The database steps on a **restored copy of the real database**, with the time they take. Players' data stays on the owner's machines.
@@ -597,19 +644,23 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
 3. **Checks before the database** (5.2). Done and tested here, not yet in a release, without the setting for encryption (section 8). Useful by itself, and must be in a release before the first automatic update.
 4. **Game part**: watching, states, `ServerUpdateManager`, marks, command, messages. Complete without the bot. Built, reviewed and tested here, see 3.11.
 5. **Bot part**: card, buttons, line in the thread, stop switch. Built and tested here with a fake Discord, see 3.12.
-6. **Trial of the finished zip in the workflow**, then guide and trial on a second server, then the live one.
+6. **Trial of the finished zip in the workflow** (section 7), guide ([server-updates-setup.md](../server-updates-setup.md)) and egg file. Built and tested here, see 11.3; not yet on GitHub or on a panel.
+
+**What comes now is for the owner:** the first signed release, a trial on a second server (recommended), then the live server, all in the order of the guide.
 
 ## 15. Not checked
 
-- Whatever is marked [A] or [I], above all: real tini, Docker and Pelican with this script; signals to the real game; paths with a folder per version in a real run.
-- That the panel really fills in `{{server.build.disk_space}}`. If not, the owner enters the number by hand; the rest stays the same.
+- Whatever is marked [A] or [I], above all: real Docker and Pelican with this script. Signals to the real game, tini from the panel's image and a folder per version were tried with stand-ins for Docker and Wings (11.3, section 7).
+- That the panel really fills in `{{server.build.disk_space}}` (read in its source; Wings' own parser was tried with the finished line). If not, the owner enters the number by hand; the rest stays the same.
+- The import of the egg file on a panel. It was read here with the YAML library that the panel uses, and the script out of it has installed a release.
 - Whether one of the 51 systems that use `RoundRestartCleanupEvent` saves something there. It doesn't run before an update [S].
-- Size of a zip without the client. PostgreSQL's programs (14 to 19) and `openssl` were tried in the unpacked images of the panel and of the install script, without Docker [T].
-
+- PostgreSQL's programs (14 to 19) and `openssl` were tried in the unpacked images of the panel and of the install script, without Docker [T].
+- Part 6: the step "Try to run it" on GitHub and with real Docker, above all the network that both containers share, the time and the disk there. The real Discord. Rounds with players: memory, time to stop and the size of the live database will differ. The end of a round through the shuttle (it was ended by command).
+  The new egg imported without a Reinstall (follows from 9.1, not tried). The way to the live server in one go, on a panel.
 - Part 3: a step that really takes longer than 30 minutes (tried with a stand-in for the game and faster time), a full disk while the reason is written, Windows, a real panel.
 - **Which steps the live database has.** No state of our branch had a step that is gone today, so a database made by our own releases passes. If it came from elsewhere, the owner first runs `SELECT "MigrationId" FROM "__EFMigrationsHistory" ORDER BY 1;` there. If a step is in it that is neither in `Content.Server.Database/Migrations/Postgres` nor withdrawn, the server would not start.
 - The PostgreSQL in `build-test-debug.yml` (17, with a password, like the live one) has not run on GitHub yet. The script tests on GitHub use the PostgreSQL 16 of the runner; with 17 they only ran here.
-- Part 4: the real GitHub and Discord, Pelican, players online while an update goes in, a large database, an encrypted connection in the whole chain. That the real game hears Stop as `UpdateHost` expects follows from source [I]; tests use a stand-in for the signal.
+- Part 4: the real GitHub and Discord, Pelican, players online while an update goes in, a large database, an encrypted connection in the whole chain. That the real game hears Stop as `UpdateHost` expects was seen in the trials of 11.3; the integration tests use a stand-in for the signal.
 - Part 4: a release that is marked as a prerelease after its approval still goes in. Only a deleted or exchanged one is noticed. The signed file does not say whether a release is meant for a trial; the workflow could write it there, and the game could refuse it.
 - Part 5: the card on the real Discord: how it looks, whether an edit during the end of the server arrives in time, whether Discord accepts the button with the link.
 
@@ -625,5 +676,6 @@ Each can be merged alone, and nothing happens on the live server until `watch` i
   Hand `UpdateApprover` over with kind `Discord`, account **and** Discord number, or the right can't be asked again. Before the confirmation call `Ask`, show its `Warning` in red (now also for another branch) and give `question.Sha256` to `Install`.
   Show branch and commit with `BuiltFromText`. `Cancel` must work while staff actions are stopped. `Changed` comes often during a download, so edit the card at most every 20 seconds. All of it on the main thread.
 - **4, for all later changes:** nothing that a program says after Stop may be believed. New calls of programs go through `UpdateHost.Run`, and the caller lets the `OperationCanceledException` pass. Tests drive the updates through their timer (`UpdateClock.Fire`), not by calling `Beat`.
-- **6:** the trial with a real PostgreSQL belongs into the job `build`, before the checksums are noted. A new job or step has to be entered in the check of `tests/release.sh`. A new file that is made by the build job and matters needs its own line in `check`.
+- **6, for all later changes:** `tests/try-game.sh` looks for texts and files of `start.sh` (`Installed`, `ended early twice`, `To go back to`, `The server is off`, `It stays off`, `Went back to`; `update/ready`, `update/db`, `trial/info`, `data/updates/blocked`, the names of copies). It only runs for a signed release, so whoever changes one of them runs it by hand: `try-game.sh FOLDER TAG REPOSITORY` with a finished release.
+  After every change of `egg-install.sh` the egg file has to be made again (section 10). A new job or step in the workflow has to be entered in the check of `tests/release.sh`. A new file that is made by the build job and matters needs its own line in `check`.
 - **All:** a changed `start.sh` needs a higher `SCRIPT_VERSION`; the key is only changed with `set-key`.

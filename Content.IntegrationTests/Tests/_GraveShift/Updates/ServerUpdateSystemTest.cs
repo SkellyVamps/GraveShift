@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using Content.Goobstation.Common._GraveShift.Updates;
 using Content.Goobstation.Server._GraveShift.Updates;
@@ -1000,13 +1001,15 @@ public sealed class ServerUpdateSystemTest : UpdateSystemTest
     /// Types in the console of the server, as the engine does it, but reads what it answers.
     /// </summary>
     /// <param name="sudo">An admin types it with "sudo" in front.</param>
-    private async Task<string> Type(string[] args, bool sudo)
+    /// <param name="command">Null: that of the server.</param>
+    private async Task<string> Type(string[] args, bool sudo, IConsoleCommand? command = null)
     {
         var lines = new List<string>();
         var host = new Mock<IConsoleHost>();
         host.Setup(h => h.WriteLine(null, It.IsAny<string>())).Callback((ICommonSession? _, string text) => lines.Add(text));
         host.Setup(h => h.WriteError(null, It.IsAny<string>())).Callback((ICommonSession? _, string text) => lines.Add($"Error: {text}"));
         IConsoleShell shell = new ConsoleShell(host.Object, null, true);
+        command ??= _console.AvailableCommands["serverupdate"];
         if (sudo)
         {
             // The shell that the engine makes for it: that of the console, and that of the admin.
@@ -1014,7 +1017,7 @@ public sealed class ServerUpdateSystemTest : UpdateSystemTest
             shell = (IConsoleShell) Activator.CreateInstance(type, _console, shell, Mock.Of<IConsoleShell>())!;
         }
 
-        await Server.WaitPost(() => _console.AvailableCommands["serverupdate"].Execute(shell, "", args));
+        await Server.WaitPost(() => command.Execute(shell, "", args));
         await Rest();
         Assert.That(lines, Is.Not.Empty);
         return string.Join('\n', lines);
@@ -1063,6 +1066,30 @@ public sealed class ServerUpdateSystemTest : UpdateSystemTest
             await Server.WaitPost(() => _console.ExecuteCommand(who, line));
             await Rest();
         }
+    }
+
+    [Test]
+    [Description("The console takes commands a moment before the server is up. Then nothing is known yet, and it must not look switched off.")]
+    public async Task TypedTooEarly()
+    {
+        Publish(Next);
+        var early = new ServerUpdateSystem { Host = Host, Keys = Maker.Keys };
+        var command = new ServerUpdateCommand();
+        await Server.WaitPost(() =>
+        {
+            var parts = Server.EntMan.EntitySysManager.DependencyCollection;
+            parts.InjectDependencies(early);
+            parts.InjectDependencies(command);
+            typeof(ServerUpdateCommand).GetField("_updates", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(command, early);
+        });
+
+        var starting = Loc.GetString("server-update-off", ("off", nameof(UpdateOff.Starting)));
+        Assert.That(starting, Does.Contain("still starting"));
+        Assert.That(await Type([], false, command), Is.EqualTo(starting));
+        Assert.That(await Type(["check"], false, command), Is.EqualTo($"Error: {starting}"));
+        Assert.That(await Type(["install", "graveshift-42"], false, command), Is.EqualTo($"Error: {starting}"));
+        Assert.That(await Type(["cancel"], false, command), Is.EqualTo($"Error: {Text("server-update-cancel-none")}"));
+        Assert.That((Source.Asked.Count, Host.Approvals), Is.EqualTo((0, (string?) null)));
     }
 
     [Test]

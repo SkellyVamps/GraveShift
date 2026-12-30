@@ -251,6 +251,14 @@ jobs:
         if: ${{ needs.prepare.outputs.signed == 'yes' }}
         run: bash Tools/_GraveShift/pelican/tests/try-release.sh release "$TAG" "$REPOSITORY"
 
+      # The real game, in the image of the live server and with PostgreSQL: started, updated with a copy of the database, killed, taken back.
+      - name: Try to run it
+        if: ${{ needs.prepare.outputs.signed == 'yes' }}
+        timeout-minutes: 20
+        run: |
+          df -h --output=avail,target /
+          bash Tools/_GraveShift/pelican/tests/try-game-in-image.sh release "$TAG" "$REPOSITORY"
+
       - name: Show what was built
         run: |
           ls -l release/

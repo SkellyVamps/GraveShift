@@ -116,6 +116,7 @@ server-update-why = { $why ->
 }
 
 server-update-off = { $off ->
+    [Starting] The server is still starting. Ask again in a moment.
     [SwitchedOff] Updates are switched off in the config.
     [NoStartScript] The server was not started with "bash start.sh", so it can't be updated.
     [NoReleaseInfo] The running version does not come from one of our releases with updates, or a file was changed by hand.

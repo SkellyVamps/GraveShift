@@ -58,16 +58,18 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 
 ## In progress: automatic updates of the live server (since 2026-12-29)
 
-Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. Parts 1 to 5 of 6 are done. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
+Decisions: `Docs/Designs/auto-update.md`. Plan and parts: `Docs/Designs/auto-update-technical.md`. All 6 parts are built and tested here, nothing of it has run on GitHub, on a panel or on the live server yet. Part 1: the scripts in `Tools/_GraveShift/pelican/`, with their tests
 (`TEST_ALL=1 bash Tools/_GraveShift/pelican/tests/run.sh`, about 35 minutes; needs a PostgreSQL). Raise `SCRIPT_VERSION` in `start.sh` with every change to it. Part 2: the release workflow
-`.github/workflows/graveshift-release.yml` signs releases as soon as `release-key.pub` holds a key. Until then it makes normal releases as before. Its tests: `tests/release.sh` and the workflow
-`graveshift-update-scripts.yml`. Guide for the owner: `Docs/release-signing-setup.md`. Part 3: the checks before the
+`.github/workflows/graveshift-release.yml` signs releases, because `release-key.pub` holds a key (without one it makes normal releases). Its tests: `tests/release.sh` and the workflow
+`graveshift-update-scripts.yml`. Guide for the owner to the key and to making a release: `Docs/release-signing-setup.md`. Part 3: the checks before the
 database is changed, `Content.Server/_GraveShift/Database/`. Their tests need `GRAVESHIFT_TEST_POSTGRES` (a connection string), otherwise the most important ones are left out. Whoever takes a database step out of the code again enters it in
 `DatabaseGate.WithdrawnSteps`. With wrong database settings the server stays off (reasons `wrong-login`, `no-database`, `no-rights`, `cannot-change`). The live PostgreSQL is version 17, so try database changes with 17 and with a password too. A live database that did not come from our own releases has to be compared before the first release with part 3 (`Docs/Designs/auto-update-technical.md`, 15). Part 4: the game itself,
 `Content.Goobstation.Server/_GraveShift/Updates/` (watching GitHub, approvals, download, order, trial, command `serverupdate`) and `Content.Server/_GraveShift/ServerUpdates/` (the end of the game after a round).
 Off by default. The tests (`/_GraveShift\.Updates/`) replace GitHub, Discord and the scripts by stand-ins; `ReleaseMaker` signs with a key of its own.
 Part 5: the card on Discord, `Content.Goobstation.Server/_GraveShift/Discord/Updates/`, tests in `ClerkUpdateTest`. It only shows what `ServerUpdateSystem` says and calls its methods; how it was built stands in 3.12 of the plan.
-Next: part 6, the trial of the finished zip in the workflow, the guide, and a trial on a second server.
+Part 6: the owner's public key is in, so **every release from this branch is signed and needs his click**. The guide for him is `Docs/server-updates-setup.md`; change it whenever a message, a setting or a step changes. The egg file is made outside the project from his export, which holds a private address and must never be committed; it has a copy of `egg-install.sh` in it, so make it again after every change of that script. What it must contain: `Docs/Designs/auto-update-technical.md`, 10.
+The workflow runs each signed release once with the real game and PostgreSQL before it asks for the click (`tests/try-game-in-image.sh`, `tests/try-game.sh`). `try-game.sh` looks for texts and files of `start.sh`, so run it by hand after changing them. Try both kinds of release, `--client github` and `--client server`: they answer the launcher differently. What was tried and measured: the plan, 7 and 11.3; what was not: 15.
+**Next: the first signed release, made and approved by the owner.** Before he approves it he has to set **Release** to `graveshift-9` in the panel, or a Reinstall with the old egg changes his database without a copy. Then a trial on a second server (recommended), then the live one, with the guide.
 
 ## Built and play-tested once: three GraveShift-original features
 

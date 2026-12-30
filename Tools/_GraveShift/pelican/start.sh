@@ -37,7 +37,7 @@
 # shellcheck disable=SC2329    # functions that are only called through "undisturbed"
 #
 # Raise this number with every change, otherwise servers keep their old script.
-SCRIPT_VERSION=3
+SCRIPT_VERSION=5
 
 V=versions                      # one folder for each version; current.txt has the name of the one in use
 U=update                        # orders and marks. A Reinstall deletes it
@@ -752,6 +752,16 @@ after_trial() {
         say "The start script was renewed. The one from before is start.sh.before."
 }
 
+# The install script from before the automatic updates puts the game directly into the server folder. The new one leaves only a small script
+# with the name Robust.Server there, which starts this one. The .dll alone does not tell the two apart: if a Reinstall was cut off while it
+# deleted the old files, it may still be there. Starting the small script from here would go on without end.
+as_before_the_updates() {
+    local begin=''
+    [[ ! -e $V/current.txt && -x Robust.Server && -f Robust.Server.dll ]] || return
+    IFS= read -r -d '' -n 300 begin <Robust.Server
+    [[ $begin != *start.sh* ]]
+}
+
 self_test() {
     local program
     for program in awk cat chmod cmp comm cp curl cut date df dirname du env find flock grep gunzip gzip mkdir mv paste rm sed sha256sum \
@@ -775,6 +785,12 @@ main() {
 
     trap 'STOPPED=1' INT TERM
     ARGUMENTS=$*
+    if as_before_the_updates; then
+        say "This server was installed with the old install script, so it runs without automatic updates, as before."
+        say "To get them: put the new install script into the egg, enter the release, then press Reinstall."
+        trap - INT TERM
+        exec ./Robust.Server "$@"
+    fi
     mkdir -p "$U" data logs
     chmod 700 "$U"
     if just_went_off; then

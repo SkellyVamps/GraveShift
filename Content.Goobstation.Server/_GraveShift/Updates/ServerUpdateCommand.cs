@@ -117,6 +117,12 @@ public sealed partial class ServerUpdateCommand : LocalizedEntityCommands
     private void ShowState(IConsoleShell shell)
     {
         var state = _updates.GetOverview();
+        if (state.Off == UpdateOff.Starting)
+        {
+            shell.WriteLine(_updates.OffText(UpdateOff.Starting));
+            return;
+        }
+
         shell.WriteLine(state.Running is { } running
             ? Loc.GetString(state.OnTrial ? "cmd-serverupdate-running-trial" : "cmd-serverupdate-running", ("version", running.ToString()))
             : Loc.GetString("cmd-serverupdate-running-unknown"));

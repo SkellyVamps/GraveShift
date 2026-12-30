@@ -233,7 +233,10 @@ same("left out only without a key", sorted({step["if"] for name in ("prepare", "
      ["${{ needs.prepare.outputs.signed == 'yes' }}", "${{ steps.key.outputs.signed == 'yes' }}"])
 order("prepare", ["Look for the public key", "May this release be made?", "Is the private key behind the owner's click?", "Which engine?",
                   "Take the programs out of the PostgreSQL images", "Note what has to be in the release", "What does the owner approve?"])
-order("build", ["Complete the files", "Check the files", "Try to install it", "Note the checksums of the files", "Hand over the files"])
+order("build", ["Complete the files", "Check the files", "Try to install it", "Try to run it", "Note the checksums of the files", "Hand over the files"])
+trial = next((step for step in jobs["build"]["steps"] if step.get("name") == "Try to run it"), {})
+same("the trial of the game", (trial.get("if"), trial.get("timeout-minutes"), (trial.get("run") or "").splitlines()[-1:]),
+     ("${{ needs.prepare.outputs.signed == 'yes' }}", 20, ['bash Tools/_GraveShift/pelican/tests/try-game-in-image.sh release "$TAG" "$REPOSITORY"']))
 order("publish", ["Get the files", "Check the files", "Is it still the newest?", "Sign", "Publish release"])
 order("publish-unsigned", ["Get the files", "Check the files", "Is it still the newest?", "Publish release"])
 
@@ -625,6 +628,34 @@ works "the server hands out the client" complete
 is "then the client stays in" "$(inside | grep -c Content.Client.zip) $(unzip -p "$SERVER" build.json | grep -cE 'download|hash')" "1 0"
 is "and is not beside it" "$(ls "$TREE/release" | paste -s -d ' ')" "SS14.Server_linux-x64.zip graveshift-update.json"
 works "and it can be installed" bash "$HERE/try-release.sh" "$TREE/release" "$TAG" "$REPOSITORY"
+
+# The game itself runs only in the workflow and by hand. Here: which answers to the launcher try-game.sh takes, for both kinds of build.json.
+mkdir -p "$WORK/launcher/versions/$TAG"
+cat >"$WORK/launcher/web" <<'END'
+#!/bin/bash
+echo "${*: -1}"
+while [[ $1 != -o ]]; do shift; done
+printf %s "$ANSWER" >"$2"
+END
+{
+    echo 'LOG="" PG_PASSWORD="" PORT=1 WORK=${0%/*} SERVER=${0%/*} WEB=${0%/*}/web HANDED_OUT=$1'
+    sed -n '/^bad() {/,/^}/p; /^within() {/,/^}/p; /^ask() {/p; /^hears() {/p; /^answers() {/,/^}/p' "$HERE/try-game.sh"
+    echo 'answers "$TAG"'
+} >"$WORK/launcher/hears"
+chmod +x "$WORK/launcher/web"
+hears() { # BUILD.JSON ANSWER [yes: the client was handed out before]
+    printf '%s' "$1" >"$WORK/launcher/versions/$TAG/build.json"
+    ANSWER=$2 bash "$WORK/launcher/hears" "${3:-}"
+}
+hash=$(printf 'AB%.0s' {1..32})
+own=$(unzip -p "$SERVER" build.json) github='{"download": "https://github.com/x.zip"}'
+works "launcher: the client is on GitHub" hears "$github" "{\"build\":{\"version\":\"$TAG\",\"acz\":false}}"
+refuses "launcher: another version" "something else than version" hears "$github" '{"build":{"version":"graveshift-3","acz":false}}'
+works "launcher: the server hands out the client" hears "$own" "{\"build\":{\"version\":\"$hash\",\"acz\":true,\"manifest_hash\":\"$hash\"}}"
+is "launcher: with the whole question" "$(tail -n 1 "$WORK/out")" "http://127.0.0.1:1/info"
+refuses "launcher: the server could not make the client" "something else than acz" hears "$own" '{"auth":{"public_key":"x"},"build":null}'
+works "launcher: later the client is not asked for again" hears "$own" '{"auth":{"public_key":"x"},"build":null}' yes
+is "launcher: with the short question" "$(tail -n 1 "$WORK/out")" "http://127.0.0.1:1/info?can_skip_build=1"
 works "and checked" check
 cp "$WORK/good/SS14.Client.zip" "$TREE/release/"
 refuses "a client that nothing vouches for" "instead of" check

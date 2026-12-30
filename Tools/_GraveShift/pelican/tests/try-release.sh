@@ -18,24 +18,15 @@ trap 'rm -rf "${WORK:?}" 2>/dev/null || true' EXIT
 
 bad() { echo "THIS RELEASE CANNOT BE INSTALLED: $1"; exit 1; }
 
-# Plays GitHub: gives out the files, but only for the right address.
-mkdir -p "$WORK/programs" "$WORK/files"
+mkdir -p "$WORK/files"
 for file in "$FILES"/*; do ln "$file" "$WORK/files/" 2>/dev/null || cp "$file" "$WORK/files/"; done
-cat >"$WORK/programs/curl" <<END
-#!/bin/bash
-while ((\$#)); do case \$1 in -o) target=\$2 ;; --url) address=\$2 ;; esac; shift; done
-[[ \${address%/*} == "https://github.com/$REPOSITORY/releases/download/$TAG" ]] || exit 6
-cp "$WORK/files/\${address##*/}" "\$target" 2>/dev/null || exit 22
-END
+# shellcheck source=/dev/null
+. "$(dirname "${BASH_SOURCE[0]}")/play-github.sh"
+play_github "$WORK/files"
 chmod -R a+rX "$WORK"
-chmod +x "$WORK/programs/curl"
 # shellcheck disable=SC2016
 run=(bash -c 'PATH=$0:$PATH; cd /; exec "$@"' "$WORK/programs")
 
-cp "$SCRIPTS/egg-install.sh" "$WORK/egg-install.sh"
-if [[ ! -e $FILES/graveshift-update.json.sig ]] && ! grep -q "^PUBLIC_KEY=''" "$SCRIPTS/egg-install.sh"; then
-    sed "/^PUBLIC_KEY='/,/'\$/d; s/^ZIP=/PUBLIC_KEY=''\n&/" "$SCRIPTS/egg-install.sh" >"$WORK/egg-install.sh"
-fi
 echo "--- Reinstall in the panel"
 "${INSTALL[@]}" SERVER_FOLDER="$WORK/egg" GITHUB_REPO="$REPOSITORY" RELEASE_TAG="$TAG" "${run[@]}" bash "$WORK/egg-install.sh" 2>/dev/null || bad "egg-install.sh refuses it"
 "${INSTALL[@]}" chmod -R a+rwX "$WORK/egg" # in an image everything belongs to root, and what follows here may not be root

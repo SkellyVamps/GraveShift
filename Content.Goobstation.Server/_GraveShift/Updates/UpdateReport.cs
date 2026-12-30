@@ -7,6 +7,9 @@ namespace Content.Goobstation.Server._GraveShift.Updates;
 /// </summary>
 public enum UpdateOff : byte
 {
+    /// <summary>The server is not up yet, so nothing is known.</summary>
+    Starting,
+
     /// <summary>"graveshift.update.watch" is off.</summary>
     SwitchedOff,
 

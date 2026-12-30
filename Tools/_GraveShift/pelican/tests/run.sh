@@ -942,12 +942,14 @@ test_killed_egg() {
     new_server
     egg_release 45
     echo mine >"$S/data/file"
+    printf '#!/bin/bash\n' >"$S/Robust.Server"; chmod +x "$S/Robust.Server"
     cp -a "$S" "$TEST/before"
     while ((++n < 200)); do
         rm -r "${S:?}"
         cp -a "$TEST/before" "$S"
         KILL_AT=$n KILL_WHEN=after egg graveshift-45
         [[ -e $TEST/killed ]] || break
+        is "step $n: the old start command finds something" "$(test -x "$S/Robust.Server" && echo yes)" yes
         yes "step $n: a whole version is in use" test -e "$S/$(sed 's|^|versions/|' "$S/versions/current.txt")/.verified"
         cp "$HERE/fake-game.sh" "$S/versions/$(current)/Robust.Server"
         plan stop
@@ -1916,7 +1918,7 @@ test_egg_good() {
     egg graveshift-45
     is "installed" "$RESULT $(current) $(cat "$S/versions/graveshift-45/.verified")" "0 graveshift-45 $SUM"
     yes "config, data and logs stay" cmp "$TEST/config" "$S/server_config.toml"
-    is "nothing else" "$(cd "$S" && ls -A | paste -s -d ' ') $(cat "$S/logs/log.txt" "$S/data/file" | paste -s -d ' ')" "data logs server_config.toml start.sh versions log mine"
+    is "nothing else" "$(cd "$S" && ls -A | paste -s -d ' ') $(cat "$S/logs/log.txt" "$S/data/file" | paste -s -d ' ')" "Robust.Server data logs server_config.toml start.sh versions log mine"
     is "summary" "$(last VERSION) $(last DATABASE_FROM)" "graveshift-45 graveshift-45"
     cp "$HERE/fake-game.sh" "$S/versions/graveshift-45/Robust.Server"
     plan stop
@@ -1924,7 +1926,7 @@ test_egg_good() {
     is "it starts" "$(runs)" 45
     rm -rf "${S:?}"
     NO_KEY=1 egg graveshift-45
-    is "into an empty folder, without a key" "$RESULT $(ls "$S" | paste -s -d ' ')" "0 data server_config.toml start.sh versions"
+    is "into an empty folder, without a key" "$RESULT $(ls "$S" | paste -s -d ' ')" "0 Robust.Server data server_config.toml start.sh versions"
     yes "it says that the signature is not checked" said "NOT checked"
 }
 
@@ -1932,7 +1934,7 @@ egg_refuses() { # NAME TAG
     local before
     before=$(fingerprint)
     egg "$2"
-    is "$1: refused, and nothing is touched" "$RESULT $(fingerprint)" "1 $before"
+    is "$1: refused, nothing is touched, and the panel does not lock the server" "$RESULT $(fingerprint)" "0 $before"
     yes "$1: it says so" grep -q "NOT INSTALLED" "$TEST/answer"
 }
 
@@ -1973,6 +1975,69 @@ test_egg_refuses() {
     printf '%s\n' VERSION=graveshift-43 DATABASE_FROM=graveshift-40 >"$S/data/updates/last"
     egg graveshift-41
     is "older, but the database is the same" "$RESULT $(last DATABASE_FROM)" "0 graveshift-40"
+}
+
+old_install() { # NUMBER: what the install script from before the automatic updates leaves of a release with start.sh in it
+    find "$S" -mindepth 1 ! -path "$S/server_config.toml" ! -path "$S/data" ! -path "$S/data/*" -delete
+    release "$1"
+    unzip -q -n "$ZIP" -d "$S"
+    printf '%s\n' '#!/bin/bash' 'cd "${0%/*}" && printf "%s\n" "$@" >arguments && env >environment && echo old >>runs' >"$S/Robust.Server"
+    chmod +x "$S/Robust.Server"
+}
+
+run_old_command() { # what the panel started before: ./Robust.Server
+    {
+        (cd "$S" && HOME=$S PATH=$HERE/stand-ins:$PATH exec /usr/bin/timeout -s KILL 50 setsid --wait env --default-signal=INT,TERM ./Robust.Server "$@") \
+            </dev/null >>"$TEST/console" 2>&1
+        RESULT=$?
+    } 2>/dev/null
+}
+
+# The owner changes three things in the panel: the install script, the start command and the release. Whatever comes first, the server must start.
+test_half_changed() {
+    new_server
+    old_install 44
+    run --cvar a=b
+    is "old install script, new start command: runs as before" "$RESULT $(runs) $(paste -s -d ' ' "$S/arguments")" "0 old --cvar a=b"
+    yes "it says so" said "runs without automatic updates"
+    no "the game doesn't take it for the new layout" grep GRAVESHIFT_START_SCRIPT "$S/environment"
+    is "nothing is made" "$(ls -d "$S/versions" "$S/update" 2>/dev/null)" ""
+
+    egg_release 45
+    egg_refuses "new install script, still \"latest\"" latest
+    egg_release 45 old; rm "$TEST/github/graveshift-update.json"
+    egg_refuses "new install script, a release from before" graveshift-45
+    run_old_command
+    is "then the server still starts" "$RESULT $(runs)" "0 old old"
+
+    egg_release 45
+    egg graveshift-45
+    cp "$HERE/fake-game.sh" "$S/versions/graveshift-45/Robust.Server"
+    plan stop stop
+    run_old_command --cvar a=b
+    is "new install script, old start command" "$RESULT $(runs) $(tail -n 2 "$S/arguments" | paste -s -d ' ')" "0 45 --cvar a=b"
+    yes "through the start script" grep GRAVESHIFT_START_SCRIPT "$S/environment"
+    run
+    is "and with the new one" "$RESULT $(runs)" "0 45 45"
+
+    # A Reinstall that was cut off while it deleted the old files, and later somebody deletes current.txt.
+    echo x >"$S/Robust.Server.dll"
+    plan stop
+    run
+    is "a file of the old version is left over" "$RESULT $(runs)" "0 45"
+    rm "$S/versions/current.txt"
+    : >"$TEST/console"
+    run_old_command
+    is "and current.txt is gone: it stays off instead of starting itself without end" "$RESULT $(runs)" "0 45"
+    yes "it says why" said "current.txt does not name an installed version"
+    no "it is not taken for an old installation" said "runs without automatic updates"
+
+    old_install 46
+    run
+    is "back to the old install script" "$RESULT $(runs)" "0 old"
+    find "$S" -mindepth 1 -delete
+    egg latest
+    is "nothing to start in an empty folder: that is a failure" "$RESULT" 1
 }
 
 test_egg_without_openssl() {

@@ -11,7 +11,10 @@ set -o pipefail
 # The key with which our releases are signed, as text (-----BEGIN PUBLIC KEY----- ...). Empty: only size and checksum are checked.
 # A copy of release-key.pub, put here by: make_release_info.py set-key FILE. As long as it is empty, the release workflow only makes
 # releases without graveshift-update.json, which this script refuses.
-PUBLIC_KEY=''
+PUBLIC_KEY='-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEC5GZeht3h6ydTE/iplGcB7fzwLcC
+tqfrzgy4zXpKEBdgj4CJaCeStcWhVkLQmip0WrftYGsphQ0JRZ3+O18uLg==
+-----END PUBLIC KEY-----'
 
 ZIP=SS14.Server_linux-x64.zip
 VERSION='graveshift-[0-9]{1,9}'
@@ -22,7 +25,9 @@ refuse() {
     printf '\nNOT INSTALLED: %s\n' "$1"
     shift
     printf '%s\n' "$@" "The server is as it was before."
-    exit 1
+    # Code 0 if there is something to start: after any other code the panel locks the server until a Reinstall works.
+    [[ -e Robust.Server || -e versions/current.txt ]]
+    exit
 }
 
 get() { curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 30 --retry 3 --max-filesize "$2" -o "$WORK/$1" --url "$ADDRESS/$1"; }
@@ -31,6 +36,13 @@ get() { curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 
 replace() {
     if [[ -d $2 || -L $2 ]]; then rm -rf "${2:?}"; fi
     sync "$1" && mv -fT "$1" "$2"
+}
+
+# So that the start command from before the automatic updates still works, if nobody has changed it yet.
+old_start_command() {
+    # shellcheck disable=SC2016    # this is the text of a script
+    printf '%s\n' '#!/bin/bash' '# The right start command is: bash start.sh' 'exec bash "${0%/*}/start.sh" "$@"' >"$WORK/text" &&
+        chmod +x "$WORK/text" && replace "$WORK/text" Robust.Server
 }
 
 put() { printf '%s\n' "${@:2}" >"$WORK/text" && replace "$WORK/text" "$1"; }
@@ -109,9 +121,10 @@ switch() {
     mv -T "$WORK/new" "versions/$TAG" &&
         put "$LAST" "VERSION=$TAG" "PREVIOUS=none" "COPY=none" "DATABASE_FROM=$since" "PROVEN=yes" &&
         cp "versions/$TAG/start.sh" "$WORK/start.sh" && replace "$WORK/start.sh" start.sh &&
-        put versions/current.txt "$TAG" || return
+        put versions/current.txt "$TAG" && old_start_command || return
 
-    find . -mindepth 1 -maxdepth 1 ! -name server_config.toml ! -name data ! -name logs ! -name versions ! -name start.sh ! -name "$WORK" -exec rm -rf {} +
+    find . -mindepth 1 -maxdepth 1 ! -name server_config.toml ! -name data ! -name logs ! -name versions ! -name start.sh ! -name Robust.Server \
+        ! -name "$WORK" -exec rm -rf {} +
     find versions -mindepth 1 -maxdepth 1 ! -name "$TAG" ! -name current.txt -exec rm -rf {} +
     rm -rf data/updates/allow-reinstall data/updates/allow-unsigned
 }
@@ -150,8 +163,8 @@ main() {
     echo "$sha" >"$WORK/new/.verified" && sync -f "$WORK/new" || refuse "The disk cannot be written."
     [[ -f server_config.toml ]] || cp "$WORK/new/server_config.toml" server_config.toml || refuse "The disk cannot be written."
 
-    # Everything is right.
-    switch || { echo "The disk cannot be written. $TAG is NOT completely installed. Make room, then press Reinstall again."; exit 1; }
+    # Everything is right. No error code here either: a locked server has no page Files, where somebody could make room.
+    switch || { echo "The disk cannot be written. $TAG is NOT completely installed. Make room, then press Reinstall again."; exit; }
     echo "Installed $TAG. The start command of the server must be: bash start.sh"
 }
 

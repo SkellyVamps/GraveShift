@@ -82,7 +82,7 @@ public sealed partial class ServerUpdateSystem : EntitySystem
     private ITimer? _timer;
     private IDisposable? _stopHandler;
     private long _startedAt;
-    private UpdateOff? _off = UpdateOff.SwitchedOff;
+    private UpdateOff? _off = UpdateOff.Starting;
     private ReleaseInfo? _info;
     private ScriptState? _state;
 

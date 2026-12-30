@@ -4474,3 +4474,37 @@ Players can appeal server bans and role bans on Discord. Set-up: `Docs/discord-b
 - Joined with stage 7, and with the setting for the owner: the Release build (32 warnings) and the YAML linter pass, and so do 178 tests of administration, notes, bans, commands and migrations and all Discord tests.
   The answer to `/clerk check` is longer than one message now, so its tests read all parts.
 - Not run: the complete integration tests, and PostgreSQL 17, which the live server has. **Nothing was tried on a real Discord,** and a code from the real ban screen needs a real account, because test players count as guests.
+
+## Automatic updates, part 6: the change-over of the live server (2026-12-29)
+
+The owner's public key is in the project. His guide is `Docs/server-updates-setup.md`. Why the steps are in that order, and what the egg file contains: `Docs/Designs/auto-update-technical.md`, 9.1 and 10.
+
+### Judgement calls
+
+- **A refused Reinstall counts as done for the panel,** as long as there is something to start. After an error code the panel would lock the live server because of a typing mistake. The reason stands in the install log as `NOT INSTALLED`, and the guide says to look there.
+- **The old start command stays possible for good.** The install script leaves a small script with the name `Robust.Server` that calls `start.sh`, and the egg offers both commands. **Question to the owner:** is that right, or should the old one go after the change-over?
+- **`start.sh` starts an old installation directly,** with a notice, instead of refusing.
+- The field `Release` has `graveshift-NUMBER` as its default: the panel accepts it, the install script refuses it with an explanation.
+- The description of the egg and of `Release` say what is true now. Name, uuid, images, variables and all other lines of the egg are as they were.
+- **The trial on a second server is recommended in the guide, not required.** The plan says that the feature stays off on the live server until an update and the way back have worked on a second one. **Question to the owner:** does he want to do that trial?
+- Uptime Kuma: the guide proposes an alarm only after about 10 minutes, so that updates don't set it off. A real crash is then also reported 10 minutes later. **Question to the owner:** is that right?
+- **The workflow runs every signed release once before it asks for the click,** in the image of the live server and with PostgreSQL 17: installed, updated with a copy of the database, killed on trial, taken back, broken. If that fails, there is no release, and there is no switch
+  to leave it out. It costs about 5 to 6 minutes more for each release (estimated).
+- The first step of the guide is to set `Release` to `graveshift-9` before the first signed release is approved. With the old egg, `latest` would change the database without a copy.
+- `serverupdate` typed before the server is up says "The server is still starting. Ask again in a moment." Before, it said that updates are switched off and the version is not known.
+- **After the review, releases with `client_download = server` pass the trial too.** The trial stopped every one of them, because the game first works through the whole client and then names a checksum instead of the version. It now waits once, up to 7 minutes, and looks whether the server really hands out the client.
+- `start.sh` no longer takes the small script `Robust.Server` for an old installation. After a cut-off Reinstall and the loss of `current.txt` it started itself without end. `SCRIPT_VERSION` is 5 (4 was never published).
+- The guides were corrected after the review: a new copy of the database if the server has run in between; the name of the database after going back; no overwriting of an older copy; with a stolen key first cancel, then restart; where to press Reinstall on a locked trial server; the messages of the new steps of the workflow.
+
+### Checks
+
+- The whole chain with the real packaged game, PostgreSQL 17 with a password, and stand-ins for GitHub, Discord and Wings: `Docs/Designs/auto-update-technical.md`, 11.3. No fault in the scripts was found; the answer that came too early was the only fault in the game.
+- Release build: 0 errors, 32 warnings. YAML linter: no errors. Tests of the updates with PostgreSQL 17: 457 passed, none left out. `ClerkUpdateTest`: passed. The 107 script tests with `TEST_ALL=1` on PostgreSQL 16 and the 223 checks of `tests/release.sh`: all passed. `shellcheck` and
+  `actionlint`: clean. The complete integration tests were not run.
+- After the review, on this computer while it was busy: the trial of a release with `client_download = server` took 5 min 38 s (5 min 25 s in the image of the panel, with a stand-in for Docker), that of one with `github` 3 min 50 s. The 107 script tests ran again with the changed `start.sh`, and `tests/release.sh` has 230 checks now (7 new ones for the answers to the launcher). All passed.
+- The trial of the workflow passes here on a release packaged from the final code, run directly and in the image of the live server with a stand-in for Docker. It stopped four releases that were broken on purpose: a damaged file of the game, the wrong .NET, the wrong `pg_dump`, and a `start.sh` that forgets to change the database when going back.
+
+### Not tried
+
+- The new step of the workflow on GitHub and with real Docker. The real Discord: the card, the button and `/clerk check`. Rounds with players.
+- A real panel: import, the disk limit, the choice of the start command, the names of pages (all read in the source), and the `docker` commands of the guide. The programs in them were tried with PostgreSQL 17 out of the official image, without Docker.

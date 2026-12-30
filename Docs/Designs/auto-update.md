@@ -1,8 +1,8 @@
 # Automatic updates of the live server
 
 The server watches the releases of our GitHub repository, asks staff on Discord, and installs an approved release after a round. State: the scripts, the signed
-releases, the checks before the database, the game's own part and the card on Discord are built and tested here ([auto-update-technical.md](auto-update-technical.md), parts 1 to 5). None of it has
-run on a real panel, and the card not on the real Discord. Staff can also approve with the command `serverupdate`. Everything is off by default.
+releases, the checks before the database, the game's own part and the card on Discord are built and tested here ([auto-update-technical.md](auto-update-technical.md), all 6 parts). The whole chain was tried here with the real game and PostgreSQL 17. The owner's public key is in the project. The guide for
+the owner is [server-updates-setup.md](../server-updates-setup.md). None of it has run on a real panel, and the card not on the real Discord. Staff can also approve with the command `serverupdate`. Everything is off by default.
 
 ## Decided by the owner (2026-12-28)
 

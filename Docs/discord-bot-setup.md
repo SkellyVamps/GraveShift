@@ -101,7 +101,7 @@ and the names are up to you.
 | `admin-chat` | The admin chat of the game, both ways | cannot see it | can read and write |
 | `rounds` | One message for each round, with a thread. Before and after the round people chat there with the lobby | can read, cannot write | same as the role "Linked", see below |
 | `standing` | A short message when somebody has earned the highest role of a department, or qualified for a command job | can read, cannot write | same |
-| `server-updates` | One message for each new version of the server, with a button to install it. Only needed if the server updates itself (`[graveshift.update]` in the config) | cannot see it | can read, cannot write |
+| `server-updates` | One message for each new version of the server, with a button to install it. Only needed if the server updates itself, see [server-updates-setup.md](server-updates-setup.md) | cannot see it | can read, cannot write |
 
 For each channel:
 
@@ -254,6 +254,7 @@ For new versions of the server:
   click is red if there is something to think about: the version was built from another branch, it has failed or was taken back before, or the version that runs is still on trial.
 - The same message then shows how far it is: approved, downloading, ready, on hold and why, installed, or what went wrong. It changes at most every 20 seconds.
 - **Cancel the update** works until the server ends for the update, also after `clerkstop`. **Install** does not work after `clerkstop`, and an update that was approved on Discord waits then.
+- What each state and each message means, and how to go back: [server-updates-setup.md](server-updates-setup.md).
 - If you change the channel, the messages move to the new one. A message that you delete does not come back; use the command `serverupdate` for that version.
 
 For admin help:
