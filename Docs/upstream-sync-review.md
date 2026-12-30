@@ -4519,6 +4519,8 @@ Staff can do with buttons, lists and forms what the slash commands do. There is 
 - A player is chosen from the list of who is online, or by typing a name. Then a card shows the player, with the buttons.
 - Length of a ban: 1 hour, 1 day, 3 days, 1 week, 2 weeks, 1 month, permanent, or another length that is typed. The reason is always typed.
 - Buttons without the right are hidden in the private menu, and the right is checked again at every click.
+- Answered on 2026-12-29 after it was built: the page of its own for the round and the server stays; all staff who can use the menu see in the list who is connected; Discord's own settings for commands don't have to
+  reach the menu, the rights in the game are enough.
 - Checks, limits, rules about rank, the exception for owners, the second click, `clerkstop`, the staff channels and the staff log are those of the commands.
 
 ### Choices made while building, all easy to change
@@ -4565,12 +4567,6 @@ Staff can do with buttons, lists and forms what the slash commands do. There is 
 - Looking around in the menu is not in the staff log: opening it, the card of a player, and the list of active bans with their reasons under "Unban". `/unban` suggests the same bans without a line too.
 - An older version of the bot does not know the buttons. After going back to one, the message in the channel has to be deleted by hand.
 
-### Open for the owner
-
-- Is the page of its own for the round and the server right?
-- May staff without the right Admin see in the list who is connected?
-- Is it fine that Discord's own settings for commands don't reach the menu? If not, the bot would need a setting of its own for it.
-
 ### Checks
 
 - The Release build (32 warnings, all known NU1903), the YAML linter and `SandboxTest` pass. So do all 651 tests under `_GraveShift.Discord`, run in six parts, with the table on SQLite and on PostgreSQL 16. 69 of them are
@@ -4581,3 +4577,10 @@ Staff can do with buttons, lists and forms what the slash commands do. There is 
   same tick. The whole part passed when it was run again without a change. The same fault of the pool is in a log of 2026-12-24.
 - No code of the notes, bans or administration of the game has changed, so their tests were not run again. The complete integration tests were not run either.
 - **Nothing was tried on a real Discord.** Worth a try there: the message in the channel, a form that is closed and opened again, and a menu that was open during a restart.
+
+### Also in this version: a quiet log for a monitor
+
+- Asked for by the owner: the questions of Uptime Kuma should not fill the console, but only those from its own address. Setting `status.quiet_addresses`, empty by default.
+- The engine writes these lines and can't choose by address. So while an address is set, its lines (`statushost.http`) are raised to warnings, and `StatusLogFilter` writes the same lines as
+  `statushost.requests`, without `/status` from those addresses. The engine itself is not changed.
+- Tried on a running server: the address in the setting is hidden for `/status` and shown for `/info`, another address is shown, and a wrong entry is reported.

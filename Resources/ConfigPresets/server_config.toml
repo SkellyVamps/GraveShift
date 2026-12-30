@@ -158,6 +158,9 @@ server_url = ""
 # By default, the launcher will assume the address and port match that of the status server.
 # Example: udp://mydomain.com:1212
 connectaddress = ""
+# IP addresses, with commas between them, whose questions for the status are left out of the log. Meant for a monitor such as Uptime Kuma.
+# Behind a reverse proxy everybody has the address of the proxy.
+quiet_addresses = ""
 
 [infolinks]
 # Links to be displayed in the launcher.
