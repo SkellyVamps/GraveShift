@@ -293,8 +293,11 @@ You don't have to remember any commands. In `bot-commands` stands a message call
 | **Keep new players out**, **Let new players in**, **Roleplay level** | `SERVER` |
 
 - What can't be done at the moment is grey, for example starting a round that is running already. **Refresh** looks again.
-- **Next game mode** shows a list of all modes. It takes more than one page, so look for **Next page**. The menu never says which mode is being played or was chosen, because
-  whoever reads it could be in the game.
+- **Next game mode** shows all modes in one message, in three lists: several threats mixed, one main threat, and calm or special. Modes that are switched off in the settings stand at the end
+  of their list.
+- Choosing a mode does not set it yet. It opens a page that says what the mode does: what happens, who the antagonists are, how they win, and for how many players it is. Below stand
+  **Set for this round** or **Set for the next round**, which asks once more before anything happens, and **Other game modes**.
+- The menu never says which mode is being played or was chosen, because whoever reads it could be in the game.
 - Each button does the same as the command in the table below, with the same rights and limits. `bot-log` shows the same entries, with the name of the button,
   such as `staff-round-restart`. Only looking around in the menu is not written down.
 - An open menu keeps working for as long as Discord shows it, also after a restart of the server. Only **Confirm** has to be pressed within 60 seconds.

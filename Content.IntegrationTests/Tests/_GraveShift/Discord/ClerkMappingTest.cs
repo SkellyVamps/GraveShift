@@ -102,13 +102,17 @@ public sealed class ClerkMappingTest
     #region Posts
 
     [Test]
-    [Description("Buttons stand in rows of five below the menu, with the right colours.")]
+    [Description("Buttons stand in rows of five below the menus, with the right colours.")]
     public void ButtonsAndMenu()
     {
         ClerkButtonStyle[] styles = [ClerkButtonStyle.Grey, ClerkButtonStyle.Blue, ClerkButtonStyle.Green, ClerkButtonStyle.Red];
         var post = new ClerkPost("Text")
         {
-            Menu = new ClerkMenu("nc:menu", "Pick", [new("One", "1", "First", true), new("Two", "2")]) { Min = 0, Max = 2 },
+            Menus =
+            [
+                new ClerkMenu("nc:menu", "Pick", [new("One", "1", "First", true), new("Two", "2")]) { Min = 0, Max = 2 },
+                new ClerkMenu("nc:other", "Pick more", [new("One", "1")]),
+            ],
             Buttons =
             [
                 ..styles.Select((s, i) => new ClerkButton($"nc:{i}", $"Button {i}", s)),
@@ -118,15 +122,17 @@ public sealed class ClerkMappingTest
         };
 
         var rows = NetCordMapping.ToMessage(post).Components!.ToList();
-        Assert.That(rows, Has.Count.EqualTo(3));
+        Assert.That(rows, Has.Count.EqualTo(4));
         var menu = (StringMenuProperties) rows[0];
-        var first = ((ActionRowProperties) rows[1]).Buttons.ToList();
-        var second = ((ActionRowProperties) rows[2]).Buttons.ToList();
+        var other = (StringMenuProperties) rows[1];
+        var first = ((ActionRowProperties) rows[2]).Buttons.ToList();
+        var second = ((ActionRowProperties) rows[3]).Buttons.ToList();
         using (Assert.EnterMultipleScope())
         {
             Assert.That((menu.CustomId, menu.Placeholder, menu.MinValues, menu.MaxValues), Is.EqualTo(("nc:menu", "Pick", 0, 2)));
             Assert.That(menu.Options.Select(o => (o.Label, o.Value, o.Description, o.Default)),
                 Is.EqualTo(new[] { ("One", "1", "First", true), ("Two", "2", null, false) }));
+            Assert.That((other.CustomId, other.Placeholder, other.Options.Count()), Is.EqualTo(("nc:other", "Pick more", 1)));
             Assert.That(first.Take(4).Select(b => b.Style),
                 Is.EqualTo(new[] { ButtonStyle.Secondary, ButtonStyle.Primary, ButtonStyle.Success, ButtonStyle.Danger }));
             Assert.That(first.Take(4).Cast<ButtonProperties>().Select(b => b.CustomId), Is.EqualTo(new[] { "nc:0", "nc:1", "nc:2", "nc:3" }));
@@ -211,7 +217,9 @@ public sealed class ClerkMappingTest
 
     private static ClerkButton[] Rows(int count) => Buttons(count).Select(b => b with { StartsRow = true }).ToArray();
 
-    private static ClerkMenu Menu(int count) => new("nc:menu", "Pick", Enumerable.Range(0, count).Select(i => new ClerkMenuOption("Option", $"{i}")).ToArray());
+    private static ClerkMenu Menu(int count, string id = "nc:menu") => new(id, "Pick", Enumerable.Range(0, count).Select(i => new ClerkMenuOption("Option", $"{i}")).ToArray());
+
+    private static ClerkMenu[] Menus(int count) => Enumerable.Range(0, count).Select(i => Menu(1, $"nc:menu:{i}")).ToArray();
 
     private static ClerkEmbed Fields(int count) => new() { Fields = Enumerable.Repeat(new ClerkField("Name", "Value"), count).ToArray() };
 
@@ -221,11 +229,14 @@ public sealed class ClerkMappingTest
         yield return Case("text with ping", new ClerkPost(Long(1993)) { PingRole = 7 }, new ClerkPost(Long(1995)) { PingRole = 7 });
         yield return Case("nothing", new ClerkPost("a"), new ClerkPost(" "));
         yield return Case("buttons", new ClerkPost("a") { Buttons = Buttons(25) }, new ClerkPost("a") { Buttons = Buttons(26) });
-        yield return Case("buttons and menu", new ClerkPost("a") { Buttons = Buttons(20), Menu = Menu(1) }, new ClerkPost("a") { Buttons = Buttons(21), Menu = Menu(1) });
-        yield return Case("rows", new ClerkPost("a") { Buttons = Rows(4), Menu = Menu(1) }, new ClerkPost("a") { Buttons = Rows(5), Menu = Menu(1) });
+        yield return Case("buttons and menu", new ClerkPost("a") { Buttons = Buttons(20), Menus = [Menu(1)] }, new ClerkPost("a") { Buttons = Buttons(21), Menus = [Menu(1)] });
+        yield return Case("rows", new ClerkPost("a") { Buttons = Rows(4), Menus = [Menu(1)] }, new ClerkPost("a") { Buttons = Rows(5), Menus = [Menu(1)] });
+        yield return Case("menus", new ClerkPost("a") { Menus = Menus(5) }, new ClerkPost("a") { Menus = Menus(6) });
+        yield return Case("buttons and menus", new ClerkPost("a") { Buttons = Buttons(5), Menus = Menus(4) }, new ClerkPost("a") { Buttons = Buttons(6), Menus = Menus(4) });
+        yield return Case("same id of menus", new ClerkPost("a") { Menus = Menus(2) }, new ClerkPost("a") { Menus = [Menu(1), Menu(2)] });
         yield return Case("rows without menu", new ClerkPost("a") { Buttons = Rows(5) }, new ClerkPost("a") { Buttons = Rows(6) });
-        yield return Case("menu", new ClerkPost("a") { Menu = Menu(25) }, new ClerkPost("a") { Menu = Menu(26) });
-        yield return Case("choices in menu", new ClerkPost("a") { Menu = Menu(2) with { Max = 2 } }, new ClerkPost("a") { Menu = Menu(2) with { Max = 3 } });
+        yield return Case("menu", new ClerkPost("a") { Menus = [Menu(25)] }, new ClerkPost("a") { Menus = [Menu(26)] });
+        yield return Case("choices in menu", new ClerkPost("a") { Menus = [Menu(2) with { Max = 2 }] }, new ClerkPost("a") { Menus = [Menu(2) with { Max = 3 }] });
         yield return Case("label", new ClerkPost("a") { Buttons = [new("nc:a", Long(80))] }, new ClerkPost("a") { Buttons = [new("nc:a", Long(81))] });
         yield return Case("id", new ClerkPost("a") { Buttons = [new(Long(100), "a")] }, new ClerkPost("a") { Buttons = [new(Long(101), "a")] });
         yield return Case("same id", new ClerkPost("a") { Buttons = [new("nc:a", "a"), new("nc:b", "a")] }, new ClerkPost("a") { Buttons = [new("nc:a", "a"), new("nc:a", "b")] });

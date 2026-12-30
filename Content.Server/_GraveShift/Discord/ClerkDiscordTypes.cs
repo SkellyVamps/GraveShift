@@ -34,11 +34,14 @@ public sealed record ClerkPost
     public IReadOnlyList<ClerkEmbed> Embeds { get; init; } = [];
 
     /// <summary>
-    /// Up to 20 buttons, or 25 without a menu. They are laid out in rows of five, see also <see cref="ClerkButton.StartsRow"/>.
+    /// Up to 25 buttons, and five less for each menu. They are laid out in rows of five, see also <see cref="ClerkButton.StartsRow"/>.
     /// </summary>
     public IReadOnlyList<ClerkButton> Buttons { get; init; } = [];
 
-    public ClerkMenu? Menu { get; init; }
+    /// <summary>
+    /// Drop-down lists, each in a row of its own above the buttons. A message has up to 5 rows.
+    /// </summary>
+    public IReadOnlyList<ClerkMenu> Menus { get; init; } = [];
 
     /// <summary>
     /// The one role that is pinged. The bot writes the mention in front of the text. Nothing else in a post can ever ping anybody.
@@ -95,7 +98,7 @@ public sealed record ClerkButton(string Id, string Label, ClerkButtonStyle Style
     public bool Disabled { get; init; }
 
     /// <summary>
-    /// It stands at the start of a new row, even if there is room in the one before. There are at most 5 rows, or 4 below a menu.
+    /// It stands at the start of a new row, even if there is room in the one before. There are at most 5 rows, and each menu takes one.
     /// </summary>
     public bool StartsRow { get; init; }
 

@@ -330,9 +330,12 @@ public sealed partial class ClerkAppealSystem
                 ("more", mine.Bans.Count > MyMaxChoices),
                 ("shown", MyMaxChoices)))
             {
-                Menu = new ClerkMenu(ClerkId.Make(MyBanRoute),
-                    Loc.GetString("clerk-appeal-my-menu"),
-                    mine.Bans.Take(MyMaxChoices).Select(ban => MakeMyChoice(ban, mine.Names.Count > 1)).ToList()),
+                Menus =
+                [
+                    new ClerkMenu(ClerkId.Make(MyBanRoute),
+                        Loc.GetString("clerk-appeal-my-menu"),
+                        mine.Bans.Take(MyMaxChoices).Select(ban => MakeMyChoice(ban, mine.Names.Count > 1)).ToList()),
+                ],
             },
         };
 

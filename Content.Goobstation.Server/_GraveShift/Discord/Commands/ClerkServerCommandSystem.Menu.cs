@@ -9,6 +9,8 @@ using Content.Server._GraveShift.Discord;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Prototypes;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server._GraveShift.Discord.Commands;
 
@@ -23,10 +25,14 @@ public sealed partial class ClerkServerCommandSystem
     private const string EndRoundRoute = "staff-round-end";
     private const string RestartRoundRoute = "staff-round-restart";
     private const string ModesRoute = "staff-modes";
-    private const string PickModeRoute = "staff-mode";
+    private const string ModeRoute = "staff-mode";
+    private const string SetModeRoute = "staff-mode-set";
     private const string BunkerRoute = "staff-bunker";
     private const string LevelsRoute = "staff-levels";
     private const string PickLevelRoute = "staff-level";
+
+    // The writers stay well below it. If a text is too long all the same, the facts below it are still there.
+    private const int MaxAboutMode = 1300;
 
     [Dependency] private ClerkStaffMenuSystem _menu = default!;
 
@@ -60,9 +66,10 @@ public sealed partial class ClerkServerCommandSystem
         _clerk.AddButton(EndRoundRoute, AskToEnd, Act(AdminFlags.Round));
         _clerk.AddButton(RestartRoundRoute, AskToRestart, Act(AdminFlags.Round));
         _clerk.AddButton(ModesRoute, ShowModes, Look(AdminFlags.Round));
-        _clerk.AddMenu(PickModeRoute,
-            call => AskForMode(call.Give(ModeOption, call.Interaction.Selected.FirstOrDefault())),
-            Act(AdminFlags.Round));
+
+        // Reading about a mode does nothing yet. Its button leads to the card of "/round mode".
+        _clerk.AddMenu(ModeRoute, ShowMode, Look(AdminFlags.Round) with { Back = _ => BackToModes() });
+        _clerk.AddButton(SetModeRoute, call => AskForMode(call.Give(ModeOption, call.Argument)), Act(AdminFlags.Round));
 
         _clerk.AddButton(BunkerRoute, call => AskForBunker(call.Give(OnOption, call.Argument)), Act(AdminFlags.Server));
         _clerk.AddButton(LevelsRoute, ShowLevels, Look(AdminFlags.Server));
@@ -80,6 +87,11 @@ public sealed partial class ClerkServerCommandSystem
             new ClerkButton(ClerkId.Make(ClerkStaffMenu.PageRoute(ServerPage)), Loc.GetString("clerk-staff-back-server")),
             ClerkStaffMenu.StartButton(),
         ];
+    }
+
+    private IReadOnlyList<ClerkButton> BackToModes()
+    {
+        return [new ClerkButton(ClerkId.Make(ModesRoute), Loc.GetString("clerk-staff-modes-other")), .. BackToServerPage()];
     }
 
     /// <summary>
@@ -135,17 +147,66 @@ public sealed partial class ClerkServerCommandSystem
     }
 
     /// <summary>
-    /// All modes in the order of the suggestions. Nothing says which one is set.
+    /// All modes in one message, those that are switched off at the end of their list. Nothing says which one is set.
     /// </summary>
+    /// <remarks>
+    /// There were pages once. A button of such a message has the number of a page as its argument, and simply shows everything.
+    /// </remarks>
     private Task ShowModes(ClerkCall call)
     {
-        return call.Answer(ClerkStaffMenu.WithList(
-            new ClerkPost(Loc.GetString("clerk-staff-modes-text")) { Buttons = BackToServerPage() },
-            ClerkId.Make(PickModeRoute),
-            Loc.GetString("clerk-staff-modes-list"),
-            FindModes(string.Empty).Select(mode => ClerkStaffMenu.Option(mode.Name, mode.Value)).ToList(),
-            ClerkStaffMenu.ReadPage(call.Argument),
-            page => ClerkId.Make(ModesRoute, page.ToString())));
+        var modes = FindModes(string.Empty)
+            .Select(mode => ClerkStaffMenu.Option(mode.Name, mode.Value, ShortDescription(mode.Value)))
+            .ToList();
+        var lists = ClerkGameModes.MakeLists(ModeRoute, modes);
+        var text = Loc.GetString("clerk-staff-modes-text");
+        var missing = modes.Count - lists.Sum(list => list.Options.Count);
+        if (missing > 0)
+            text += "\n" + Loc.GetString("clerk-staff-modes-missing", ("count", missing));
+        return call.Answer(new ClerkPost(text) { Menus = lists, Buttons = BackToServerPage() });
+    }
+
+    /// <summary>
+    /// The line that players see about a mode when they vote. Not every mode has one.
+    /// </summary>
+    private string? ShortDescription(ProtoId<GamePresetPrototype> mode)
+    {
+        return Loc.TryGetString(ProtoMan.Index(mode).Description, out var text) ? text : null;
+    }
+
+    /// <summary>
+    /// Everything about one mode. It must not say whether this mode is set or played.
+    /// </summary>
+    private Task ShowMode(ClerkCall call)
+    {
+        var chosen = call.Interaction.Selected.FirstOrDefault() ?? string.Empty;
+        if (_ticker.FindGamePreset(chosen) is not { } mode)
+            return call.Answer(Loc.GetString("clerk-mode-unknown", ("mode", ClerkText.ToDiscord(chosen))));
+
+        var lines = new List<string> { Loc.GetString("clerk-staff-mode-title", ("mode", ClerkText.ToDiscord(ModeName(mode)))) };
+        if (_ticker.IsPresetDisabled(mode))
+            lines.Add(Loc.GetString("clerk-mode-disabled"));
+        lines.Add(Loc.TryGetString($"clerk-mode-about-{mode.ID.ToLowerInvariant()}", out var about)
+            ? ClerkText.Cut(about, MaxAboutMode)
+            : Loc.GetString("clerk-staff-mode-no-text"));
+        lines.Add(DescribePlayers(mode));
+
+        var set = new ClerkButton(ClerkId.Make(SetModeRoute, mode.ID),
+            Loc.GetString("clerk-staff-mode-set", ("which", CountsForThisLobby() ? "this" : "next")),
+            ClerkButtonStyle.Green);
+        return call.Answer(new ClerkPost(ClerkText.Cut(string.Join('\n', lines))) { Buttons = [set, .. BackToModes()] });
+    }
+
+    private string DescribePlayers(GamePresetPrototype mode)
+    {
+        var needed = PlayersNeeded(mode);
+        var players = _queue.ActualPlayersCount;
+        var fit = players < needed ? "few" : players > mode.MaxPlayers ? "many" : "good";
+        return Loc.GetString("clerk-staff-mode-players",
+            ("needed", needed),
+            ("limited", mode.MaxPlayers != null),
+            ("most", mode.MaxPlayers ?? 0),
+            ("players", players),
+            ("fit", fit));
     }
 
     private Task ShowLevels(ClerkCall call)

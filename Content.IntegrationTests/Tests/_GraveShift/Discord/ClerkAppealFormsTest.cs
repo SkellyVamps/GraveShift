@@ -288,9 +288,8 @@ public sealed class ClerkAppealFormsTest : ClerkAppealTest
             Selected = [ban.Id!.Value.ToString()],
         });
 
-        var menu = Shown(await Open()).Menu;
-        Assert.That(menu, Is.Not.Null);
-        Assert.That(menu!.Options.Select(o => o.Value), Is.EquivalentTo(new[] { server.Id.ToString(), role.Id.ToString() }));
+        var menu = Shown(await Open()).Menus.Single();
+        Assert.That(menu.Options.Select(o => o.Value), Is.EquivalentTo(new[] { server.Id.ToString(), role.Id.ToString() }));
         Assert.That(menu.Options.Single(o => o.Value == server.Id.ToString()).Description, Is.EqualTo("There is an open appeal"));
         Assert.That(menu.Options.Single(o => o.Value == role.Id.ToString()).Label, Is.EqualTo($"Role ban {role.Id}: Captain"));
 

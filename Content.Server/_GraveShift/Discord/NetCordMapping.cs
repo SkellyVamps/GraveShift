@@ -221,12 +221,10 @@ internal static partial class NetCordMapping
 
     private static IComponentProperties[] ToComponents(ClerkPost post)
     {
-        var rows = new List<IComponentProperties>();
-        if (post.Menu is { } menu)
-            rows.Add(ToMenu(menu));
-
+        Between("menus in the post", post.Menus.Count, 0, MaxRows);
+        var rows = new List<IComponentProperties>(post.Menus.Select(ToMenu));
         Between("buttons in the post", post.Buttons.Count, 0, (MaxRows - rows.Count) * MaxInRow);
-        Unique("button or menu", post.Buttons.Where(b => b.Url == null).Select(b => b.Id).Concat(post.Menu is { } m ? [m.Id] : []));
+        Unique("button or menu", post.Buttons.Where(b => b.Url == null).Select(b => b.Id).Concat(post.Menus.Select(m => m.Id)));
         rows.AddRange(ToRows(post.Buttons).Select(row => new ActionRowProperties(row.Select(ToButton).ToArray())));
         Between("rows with buttons and menus in the post", rows.Count, 0, MaxRows);
         return rows.ToArray();

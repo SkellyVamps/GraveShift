@@ -449,13 +449,13 @@ public abstract class ClerkTest : GameTest
     }
 
     /// <summary>
-    /// Chooses in the drop-down list of the last answer, by the text that people see.
+    /// Chooses in the drop-down lists of the last answer, by the text that people see.
     /// </summary>
     protected Task<FakeInteraction> Choose(FakeInteraction answer, string label, ulong? user = null)
     {
-        var menu = answer.Answers.Last().Menu;
-        Assert.That(menu, Is.Not.Null, answer.Text);
-        return Choose(user ?? answer.User, menu!.Id, answer.Channel, menu.Options.Single(o => o.Label == label).Value);
+        var found = answer.Answers.Last().Menus.SelectMany(m => m.Options.Where(o => o.Label == label).Select(o => (m.Id, o.Value))).ToList();
+        Assert.That(found, Has.Count.EqualTo(1), answer.Text);
+        return Choose(user ?? answer.User, found[0].Id, answer.Channel, found[0].Value);
     }
 
     /// <summary>

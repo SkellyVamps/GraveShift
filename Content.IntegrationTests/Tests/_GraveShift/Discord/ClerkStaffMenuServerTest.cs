@@ -144,8 +144,10 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
         await Prepare();
         await Set(CCVars.PanicBunkerEnabled, false);
         await Set(RoleplayLevelCVars.Mode, "light");
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
         var page = await OpenPage();
         var modes = await ClickIn(page, "Next game mode");
+        var aboutMode = await Choose(modes, "Greenshift (Greenshift)");
         var levels = await ClickIn(page, "Roleplay level");
         var form = await ClickIn(page, "Announcement");
         var card = await ClickIn(page, "Restart the round");
@@ -162,7 +164,8 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
             ("end", AdminFlags.Round, () => ClickIn(page, "End the round")),
             ("restart", AdminFlags.Round, () => ClickIn(page, "Restart the round")),
             ("modes", AdminFlags.Round, () => ClickIn(page, "Next game mode")),
-            ("mode", AdminFlags.Round, () => Choose(StaffDiscord, modes.Answers.Last().Menu!.Id, StaffChannel, "Greenshift")),
+            ("mode", AdminFlags.Round, () => Choose(modes, "Greenshift (Greenshift)")),
+            ("set mode", AdminFlags.Round, () => ClickIn(aboutMode, "Set for this round")),
             ("bunker", AdminFlags.Server, () => ClickIn(page, "Keep new players out")),
             ("levels", AdminFlags.Server, () => ClickIn(page, "Roleplay level")),
             ("level", AdminFlags.Server, () => ClickIn(levels, "Medium")),
@@ -227,11 +230,19 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
 
         var unknown = await Choose(StaffDiscord, "nc:staff-mode", StaffChannel, "**nothing** <@1>");
         Assert.That(unknown.Text, Does.StartWith("There is no game mode called").And.Not.Contain("**nothing**").And.Not.Contain("<@1>"));
+        Assert.That(Labels(unknown), Is.EqualTo(WaysBack.Prepend("Other game modes")));
         Assert.That((await Choose(StaffDiscord, "nc:staff-mode", StaffChannel)).Text, Does.StartWith("There is no game mode called"));
+        foreach (var id in new[] { "nc:staff-mode-set", "nc:staff-mode-set:**nothing**" })
+        {
+            var none = await Click(StaffDiscord, id);
+            Assert.That(none.Text, Does.StartWith("There is no game mode called").And.Not.Contain("**nothing**"), id);
+            Assert.That(Labels(none), Is.EqualTo(WaysBack), id);
+        }
+
         foreach (var page in new[] { "-5", "9999999999999", "x" })
         {
             var modes = await Click(StaffDiscord, $"nc:staff-modes:{page}");
-            Assert.That(modes.Answers.Last().Menu!.Options, Is.Not.Empty, page);
+            Assert.That(modes.Answers.Last().Menus, Has.Count.EqualTo(3), page);
             CheckLimits(modes);
         }
 
@@ -299,7 +310,7 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
         [
             await ClickIn(page, "Start the round"),
             await ClickIn(page, "Restart the round"),
-            await Choose(StaffDiscord, "nc:staff-mode", StaffChannel, "Greenshift"),
+            await AskForMode("Greenshift"),
         ];
         await InGame(() => _ticker.RestartRound());
         var round = _ticker.RoundId;
@@ -338,37 +349,203 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
 
     #region The game mode
 
+    /// <summary>
+    /// Opens the page about a mode and presses the button that asks for it.
+    /// </summary>
+    private async Task<FakeInteraction> AskForMode(string mode, string button = "Set for this round")
+    {
+        return await ClickIn(await ReadMode(mode), button);
+    }
+
+    private async Task<FakeInteraction> ReadMode(string mode)
+    {
+        Clock.Now += TimeSpan.FromSeconds(30);
+        var page = await Choose(StaffDiscord, "nc:staff-mode:0", StaffChannel, mode);
+        CheckLimits(page);
+        return page;
+    }
+
+    /// <summary>
+    /// The modes of the game, without those that only exist for tests.
+    /// </summary>
+    private List<GamePresetPrototype> Modes()
+    {
+        return Server.ProtoMan.EnumeratePrototypes<GamePresetPrototype>().Where(m => !Pair.IsTestPrototype(m)).ToList();
+    }
+
     [Test]
-    [Description("The list has every mode exactly once, on as many pages as it needs, and says which are switched off.")]
-    public async Task ModesOnPages()
+    [Description("One message without pages has every mode exactly once, in lists by kind, with a short description. Those that are switched off stand last.")]
+    public async Task ModesInOneMessage()
     {
         await Prepare(AdminFlags.Round);
-        await Set(GoobCVars.DisabledGamePresets, "Survival");
+        await Set(GoobCVars.DisabledGamePresets, "Extended,Traitor");
         var all = Server.ProtoMan.EnumeratePrototypes<GamePresetPrototype>().Select(m => m.ID).ToList();
-        Assert.That(all, Has.Count.GreaterThan(25), "The test needs more than one page.");
+        Assert.That(all, Has.Count.GreaterThan(25), "The test needs more than fits into one list.");
 
         var page = await ClickIn(await OpenPage(), "Next game mode");
-        var found = new List<ClerkMenuOption>();
-        while (true)
+        CheckLimits(page);
+        Assert.That(Labels(page), Is.EqualTo(WaysBack));
+        Assert.That(page.Text, Does.StartWith("**Which game mode should come next?**").And.Not.Contain("not fit in here"));
+        var lists = page.Answers.Last().Menus;
+        Assert.That(lists.Select(l => l.Placeholder),
+            Is.EqualTo(new[]
+            {
+                "Mixed: several threats, often picked by the game",
+                "One main threat, or a fixed pair",
+                "Calm or special: no antagonists at the start",
+            }));
+
+        var found = lists.SelectMany(l => l.Options).ToList();
+        using (Assert.EnterMultipleScope())
         {
-            CheckLimits(page);
-            var post = page.Answers.Last();
-            Assert.That(post.Menu!.Options, Has.Count.InRange(1, 25));
-            Assert.That(post.Menu.Options, Has.None.Matches<ClerkMenuOption>(o => o.Chosen), "It would name the mode that is set.");
-            found.AddRange(post.Menu.Options);
-            if (post.Buttons.Single(b => b.Label == "Next page").Disabled)
-                break;
-            page = await ClickIn(page, "Next page");
+            Assert.That(found.Select(o => o.Value), Is.EquivalentTo(all));
+            Assert.That(found.Select(o => o.Label), Is.Unique);
+            Assert.That(found, Has.None.Matches<ClerkMenuOption>(o => o.Chosen), "It would name the mode that is set.");
+            Assert.That(lists[0].Options.Select(o => o.Value), Is.SupersetOf(new[] { "TheGhost", "SecretPlusMid", "Dynamic", "AllAtOnce" }));
+            Assert.That(lists[1].Options.Select(o => o.Value), Is.SupersetOf(new[] { "Nukeops", "NukeTraitor", "Zombie", "Traitor" }));
+            Assert.That(lists[2].Options.Select(o => o.Value), Is.SupersetOf(new[] { "Extended", "Greenshift", "Deathmatch" }));
+            Assert.That(lists[1].Options.Last().Label, Is.EqualTo("Traitor (Traitor), switched off"));
+            Assert.That(lists[2].Options.Last().Label, Is.EqualTo("Extended (Extended), switched off"));
+            Assert.That(found.Count(o => o.Label.Contains("switched off")), Is.EqualTo(2));
+            Assert.That(found.Single(o => o.Value == "Greenshift").Description, Is.EqualTo(_loc.GetString("greenshift-description")));
+
+            // If a mode has no description in the game, its key would be of no use to anybody.
+            Assert.That(found.Select(o => o.Description ?? string.Empty), Has.None.Contains("-description"));
         }
 
-        Assert.That(found.Select(o => o.Value), Is.EquivalentTo(all));
-        Assert.That(found.Select(o => o.Label), Is.Unique);
-        Assert.That(found.Last().Label, Is.EqualTo("Survival (Survival), switched off"));
         Assert.That((await ClickIn(page, Back)).Text, Does.StartWith("**Round and server.**"));
     }
 
     [Test]
-    [Description("A mode is chosen from the list. Neither the staff log nor any page of the menu names it, to other staff or to the same person.")]
+    [Description("New modes without a kind are not lost, and however many there are, Discord takes the message.")]
+    public async Task ManyModes()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var known = Modes().Select(m => new ClerkMenuOption(m.ID, m.ID)).ToList();
+            foreach (var more in new[] { 1, 11, 30, 100 - known.Count, 101 - known.Count, 300 })
+            {
+                var modes = known.Concat(Enumerable.Range(0, more).Select(i => new ClerkMenuOption($"New {i}", $"NewMode{i}"))).ToList();
+                var lists = ClerkGameModes.MakeLists("staff-mode", modes);
+                var shown = lists.SelectMany(l => l.Options).Select(o => o.Value).ToList();
+                Assert.That(shown, Is.Unique);
+                Assert.That(shown, Has.Count.EqualTo(Math.Min(modes.Count, 100)), $"{more} more");
+                Assert.That(lists.Select(l => l.Placeholder), Is.Unique);
+                Assert.DoesNotThrow(() => NetCordMapping.ToEdit(new ClerkPost("a")
+                {
+                    Menus = lists,
+                    Buttons = [new ClerkButton("nc:a", "a"), new ClerkButton("nc:b", "b")],
+                }));
+            }
+
+            Assert.That(ClerkGameModes.KindOf("NewMode"), Is.EqualTo(ClerkModeKind.Mixed));
+            Assert.That(ClerkGameModes.MakeLists("staff-mode", []), Is.Empty);
+        });
+    }
+
+    [Test]
+    [Description("A choice opens a page about the mode. It sets nothing, asks nothing and is not in the staff log, and it does not run out.")]
+    public async Task PageAboutAMode()
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(GoobCVars.DisabledGamePresets, string.Empty);
+        var mode = _ticker.Preset?.ID;
+        var start = await OpenPage();
+        var said = Log.Count;
+        var list = await ClickIn(start, "Next game mode");
+        var page = await Choose(list, "Greenshift (Greenshift)");
+        CheckLimits(page);
+        Assert.That(page.Acknowledged, Is.EqualTo(ClerkAck.Update));
+        Assert.That(page.Text, Does.StartWith(@"**Greenshift \(Greenshift\)**" + "\n").And.Not.Contain("switched off"));
+        Assert.That(page.Text, Does.EndWith("**Players:** there is no minimum. One is on the server now."));
+        Assert.That(Labels(page), Is.EqualTo(new[] { "Set for this round", "Other game modes" }.Concat(WaysBack)));
+        Assert.That((await ClickIn(page, "Other game modes")).Answers.Last().Menus, Has.Count.EqualTo(3));
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo(mode));
+        Assert.That(Log.Skip(said), Is.Empty);
+
+        // The page is still good for its button much later.
+        Clock.Now += TimeSpan.FromHours(3);
+        var card = await ClickIn(page, "Set for this round");
+        Assert.That(card.Text, Does.StartWith(@"Play Greenshift \(Greenshift\) in the round of this lobby?"));
+        Assert.That(Labels(card), Is.EqualTo(new[] { "Confirm", "Cancel" }.Concat(WaysBack)));
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo(mode));
+        Assert.That(Log[^1], Does.EndWith("used \"staff-mode-set\"."));
+
+        await InGame(() => _ticker.StartRound());
+        Assert.That(Labels(await ReadMode("Greenshift")).First(), Is.EqualTo("Set for the next round"));
+        Assert.That((await AskForMode("Greenshift", "Set for the next round")).Text, Does.Contain("in the next round?"));
+    }
+
+    [Test]
+    [Description("The numbers of players come from the game, and are the same as on the card. A mode that is switched off says so.")]
+    public async Task PlayersOfAMode()
+    {
+        await Prepare(AdminFlags.Round);
+        await Set(GoobCVars.DisabledGamePresets, "Nukeops");
+        var few = await ReadMode("Nukeops");
+        Assert.That(few.Text, Does.Contain("It is switched off in the settings of the server."));
+        var card = await ClickIn(few, "Set for this round");
+        const string needs = "**It needs at least ";
+        Assert.That(card.Text, Does.Contain(needs));
+        var needed = card.Text!.Split(needs)[1].Split(' ')[0];
+        Assert.That(needed, Is.Not.EqualTo("0"));
+        Assert.That(few.Text,
+            Does.EndWith($"**Players:** at least {needed} should be ready at the start. One is on the server now, which is too few."));
+
+        const string deathmatch = "**Players:** there is no minimum, and it is meant for at most 15. ";
+        Assert.That((await ReadMode("Deathmatch")).Text, Does.EndWith(deathmatch + "One is on the server now."));
+        await Server.AddDummySessions(15);
+        Assert.That((await ReadMode("Deathmatch")).Text, Does.EndWith(deathmatch + "16 are on the server now, which is too many."));
+        await Server.RemoveAllDummySessions();
+    }
+
+    [Test]
+    [Description("Messages from before the update had pages. Their buttons show everything, and their list opens the page about the mode.")]
+    public async Task OldMessageWithPages()
+    {
+        await Prepare(AdminFlags.Round);
+        var now = await ClickIn(await OpenPage(), "Next game mode");
+        var old = await Click(StaffDiscord, "nc:staff-modes:1");
+        CheckLimits(old);
+        Assert.That(old.Text, Is.EqualTo(now.Text));
+        Assert.That(old.Answers.Last().Menus.SelectMany(m => m.Options), Is.EqualTo(now.Answers.Last().Menus.SelectMany(m => m.Options)));
+
+        var mode = _ticker.Preset?.ID;
+        var page = await Choose(StaffDiscord, "nc:staff-mode", StaffChannel, "Greenshift");
+        Assert.That(page.Text, Does.StartWith(@"**Greenshift \(Greenshift\)**"));
+        Assert.That(Labels(page), Does.Contain("Set for this round").And.Not.Contain("Confirm"));
+        Assert.That(_ticker.Preset?.ID, Is.EqualTo(mode));
+    }
+
+    [Test]
+    [Description("Every mode of the game has its detailed text, short enough for the page.")]
+    public async Task EveryModeHasItsText()
+    {
+        await Prepare(AdminFlags.Round);
+        var modes = Modes();
+        Assert.That(modes, Is.Not.Empty);
+        using (Assert.EnterMultipleScope())
+        {
+            foreach (var mode in modes)
+            {
+                var page = await ReadMode(mode.ID);
+                Assert.That(page.Text, Does.Contain("**Players:**"), mode.ID);
+                if (!_loc.TryGetString($"clerk-mode-about-{mode.ID.ToLowerInvariant()}", out var text))
+                {
+                    Assert.That(page.Text, Does.Contain("I have no description of this mode yet."), mode.ID);
+                    Assert.Fail($"{mode.ID} has no text.");
+                    continue;
+                }
+
+                Assert.That(text, Has.Length.LessThanOrEqualTo(1100), mode.ID);
+                Assert.That(text, Does.StartWith("**What happens:**"), mode.ID);
+                Assert.That(page.Text, Does.Contain(text), mode.ID);
+            }
+        }
+    }
+
+    [Test]
+    [Description("A mode is chosen on its page. Neither the staff log nor any page of the menu names it, to other staff or to the same person.")]
     public async Task ModeStaysHidden()
     {
         await Prepare();
@@ -377,7 +554,7 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
         await InGame(() => _ticker.SetGamePreset("Extended"));
         var before = await ShowModes();
 
-        var card = await Choose(StaffDiscord, "nc:staff-mode", StaffChannel, "Greenshift");
+        var card = await AskForMode("Greenshift");
         Assert.That(card.Acknowledged, Is.EqualTo(ClerkAck.Update), "The list is private, so the card is too.");
         Assert.That(card.Text, Does.Contain("Greenshift").And.Contain("the round of this lobby"));
         var done = await ClickIn(card, "Confirm");
@@ -385,7 +562,7 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
         Assert.That(Labels(done), Is.EqualTo(WaysBack));
         Assert.That(_ticker.Preset?.ID, Is.EqualTo("Greenshift"));
         Assert.That(Log[^2], Does.EndWith("sets the game mode of the round of this lobby"));
-        Assert.That(await ShowModes(), Is.EqualTo(before), "The list shows no difference.");
+        Assert.That(await ShowModes(), Is.EqualTo(before), "Neither the lists nor the pages show a difference.");
 
         await NamesNoMode();
         await InGame(() => _ticker.StartRound());
@@ -405,10 +582,16 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
             }
         }
 
-        async Task<(string?, string)> ShowModes()
+        async Task<(string, string)> ShowModes()
         {
             var modes = await ClickIn(await OpenPage(), "Next game mode");
-            return (modes.Text, string.Join('\n', modes.Answers.Last().Menu!.Options));
+            var pages = new List<string?>();
+            foreach (var mode in new[] { "Greenshift", "Extended" })
+            {
+                pages.Add((await ReadMode(mode)).Text);
+            }
+
+            return (string.Join('\n', pages.Prepend(modes.Text)), string.Join('\n', modes.Answers.Last().Menus.SelectMany(m => m.Options)));
         }
     }
 
@@ -445,11 +628,11 @@ public sealed class ClerkStaffMenuServerTest : ClerkMenuTest
         Assert.That(empty.Text, Does.StartWith("There is nothing to read"));
         Assert.That(Labels(empty), Is.EqualTo(WaysBack));
 
-        const string text = "Restart at **nine**, says @? again";
-        var card = await Submit(form, ("text", "Restart at **nine**,\nsays <@1002> again"));
+        const string text = "Restart at **seven**, says @? again";
+        var card = await Submit(form, ("text", "Restart at **seven**,\nsays <@1002> again"));
         CheckLimits(card);
         Assert.That(card.Text, Does.Contain(ClerkText.ToDiscord(text)));
-        Assert.That(await Heard(), Has.None.Contain("nine"));
+        Assert.That(await Heard(), Has.None.Contain("seven"));
         Assert.That((await ClickIn(card, "Confirm")).Text, Is.EqualTo("I have said it to one player."));
         Assert.That(await Heard(), Has.Exactly(1).Contain(text));
         Assert.That(Log[^2], Does.EndWith(ClerkText.ToDiscord("announces: " + text)));

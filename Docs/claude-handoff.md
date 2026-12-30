@@ -50,7 +50,7 @@ Owner's decisions: `Docs/Designs/discord-bot.md` (binding). Set-up guide for the
 - **The staff menu is built and not tried on a real Discord** (`StaffMenu/` for the frame, the message in each staff command channel, the first page and the choice of a player). What the buttons do
   stands beside the commands, in the partial files `*.Menu.cs` and in `Lookup/` and `Linking/`. A page is added with `ClerkStaffMenuSystem.AddPage`, a button on the card of a player with `AddPlayerButton`.
   Buttons fill in options with `ClerkCall.Give` and call the handler of the slash command, never the services of the game.
-  Their routes come from `ClerkStaffMenu.Act`, `ActOnPlayer` or `LookBelow`, which count and log them like the command. `Look` is only for turning pages. The bot remembers nothing about an open menu, everything stands in the
+  Their routes come from `ClerkStaffMenu.Act`, `ActOnPlayer` or `LookBelow`, which count and log them like the command. `Look` is only for turning pages and reading. A new game mode needs a text in `game-modes.ftl` (`clerk-mode-about-<id in small letters>`) and, if it is not mixed, its kind in `ClerkGameModes`. The bot remembers nothing about an open menu, everything stands in the
   ids. No page may name a game mode, mark staff, or say who can't be touched because of their rank. Tests: `ClerkStaffMenu*Test` on top of `ClerkMenuTest`.
 - **Only stage 8 is left,** the end of the guide and the trial. The owner has set the bot up on their own Discord and tried stages 1 to 5 there (2026-12-29). Stages 6 and 7 and the staff menu still need a try. Stage 7, patron perks, is silent until a role
   number is filled in. The rule for the 7 days is `Patrons/PatronGrace.cs`.

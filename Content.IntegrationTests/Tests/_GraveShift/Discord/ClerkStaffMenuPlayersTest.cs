@@ -103,7 +103,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         });
     }
 
-    private static string? ChosenIn(FakeInteraction page) => page.Answers.Last().Menu!.Options.SingleOrDefault(o => o.Chosen)?.Label;
+    private static string? ChosenIn(FakeInteraction page) => page.Answers.Last().Menus.Single().Options.SingleOrDefault(o => o.Chosen)?.Label;
 
     #endregion
 
@@ -297,7 +297,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         await Prepare();
         var page = await OpenPage("Ban");
         Assert.That(page.Text, Does.StartWith("**Ban from the server.**").And.Contain(Bob.ToString()));
-        Assert.That(page.Answers.Last().Menu!.Options.Select(o => o.Label),
+        Assert.That(page.Answers.Last().Menus.Single().Options.Select(o => o.Label),
             Is.EqualTo(new[] { "1 hour", "1 day", "3 days", "1 week", "2 weeks", "1 month (30 days)", "Permanent", "Another length" }));
         Assert.That(ChosenIn(page), Is.Null);
         Assert.That(Labels(page), Is.EqualTo(new[] { "Back to the player", "Main menu" }));
@@ -459,7 +459,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         {
             // The clicks have a limit.
             Clock.Now += TimeSpan.FromMinutes(1);
-            values.AddRange(page.Answers.Last().Menu!.Options.Select(o => o.Value));
+            values.AddRange(page.Answers.Last().Menus.Single().Options.Select(o => o.Value));
             if (page.Answers.Last().Buttons.Single(b => b.Label == "Next page").Disabled)
                 break;
             page = await ClickIn(page, "Next page");
@@ -479,9 +479,9 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         foreach (var value in values)
         {
             Clock.Now += TimeSpan.FromSeconds(10);
-            var lengths = await Choose(StaffDiscord, page.Answers.Last().Menu!.Id, StaffChannel, value);
+            var lengths = await Choose(StaffDiscord, page.Answers.Last().Menus.Single().Id, StaffChannel, value);
             CheckLimits(lengths);
-            lists.Add(lengths.Answers.Last().Menu!.Id);
+            lists.Add(lengths.Answers.Last().Menus.Single().Id);
         }
 
         Assert.That(lists, Is.Unique, "No two roles share a key.");
@@ -509,7 +509,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         var found = await Send(await ClickIn(page, "Another role"), "Find a role by name", ("role", "captain"));
         Assert.That(found.Text, Does.Contain("These roles have that in their name.").And.Not.Contain("there may be more"));
         var jobs = await Send(found, "Find a role by name", ("role", "(job)"));
-        Assert.That(jobs.Answers.Last().Menu!.Options, Has.Count.EqualTo(25));
+        Assert.That(jobs.Answers.Last().Menus.Single().Options, Has.Count.EqualTo(25));
         Assert.That(jobs.Text, Does.EndWith("type a longer part of the name."));
         page = await Pick(await Pick(found, "Captain (job)"), "Another length");
         var unclear = await Send(page, "Write the length and the reason", ("length", "x"), ("reason", "Because"));
@@ -521,8 +521,8 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
 
         var none = await Send(found, "Find a role by name", ("role", "*nobody*"));
         Assert.That(none.Text, Does.Contain("No role has that in its name."));
-        Assert.That(none.Answers.Last().Menu!.Options, Has.Count.EqualTo(25));
-        Assert.That((await ClickIn(found, "All roles")).Answers.Last().Menu!.Options, Has.Count.EqualTo(25));
+        Assert.That(none.Answers.Last().Menus.Single().Options, Has.Count.EqualTo(25));
+        Assert.That((await ClickIn(found, "All roles")).Answers.Last().Menus.Single().Options, Has.Count.EqualTo(25));
     }
 
     #endregion
@@ -536,7 +536,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         await Prepare();
         var none = await OpenPage("Unban");
         Assert.That(none.Text, Does.StartWith("There is no active ban to lift."));
-        Assert.That(none.Answers.Last().Menu, Is.Null);
+        Assert.That(none.Answers.Last().Menus, Is.Empty);
         Assert.That(Labels(none), Is.EqualTo(new[] { "Back to the player", "Main menu" }));
 
         var loud = await AddBan("Loud **@everyone**", Bob);
@@ -545,7 +545,7 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         await AddBan("Somebody else", await AddAccount("Eve"));
 
         var page = await OpenPage("Unban");
-        var options = page.Answers.Last().Menu!.Options;
+        var options = page.Answers.Last().Menus.Single().Options;
         Assert.That(options.Select(o => o.Label),
             Is.EqualTo(new[] { $"{loud + 1}: role ban, no end date: Rude", $"{loud}: server ban, no end date: Loud **@everyone**" }));
         Assert.That(Labels(page), Does.Not.Contain("Write the reason"));
@@ -564,14 +564,14 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
             Is.EqualTo($"Somebody has lifted ban {loud} already.\n{again}"));
         var gone = await Choose(page, options[1].Label);
         Assert.That(gone.Text, Does.Contain("over or lifted already"));
-        Assert.That(gone.Answers.Last().Menu!.Options, Has.Count.EqualTo(1));
+        Assert.That(gone.Answers.Last().Menus.Single().Options, Has.Count.EqualTo(1));
 
         card = await Send(await Pick(gone, options[0].Label), "Write the reason", ("reason", "Enough"));
         Assert.That(await Confirm(card), Is.EqualTo($"Ban {loud + 1} is lifted."));
         Assert.That((await Bans(Bob, BanType.Role)).Single().Unban?.UnbanningAdmin, Is.EqualTo((NetUserId?) Staff));
         Assert.That(Log[^2], Does.Contain($"lifts role ban {loud + 1} of Bob").And.Contain("Enough"));
         Assert.That((await ClickIn(page, "Back to the player")).Text, Does.Contain(Bob.ToString()));
-        Assert.That((await OpenPage("Unban")).Answers.Last().Menu, Is.Null);
+        Assert.That((await OpenPage("Unban")).Answers.Last().Menus, Is.Empty);
     }
 
     [Test]
@@ -585,13 +585,13 @@ public sealed class ClerkStaffMenuPlayersTest : ClerkMenuTest
         }
 
         var page = await OpenPage("Unban");
-        Assert.That(page.Answers.Last().Menu!.Options, Has.Count.EqualTo(25));
+        Assert.That(page.Answers.Last().Menus.Single().Options, Has.Count.EqualTo(25));
         page = await ClickIn(page, "Next page");
         CheckLimits(page);
-        var options = page.Answers.Last().Menu!.Options;
+        var options = page.Answers.Last().Menus.Single().Options;
         Assert.That(options, Has.Count.EqualTo(2));
         var picked = await Pick(page, options[1].Label);
-        Assert.That(picked.Answers.Last().Menu!.Options.Select(o => o.Value), Is.EqualTo(options.Select(o => o.Value)));
+        Assert.That(picked.Answers.Last().Menus.Single().Options.Select(o => o.Value), Is.EqualTo(options.Select(o => o.Value)));
         Assert.That(Labels(picked), Is.EqualTo(new[] { "Previous page", "Next page", "Write the reason", "Back to the player", "Main menu" }));
     }
 

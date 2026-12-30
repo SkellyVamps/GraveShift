@@ -376,7 +376,19 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
         if (_ticker.IsPresetDisabled(mode))
             yield return Loc.GetString("clerk-mode-disabled");
 
-        // The rules decide at the start whether enough players are ready. The numbers of the mode itself only count for votes.
+        var needed = PlayersNeeded(mode);
+        var players = _queue.ActualPlayersCount;
+        if (players < needed)
+            yield return Loc.GetString("clerk-mode-few", ("needed", needed), ("players", players));
+        if (players > mode.MaxPlayers)
+            yield return Loc.GetString("clerk-mode-many", ("most", mode.MaxPlayers.Value), ("players", players));
+    }
+
+    /// <summary>
+    /// The rules decide at the start whether enough players are ready. The numbers of the mode itself only count for votes.
+    /// </summary>
+    private int PlayersNeeded(GamePresetPrototype mode)
+    {
         var needed = mode.MinPlayers ?? 0;
         foreach (var id in mode.Rules)
         {
@@ -386,11 +398,7 @@ public sealed partial class ClerkServerCommandSystem : EntitySystem
                 needed = Math.Max(needed, comp.MinPlayers);
         }
 
-        var players = _queue.ActualPlayersCount;
-        if (players < needed)
-            yield return Loc.GetString("clerk-mode-few", ("needed", needed), ("players", players));
-        if (players > mode.MaxPlayers)
-            yield return Loc.GetString("clerk-mode-many", ("most", mode.MaxPlayers.Value), ("players", players));
+        return needed;
     }
 
     /// <summary>

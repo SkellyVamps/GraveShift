@@ -216,7 +216,7 @@ public static class ClerkStaffMenu
             };
         }
 
-        return post with { Menu = new ClerkMenu(id, placeholder, options.Skip(page * MaxChoices).Take(MaxChoices).ToList()) };
+        return post with { Menus = [new ClerkMenu(id, placeholder, options.Skip(page * MaxChoices).Take(MaxChoices).ToList())] };
     }
 
     #endregion

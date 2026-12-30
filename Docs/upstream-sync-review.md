@@ -4551,9 +4551,23 @@ Staff can do with buttons, lists and forms what the slash commands do. There is 
 - "Start the round" is grey outside the lobby, "End the round" while no round runs, and of the two buttons for new players and the three roleplay levels the one that is in force. The page has
   "Refresh". An old page that is out of date does no harm, because the action is checked again.
 - The page shows the number and state of the round to everybody who can open it, and the setting for new players and for the roleplay level only to staff with the right Server.
-- **It never says which game mode is played or set,** also not in the list of modes. A mode that is switched off says so, as in the suggestions of the command.
+- **It never says which game mode is played or set,** also not in the lists of modes or on the page about a mode. A mode that is switched off says so, as in the suggestions of the command.
 - "Who is online" from the menu is written into the staff log, because `/online` is too.
 - An announcement is typed into a box with several lines and becomes one line, as with the command. The card shows it as the players will read it.
+
+### Game modes in one message, with a page about each, 2026-12-30
+
+Asked for by the owner: two pages are of no use for a drop-down, and there should be a place that shows in full what each mode does.
+
+- "Next game mode" is one message with up to three lists, because Discord allows 25 entries in a list: several threats mixed, one main threat or a fixed pair, and calm or special. **Which mode belongs where is
+  our choice** and stands in `ClerkGameModes`. A new mode that nobody has sorted appears in the first list. With more than 25 of a kind there is another list. If that takes too many rows, all kinds share the lists,
+  up to 100 modes. After that the message says how many are missing and names `/round mode`.
+- The small second line of an entry is the description that the game shows to players in the vote, cut at 100 characters. "SecretCosmicCult" has that of "Secret" there, as in the game.
+- Choosing a mode opens a page about it and sets nothing. The page is not in the staff log and counts as a look around. Only its button "Set for this round" or "Set for the next round" is an action, with the card,
+  limits and log of `/round mode`. In the staff log it is `staff-mode-set` now instead of `staff-mode`, never with the name of the mode.
+- The numbers of players on the page are read from the game and are those of the card. It says "should be ready", because the number in the mode itself only counts for votes, while those of its rules can stop the start.
+- The detailed texts are in `game-modes.ftl`, one for each mode. A mode without a text says so on its page, and a test fails.
+- A post of the bot can have several lists now (`ClerkPost.Menus`). Buttons and lists of messages from before still work: a page button shows all modes, and the old list opens the page about the mode.
 
 ### Known limits
 

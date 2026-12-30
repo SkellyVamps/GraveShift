@@ -27,8 +27,48 @@ clerk-staff-round-start = Start the round
 clerk-staff-round-end = End the round
 clerk-staff-round-restart = Restart the round
 clerk-staff-modes = Next game mode
-clerk-staff-modes-text = **Which game mode should come next?** It counts for one round, and players see it as secret until that round is over.
-clerk-staff-modes-list = Choose a game mode
+clerk-staff-modes-text = **Which game mode should come next?** Pick one to read what it does. Nothing is set by that.
+    A mode counts for one round, and players see it as secret until that round is over.
+# What stands in a closed list, up to 150 characters. A kind only has several lists if there are more than 25 modes of it.
+clerk-staff-modes-list = { $kind ->
+    [Mixed] Mixed: several threats, often picked by the game
+    [Threat] One main threat, or a fixed pair
+    [Calm] Calm or special: no antagonists at the start
+   *[All] All game modes
+}{ $lists ->
+    [1] {""}
+   *[other] {" "}(list { $list } of { $lists })
+}
+clerk-staff-modes-missing = { $count ->
+    [one] One mode does
+   *[other] { $count } modes do
+} not fit in here. "/round mode" finds all of them.
+clerk-staff-modes-other = Other game modes
+
+# The page about one mode. What it does stands in game-modes.ftl, and the numbers of players come from the game.
+# It must never say whether the mode is set or played.
+clerk-staff-mode-title = **{ $mode }**
+clerk-staff-mode-no-text = I have no description of this mode yet.
+clerk-staff-mode-players = **Players:** { $needed ->
+    [0] there is no minimum
+    [one] at least one should be ready at the start
+   *[other] at least { $needed } should be ready at the start
+}{ $limited ->
+    [true] , and it is meant for at most { $most }
+   *[false] {""}
+}. { $players ->
+    [0] Nobody is
+    [one] One is
+   *[other] { $players } are
+} on the server now{ $fit ->
+    [few] , which is too few
+    [many] , which is too many
+   *[good] {""}
+}.
+clerk-staff-mode-set = Set for { $which ->
+    [this] this round
+   *[next] the next round
+}
 
 clerk-staff-bunker-close = Keep new players out
 clerk-staff-bunker-open = Let new players in

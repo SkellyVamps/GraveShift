@@ -103,7 +103,7 @@ public sealed class ClerkStaffMenuTest : ClerkMenuTest
         var stranger = await Click(Stranger, button.Id, message: panel.Id);
         Assert.That(stranger.Acknowledged, Is.EqualTo(ClerkAck.Private));
         Assert.That(stranger.Text, Does.StartWith("I don't know who you are"));
-        Assert.That(stranger.Answers.Last().Menu, Is.Null);
+        Assert.That(stranger.Answers.Last().Menus, Is.Empty);
     }
 
     #endregion
@@ -184,7 +184,7 @@ public sealed class ClerkStaffMenuTest : ClerkMenuTest
     {
         await Prepare();
         var page = await ClickIn(await OpenMenu(), "Players");
-        Assert.That(page.Answers.Last().Menu!.Options.Select(o => o.Label), Is.EqualTo(new[] { ServerSession!.Name }));
+        Assert.That(page.Answers.Last().Menus.Single().Options.Select(o => o.Label), Is.EqualTo(new[] { ServerSession!.Name }));
         Assert.That(Labels(page), Does.Not.Contain("Next page"));
         var card = await Choose(page, ServerSession.Name);
         Assert.That(card.Acknowledged, Is.EqualTo(ClerkAck.Update));
@@ -194,29 +194,29 @@ public sealed class ClerkStaffMenuTest : ClerkMenuTest
         page = await ClickIn(page, "Refresh the list");
         CheckLimits(page);
         var first = page.Answers.Last();
-        Assert.That(first.Menu!.Options, Has.Count.EqualTo(25));
-        Assert.That(first.Menu.Placeholder, Does.EndWith("(page 1 of 2)"));
+        Assert.That(first.Menus.Single().Options, Has.Count.EqualTo(25));
+        Assert.That(first.Menus.Single().Placeholder, Does.EndWith("(page 1 of 2)"));
         Assert.That(first.Buttons.Single(b => b.Label == "Previous page").Disabled);
 
         page = await ClickIn(page, "Next page");
         CheckLimits(page);
         var second = page.Answers.Last();
-        Assert.That(second.Menu!.Options, Has.Count.EqualTo(6));
-        Assert.That(second.Menu.Options.Concat(first.Menu.Options).Select(o => o.Value).Distinct().Count(), Is.EqualTo(31));
+        Assert.That(second.Menus.Single().Options, Has.Count.EqualTo(6));
+        Assert.That(second.Menus.Single().Options.Concat(first.Menus.Single().Options).Select(o => o.Value).Distinct().Count(), Is.EqualTo(31));
         Assert.That(second.Buttons.Single(b => b.Label == "Next page").Disabled);
 
         // Neither a fresh look nor the way over a card leads back to the first page.
         var again = await ClickIn(page, "Refresh the list");
         CheckLimits(again);
-        Assert.That(again.Answers.Last().Menu!.Placeholder, Does.EndWith("(page 2 of 2)"));
-        card = await ClickIn(await Choose(again, second.Menu.Options[0].Label), "Refresh");
+        Assert.That(again.Answers.Last().Menus.Single().Placeholder, Does.EndWith("(page 2 of 2)"));
+        card = await ClickIn(await Choose(again, second.Menus.Single().Options[0].Label), "Refresh");
         CheckLimits(card);
-        Assert.That((await ClickIn(card, "Another player")).Answers.Last().Menu!.Placeholder, Does.EndWith("(page 2 of 2)"));
+        Assert.That((await ClickIn(card, "Another player")).Answers.Last().Menus.Single().Placeholder, Does.EndWith("(page 2 of 2)"));
 
         // They leave while the second page is open.
         await Server.RemoveAllDummySessions();
         var next = second.Buttons.Single(b => b.Label == "Previous page").Id.Replace(":0", ":1");
-        Assert.That((await Click(StaffDiscord, next)).Answers.Last().Menu!.Options, Has.Count.EqualTo(1));
+        Assert.That((await Click(StaffDiscord, next)).Answers.Last().Menus.Single().Options, Has.Count.EqualTo(1));
     }
 
     [Test]
@@ -243,7 +243,7 @@ public sealed class ClerkStaffMenuTest : ClerkMenuTest
         var start = guests[0].Name[..1];
         Assert.That(guests, Has.All.Matches<ICommonSession>(g => g.Name.StartsWith(start)), "The test needs names that begin alike.");
         var many = await OpenCard(start);
-        Assert.That(many.Answers.Last().Menu!.Options, Has.Count.EqualTo(25));
+        Assert.That(many.Answers.Last().Menus.Single().Options, Has.Count.EqualTo(25));
         Assert.That(many.Text, Does.Contain("there may be more"));
         await Server.RemoveAllDummySessions();
 
