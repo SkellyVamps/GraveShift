@@ -477,3 +477,9 @@ Entries:
     message: "You can appeal a ban on our Discord, a role ban too, with the button \"Appeal\" or the command /appeal. The same button shows you the answer. If your account is not linked, the ban screen gives you a code for it."
   id: 42
   time: '2026-12-29T21:30:00.0000000+00:00'
+- author: SkellyVamps
+  changes:
+  - type: Fix
+    message: "Secret+ Lowpop now starts only with traitors and thieves, as it was meant to. Before, it could also start with nuclear operatives, zombies and other big threats."
+  id: 43
+  time: '2026-12-30T14:40:00.0000000+00:00'

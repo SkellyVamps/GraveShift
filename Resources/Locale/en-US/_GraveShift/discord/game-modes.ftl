@@ -62,8 +62,8 @@ clerk-mode-about-secretplusadmeme =
 
 clerk-mode-about-secretpluslowpop =
     {"**"}What happens:** A Secret+ for few players. It has a budget for trouble, buys antagonists with it at the start and keeps choosing events that fit the rest.
-    {"**"}Antagonists:** The same draw as in Secret+ High. With a small crew that mostly means one to three small groups of traitors, thieves, changelings or heretics. Big threats can be drawn too, each from its own number of players on: a revolution from 15, nuclear operatives, zombies or a blob from 20, a cosmic cult from 25, a wizard or xenoborgs from 30.
-    {"**"}Goal:** Each antagonist has their own. The shift ends with the evacuation shuttle, or earlier if a big threat wins.
+    {"**"}Antagonists:** Only traitors and thieves at the start, and from about 10 players on most often both. Traitors are about one per 10 players and at most 8, thieves at most 3. No changelings, heretics or big threats at the start.
+    {"**"}Goal:** Each antagonist has their own. The shift ends with the evacuation shuttle.
     {"**"}Events:** One every 2 to 7 minutes, the first after about 5. Dragons, blobs, zombie outbreaks and xenomorphs are not among the later events, but a ninja, sleeper agents or abductors are. Space dust comes on top, now and then a small meteor swarm.
     {"**"}Good for:** A small crew that still wants something to happen.
 

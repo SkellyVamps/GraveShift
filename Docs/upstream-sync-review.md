@@ -4598,3 +4598,10 @@ Asked for by the owner: two pages are of no use for a drop-down, and there shoul
 - The engine writes these lines and can't choose by address. So while an address is set, its lines (`statushost.http`) are raised to warnings, and `StatusLogFilter` writes the same lines as
   `statushost.requests`, without `/status` from those addresses. The engine itself is not changed.
 - Tried on a running server: the address in the setting is hidden for `/status` and shown for `/info`, another address is shown, and a wrong entry is reported.
+
+## Secret+ Lowpop only starts with traitors and thieves, 2026-12-30
+
+- Goob's list for this mode (traitors, some thieves) had never been connected to its rule, so it drew from the same tables as Secret+ High, big threats included. Found while the game modes were described for
+  the staff menu. Decided by the owner: connect it. Both draws at the start use the list `SecretPlusLowpop` now, and the page about the mode says so. Later events are as before.
+- What is not spent at the start stays in the budget of the mode, which makes heavier later events a little likelier. Its own list of later events has no dragon, blob, zombie outbreak or xenomorphs.
+- Asked by the owner, unchanged: the approval of a release stays at the end, before it is signed. One at the start could not cover the signing, because GitHub asks for each step that needs the key.
