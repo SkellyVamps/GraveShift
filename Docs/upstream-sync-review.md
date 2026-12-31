@@ -4616,6 +4616,7 @@ The owner's answers:
 | Where the wiki's pages come from | The game's guidebook, turned into web pages automatically, plus our own pages. |
 | Who edits | The owner. Others suggest changes through a link on each page, and the owner accepts or refuses them. |
 | Where it lives | GitHub Pages, at `skellyvamps.github.io/GraveShift`. An own domain can follow later. |
+| How players get the role for the lobby ping | During onboarding on Discord, so the website says that and not "Ring me". The bot only leaves its button out if `discord.round_end_role` is set. |
 
 Chosen on the way: the official job "Hunt for Heisentests" lost its timer. It ran every 15 minutes, and on `master` it would have run
 the tests around the clock and opened issues in our repository. It can still be started by hand.

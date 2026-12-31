@@ -42,7 +42,7 @@ Good to know:
 
 ## Get told when a lobby opens
 
-Click **Ring me** below the Night Clerk's message about new lobbies. You get the role **New Lobby** and a ping when a new lobby opens. Click it again to stop. There is some time between two pings, so that the bell doesn't ring all night.
+When you join our Discord, it asks you a few questions. One of them gives you the role **New Lobby**, and with it you get a ping when a new lobby opens. To change your answer later, open **Channels & Roles** at the top of the channel list. There is some time between two pings, so that the bell doesn't ring all night.
 
 ## Follow the rounds
 
