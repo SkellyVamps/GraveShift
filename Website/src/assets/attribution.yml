@@ -1,0 +1,4 @@
+- files: ["../../public/favicon.svg", "../../public/favicon-48.png", "../../public/apple-touch-icon.png", "../../public/social.png", "../components/lettering.ts", "../components/Hero.astro", "../components/SiteTitle.astro"]
+  license: "CC-BY-SA-4.0"
+  copyright: "The logo: drawn for The Grave Yard Shift (GraveShift)"
+  source: "https://github.com/SkellyVamps/GraveShift"

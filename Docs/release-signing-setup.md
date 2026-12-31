@@ -49,7 +49,7 @@ In the repository: **Settings**, **Environments**, **New environment**. Name: `r
 1. Tick **Required reviewers**, enter yourself, **Save protection rules**.
 2. Leave **Prevent self-review** off. You start the release and approve it yourself, so otherwise you could never approve.
 3. Untick **Allow administrators to bypass configured protection rules**, and save.
-4. Under **Deployment branches and tags** choose **Selected branches and tags** and add two: `claude/practical-ritchie-wt9twk`, from which you make releases now, and `master` for later.
+4. Under **Deployment branches and tags** choose **Selected branches and tags** and add `master`, from which releases are made since 2026-12-30. The work branch `claude/practical-ritchie-wt9twk` may stay in the list, for a build that is not on `master` yet.
 
 Without a reviewer no signed release is made: the workflow looks whether step 1 is really saved.
 
@@ -71,7 +71,7 @@ Then save `private.pem` in your password manager and delete the file and the tra
 
 - The next release is the first one that automatic updates can install.
 - You get a new egg file with this key in it. Import it only on the day on which you change the server over: [server-updates-setup.md](server-updates-setup.md) has every step in the right order. Until then leave the egg as it is.
-- The branch `master` still has the old workflow, which knows nothing of the key. Tell us when we may bring it up to date. Until then take care to choose the right branch, see below.
+- The branch `master` has the same workflow as the work branch since 2026-12-30, so releases are made from `master`.
 
 ## 5. Switch on immutable releases
 
@@ -81,7 +81,7 @@ Also switch on two-factor sign-in for your GitHub account, if it isn't on yet.
 
 ## Making a release
 
-1. **Actions**, **GraveShift release**, **Run workflow**. Under **Use workflow from** choose `claude/practical-ritchie-wt9twk`. **GitHub has `master` there at first, and that is the wrong one**: it would publish old code. Leave the rest as it is.
+1. **Actions**, **GraveShift release**, **Run workflow**. Under **Use workflow from** leave `master`, which GitHub has there at first. Leave the rest as it is.
 2. When everything is built and tested, GitHub sends you a message. The run says **Waiting**. After a change to the update scripts this can take longer than usual, because they are tested first.
    A signed release is also installed and started once before you are asked, which takes some minutes more.
 3. Open the run, **Review deployments**, tick **release**, **Approve and deploy**. Only approve a run that you started yourself. The page of the run says from which commit it was built, and which of the files that make releases have changed since the last one.

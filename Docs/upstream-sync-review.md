@@ -4605,3 +4605,29 @@ Asked for by the owner: two pages are of no use for a drop-down, and there shoul
   the staff menu. Decided by the owner: connect it. Both draws at the start use the list `SecretPlusLowpop` now, and the page about the mode says so. Later events are as before.
 - What is not spent at the start stays in the budget of the mode, which makes heavier later events a little likelier. Its own list of later events has no dragon, blob, zombie outbreak or xenomorphs.
 - Asked by the owner, unchanged: the approval of a release stays at the end, before it is signed. One at the start could not cover the signing, because GitHub asks for each step that needs the key.
+
+## Merge into master, and a website, 2026-12-30
+
+The owner's answers:
+
+| Question | Answer |
+|---|---|
+| Merge the work branch into `master`? | Yes, now. Pull request 1 was merged with a merge commit (`7a6a2ce5487`), so the history stays whole. Releases are made from `master` from now on. |
+| Where the wiki's pages come from | The game's guidebook, turned into web pages automatically, plus our own pages. |
+| Who edits | The owner. Others suggest changes through a link on each page, and the owner accepts or refuses them. |
+| Where it lives | GitHub Pages, at `skellyvamps.github.io/GraveShift`. An own domain can follow later. |
+
+Chosen on the way: the official job "Hunt for Heisentests" lost its timer. It ran every 15 minutes, and on `master` it would have run
+the tests around the clock and opened issues in our repository. It can still be started by hand.
+
+The labels of the releases up to graveshift-12 point at the old `master`, because GitHub refuses a label on a commit whose workflows differ
+from it. The builds themselves come from the right code. Releases from `master` don't have this problem.
+
+Chosen while building the website (`Website/`, guide for the owner in `Docs/website.md`):
+
+- The tables of what each job needs, and of starting skills, are made from the game's files, so they follow every change. Other numbers on
+  our own pages are written by hand; `Docs/website.md` lists them.
+- Doors and machines are drawn closed, not welded, and without lights, as the game draws them without power.
+- Every picture is listed with its licence and maker on the credits page.
+- If anything in the build fails, the website stays as it was.
+- Two headings in the game's guide on xenobiology began with four `#`, which the game doesn't know. They have three now.
