@@ -1,0 +1,20 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// A link to a page of the game's guidebook by the ID it has in the game, so that it survives a new title:
+// <GuideLink id="Radio">about the radio</GuideLink>
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const files = import.meta.glob<Record<string, { slug: string }>>('../generated/entries.json', { eager: true, import: 'default' });
+const entries = Object.values(files)[0];
+
+// Without the generated files there is no guidebook to link to, and the text stands alone. With them, a wrong ID is a mistake.
+if (entries && !entries[id]) throw new Error(`The guidebook has no entry with the ID "${id}".`);
+---
+
+{entries ? <a href={`${base}/guide/${entries[id].slug}/`}><slot /></a> : <slot />}

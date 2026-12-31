@@ -1,0 +1,18 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Like Starlight's own, except that a first visit starts dark, whatever the device prefers. The choice at the top of the page still
+// offers Light and Auto, and is kept in the browser.
+---
+
+<script is:inline>
+	(() => {
+		let theme = 'dark';
+		try {
+			if (localStorage.getItem('starlight-theme') === null) localStorage.setItem('starlight-theme', 'dark');
+			theme = localStorage.getItem('starlight-theme');
+		} catch {}
+		if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

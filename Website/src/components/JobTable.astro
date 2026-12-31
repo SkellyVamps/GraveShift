@@ -1,0 +1,48 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// What the jobs need, or what they start with, straight from the game's files. So the pages follow by themselves when a number changes:
+// <JobTable show="standing" /> or <JobTable show="skills" />
+interface Props {
+	show: 'standing' | 'skills';
+}
+interface Tables {
+	standing: { job: string; points: string; exam: string; character: string[] }[];
+	skills: { job: string; expert: string; skilled: string; familiar: string }[];
+}
+
+const { show } = Astro.props;
+const files = import.meta.glob<Tables>('../generated/job-tables.json', { eager: true, import: 'default' });
+const tables = Object.values(files)[0];
+const sentence = (text: string) => `${text[0].toUpperCase()}${text.slice(1)}.`;
+---
+
+{!tables && <p>The table is made from the game's files. Run <code>tools/build_content.py</code> to see it here.</p>}
+{
+	tables && show === 'standing' && (
+		<table tabindex="0">
+			<thead><tr><th>Job</th><th>Points</th><th>Exam</th></tr></thead>
+			<tbody>
+				{tables.standing.map(({ job, points, exam, character }) => (
+					<tr>
+						<td>{job}</td>
+						<td>{points}{character.map((text) => <><br />{sentence(text)}</>)}</td>
+						<td>{exam.replace(/ exam$/, '') || 'none'}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	)
+}
+{
+	tables && show === 'skills' && (
+		<table tabindex="0">
+			<thead><tr><th>Job</th><th>Expert</th><th>Skilled</th><th>Familiar</th></tr></thead>
+			<tbody>
+				{tables.skills.map(({ job, expert, skilled, familiar }) => (
+					<tr><td>{job}</td><td>{expert}</td><td>{skilled}</td><td>{familiar}</td></tr>
+				))}
+			</tbody>
+		</table>
+	)
+}

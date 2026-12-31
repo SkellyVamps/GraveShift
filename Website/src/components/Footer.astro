@@ -1,0 +1,45 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import { getCollection } from 'astro:content';
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hasCredits = (await getCollection('docs', ({ id }) => id === 'reference/credits')).length > 0;
+---
+
+<Default><slot /></Default>
+
+<div class="gys-footer" data-pagefind-ignore>
+	<p>
+		This is a fan project. It is not run or endorsed by the makers of Space Station 14 or by Goob Station, whose work it builds on.
+	</p>
+	<p>
+		The guidebook text and the pictures come from the game's files and belong to the people who made them, under free licences.{' '}
+		{hasCredits && <><a href={`${base}/reference/credits/`}>Credits and licences</a>.{' '}</>}
+		The game and this website are open source: <a href="https://github.com/SkellyVamps/GraveShift">source code on GitHub</a>.
+	</p>
+</div>
+
+<style>
+	.gys-footer {
+		margin-top: 3rem;
+		padding-top: 1.25rem;
+		border-top: 3px solid var(--sl-color-hairline-light);
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+	}
+	p {
+		max-width: 68ch;
+	}
+	p + p {
+		margin-top: 0.5rem;
+	}
+	a {
+		color: var(--sl-color-gray-2);
+	}
+	a:hover {
+		color: var(--sl-color-white);
+	}
+</style>

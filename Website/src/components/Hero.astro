@@ -1,0 +1,288 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later AND CC-BY-SA-4.0
+
+// The top of the landing page: our logo, whose lighthouse lights the dead sector around it. Pages without `hero.actions` (that is the 404 page)
+// get a small one with the lamp out.
+import { setWord } from './lettering';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const big = actions.length > 0;
+
+const the = setWord('THE', 0);
+const grave = setWord('GRAVE', 0);
+const ard = setWord('ARD', 37.45);
+const shift = setWord('SHIFT', 0);
+
+// Stars and wreckage. Always the same ones: a small generator with a fixed start instead of Math.random().
+let seed = 14;
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 64 }, () => ({
+	x: Math.round(random() * 1600),
+	y: Math.round(random() * 560),
+	size: random() > 0.85 ? 3 : 2,
+	light: 0.2 + Math.round(random() * 5) / 10,
+}));
+---
+
+<div class:list={['gys-hero', { big }]}>
+	{big && (
+		<svg class="sky" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+			{stars.map(({ x, y, size, light }) => <rect x={x} y={y} width={size} height={size} fill="#c9ced6" opacity={light} />)}
+		</svg>
+	)}
+
+	{!big && (
+		<svg class="dark-tower" viewBox="-1.5 -.7 3 7.4" aria-hidden="true">
+			<path fill="var(--sl-color-gray-4)" d="M-.72,1.8H.72L1.25,6.5H-1.25ZM-1.2,1.49H1.2V1.87H-1.2ZM-.96,.34L0,-.53L.96,.34Z" />
+			<path fill="var(--gys-rust)" d="M-.98,3.49H.98V4.08H-.98ZM-1.15,4.99H1.15V5.58H-1.15Z" />
+			<rect x="-.6" y=".36" width="1.2" height="1.06" fill="none" stroke="var(--sl-color-gray-4)" stroke-width=".14" />
+		</svg>
+	)}
+
+	<div class="inside">
+		<h1 id="_top" data-page-title class:list={{ 'sr-only': big }}>{title}</h1>
+
+		{big && (
+			<svg class="logo" viewBox="-0.8 -5 54.4 21.6" aria-hidden="true">
+				<defs>
+					<radialGradient id="gys-beam" gradientUnits="userSpaceOnUse" cx="33.7" cy="0.7" r="62">
+						<stop offset="0" stop-color="#ffe3ae" />
+						<stop offset=".12" stop-color="#f2a33a" stop-opacity=".85" />
+						<stop offset=".45" stop-color="#f2a33a" stop-opacity=".28" />
+						<stop offset="1" stop-color="#f2a33a" stop-opacity="0" />
+					</radialGradient>
+				</defs>
+				<path class="beam right" fill="url(#gys-beam)" d="M33.7,.7L93.7,-35.3L74.7,-49.3Z" />
+				<path class="beam left" fill="url(#gys-beam)" d="M33.7,.7L-26.3,-35.3L-7.3,-49.3Z" />
+				<g fill="none" stroke-linecap="square">
+					<g stroke="#f2a33a" stroke-width="1.1" transform="translate(0 -3.47) scale(.3333)">
+						{the.placed.map(({ d, x }) => <path d={d} transform={`translate(${x})`} />)}
+					</g>
+					<g stroke="#c9ced6">
+						{[...grave.placed, ...ard.placed].map(({ d, x }) => <path d={d} transform={`translate(${x})`} />)}
+					</g>
+					<g stroke="#f2a33a" transform="translate(0 8.2)">
+						{shift.placed.map(({ d, x }) => <path d={d} transform={`translate(${x})`} />)}
+					</g>
+				</g>
+				<rect class="cursor" x="24.2" y="7.7" width="2.27" height="7" fill="#f2a33a" />
+				<g transform="translate(33.7)">
+					<path fill="#c9ced6" d="M-.72,1.8H.72L1.25,6.5H-1.25ZM-1.2,1.49H1.2V1.87H-1.2ZM-.96,.34L0,-.53L.96,.34Z" />
+					<path fill="#8c3b1f" d="M-.98,3.49H.98V4.08H-.98ZM-1.15,4.99H1.15V5.58H-1.15Z" />
+					<rect class="lamp" x="-.67" y=".29" width="1.34" height="1.2" fill="#f2a33a" />
+				</g>
+			</svg>
+		)}
+
+		<div class="words">
+			{tagline && <p class="tagline" set:html={tagline} />}
+			{big && (
+				<div class="actions">
+					{actions.map(({ text, link, variant }) => <a href={link} class={variant}>{text}</a>)}
+				</div>
+			)}
+		</div>
+	</div>
+
+	{big && (
+		<svg class="hull" viewBox="0 0 1600 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+			<path
+				class="far"
+				d="M0,90V62H90V50H150V62H330L346,46H420V30H428V46H520L536,62H700V54H760V62H980L992,44H1010V18H1016V44H1100L1116,62H1290V52H1380V62H1600V90Z"
+			/>
+			<path
+				class="near"
+				d="M0,90V78H210L222,66H300V58H340V66H470L482,78H640L648,70H900L908,78H1130V68H1210V60H1220V68H1330L1342,78H1600V90Z"
+			/>
+			<path
+				class="windows"
+				d="M250,70h8v3h-8zM264,70h8v3h-8zM402,70h8v3h-8zM700,74h10v3h-10zM718,74h10v3h-10zM842,74h10v3h-10zM1164,71h8v3h-8zM1290,71h8v3h-8z"
+			/>
+		</svg>
+	)}
+</div>
+
+<style>
+	.gys-hero {
+		padding-block: 3rem 1.5rem;
+	}
+	.gys-hero h1:not(.sr-only) {
+		font-family: var(--gys-font-display);
+		font-size: clamp(2.75rem, 7vw, 4.5rem);
+		font-weight: 800;
+		line-height: 1;
+		color: var(--sl-color-white);
+		text-wrap: balance;
+	}
+	.dark-tower {
+		height: 11rem;
+		margin-bottom: 1.5rem;
+	}
+	@media (min-width: 50rem) {
+		.dark-tower {
+			float: inline-end;
+			height: 19rem;
+			margin: 0 12% 0 2rem;
+		}
+	}
+	.tagline {
+		max-width: 46ch;
+		margin-top: 1rem;
+		font-size: var(--sl-text-lg);
+		line-height: 1.55;
+	}
+
+	/* The landing page. It is night out there in both themes. */
+	.big {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		width: 100vw;
+		margin-inline: calc(50% - 50vw);
+		margin-top: -1.5rem;
+		padding: clamp(3rem, 11vw, 8rem) var(--sl-content-pad-x) clamp(4.5rem, 9vw, 7rem);
+		background: #0b1426;
+		color: #c9ced6;
+	}
+	.sky,
+	.hull {
+		position: absolute;
+		z-index: -1;
+		inset-inline: 0;
+		width: 100%;
+	}
+	.sky {
+		top: 0;
+		height: 100%;
+	}
+	.hull {
+		bottom: 0;
+		height: clamp(3.25rem, 5.7vw, 6rem);
+	}
+	.far {
+		fill: #15233d;
+	}
+	.near {
+		fill: #26334c;
+	}
+	.windows {
+		fill: #f2a33a;
+	}
+	.inside {
+		max-width: 67.5rem;
+		margin-inline: auto;
+	}
+	.logo {
+		display: block;
+		width: min(100%, 56rem);
+		height: auto;
+		overflow: visible;
+	}
+	.words {
+		position: relative;
+	}
+	.big .tagline {
+		margin-top: clamp(1.25rem, 3vw, 2rem);
+		color: #e6e9ee;
+		font-size: clamp(1.125rem, 1rem + 0.7vw, 1.375rem);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		margin-top: 1.75rem;
+	}
+	.actions a {
+		--line: #7d8796;
+		position: relative;
+		z-index: 0;
+		padding: 0.7rem 1.45rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		line-height: 1.5;
+		text-decoration: none;
+		color: #e6e9ee;
+		background: var(--line);
+		clip-path: var(--gys-chamfer);
+	}
+	/* A border would be missing where the corners are cut, so the outline is a smaller dark shape on top. */
+	.actions a::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 2px;
+		background: #0b1426;
+		clip-path: var(--gys-chamfer);
+	}
+	.actions a:hover {
+		--line: #f2a33a;
+		color: #ffd08a;
+	}
+	.actions a.primary {
+		background: #f2a33a;
+		color: #0b1426;
+	}
+	.actions a.primary::before {
+		content: none;
+	}
+	.actions a.primary:hover {
+		background: #ffc777;
+	}
+	/* The corners are cut off, so the ring has to be on the inside. */
+	.actions a:focus-visible {
+		outline: 3px solid #ffffff;
+		outline-offset: -6px;
+	}
+	.actions a.primary:focus-visible {
+		outline-color: #0b1426;
+	}
+
+	/* Once, when the page opens: the lamp catches, then the beams swing out. */
+	@media (prefers-reduced-motion: no-preference) {
+		.lamp,
+		.windows {
+			animation: catch 0.9s steps(1) both;
+		}
+		.beam {
+			transform-origin: 33.7px 0.7px;
+			animation: swing 1.5s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		}
+		.right {
+			--from: -38deg;
+		}
+		.left {
+			--from: 38deg;
+		}
+		.cursor {
+			animation: catch 0.9s 0.35s steps(1) both;
+		}
+	}
+	@keyframes catch {
+		0%,
+		22%,
+		48% {
+			opacity: 0.12;
+		}
+		12%,
+		34%,
+		62%,
+		100% {
+			opacity: 1;
+		}
+	}
+	@keyframes swing {
+		from {
+			opacity: 0;
+			transform: rotate(var(--from));
+		}
+		35% {
+			opacity: 1;
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+</style>

@@ -21,6 +21,7 @@ with `CLAUDE.md` (standing rules) and the documents it points to.
 
 ## Done
 
+- 2026-12-30: the work branch is merged into `master`, and releases are made from there. The website is in `Website/`, see `Docs/website.md`.
 - Official master merged through `eafebf9b7d4` (2026-12-28, engine v300.0.0), Goob's changes and voice chat kept. See "Merge of
   official through eafebf9b7d4" in the review document.
 - The owner's map commits (tile variants, Hike bridge, vehicle saving, Goob jobs on Exo/Sushi/Tram2/Snowball) were

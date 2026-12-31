@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+
+# Written by tools/build_content.py from the game's own files. Never commit them, never edit them by hand.
+src/content/docs/guide/
+src/content/docs/reference/
+src/generated/
+public/generated/
+
+__pycache__/

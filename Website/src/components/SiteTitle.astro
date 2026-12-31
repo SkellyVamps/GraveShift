@@ -1,0 +1,67 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Our logo on one line, small enough for the bar at the top.
+import { setWord } from './lettering';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+
+const grave = setWord('GRAVE', 0.5);
+const tower = grave.end + 1.6;
+const ard = setWord('ARD', tower + 3.4);
+const shift = setWord('SHIFT', ard.end + 1.6);
+const width = shift.end + 2;
+---
+
+<a href={siteTitleHref} class="gys-title">
+	<svg viewBox={`0 -2.4 ${width} 9.4`} aria-hidden="true">
+		<g fill="none" stroke-linecap="square">
+			<g class="hull">
+				{[...grave.placed, ...ard.placed].map(({ d, x }) => <path d={d} transform={`translate(${x})`} />)}
+			</g>
+			<g class="lamp-line">{shift.placed.map(({ d, x }) => <path d={d} transform={`translate(${x})`} />)}</g>
+		</g>
+		<rect class="lamp" x={shift.end - 0.4} y="-.5" width="2.2" height="7" />
+		<g transform={`translate(${tower})`}>
+			<path class="hull-fill" d="M-.72,1.8H.72L1.25,6.5H-1.25ZM-1.2,1.5H1.2V1.9H-1.2ZM-.96,.35L0,-.52L.96,.35Z" />
+			<path class="band" d="M-.92,3.5H.92L.98,4.1H-.98ZM-1.09,5H1.09L1.15,5.6H-1.15Z" />
+			<rect class="lamp" x="-.67" y=".3" width="1.34" height="1.2" />
+			<path class="lamp" opacity=".55" d="M.6,.7L4.6,-1.9L3.6,-2.4L.5,.4ZM-.6,.7L-4.6,-1.9L-3.6,-2.4L-.5,.4Z" />
+		</g>
+	</svg>
+	<span class="sr-only" translate="no">{siteTitle}</span>
+</a>
+
+<style>
+	.gys-title {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		padding-block: 0.25rem;
+	}
+	svg {
+		display: block;
+		height: 1.55rem;
+		max-width: 100%;
+	}
+	.hull {
+		stroke: var(--gys-hull);
+	}
+	.hull-fill {
+		fill: var(--gys-hull);
+	}
+	.lamp-line {
+		stroke: var(--gys-lamp);
+	}
+	.lamp {
+		fill: var(--gys-lamp);
+	}
+	.band {
+		fill: var(--gys-rust);
+	}
+	@media (min-width: 50rem) {
+		svg {
+			height: 1.9rem;
+		}
+	}
+</style>

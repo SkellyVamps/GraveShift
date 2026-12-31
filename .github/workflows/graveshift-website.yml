@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# The website and wiki of The Grave Yard Shift (Website/, see Docs/website.md).
+#
+# It runs when the website or something it shows has changed. A few numbers come from the game's code (Content.*); they are read again at
+# the next run, because running for every change of the code would be a waste.
+#
+# A pull request only builds and checks it. A push to master also puts it online, with GitHub Pages. If anything here fails, nothing is
+# put online and the website stays as it was.
+
+name: GraveShift website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+    paths: &sources
+      - Website/**
+      - RobustToolbox
+      - Resources/Changelog/**
+      - Resources/Locale/en-US/**
+      - Resources/Prototypes/**
+      - Resources/ServerInfo/**
+      - Resources/Textures/**
+      - Resources/keybinds.yml
+      - .github/workflows/graveshift-website.yml
+  pull_request:
+    paths: *sources
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Only the latest state of a pull request or branch matters.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+      # Everything but the sounds and maps, which are large and not on the website. The scripts also look up some numbers in the game's
+      # code.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/Resources/Audio/
+            !/Resources/Maps/
+
+      # The names of the keys on the keyboard come from its texts.
+      - name: Get the engine
+        run: git submodule update --init --depth 1 RobustToolbox
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: Website/tools/requirements.txt
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Website/package-lock.json
+
+      - name: Install the tools
+        working-directory: Website
+        run: |
+          python -m pip install --quiet --only-binary :all: -r tools/requirements.txt
+          npm ci --no-fund --no-audit
+
+      - name: Test the scripts
+        run: python -m unittest discover --start-directory Website/tools/tests
+
+      - name: Write the guidebook pages from the game's files
+        run: python Website/tools/build_content.py --strict
+
+      - name: Build the website
+        working-directory: Website
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+        run: npm run build
+
+      - name: Look for links that lead nowhere
+        run: python Website/tools/check_links.py
+
+      - name: Keep the website for the next job
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: Website/dist
+
+  deploy:
+    name: Put it online
+    needs: build
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # A website that is being put online is never interrupted halfway.
+    concurrency:
+      group: graveshift-website-online
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
