@@ -8,6 +8,9 @@ GraveShift is a fork of Goob Station (Space Station 14) that has been brought up
 ## Standing rules from the owner
 
 - Work on branch `claude/practical-ritchie-wt9twk`. Never commit to or force-push `master`.
+  Changes reach `master` only through a pull request that the owner has agreed to. Standing exception (owner, 2026-12-30): a pull
+  request that only changes text on the website's own pages (`Website/src/content/docs/`), plus notes about it in `Docs/`, may be
+  opened and merged without asking once GitHub's checks pass.
 - Keep licence headers (AGPL/MIT) and asset attribution files intact.
 - Before committing: `dotnet build --configuration Release`, the YAML linter, and `Content.IntegrationTests` must pass.
   Never skip, disable or weaken a test to get green.
